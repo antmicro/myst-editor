@@ -47,13 +47,13 @@ const Diff = () => {
         doc: text.text.peek()?.replace(/\r/g, ""),
         extensions: ExtensionBuilder.basicSetup()
           .useLanguage("markdown", options.transforms.value)
+          .useLineMap(text)
           .if(options.collaboration.value.enabled, (b) => {
             return b.useCollaboration({ collabClient: collab.value, editorView });
           })
           .if(!options.collaboration.value.enabled, (b) => b.useDefaultHistory())
           .addUpdateListener((update) => {
             if (!update.docChanged) return;
-            text.shiftLineMap(update);
             text.text.value = update.view.state.doc.toString();
           })
           .useExceptionSink(error)

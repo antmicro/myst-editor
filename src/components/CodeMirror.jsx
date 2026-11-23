@@ -490,6 +490,7 @@ const CodeMirror = () => {
       extensions: ExtensionBuilder.basicSetup()
         .useLanguage(options.language.value, options.transforms.value)
         .useLineNumbers()
+        .useLineMap(text)
         .useCompartment(userExtensionsCompartment, [])
         .useSpellcheck(options.spellcheckOpts.value)
         .if(options.collaboration.value.enabled, (b) => {
@@ -505,8 +506,6 @@ const CodeMirror = () => {
 
           if (reviewEnabled) reviewItems.value = getAllReviewItems(update.state);
 
-          // Apply every document change, even when a later review update replaces the timer.
-          if (update.docChanged) text.shiftLineMap(update);
           clearTimeout(renderTimer.current);
           renderTimer.current = setTimeout(() => {
             const source = update.state.doc.toString();

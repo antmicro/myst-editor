@@ -1,4 +1,13 @@
-import { lineNumbers, highlightSpecialChars, drawSelection, dropCursor, rectangularSelection, crosshairCursor, keymap } from "@codemirror/view";
+import {
+  lineNumbers,
+  highlightSpecialChars,
+  drawSelection,
+  dropCursor,
+  rectangularSelection,
+  crosshairCursor,
+  keymap,
+  ViewPlugin,
+} from "@codemirror/view";
 import { Annotation, Compartment, EditorSelection, EditorState, Prec } from "@codemirror/state";
 import { EditorView } from "codemirror";
 import { yCollab } from "y-codemirror.next";
@@ -166,6 +175,17 @@ export class ExtensionBuilder {
 
   useLineNumbers() {
     this.base.unshift(lineNumbersCompartment.of(lineNumbers()));
+    return this;
+  }
+
+  useLineMap(text) {
+    this.extensions.push(
+      ViewPlugin.define(() => ({
+        update(update) {
+          if (update.docChanged) text.shiftLineMap(update);
+        },
+      })),
+    );
     return this;
   }
 
