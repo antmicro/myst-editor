@@ -11,7 +11,7 @@ import { markdownItMapUrls } from "./markdown/markdownUrlMapping";
 import { backslashLineBreakPlugin } from "./markdown/markdownLineBreak";
 import IMurMurHash from "imurmurhash";
 import purify from "dompurify";
-import { StateEffect } from "@codemirror/state";
+import { MapMode, StateEffect } from "@codemirror/state";
 import hljs from "highlight.js/lib/core";
 import yamlHighlight from "highlight.js/lib/languages/yaml";
 import { markdownCheckboxes } from "./markdown/markdownCheckboxes";
@@ -223,31 +223,14 @@ export class TextManager {
 
   shiftLineMap(update) {
     if (update.startState.doc.lines === update.state.doc.lines) return;
-    let shiftStart = 0;
-    let shiftAmount = 0;
-    update.changes.iterChangedRanges((fromA, toA, fromB, toB) => {
-      const startLine = update.startState.doc.lineAt(fromA).number;
-      const endLine = update.startState.doc.lineAt(toA).number;
-      const startLineB = update.state.doc.lineAt(fromB).number;
-      const endLineB = update.state.doc.lineAt(toB).number;
-
-      shiftStart = endLine;
-      if (startLine === endLine) {
-        shiftAmount = endLineB - startLineB;
-      } else {
-        shiftAmount = -(endLine - startLine);
-      }
-    });
-
-    const newMap = new Map(this.lineMap);
-    for (const [line, id] of this.lineMap.entries()) {
-      if (line < shiftStart) continue;
-      if (id === newMap.get(line)) {
-        newMap.delete(line);
-      }
-      newMap.set(line + shiftAmount, id);
+    // Mutated in place, markdownMermaid keeps a reference to this map.
+    const entries = [...this.lineMap];
+    this.lineMap.clear();
+    for (const [line, id] of entries) {
+      if (line > update.startState.doc.lines) continue;
+      const pos = update.changes.mapPos(update.startState.doc.line(line).from, 1, MapMode.TrackAfter);
+      if (pos !== null) this.lineMap.set(update.state.doc.lineAt(pos).number, id);
     }
-    this.lineMap = newMap;
   }
 
   async copy() {

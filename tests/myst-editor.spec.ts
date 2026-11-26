@@ -454,6 +454,18 @@ graph TD
       await expect(page.locator(".cm-activeLine")).toHaveText("> quoted");
     });
 
+    test("Clicking a blockquote after replacing lines above it opens the correct source line", async ({ page }) => {
+      const doc = "a\nb\n\n> quoted\n\nafter";
+      await startInlineMode(page);
+      await clearEditor(page);
+      await insertToMainEditor(page, { from: 0, insert: doc });
+      await moveMainEditorCursor(page, doc.length);
+      await insertToMainEditor(page, { from: 0, to: 3, insert: "x\ny\nz\nw\nv" });
+
+      await page.locator(".cm-inline-rendered-md blockquote").click();
+      await expect(page.locator(".cm-activeLine")).toHaveText("> quoted");
+    });
+
     test("Renders horizontal rules", async ({ page }) => {
       await startInlineMode(page);
       await clearEditor(page);
