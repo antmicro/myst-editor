@@ -329,7 +329,7 @@ export const MdStyles = css`
   }
   tr {
     &:nth-child(2n + 2) {
-      background: var(--gray-100);
+      background: var(--table-stripe-bg);
     }
 
     &:last-of-type {

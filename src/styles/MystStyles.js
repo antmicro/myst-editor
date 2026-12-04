@@ -37,6 +37,7 @@ export const MystCSSVars = styled.div`
   --switch-active-bg: var(--blue-500);
   --panel-bg: white;
   --panel-fg: black;
+  --table-stripe-bg: var(--gray-100);
   --box-shadow: var(--gray-600);
   --icon-invert: 0;
   --string-fg: var(--brown-500);
@@ -102,6 +103,7 @@ darkTheme.replaceSync(`
     --modal-bg: #1a1a1a;
     --panel-bg: #1a1a1a;
     --panel-fg: white;
+    --table-stripe-bg: #ffffff14;
     --box-shadow: #333;
     --icon-invert: 1;
     --string-fg: #ffa657;
