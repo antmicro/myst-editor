@@ -38019,7 +38019,7 @@ const Lqe = We.div`
 }) => /* @__PURE__ */ M(Qqe, { children: [
   /* @__PURE__ */ M("input", { type: "checkbox", ...t }),
   /* @__PURE__ */ M("label", { htmlFor: t.id, title: "Toggle setting" })
-] }), u2 = new pi(), h2 = "76f6b451168357e6074dee8f8c3eda242423d18a", Bqe = "https://github.com/antmicro/myst-editor/commit/76f6b451168357e6074dee8f8c3eda242423d18a", qqe = () => {
+] }), u2 = new pi(), h2 = "5162e9832fb062ae51e9783bfd9968d2dbcd5f68", Bqe = "https://github.com/antmicro/myst-editor/commit/5162e9832fb062ae51e9783bfd9968d2dbcd5f68", qqe = () => {
   const t = `build ${h2.slice(0, 10)}`;
   return /* @__PURE__ */ M(Iqe, { children: /* @__PURE__ */ M("a", { href: Bqe, target: "_blank", rel: "noreferrer", title: `Open ${h2}`, children: t }) });
 }, Zqe = () => {
@@ -55372,7 +55372,7 @@ const oje = (t, e) => ({
   }
   tr {
     &:nth-child(2n + 2) {
-      background: var(--gray-100);
+      background: var(--table-stripe-bg);
     }
 
     &:last-of-type {
@@ -58287,6 +58287,7 @@ const MFe = () => {
   --switch-active-bg: var(--blue-500);
   --panel-bg: white;
   --panel-fg: black;
+  --table-stripe-bg: var(--gray-100);
   --box-shadow: var(--gray-600);
   --icon-invert: 0;
   --string-fg: var(--brown-500);
@@ -58348,6 +58349,7 @@ DFe.replaceSync(`
     --modal-bg: #1a1a1a;
     --panel-bg: #1a1a1a;
     --panel-fg: white;
+    --table-stripe-bg: #ffffff14;
     --box-shadow: #333;
     --icon-invert: 1;
     --string-fg: #ffa657;
