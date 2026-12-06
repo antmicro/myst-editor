@@ -444,9 +444,8 @@ graph TD
     test("Clicking a pasted blockquote opens the correct source line", async ({ page, context }) => {
       await context.grantPermissions(["clipboard-read", "clipboard-write"]);
       await startInlineMode(page);
+      await clearEditor(page);
       await page.locator(".cm-content").click();
-      await page.keyboard.press("Control+a");
-      await page.keyboard.press("Backspace");
       await page.evaluate(() => navigator.clipboard.writeText("before\n\n> quoted\n\nafter"));
       await page.keyboard.press("Control+v");
 
