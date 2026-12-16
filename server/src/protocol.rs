@@ -3,8 +3,9 @@ use yrs::sync::{Awareness, Error as SyncError, Message as YMessage, Protocol};
 use yrs::{Origin, Transact, Update};
 
 #[repr(u8)]
-#[derive(Clone, Copy, PartialEq, Serialize, strum::FromRepr)]
+#[derive(Clone, Copy, PartialEq, Serialize, strum::IntoStaticStr, strum::FromRepr)]
 #[serde(rename_all = "lowercase")]
+#[strum(serialize_all = "lowercase")]
 pub enum MessageType {
     Sync = 0,
     Awareness = 1,

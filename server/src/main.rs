@@ -3,6 +3,7 @@ mod connection;
 mod external_backend;
 mod keepalive;
 mod logger;
+mod metrics;
 mod persistence;
 mod protocol;
 mod room;
@@ -47,10 +48,13 @@ impl Config {
     }
 }
 
+// every room by name; the slot is empty while the first connection loads it
+type Rooms = Arc<Mutex<HashMap<String, Arc<OnceCell<Arc<Room>>>>>>;
+
 #[derive(Clone)]
 struct AppState {
     config: Config,
-    rooms: Arc<Mutex<HashMap<String, Arc<OnceCell<Arc<Room>>>>>>,
+    rooms: Rooms,
     persistence: Option<Arc<Persistence>>,
     statuses: Arc<Statuses>,
     #[cfg(feature = "external-backend")]
@@ -59,6 +63,10 @@ struct AppState {
 
 #[tokio::main]
 async fn main() {
+    // first, before any counter is touched
+    #[cfg(feature = "metrics")]
+    metrics::init();
+
     let config = Config::from_env();
     let persistence = Persistence::from_env();
 
@@ -70,6 +78,14 @@ async fn main() {
         #[cfg(feature = "external-backend")]
         external_backend: external_backend::ExternalBackend::from_env(),
     };
+
+    metrics::watch_rooms(&state.rooms);
+    #[cfg(feature = "external-backend")]
+    if let Some(backend) = &state.external_backend {
+        metrics::watch_outbox(backend.clone());
+    }
+    metrics::watch_process();
+    metrics::start_counters_at_zero();
 
     let addr = format!("{}:{}", state.config.host, state.config.port);
     let app = Router::new()
@@ -160,9 +176,11 @@ async fn get_or_create_room(state: &AppState, room_name: &str) -> Arc<Room> {
         let name = room_name.to_string();
         let persistence = state.persistence.clone();
         let statuses = state.statuses.clone();
+        let started = std::time::Instant::now();
         let room = tokio::task::spawn_blocking(move || Room::new(name, persistence, &statuses))
             .await
             .expect("loading the room panicked");
+        metrics::ROOM_LOAD_DURATION.record(started.elapsed().as_secs_f64(), &[]);
         #[cfg(feature = "external-backend")]
         if let Some(backend) = &state.external_backend {
             backend.watch(&room);

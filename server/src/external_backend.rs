@@ -4,6 +4,7 @@
 //
 // Built with `--features external-backend`, enabled at runtime by EXTERNAL_BACKEND_URL.
 
+use crate::metrics;
 use crate::room::{Room, TextAndTag};
 use futures_util::stream::SplitSink;
 use futures_util::{SinkExt, StreamExt};
@@ -66,6 +67,14 @@ impl ExternalBackend {
         backend
     }
 
+    // documents waiting to be sent, for metrics. 0 if the lock is poisoned.
+    pub fn outbox_len(&self) -> usize {
+        self.outbox
+            .documents
+            .lock()
+            .map_or(0, |documents| documents.len())
+    }
+
     pub fn watch(self: &Arc<Self>, room: &Arc<Room>) {
         // when the room is dropped, so is `changed`, and the debounce task ends
         let (changed, mut changes) = watch::channel(());
@@ -120,14 +129,20 @@ impl ExternalBackend {
             match tokio_tungstenite::connect_async(self.url.as_str()).await {
                 Ok((socket, _response)) => {
                     println!("Connected to the external backend {}", self.url);
+                    metrics::EXTERNAL_BACKEND_CONNECTED.add(1, &[]);
                     self.put_all();
                     let Err(reason) = self.serve(socket).await;
+                    metrics::EXTERNAL_BACKEND_CONNECTED.add(-1, &[]);
+                    metrics::EXTERNAL_BACKEND_DISCONNECTS.add(1, &[]);
                     eprintln!("Disconnected from the external backend: {reason}");
                 }
-                Err(e) => eprintln!(
-                    "Failed to connect to the external backend {}: {e}",
-                    self.url
-                ),
+                Err(e) => {
+                    metrics::EXTERNAL_BACKEND_CONNECT_FAILURES.add(1, &[]);
+                    eprintln!(
+                        "Failed to connect to the external backend {}: {e}",
+                        self.url
+                    )
+                }
             }
             sleep(RECONNECT_DELAY).await;
         }

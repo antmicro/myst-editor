@@ -19,9 +19,11 @@ stages:
   tomlq -t '.network.firewall_driver = "iptables"' /usr/share/containers/containers.conf > /etc/containers/containers.conf
   podman login -v -u $CI_REGISTRY_USER -p $CI_JOB_TOKEN $CI_REGISTRY
 
-# The server image is named after the git hash of server/, so it changes only when server/ does
+# The server image is named after the git hash of server/, so it changes only when server/ does.
+# A tag can't hold commas, so FEATURES=a,b becomes the suffix -a-b
 .server-image-tag: &server-image-tag |-
-  export SERVER_IMAGE=$CI_REGISTRY_IMAGE/server:src-$(git rev-parse --short=12 HEAD:server)${FEATURES:+-$FEATURES}
+  export FEATURES_TAG=$(echo "$FEATURES" | tr , -)
+  export SERVER_IMAGE=$CI_REGISTRY_IMAGE/server:src-$(git rev-parse --short=12 HEAD:server)${FEATURES_TAG:+-$FEATURES_TAG}
 
 .server-image-build:
   stage: build
@@ -39,7 +41,7 @@ stages:
       if skopeo inspect --raw "docker://$SERVER_IMAGE" >/dev/null 2>&1; then
         echo "$SERVER_IMAGE already exists, server/ is unchanged: skipping the build"
       else
-        podman build -f server/Dockerfile --build-arg FEATURES="$FEATURES" -t "$SERVER_IMAGE" server
+        podman build -f server/Dockerfile --build-arg FEATURES="$FEATURES" --build-arg GIT_SHA="$CI_COMMIT_SHORT_SHA" -t "$SERVER_IMAGE" server
         podman push "$SERVER_IMAGE"
       fi
 
@@ -70,12 +72,27 @@ server-image-external-backend-manual:
   except:
     - main
 
+server-image-external-backend-metrics:
+  extends: .server-image-build
+  variables:
+    FEATURES: external-backend,metrics
+  only:
+    - main
+
+server-image-external-backend-metrics-manual:
+  extends: .server-image-build
+  variables:
+    FEATURES: external-backend,metrics
+  when: manual
+  except:
+    - main
+
 server-image-release:
   stage: deploy
   image: "debian:trixie"
   only:
     - main
-  dependencies: [server-image, server-image-external-backend]
+  dependencies: [server-image, server-image-external-backend, server-image-external-backend-metrics]
   before_get_sources:
     - *podman-install
   script:
@@ -85,6 +102,7 @@ server-image-release:
       SERVER_IMAGE=$CI_REGISTRY_IMAGE/server:src-$(git rev-parse --short=12 HEAD:server)
       skopeo copy "docker://$SERVER_IMAGE" "docker://$CI_REGISTRY_IMAGE/server:latest"
       skopeo copy "docker://$SERVER_IMAGE-external-backend" "docker://$CI_REGISTRY_IMAGE/server:latest-external-server"
+      skopeo copy "docker://$SERVER_IMAGE-external-backend-metrics" "docker://$CI_REGISTRY_IMAGE/server:latest-external-backend-metrics"
 
 server-build:
   stage: build

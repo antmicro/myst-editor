@@ -1,3 +1,4 @@
+use crate::metrics;
 use db_key::Key;
 use leveldb::batch::{Batch, Writebatch};
 use leveldb::database::Database;
@@ -39,11 +40,17 @@ impl Persistence {
         if updates.len() > PREFERRED_TRIM_SIZE {
             let clocks: Vec<u32> = updates.iter().map(|(clock, _)| *clock).collect();
             match self.compact(name, doc, &clocks) {
-                Ok(clock) => last_clock = Some(clock),
-                Err(e) => eprintln!(
-                    "[{name}] failed to compact {} updates: {e:?}",
-                    updates.len()
-                ),
+                Ok(clock) => {
+                    last_clock = Some(clock);
+                    metrics::COMPACTIONS.add(1, &[]);
+                }
+                Err(e) => {
+                    metrics::persistence_error(metrics::Operation::Compact);
+                    eprintln!(
+                        "[{name}] failed to compact {} updates: {e:?}",
+                        updates.len()
+                    )
+                }
             }
         }
 
@@ -58,6 +65,7 @@ impl Persistence {
             if let Err(e) =
                 persistence.store_update(&name, clock, &event.update, state_vector.as_deref())
             {
+                metrics::persistence_error(metrics::Operation::Store);
                 eprintln!("[{name}] failed to store update {clock}: {e:?}");
             }
         })

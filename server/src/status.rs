@@ -1,3 +1,4 @@
+use crate::metrics;
 use crate::persistence::Persistence;
 use crate::room::{DOC_META, DOC_TEXT};
 use std::collections::{BTreeMap, HashMap};
@@ -76,6 +77,7 @@ impl Statuses {
             // the same JSON, as a lib0 value: how y-leveldb's setMeta stores it
             let stored = Any::from_json(&json).expect("our own JSON is valid");
             if let Err(e) = persistence.set_meta(prefix, META_KEY, &stored) {
+                metrics::persistence_error(metrics::Operation::Meta);
                 eprintln!("[{prefix}] failed to store {META_KEY}: {e:?}");
             }
         }

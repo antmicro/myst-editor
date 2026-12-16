@@ -6,8 +6,8 @@ const PING_INTERVAL: Duration = Duration::from_secs(30);
 const HEARTBEAT_INTERVAL: Duration = Duration::from_secs(2);
 
 pub enum Due {
-    Ping,      // a WebSocket ping: is the client still there?
-    Heartbeat, // a heartbeat message: tells the client the server is still there
+    Ping,               // a WebSocket ping: is the client still there?
+    Heartbeat(Instant), // send a heartbeat (tells the client the server is still there). The Instant is when it should have been sent.
 }
 
 pub struct Keepalive {
@@ -52,7 +52,7 @@ impl Keepalive {
                 }
                 Ok(Due::Ping)
             }
-            _ = heartbeat => Ok(Due::Heartbeat),
+            due = heartbeat => Ok(Due::Heartbeat(due)),
         }
     }
 
