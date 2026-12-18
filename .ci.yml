@@ -20,7 +20,6 @@ stages:
   podman login -v -u $CI_REGISTRY_USER -p $CI_JOB_TOKEN $CI_REGISTRY
 
 # The server image is named after the git hash of server/, so it changes only when server/ does.
-# A tag can't hold commas, so FEATURES=a,b becomes the suffix -a-b
 .server-image-tag: &server-image-tag |-
   export FEATURES_TAG=$(echo "$FEATURES" | tr , -)
   export SERVER_IMAGE=$CI_REGISTRY_IMAGE/server:src-$(git rev-parse --short=12 HEAD:server)${FEATURES_TAG:+-$FEATURES_TAG}

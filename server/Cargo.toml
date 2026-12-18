@@ -13,9 +13,7 @@ serde = { version = "1", features = ["derive"] }
 leveldb = "0.8.6"
 db-key = "0.0.5"
 strum = { version = "0.28", features = ["derive"] }
-# wss:// URLs: TLS with rustls, trusting the built-in webpki root certificates
 tokio-tungstenite = { version = "0.30.0", features = ["rustls-tls-webpki-roots"], optional = true }
-# the crypto rustls uses; tokio-tungstenite brings rustls without one
 rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std"], optional = true }
 futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"], optional = true }
 opentelemetry = { version = "0.33.1", default-features = false, features = ["metrics"] }
@@ -23,7 +21,5 @@ opentelemetry_sdk = { version = "0.33.1", default-features = false, features = [
 opentelemetry-otlp = { version = "0.33.1", default-features = false, features = ["metrics", "grpc-tonic"], optional = true }
 
 [features]
-# sends documents tagged for the external backend to it, see src/external_backend.rs
 external-backend = ["dep:tokio-tungstenite", "dep:rustls", "dep:futures-util", "tokio/time"]
-# sends metrics over OTLP gRPC (http:// only), see src/metrics.rs
 metrics = ["dep:opentelemetry_sdk", "dep:opentelemetry-otlp"]
