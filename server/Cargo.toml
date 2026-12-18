@@ -1,0 +1,15 @@
+[package]
+name = "server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = {version = "0.8.9", features = ["ws"]}
+chrono = "0.4.45"
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+tokio = { version = "1.54.1", features = ["fs", "io-util", "macros", "rt-multi-thread"] }
+yrs = {version= "0.28.2", features = ["sync"]}
+serde = { version = "1", features = ["derive"] }
+leveldb = "0.8.6"
+db-key = "0.0.5"
+strum = { version = "0.28", features = ["derive"] }

@@ -1,6 +1,7 @@
 // Message types 0-3 are reserved by y-websocket.
 export const messageInitialize = 4;
 export const messageInitialized = 5;
+export const messageHeartbeat = 6;
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -20,9 +21,15 @@ export const decodeInitializeMessage = (message) => decoder.decode(message.subar
 export const encodeInitializedMessage = () => Uint8Array.of(messageInitialized);
 
 /**
- * Fills an empty document with its initial text. `initial` doubles as a marker that the document
- * was already initialized: it is set here and in MystEditorGit#carryForward, and never unset, so
- * its presence means the text must not be seeded again - even if it was since deleted.
+ * Fills an empty document with its initial text.
+ *
+ * The `initial` key in the "meta" map records that the document was initialized. This function
+ * and MystEditorGit#carryForward set it, and nothing removes it. So a document that has the key
+ * is never seeded again, even if its text was deleted since.
+ *
+ * The value is for the server's change tracking. `true` means the insert below is the seed, not
+ * an edit. The server then sets it to `false` (see `StatusTracker::finish_seed`), so later edits
+ * count as changes.
  *
  * @param {import("yjs").Doc} doc
  * @param {string} text

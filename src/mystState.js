@@ -346,10 +346,6 @@ export function createMystState(/** @type {typeof defaults} */ opts) {
       }
     }
 
-    if (typeof msg === "string" && msg.startsWith("Unable to compute message")) {
-      return;
-    }
-
     defaultConsoleError(msg, ...args);
   };
 

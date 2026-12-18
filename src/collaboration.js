@@ -2,7 +2,7 @@ import { batch, computed, signal } from "@preact/signals";
 import { WebsocketProvider } from "y-websocket";
 import * as Y from "yjs";
 import * as awarenessProtocol from "y-protocols/awareness.js";
-import { encodeInitializeMessage, initializeYText, messageInitialized } from "./collaborationUtils";
+import { encodeInitializeMessage, initializeYText, messageInitialized, messageHeartbeat } from "./collaborationUtils";
 import { hideUsernames } from "./extensions/hideUsernames";
 import { YComments } from "./comments/ycomments";
 import { reviewTransactionOrigin, YjsReviewAdapter } from "./yjsReviewAdapter";
@@ -43,6 +43,7 @@ export class CollaborationClient {
       });
     }
 
+    this.provider.messageHandlers[messageHeartbeat] = () => {};
     if (settings.mode !== "local") {
       this.#heartbeatInterval = setInterval(() => {
         if (this.ready.peek() && Date.now() - this.provider.wsLastMessageReceived > 5_000) {
