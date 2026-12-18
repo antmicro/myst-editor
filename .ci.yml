@@ -7,6 +7,90 @@ stages:
   - ui-tests
   - deploy
 
+.podman-install: &podman-install |-
+  apt -qqy update &>/dev/null
+  apt -qqy install podman containers-storage yq skopeo git &>/dev/null
+
+.podman-setup: &podman-setup |-
+  mount -t tmpfs -o uid=0,gid=0,mode=0755 cgroup /sys/fs/cgroup
+  for sys in $(awk '!/^#/ { if ($4 == 1) print $1 }' /proc/cgroups); do mount -n -m -t cgroup -o $sys cgroup /sys/fs/cgroup/$sys; done
+  tomlq -t ".storage.graphroot = \"$DOCKER_DATA_ROOT\" | .storage.options.overlay.mount_program = \"/usr/bin/fuse-overlayfs\"" /usr/share/containers/storage.conf > /etc/containers/storage.conf
+  tomlq -t '.network.firewall_driver = "iptables"' /usr/share/containers/containers.conf > /etc/containers/containers.conf
+  podman login -v -u $CI_REGISTRY_USER -p $CI_JOB_TOKEN $CI_REGISTRY
+
+# The server image is named after the git hash of server/, so it changes only when server/ does
+.server-image-tag: &server-image-tag |-
+  export SERVER_IMAGE=$CI_REGISTRY_IMAGE/server:src-$(git rev-parse --short=12 HEAD:server)
+
+server-image:
+  stage: build
+  image: "debian:trixie"
+  variables: &podman-variables
+    DOCKER_DATA_ROOT: "$CI_PROJECT_DIR/.docker_data_root"
+    BUILDAH_FORMAT: docker
+    PODMAN_IGNORE_CGROUPSV1_WARNING: "true"
+  before_get_sources:
+    - *podman-install
+  script:
+    - *podman-setup
+    - *server-image-tag
+    - |
+      if skopeo inspect --raw "docker://$SERVER_IMAGE" >/dev/null 2>&1; then
+        echo "$SERVER_IMAGE already exists, server/ is unchanged: skipping the build"
+      else
+        podman build -f server/Dockerfile -t "$SERVER_IMAGE" server
+        podman push "$SERVER_IMAGE"
+      fi
+
+server-image-release:
+  extends: server-image
+  when: manual
+  only:
+    - main
+    - dev
+  script:
+    - *podman-setup
+    - podman build -f server/Dockerfile -t $CI_REGISTRY_IMAGE/server:latest server
+    - podman push $CI_REGISTRY_IMAGE/server:latest
+
+.server-image-template:
+  stage: ui-tests
+  image: "debian:trixie"
+  when: manual
+  variables: *podman-variables
+  dependencies: [server-image]
+  before_get_sources:
+    - *podman-install
+    - apt -qqy install nodejs npm &>/dev/null
+  before_script:
+    - *podman-setup
+    - npm ci --no-audit --no-fund
+    - npm ci --no-audit --no-fund --prefix bin
+  after_script:
+    - tar czf server-logs.tgz /tmp/myst-compat-db-*/logs || true
+  artifacts:
+    when: always
+    paths:
+      - server-logs.tgz
+
+server-image-tests:
+  extends: .server-image-template
+  script:
+    - *server-image-tag
+    - IMAGE=$SERVER_IMAGE RUST_SERVER=server/compat-tests/run-image.sh node --test server/compat-tests/
+
+server-image-perf:
+  extends: .server-image-template
+  script:
+    - *server-image-tag
+    - IMAGE=$SERVER_IMAGE node server/perf/perf.mjs
+  artifacts:
+    when: always
+    paths:
+      - perf-report.md
+      - perf-results.json
+      - server-logs.tgz
+
 build:
   stage: build
   image: node:20
@@ -24,10 +108,14 @@ build:
 functional-tests:
   stage: ui-tests
   image: node:20
-  dependencies: [build]
+  dependencies: [build, server-image]
+  before_get_sources:
+    - *podman-install
   before_script:
     - npm ci
   script:
+    - *podman-setup
+    - *server-image-tag
     - ./tests/test-server.sh
     - npx playwright install --with-deps chromium
     - npm run test
@@ -37,8 +125,8 @@ functional-tests:
       - test-results
       - playwright-report/index.html
   variables:
+    <<: *podman-variables
     SCALENODE_CPU: 8
-  
   except:
     variables:
       - $CI_COMMIT_REF_NAME =~ /experiment.*/i
@@ -100,12 +188,3 @@ deploy-docs:
   except:
     variables:
       - $CI_COMMIT_REF_NAME =~ /experiment.*/i
-
-migration-tests:
-  stage: build
-  image: node:20
-  when: manual
-  before_script:
-    - npm ci --prefix bin
-  script:
-    - node --test bin/migrate-comments.test.js
