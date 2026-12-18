@@ -20,10 +20,10 @@ rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", 
 futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"], optional = true }
 opentelemetry = { version = "0.33.1", default-features = false, features = ["metrics"] }
 opentelemetry_sdk = { version = "0.33.1", default-features = false, features = ["metrics"], optional = true }
-opentelemetry-otlp = { version = "0.33.1", default-features = false, features = ["metrics", "http-proto", "reqwest-blocking-client", "reqwest-rustls"], optional = true }
+opentelemetry-otlp = { version = "0.33.1", default-features = false, features = ["metrics", "grpc-tonic"], optional = true }
 
 [features]
 # sends documents tagged for the external backend to it, see src/external_backend.rs
 external-backend = ["dep:tokio-tungstenite", "dep:rustls", "dep:futures-util", "tokio/time"]
-# sends metrics over OTLP (http:// or https://), see src/metrics.rs
+# sends metrics over OTLP gRPC (http:// only), see src/metrics.rs
 metrics = ["dep:opentelemetry_sdk", "dep:opentelemetry-otlp"]

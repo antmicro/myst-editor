@@ -10,8 +10,6 @@ ARG FEATURES=""
 RUN cargo build --release --locked --features "$FEATURES" && strip target/release/server
 
 FROM debian:bookworm-slim
-# root certificates, for sending metrics to an https:// collector
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY --from=build /src/target/release/server /usr/local/bin/server
 ENV HOST=0.0.0.0 \
     PORT=4444 \

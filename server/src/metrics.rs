@@ -1,10 +1,10 @@
 // numbers about the server (open connections, messages), sent to an OpenTelemetry collector.
 //
 // the counters below always compile. Without the `metrics` feature they do nothing;
-// with it, `init()` connects them to an OTLP exporter.
+// with it, `init()` connects them to an OTLP exporter (gRPC, without TLS).
 //
 // settings come from the standard OTel environment variables, e.g.
-//   OTEL_EXPORTER_OTLP_ENDPOINT=http://collector:4318   (default http://localhost:4318)
+//   OTEL_EXPORTER_OTLP_ENDPOINT=http://collector:4317   (default http://localhost:4317)
 //   OTEL_METRIC_EXPORT_INTERVAL=5000                    (milliseconds, default 60000)
 //   OTEL_RESOURCE_ATTRIBUTES=service.namespace=hrafn,deployment.environment=beta
 //
@@ -314,13 +314,14 @@ fn cpu_seconds() -> Option<f64> {
 
 // starts sending metrics. If the exporter can't be built, the server runs without them.
 // numbers counted since the last export are lost when the process stops.
+// must be called inside the tokio runtime: the gRPC connection runs on it.
 #[cfg(feature = "metrics")]
 pub fn init() {
     use opentelemetry_otlp::MetricExporter;
     use opentelemetry_sdk::Resource;
     use opentelemetry_sdk::metrics::SdkMeterProvider;
 
-    let exporter = match MetricExporter::builder().with_http().build() {
+    let exporter = match MetricExporter::builder().with_tonic().build() {
         Ok(exporter) => exporter,
         Err(e) => {
             eprintln!("metrics disabled, could not build the OTLP exporter: {e}");
