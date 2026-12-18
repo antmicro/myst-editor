@@ -1,4 +1,5 @@
 use crate::persistence::Persistence;
+use crate::room::{DOC_META, DOC_TEXT};
 use std::collections::{BTreeMap, HashMap};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, RwLock};
@@ -148,8 +149,8 @@ impl StatusTracker {
         );
 
         let seeded = Arc::new(AtomicBool::new(false));
-        let meta = doc.get_or_insert_map("meta");
-        let text = doc.get_or_insert_text("codemirror");
+        let meta = doc.get_or_insert_map(DOC_META);
+        let text = doc.get_or_insert_text(DOC_TEXT);
         let (name, statuses, seen) = (name.to_string(), statuses.clone(), seeded.clone());
         text.observe("status", move |txn, _event| {
             match meta.get(txn, "initial") {
@@ -165,7 +166,7 @@ impl StatusTracker {
     // call when a transaction is over: if it was the seed, sets "initial" to false.
     pub fn finish_seed(&self, doc: &Doc) {
         if self.seeded.swap(false, Ordering::Relaxed) {
-            let meta = doc.get_or_insert_map("meta");
+            let meta = doc.get_or_insert_map(DOC_META);
             meta.insert(&mut doc.transact_mut(), "initial", false);
         }
     }

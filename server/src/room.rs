@@ -23,6 +23,15 @@ pub enum RoomEvent {
     Initialized(u32), // the connection with this id may show the document, see initialize
 }
 
+pub const DOC_TEXT: &str = "codemirror"; // the document's text
+pub const DOC_META: &str = "meta"; // facts about the document
+
+#[cfg(feature = "external-backend")]
+pub struct TextAndTag {
+    pub text: String,
+    pub tag: Option<String>,
+}
+
 pub struct Room {
     name: String,
     awareness: Mutex<Awareness>,
@@ -53,7 +62,7 @@ impl Room {
 
         // log every change to the text
         let room_name = name.clone();
-        let text = awareness.doc().get_or_insert_text("codemirror");
+        let text = awareness.doc().get_or_insert_text(DOC_TEXT);
         text.observe("log", move |txn, event| {
             let author = txn.origin().and_then(Author::from_origin);
             let changes = text_changes(txn, event.delta(txn));
@@ -126,8 +135,8 @@ impl Room {
         let doc = awareness.doc();
         let origin = author.to_origin();
 
-        let ytext = doc.get_or_insert_text("codemirror");
-        let meta = doc.get_or_insert_map("meta");
+        let ytext = doc.get_or_insert_text(DOC_TEXT);
+        let meta = doc.get_or_insert_map(DOC_META);
 
         {
             let mut txn = doc.transact_mut_with(origin);
@@ -152,6 +161,37 @@ impl Room {
         let replies = FromConnection(author.to_origin()).handle(&mut awareness, data);
         self.tracker.finish_seed(awareness.doc());
         Ok(replies?.into_iter().map(|m| m.encode_v1()).collect())
+    }
+
+    #[cfg(feature = "external-backend")]
+    pub fn on_change(&self, key: &'static str, f: impl Fn() + Send + Sync + 'static) {
+        let f = Arc::new(f);
+        let awareness = self.awareness.lock().unwrap();
+        let doc = awareness.doc();
+        let on_text = f.clone();
+        doc.get_or_insert_text(DOC_TEXT)
+            .observe(key, move |_txn, _event| on_text());
+        doc.get_or_insert_map(DOC_META)
+            .observe(key, move |_txn, _event| f());
+    }
+
+    #[cfg(feature = "external-backend")]
+    pub fn text_and_tag(&self, key: &str) -> TextAndTag {
+        use yrs::{Any, GetString, Out};
+        let awareness = self.awareness.lock().unwrap();
+        let doc = awareness.doc();
+
+        let meta = doc.get_or_insert_map(DOC_META);
+        let text = doc.get_or_insert_text(DOC_TEXT);
+        let txn = doc.transact();
+        let tag = match meta.get(&txn, key) {
+            Some(Out::Any(Any::String(tag))) if !tag.is_empty() => Some(tag.to_string()),
+            _ => None,
+        };
+        TextAndTag {
+            text: text.get_string(&txn),
+            tag,
+        }
     }
 
     // remove these clients' cursors, so they don't stay as ghosts.

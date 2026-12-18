@@ -1,5 +1,6 @@
 variables:
   SCALENODE_RAM: 8192
+  FEATURES: ""
 
 stages:
   - build
@@ -20,7 +21,7 @@ stages:
 
 # The server image is named after the git hash of server/, so it changes only when server/ does
 .server-image-tag: &server-image-tag |-
-  export SERVER_IMAGE=$CI_REGISTRY_IMAGE/server:src-$(git rev-parse --short=12 HEAD:server)
+  export SERVER_IMAGE=$CI_REGISTRY_IMAGE/server:src-$(git rev-parse --short=12 HEAD:server)${FEATURES:+-$FEATURES}
 
 server-image:
   stage: build
@@ -38,20 +39,29 @@ server-image:
       if skopeo inspect --raw "docker://$SERVER_IMAGE" >/dev/null 2>&1; then
         echo "$SERVER_IMAGE already exists, server/ is unchanged: skipping the build"
       else
-        podman build -f server/Dockerfile -t "$SERVER_IMAGE" server
+        podman build -f server/Dockerfile --build-arg FEATURES="$FEATURES" -t "$SERVER_IMAGE" server
         podman push "$SERVER_IMAGE"
       fi
 
-server-image-release:
+server-image-external-backend:
   extends: server-image
+  variables:
+    FEATURES: external-backend
+
+server-image-release:
+  stage: deploy
+  image: "debian:trixie"
   when: manual
-  only:
-    - main
-    - dev
+  dependencies: [server-image, server-image-external-backend]
+  before_get_sources:
+    - *podman-install
   script:
-    - *podman-setup
-    - podman build -f server/Dockerfile -t $CI_REGISTRY_IMAGE/server:latest server
-    - podman push $CI_REGISTRY_IMAGE/server:latest
+    - skopeo login -u $CI_REGISTRY_USER -p $CI_JOB_TOKEN $CI_REGISTRY
+    - |
+      for FEATURES in "" external-backend; do
+        export SERVER_IMAGE=$CI_REGISTRY_IMAGE/server:src-$(git rev-parse --short=12 HEAD:server)${FEATURES:+-$FEATURES}
+        skopeo copy "docker://$SERVER_IMAGE" "docker://$CI_REGISTRY_IMAGE/server:latest${FEATURES:+-$FEATURES}"
+      done
 
 .server-image-template:
   stage: ui-tests

@@ -5,7 +5,9 @@ ENV CC=clang CXX=clang++
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
-RUN cargo build --release --locked && strip target/release/server
+# e.g. --build-arg FEATURES=external-backend
+ARG FEATURES=""
+RUN cargo build --release --locked --features "$FEATURES" && strip target/release/server
 
 FROM debian:bookworm-slim
 COPY --from=build /src/target/release/server /usr/local/bin/server

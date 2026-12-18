@@ -1,4 +1,6 @@
 mod connection;
+#[cfg(feature = "external-backend")]
+mod external_backend;
 mod keepalive;
 mod logger;
 mod persistence;
@@ -51,6 +53,8 @@ struct AppState {
     rooms: Arc<Mutex<HashMap<String, Arc<OnceCell<Arc<Room>>>>>>,
     persistence: Option<Arc<Persistence>>,
     statuses: Arc<Statuses>,
+    #[cfg(feature = "external-backend")]
+    external_backend: Option<Arc<external_backend::ExternalBackend>>,
 }
 
 #[tokio::main]
@@ -63,6 +67,8 @@ async fn main() {
         rooms: Arc::new(Mutex::new(HashMap::new())),
         statuses: Arc::new(Statuses::new(persistence.clone())),
         persistence,
+        #[cfg(feature = "external-backend")]
+        external_backend: external_backend::ExternalBackend::from_env(),
     };
 
     let addr = format!("{}:{}", state.config.host, state.config.port);
@@ -154,9 +160,14 @@ async fn get_or_create_room(state: &AppState, room_name: &str) -> Arc<Room> {
         let name = room_name.to_string();
         let persistence = state.persistence.clone();
         let statuses = state.statuses.clone();
-        tokio::task::spawn_blocking(move || Room::new(name, persistence, &statuses))
+        let room = tokio::task::spawn_blocking(move || Room::new(name, persistence, &statuses))
             .await
-            .expect("loading the room panicked")
+            .expect("loading the room panicked");
+        #[cfg(feature = "external-backend")]
+        if let Some(backend) = &state.external_backend {
+            backend.watch(&room);
+        }
+        room
     })
     .await
     .clone()

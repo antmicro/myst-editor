@@ -89,7 +89,10 @@ export class CollaborationClient {
       });
     }
 
-    this.provider.on("sync", (sync) => (this.#synced.value = sync));
+    this.provider.on("sync", (sync) => {
+      this.#synced.value = sync;
+      if (sync) this.#tagForExternalBackend();
+    });
     this.provider.on("status", ({ status }) => {
       const connected = status == "connected";
       this.#connected.value = connected;
@@ -141,6 +144,14 @@ export class CollaborationClient {
     suggestions.observe(() => {
       this.storedSuggestions.value = suggestions.toArray();
     });
+  }
+
+  // Marks the document with the `externalBackendTag`, so a server that supports it sends the document
+  // to its external backend. Only ever sets the tag: an editor opened without it leaves it as is.
+  #tagForExternalBackend() {
+    const tag = this.settings.externalBackendTag;
+    if (!tag || this.metaMap.get("externalBackendTag") === tag) return;
+    this.metaMap.set("externalBackendTag", tag);
   }
 
   get localUser() {

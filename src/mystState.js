@@ -221,6 +221,7 @@ const defaults = {
     room: "0",
     color: "#ff0000",
     mode: "websocket",
+    externalBackendTag: null,
   },
   spellcheckOpts: null,
   customRoles: [],
