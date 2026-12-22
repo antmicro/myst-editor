@@ -38019,7 +38019,7 @@ const Iqe = We.div`
 }) => /* @__PURE__ */ M(Nqe, { children: [
   /* @__PURE__ */ M("input", { type: "checkbox", ...t }),
   /* @__PURE__ */ M("label", { htmlFor: t.id, title: "Toggle setting" })
-] }), h2 = new pi(), f2 = "4343249a6a4c27e9a699ae3bf00644bfabf8b4eb", Zqe = "https://github.com/antmicro/myst-editor/commit/4343249a6a4c27e9a699ae3bf00644bfabf8b4eb", jqe = () => {
+] }), h2 = new pi(), f2 = "4087c7995c713688a1f75988eaa0448a07fb85d7", Zqe = "https://github.com/antmicro/myst-editor/commit/4087c7995c713688a1f75988eaa0448a07fb85d7", jqe = () => {
   const t = `build ${f2.slice(0, 10)}`;
   return /* @__PURE__ */ M(Bqe, { children: /* @__PURE__ */ M("a", { href: Zqe, target: "_blank", rel: "noreferrer", title: `Open ${f2}`, children: t }) });
 }, Fqe = () => {
