@@ -3,6 +3,7 @@ import { useEffect, useRef, useMemo, useContext } from "preact/hooks";
 import { StyleSheetManager, styled } from "styled-components";
 import CodeMirror from "./components/CodeMirror";
 import Preview, { PreviewFocusHighlight } from "./components/Preview";
+import RendererPreview from "./components/RendererPreview";
 import Diff from "./components/Diff";
 import { EditorTopbar } from "./components/Topbar";
 import ResolvedComments from "./components/Resolved";
@@ -94,7 +95,9 @@ const FlexWrapper = styled.div`
 const hideBodyScrollIf = (val) => (document.documentElement.style.overflow = val ? "hidden" : "visible");
 
 const MystEditor = () => {
-  const { editorView, cache, options, collab, text, suggestMode, showComments, reviewItems, reviewSidebarExpanded } = useContext(MystState);
+  const { editorView, cache, options, collab, text, suggestMode, showComments, reviewItems, reviewSidebarExpanded, rendererFrame } =
+    useContext(MystState);
+  const renderer = options.renderer.value;
   const fullscreen = useSignal(false);
   useSignalEffect(() => hideBodyScrollIf(fullscreen.value));
 
@@ -122,6 +125,15 @@ const MystEditor = () => {
         alertFor("Rich links refreshed!", 1);
       },
       "suggest-mode": () => (suggestMode.value = !suggestMode.peek()),
+      // The frame prints itself: page size rules don't apply from inside the editor's shadow DOM.
+      "renderer-print": () => rendererFrame.value.contentWindow.postMessage({ type: "print" }, "*"),
+      "renderer-download": async () => {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([await options.renderer.value.exportHtml(text.text.value)], { type: "text/html" }));
+        link.download = `${options.title.value || "document"}.html`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+      },
       "show-comments": () => {
         showComments.value = true;
         reviewSidebarExpanded.value = !reviewSidebarExpanded.peek();
@@ -139,13 +151,15 @@ const MystEditor = () => {
         .filter((b) => {
           if (b.id === "suggest-mode") return commentsEnabled;
           if (b.id === "show-comments") return commentsEnabled && hasReviewCards;
+          if (b.id === "copy-html" && renderer) return !!renderer.exportHtml;
           return true;
         })
-        .map((b) => ({
-          ...b,
-          action: b.action || buttonActions[b.id],
-        })),
-    [options.includeButtons.value, commentsEnabled, hasReviewCards, buttonActions],
+        .map((b) => {
+          if (renderer && b.id === "print-to-pdf") return { ...b, action: buttonActions["renderer-print"] };
+          if (renderer && b.id === "copy-html") return { ...b, tooltip: "Download as HTML", action: buttonActions["renderer-download"] };
+          return { ...b, action: b.action || buttonActions[b.id] };
+        }),
+    [options.includeButtons.value, commentsEnabled, hasReviewCards, buttonActions, renderer],
   );
 
   return (
@@ -161,28 +175,32 @@ const MystEditor = () => {
                 <CodeMirror />
               </FlexWrapper>
               <FlexWrapper id="preview-wrapper" className="flex-wrapper">
-                <Preview
-                  className="myst-preview"
-                  ref={preview}
-                  mode={options.mode.value}
-                  onClick={(ev) => {
-                    try {
-                      if (options.onPreviewClick.value?.(ev)) return;
-                      if (text.toggleFoldOnClick(ev)) return;
+                {renderer ? (
+                  <RendererPreview />
+                ) : (
+                  <Preview
+                    className="myst-preview"
+                    ref={preview}
+                    mode={options.mode.value}
+                    onClick={(ev) => {
+                      try {
+                        if (options.onPreviewClick.value?.(ev)) return;
+                        if (text.toggleFoldOnClick(ev)) return;
 
-                      syncCheckboxes(ev, text.lineMap, editorView.value);
+                        syncCheckboxes(ev, text.lineMap, editorView.value);
 
-                      if (options.syncScroll.value && options.mode.value == "Both") {
-                        handlePreviewClickToScroll(ev, text.lineMap, editorView.value);
+                        if (options.syncScroll.value && options.mode.value == "Both") {
+                          handlePreviewClickToScroll(ev, text.lineMap, editorView.value);
+                        }
+                      } catch (e) {
+                        console.error("The following error occured while handling a click on the preview pane");
+                        console.error(e);
                       }
-                    } catch (e) {
-                      console.error("The following error occured while handling a click on the preview pane");
-                      console.error(e);
-                    }
-                  }}
-                >
-                  <PreviewFocusHighlight className="cm-previewFocus" />
-                </Preview>
+                    }}
+                  >
+                    <PreviewFocusHighlight className="cm-previewFocus" />
+                  </Preview>
+                )}
               </FlexWrapper>
               {options.mode.value === "Diff" && (
                 <FlexWrapper className="flex-wrapper">

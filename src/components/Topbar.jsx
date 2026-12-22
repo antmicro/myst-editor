@@ -393,6 +393,8 @@ export const EditorTopbar = ({ alert, buttons }) => {
       modeButtons.push({ id: "resolved", text: "Resolved", action: () => (options.mode.value = "Resolved"), icon: ResolvedIcon });
     }
 
+    // Both read the document as MyST, which it isn't with a custom renderer.
+    if (options.renderer.value) return modeButtons.filter((b) => b.id !== "inline" && b.id !== "outline");
     return modeButtons;
   });
   const clickedId = useComputed(() => editorModeButtons.value.findIndex((b) => b.id[0].toUpperCase() + b.id.slice(1) === options.mode.value));

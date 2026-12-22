@@ -253,12 +253,17 @@ const defaults = {
   // Called with { state, git } once the git API is ready.
   onReady: null,
   language: "markdown",
+  /** Renders the preview instead of MyST, e.g. as slides (see src/marp), in a frame which can run scripts:
+   * `{ render(text) => { css, chunks: [html] }, head?: html, exportHtml?: async (text) => html }`. */
+  renderer: null,
 };
 
 export const modeChangeAnnotation = Annotation.define();
 
 export function createMystState(/** @type {typeof defaults} */ opts) {
   const fullOptions = { ...defaults, ...opts, initialText: opts.initialText?.replace(/\r/g, "") };
+  // Inline mode renders MyST in the editor itself, which a custom renderer has no part in.
+  if (fullOptions.renderer && fullOptions.mode === "Inline") fullOptions.mode = "Both";
   /** @typedef {Omit<typeof defaults, "parent">} SignalOpts */
   /** @type {{ [key in keyof SignalOpts]: Signal<SignalOpts[key]> } & { parent: DocumentFragment }} */
   const signalOptions = { parent: fullOptions.parent };
@@ -323,6 +328,8 @@ export function createMystState(/** @type {typeof defaults} */ opts) {
     reviewSidebarExpanded: signalOptions.reviewSidebarExpanded,
     reviewSidebarWide: signal(false),
     reviewItems,
+    /** @type {Signal<HTMLIFrameElement?>} */
+    rendererFrame: signal(null),
   };
   state.text = new TextManager({ ...signalOptions, ...state });
 

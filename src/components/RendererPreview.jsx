@@ -1,0 +1,59 @@
+import { useContext } from "preact/hooks";
+import { useSignal, useSignalEffect } from "@preact/signals";
+import styled from "styled-components";
+import { MystState } from "../mystState";
+
+const Frame = styled.iframe`
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: var(--panel-bg);
+`;
+
+/** Replaces only the chunks that changed, so that e.g. a widget keeps its state while another slide is edited. */
+const shell = (head) => `<!doctype html>
+<html><head><meta charset="utf-8"><style id="renderer-css"></style>${head}</head>
+<body style="margin:0"><div id="renderer-root"></div><script>
+  const root = document.getElementById("renderer-root");
+  addEventListener("message", ({ source, data }) => {
+    if (source !== parent) return;
+    if (data.type === "print") return print();
+    document.getElementById("renderer-css").textContent = data.css;
+    data.chunks.forEach((html, i) => {
+      const old = root.children[i];
+      if (old?.dataset.html === html) return;
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      const chunk = tpl.content.firstElementChild ?? document.createElement("div");
+      chunk.dataset.html = html;
+      old ? old.replaceWith(chunk) : root.append(chunk);
+    });
+    while (root.children.length > data.chunks.length) root.lastElementChild.remove();
+  });
+</script></body></html>`;
+
+/** The preview of a custom renderer (the `renderer` option), in a frame which can run the content's scripts
+ * (e.g. slide widgets) without reaching the editor: it gets an opaque origin, so no cookies, storage or DOM of the page. */
+const RendererPreview = () => {
+  const { options, text, rendererFrame } = useContext(MystState);
+  const renderer = options.renderer.value;
+  const loaded = useSignal(false);
+
+  useSignalEffect(() => {
+    if (!loaded.value) return;
+    rendererFrame.value.contentWindow.postMessage({ type: "render", ...renderer.render(text.text.value) }, "*");
+  });
+
+  return (
+    <Frame
+      className="myst-renderer-preview"
+      sandbox="allow-scripts allow-modals"
+      srcdoc={shell(renderer.head ?? "")}
+      ref={(el) => (rendererFrame.value = el)}
+      onLoad={() => (loaded.value = true)}
+    />
+  );
+};
+
+export default RendererPreview;
