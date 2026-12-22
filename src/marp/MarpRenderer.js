@@ -26,13 +26,19 @@ addEventListener("keydown", (e) => {
 show(0);
 </script>`;
 
+/** A file the browser can't fetch, e.g. from another origin without CORS, stays a link. */
 const dataUrl = async (url) => {
-  const blob = await (await fetch(url)).blob();
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.readAsDataURL(blob);
-  });
+  try {
+    const blob = await (await fetch(url)).blob();
+    return await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.readAsDataURL(blob);
+    });
+  } catch (e) {
+    console.warn(`Not inlined, ${url} stays a link: ${e}`);
+    return url;
+  }
 };
 
 /**
@@ -59,7 +65,8 @@ export function createMarpRenderer({ theme, scripts = [] } = {}) {
     async exportHtml(text) {
       let { html, css } = marp.render(text);
       const urls = new Set([
-        ...[...html.matchAll(/src="([^"]+)"|url\(&quot;(.+?)&quot;\)/g)].map((m) => m[1] ?? m[2]),
+        // Images, not e.g. iframes, which show other pages
+        ...[...html.matchAll(/<img [^>]*?src="([^"]+)"|url\(&quot;(.+?)&quot;\)/g)].map((m) => m[1] ?? m[2]),
         // The theme's and the deck's own styles, e.g. fonts
         ...[...css.matchAll(/url\((["']?)(.+?)\1\)/g)].map((m) => m[2]),
       ]);
