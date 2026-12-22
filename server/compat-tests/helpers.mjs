@@ -15,7 +15,7 @@ process.setMaxListeners(1000); // y-websocket adds an exit listener for every op
 
 const SERVER_DIR = fileURLToPath(new URL("..", import.meta.url));
 const JS_SERVER_DIR = join(SERVER_DIR, "../bin");
-// the perf script uses the release build, CI the server image (see run-image.sh)
+// the perf script and CI use the release build
 const RUST_SERVER = process.env.RUST_SERVER ?? join(SERVER_DIR, "target/debug/server");
 
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

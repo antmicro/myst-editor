@@ -23,7 +23,7 @@ stages:
 .server-image-tag: &server-image-tag |-
   export SERVER_IMAGE=$CI_REGISTRY_IMAGE/server:src-$(git rev-parse --short=12 HEAD:server)${FEATURES:+-$FEATURES}
 
-server-image:
+.server-image-build:
   stage: build
   image: "debian:trixie"
   variables: &podman-variables
@@ -43,37 +43,72 @@ server-image:
         podman push "$SERVER_IMAGE"
       fi
 
+server-image:
+  extends: .server-image-build
+  only:
+    - main
+
 server-image-external-backend:
-  extends: server-image
+  extends: .server-image-build
   variables:
     FEATURES: external-backend
+  only:
+    - main
+
+server-image-manual:
+  extends: .server-image-build
+  when: manual
+  allow_failure: true
+  except:
+    - main
+
+server-image-external-backend-manual:
+  extends: .server-image-build
+  variables:
+    FEATURES: external-backend
+  when: manual
+  except:
+    - main
 
 server-image-release:
   stage: deploy
   image: "debian:trixie"
-  when: manual
+  only:
+    - main
   dependencies: [server-image, server-image-external-backend]
   before_get_sources:
     - *podman-install
   script:
     - skopeo login -u $CI_REGISTRY_USER -p $CI_JOB_TOKEN $CI_REGISTRY
     - |
-      for FEATURES in "" external-backend; do
-        export SERVER_IMAGE=$CI_REGISTRY_IMAGE/server:src-$(git rev-parse --short=12 HEAD:server)${FEATURES:+-$FEATURES}
-        skopeo copy "docker://$SERVER_IMAGE" "docker://$CI_REGISTRY_IMAGE/server:latest${FEATURES:+-$FEATURES}"
-      done
+      set -e
+      SERVER_IMAGE=$CI_REGISTRY_IMAGE/server:src-$(git rev-parse --short=12 HEAD:server)
+      skopeo copy "docker://$SERVER_IMAGE" "docker://$CI_REGISTRY_IMAGE/server:latest"
+      skopeo copy "docker://$SERVER_IMAGE-external-backend" "docker://$CI_REGISTRY_IMAGE/server:latest-external-server"
 
-.server-image-template:
-  stage: ui-tests
-  image: "debian:trixie"
-  when: manual
-  variables: *podman-variables
-  dependencies: [server-image]
-  before_get_sources:
-    - *podman-install
-    - apt -qqy install nodejs npm &>/dev/null
+server-build:
+  stage: build
+  image: rust:1-bookworm
+  variables: &server-build-variables
+    CC: clang
+    CXX: clang++
   before_script:
-    - *podman-setup
+    - apt-get -qq update
+    - apt-get -qqy install --no-install-recommends cmake clang
+  script:
+    - cd server
+    - cargo build --release --locked
+  artifacts:
+    paths:
+      - server/target/release/server
+
+.server-test-template:
+  stage: ui-tests
+  when: manual
+  before_get_sources:
+    - apt-get -qq update
+    - apt-get -qqy install git nodejs npm
+  before_script:
     - npm ci --no-audit --no-fund
     - npm ci --no-audit --no-fund --prefix bin
   after_script:
@@ -83,17 +118,21 @@ server-image-release:
     paths:
       - server-logs.tgz
 
-server-image-tests:
-  extends: .server-image-template
+server-tests:
+  extends: .server-test-template
+  image: "debian:trixie"
+  dependencies: [server-build]
   script:
-    - *server-image-tag
-    - IMAGE=$SERVER_IMAGE RUST_SERVER=server/compat-tests/run-image.sh node --test server/compat-tests/
+    - RUST_SERVER=server/target/release/server node --test server/compat-tests/
 
-server-image-perf:
-  extends: .server-image-template
+server-perf:
+  extends: .server-test-template
+  image: rust:1-trixie
+  variables: *server-build-variables
+  dependencies: []
   script:
-    - *server-image-tag
-    - IMAGE=$SERVER_IMAGE node server/perf/perf.mjs
+    - apt-get -qqy install --no-install-recommends cmake clang
+    - node server/perf/perf.mjs
   artifacts:
     when: always
     paths:
@@ -118,14 +157,10 @@ build:
 functional-tests:
   stage: ui-tests
   image: node:20
-  dependencies: [build, server-image]
-  before_get_sources:
-    - *podman-install
+  dependencies: [build, server-build]
   before_script:
     - npm ci
   script:
-    - *podman-setup
-    - *server-image-tag
     - ./tests/test-server.sh
     - npx playwright install --with-deps chromium
     - npm run test
@@ -135,7 +170,6 @@ functional-tests:
       - test-results
       - playwright-report/index.html
   variables:
-    <<: *podman-variables
     SCALENODE_CPU: 8
   except:
     variables:
