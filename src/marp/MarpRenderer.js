@@ -55,12 +55,18 @@ export function createMarpRenderer({ theme, scripts = [] } = {}) {
 
     head: scripts.map((src) => `<script src="${src}"></script>`).join(""),
 
-    /** One self-contained file: images and scripts are inlined. */
+    /** One self-contained file: images, fonts and scripts are inlined. */
     async exportHtml(text) {
       let { html, css } = marp.render(text);
-      const urls = new Set([...html.matchAll(/src="([^"]+)"|url\(&quot;(.+?)&quot;\)/g)].map((m) => m[1] ?? m[2]));
+      const urls = new Set([
+        ...[...html.matchAll(/src="([^"]+)"|url\(&quot;(.+?)&quot;\)/g)].map((m) => m[1] ?? m[2]),
+        // The theme's and the deck's own styles, e.g. fonts
+        ...[...css.matchAll(/url\((["']?)(.+?)\1\)/g)].map((m) => m[2]),
+      ]);
       for (const url of [...urls].filter((u) => !u.startsWith("data:"))) {
-        html = html.replaceAll(url, await dataUrl(url.replaceAll("&amp;", "&")));
+        const data = await dataUrl(url.replaceAll("&amp;", "&"));
+        html = html.replaceAll(url, data);
+        css = css.replaceAll(url, data);
       }
       const inlined = await Promise.all(scripts.map(async (src) => (await (await fetch(src)).text()).replaceAll("</script", "<\\/script")));
       return `<!doctype html>
