@@ -25,7 +25,13 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: true,
     lib: {
-      entry: [resolve(__dirname, "src/MystEditor.jsx"), resolve(__dirname, "src/index.html"), resolve(__dirname, "src/myst-git/git.html")],
+      entry: [
+        resolve(__dirname, "src/MystEditor.jsx"),
+        resolve(__dirname, "src/index.html"),
+        resolve(__dirname, "src/myst-git/git.html"),
+        resolve(__dirname, "src/marp/MarpRenderer.js"),
+        resolve(__dirname, "src/marp/marp.html"),
+      ],
       formats: ["es"],
     },
     rollupOptions: {
@@ -40,6 +46,8 @@ export default defineConfig({
             resolve(__dirname, "src/myst-git/demo-data.js"),
             resolve(__dirname, "src/myst-git/stubGitBackend.js"),
           ],
+          MarpRenderer: [resolve(__dirname, "src/marp/MarpRenderer.js")],
+          marp: [resolve(__dirname, "src/marp/marp.html")],
         },
       },
     },

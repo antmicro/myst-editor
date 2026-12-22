@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MyST editor slide deck demo</title>
+    <link rel="stylesheet" href="../styles/MystEditor.css" />
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+      }
+
+      #myst {
+        height: 100vh;
+      }
+    </style>
+    <script type="module">
+      import MystEditor from "../MystEditor.jsx";
+      import { createMarpRenderer } from "./MarpRenderer.js";
+      import theme from "./example-theme.css?raw";
+      import deck from "./demo-deck.md?raw";
+
+      MystEditor(
+        {
+          id: "demo",
+          title: "Slide deck demo",
+          initialText: deck,
+          renderer: createMarpRenderer({ theme, scripts: ["example-widget.js"] }),
+        },
+        document.getElementById("myst"),
+      );
+    </script>
+  </head>
+  <body>
+    <div id="myst"></div>
+  </body>
+</html>

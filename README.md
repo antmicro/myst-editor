@@ -94,6 +94,21 @@ Then provide the transforms array as the `transforms` option for the editor.
 
 For more examples, see the `exampleTransforms` object in [the demo HTML](src/index.html).
 
+### Slide decks
+
+With a custom `renderer`, the preview shows something other than MyST, in a sandboxed frame which can run the content's scripts.
+The one included renders [Marp](https://marp.app/) slide decks: "Print to PDF" prints the slides one per page (in Chrome), and "Copy as HTML" becomes "Download as HTML", one self-contained file to present.
+
+```js
+import MystEditor from "MystEditor.js";
+import { createMarpRenderer } from "MarpRenderer.js";
+
+MystEditor({ renderer: createMarpRenderer({ theme, scripts: ["widgets.js"] }) }, document.getElementById("myst"));
+```
+
+`theme` is the CSS of a [Marp theme](https://marpit.marp.app/theme-css), with its fonts inlined, and `scripts` are URLs of scripts for the slides, e.g. defining custom elements to use as interactive widgets.
+See [the demo](src/marp/marp.html) with [an example theme](src/marp/example-theme.css) and [widget](src/public/marp/example-widget.js); run `npm run dev` and open `/marp/marp.html`.
+
 ## Usage
 
 ### Building the component

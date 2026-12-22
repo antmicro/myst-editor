@@ -1,0 +1,56 @@
+/* @theme example */
+/* An example Marp theme: a plain light look, to be replaced by one of your own (see https://marpit.marp.app/theme-css). */
+
+section {
+  width: 1280px;
+  height: 720px;
+  padding: 64px 80px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #fff;
+  color: #3a3a3a;
+  font:
+    28px/1.5 system-ui,
+    sans-serif;
+}
+
+h1,
+h2 {
+  margin: 0 0 32px;
+  color: #111;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-size: 64px;
+}
+h2 {
+  font-size: 44px;
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f0f0f0;
+  font-size: 0.85em;
+}
+
+a {
+  color: #2563eb;
+}
+
+/* `<!-- _class: lead -->`: a title slide */
+section.lead {
+  justify-content: center;
+}
+section.lead h1 {
+  font-size: 80px;
+}
+
+/* Page numbers, with `paginate: true` */
+section::after {
+  font-size: 18px;
+  color: #999;
+}
