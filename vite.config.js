@@ -35,19 +35,13 @@ export default defineConfig({
       formats: ["es"],
     },
     rollupOptions: {
+      // Keeps MystEditor.js the editor itself, not a stub re-exporting it from a chunk, while MarpRenderer.js shares modules with it
+      preserveEntrySignatures: "allow-extension",
       output: {
         assetFileNames: "MystEditor.css",
         chunkFileNames: "assets/[name]-[hash].js",
         manualChunks: {
           MystEditor: [resolve(__dirname, "src/MystEditor.jsx")],
-          index: [resolve(__dirname, "src/index.html")],
-          git: [
-            resolve(__dirname, "src/myst-git/git.html"),
-            resolve(__dirname, "src/myst-git/demo-data.js"),
-            resolve(__dirname, "src/myst-git/stubGitBackend.js"),
-          ],
-          MarpRenderer: [resolve(__dirname, "src/marp/MarpRenderer.js")],
-          marp: [resolve(__dirname, "src/marp/marp.html")],
         },
       },
     },
