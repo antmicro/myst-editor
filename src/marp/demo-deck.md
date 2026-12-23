@@ -34,11 +34,11 @@ Without `bg`, an image flows with the text like in any document.
 
 ## Widgets
 
-Custom elements defined by the deck's `scripts` work on slides:
+Custom elements defined by the deck's `scripts` work on slides, e.g. compound growth:
 
-<example-counter></example-counter>
+<growth-chart></growth-chart>
 
-In the PDF, they show what their print styles say.
+Drag the slider. In the PDF, widgets show what their print styles say.
 
 ---
 
