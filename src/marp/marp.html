@@ -26,6 +26,8 @@
           title: "Slide deck demo",
           initialText: deck,
           renderer: createMarpRenderer({ theme }),
+          // The preview is a srcdoc frame (about:srcdoc), where relative URLs don't resolve; make the deck's absolute against this page
+          mapUrl: (_tag, url) => new URL(url, location.href).href,
         },
         document.getElementById("myst"),
       );
