@@ -1,4 +1,5 @@
 import { Marp } from "@marp-team/marp-core";
+import { mapToken } from "../markdown/markdownUrlMapping";
 
 /** Slides print one per page, at their own size. */
 const printCss = (html) => {
@@ -43,27 +44,53 @@ const dataUrl = async (url) => {
 
 /**
  * A renderer for MyST Editor's `renderer` option, showing the document as [Marp](https://marp.app/) slides.
+ * Besides Marp's own directives, the front matter of a deck can set:
+ * - `scripts`: URLs of classic (not module) scripts for the slides, e.g. defining custom elements used as widgets.
+ *   Since the PDF is printed, widgets need `@media print` styles for what they should show there.
+ * - `prefixes`: short names for long URL prefixes, e.g. with `myst: https://raw.githubusercontent.com/antmicro/myst-editor/main/`, `![](myst:assets/MyST-Editor--GH-readme.png)` is an image from there.
+ * The URLs of images, links and scripts then go through the editor's `mapUrl`.
  * @param {object} opts
  * @param {string} [opts.theme] CSS of a Marp theme (starting with a `@theme name` comment), used unless a deck picks another one.
  *   Its fonts have to be inlined as `data:` URLs: the preview frame has an opaque origin, from which other fonts need CORS.
- * @param {string[]} [opts.scripts] URLs of classic (not module) scripts for the slides, e.g. defining custom elements used as widgets.
- *   Since the PDF is printed, widgets need `@media print` styles for what they should show there.
  */
-export function createMarpRenderer({ theme, scripts = [] } = {}) {
+export function createMarpRenderer({ theme } = {}) {
   const marp = new Marp({ html: true });
   if (theme) marp.themeSet.default = marp.themeSet.add(theme);
 
+  // What the deck being rendered sets, filled in by Marp as it parses the front matter
+  let deck;
+  marp.customDirectives.global.scripts = (value) => ((deck.scripts = [value].flat().filter(Boolean)), {});
+  marp.customDirectives.global.prefixes = (value) => ((deck.prefixes = value), {});
+  const resolve = (tag, url) => {
+    const [, name, rest] = url.match(/^([\w-]+):(.*)$/s) ?? [];
+    return deck.mapUrl(tag, Object.hasOwn(deck.prefixes, name ?? "") ? deck.prefixes[name] + rest : url);
+  };
+  // Marp parses images before the front matter, so their URLs are mapped after it, also where Marp keeps them for backgrounds
+  marp.markdown.core.ruler.after("marpit_directives_global_parse", "map_urls", ({ tokens }) => {
+    for (const token of tokens.flatMap((t) => [t, ...(t.children ?? [])])) {
+      mapToken(token, resolve);
+      if (token.meta?.marpitImage) token.meta.marpitImage.url = token.attrGet("src");
+    }
+  });
+  const renderDeck = (text, mapUrl, opts) => {
+    deck = { scripts: [], prefixes: {}, mapUrl };
+    const rendered = marp.render(text, opts);
+    return { ...rendered, scripts: deck.scripts.map((src) => resolve("script", src)) };
+  };
+
   return {
-    render(text) {
-      const { html, css } = marp.render(text, { htmlAsArray: true });
-      return { css: css + previewCss + printCss(html[0] ?? ""), chunks: html.map((slide) => `<div class="marpit">${slide}</div>`) };
+    render(text, mapUrl) {
+      const { html, css, scripts } = renderDeck(text, mapUrl, { htmlAsArray: true });
+      return {
+        css: css + previewCss + printCss(html[0] ?? ""),
+        chunks: html.map((slide) => `<div class="marpit">${slide}</div>`),
+        head: scripts.map((src) => `<script src="${src}"></script>`).join(""),
+      };
     },
 
-    head: scripts.map((src) => `<script src="${src}"></script>`).join(""),
-
     /** One self-contained file: images, fonts and scripts are inlined. */
-    async exportHtml(text) {
-      let { html, css } = marp.render(text);
+    async exportHtml(text, mapUrl) {
+      let { html, css, scripts } = renderDeck(text, mapUrl);
       const urls = new Set([
         // Images, not e.g. iframes, which show other pages
         ...[...html.matchAll(/<img [^>]*?src="([^"]+)"|url\(&quot;(.+?)&quot;\)/g)].map((m) => m[1] ?? m[2]),

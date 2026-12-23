@@ -2,7 +2,7 @@ import markdownIt from "markdown-it";
 
 const mappedAttrs = ["src", "href"];
 
-const mapToken = (token, mapFunc) => {
+export const mapToken = (token, mapFunc) => {
   for (const attrName of mappedAttrs) {
     const attr = token.attrGet(attrName);
     if (attr) token.attrSet(attrName, mapFunc(token.tag, attr));

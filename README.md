@@ -103,10 +103,27 @@ The one included renders [Marp](https://marp.app/) slide decks: "Print to PDF" p
 import MystEditor from "MystEditor.js";
 import { createMarpRenderer } from "MarpRenderer.js";
 
-MystEditor({ renderer: createMarpRenderer({ theme, scripts: ["widgets.js"] }) }, document.getElementById("myst"));
+MystEditor({ renderer: createMarpRenderer({ theme }) }, document.getElementById("myst"));
 ```
 
-`theme` is the CSS of a [Marp theme](https://marpit.marp.app/theme-css), with its fonts inlined, and `scripts` are URLs of scripts for the slides, e.g. defining custom elements to use as interactive widgets.
+`theme` is the CSS of a [Marp theme](https://marpit.marp.app/theme-css), with its fonts inlined.
+Besides [Marp's directives](https://marpit.marp.app/directives), the front matter of a deck can set:
+
+```yaml
+---
+prefixes:
+  myst: https://raw.githubusercontent.com/antmicro/myst-editor/main/
+scripts:
+  - widgets.js
+---
+
+![w:600](myst:assets/MyST-Editor--GH-readme.png)
+```
+
+- `prefixes` - short names for long URL prefixes, used as `name:` at the start of a URL
+- `scripts` - URLs of scripts for the slides, e.g. defining custom elements to use as interactive widgets
+
+The URLs of images, links and scripts then go through `mapUrl`.
 See [the demo](src/marp/marp.html) with [an example theme](src/marp/example-theme.css) and [widget](src/public/marp/example-widget.js); run `npm run dev` and open `/marp/marp.html`.
 
 ## Usage

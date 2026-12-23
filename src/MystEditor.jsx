@@ -129,7 +129,9 @@ const MystEditor = () => {
       "renderer-print": () => rendererFrame.value.contentWindow.postMessage({ type: "print" }, "*"),
       "renderer-download": async () => {
         const link = document.createElement("a");
-        link.href = URL.createObjectURL(new Blob([await options.renderer.value.exportHtml(text.text.value)], { type: "text/html" }));
+        link.href = URL.createObjectURL(
+          new Blob([await options.renderer.value.exportHtml(text.text.value, options.mapUrl.value)], { type: "text/html" }),
+        );
         link.download = `${options.title.value || "document"}.html`;
         link.click();
         URL.revokeObjectURL(link.href);

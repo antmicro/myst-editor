@@ -254,7 +254,8 @@ const defaults = {
   onReady: null,
   language: "markdown",
   /** Renders the preview instead of MyST, e.g. as slides (see src/marp), in a frame which can run scripts:
-   * `{ render(text) => { css, chunks: [html] }, head?: html, exportHtml?: async (text) => html }`. */
+   * `{ render(text, mapUrl) => { css, chunks: [html], head?: html }, exportHtml?: async (text, mapUrl) => html }`;
+   * the frame loads again when `head` changes. */
   renderer: null,
 };
 

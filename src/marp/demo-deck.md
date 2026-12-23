@@ -1,5 +1,7 @@
 ---
 paginate: true
+scripts:
+  - example-widget.js
 ---
 
 <!-- _class: lead -->
@@ -14,7 +16,7 @@ Write Markdown, get slides: a PDF to attach to an email, or an HTML file to pres
 ## Slides are Markdown
 
 - `---` on a line of its own starts a new slide
-- The front matter sets the whole deck, e.g. `paginate: true` for page numbers
+- The front matter sets the whole deck, e.g. `paginate: true` for page numbers, and `scripts` for widgets
 - `<!-- _class: lead -->` styles a single slide, with a class from the theme
 - Everything else is plain [Marp](https://marp.app/) Markdown
 
@@ -32,7 +34,7 @@ Without `bg`, an image flows with the text like in any document.
 
 ## Widgets
 
-Custom elements given to the editor as scripts work on slides:
+Custom elements defined by the deck's `scripts` work on slides:
 
 <example-counter></example-counter>
 

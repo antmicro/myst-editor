@@ -1,5 +1,5 @@
 import { useContext } from "preact/hooks";
-import { useSignal, useSignalEffect } from "@preact/signals";
+import { useComputed, useSignal, useSignalEffect } from "@preact/signals";
 import styled from "styled-components";
 import { MystState } from "../mystState";
 
@@ -37,21 +37,23 @@ const shell = (head) => `<!doctype html>
  * (e.g. slide widgets) without reaching the editor: it gets an opaque origin, so no cookies, storage or DOM of the page. */
 const RendererPreview = () => {
   const { options, text, rendererFrame } = useContext(MystState);
-  const renderer = options.renderer.value;
-  const loaded = useSignal(false);
+  const rendered = useComputed(() => options.renderer.value.render(text.text.value, options.mapUrl.value));
+  // Only a change of `head` renders the frame again, which then loads anew
+  const head = useComputed(() => rendered.value.head ?? "");
+  const loads = useSignal(0);
 
   useSignalEffect(() => {
-    if (!loaded.value) return;
-    rendererFrame.value.contentWindow.postMessage({ type: "render", ...renderer.render(text.text.value) }, "*");
+    if (!loads.value) return;
+    rendererFrame.peek().contentWindow.postMessage({ type: "render", ...rendered.value }, "*");
   });
 
   return (
     <Frame
       className="myst-renderer-preview"
       sandbox="allow-scripts allow-modals"
-      srcdoc={shell(renderer.head ?? "")}
+      srcdoc={shell(head.value)}
       ref={(el) => (rendererFrame.value = el)}
-      onLoad={() => (loaded.value = true)}
+      onLoad={() => loads.value++}
     />
   );
 };
