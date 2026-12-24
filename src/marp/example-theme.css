@@ -36,6 +36,15 @@ code {
   background: #f0f0f0;
   font-size: 0.85em;
 }
+pre {
+  margin: 0 0 24px;
+}
+pre code {
+  display: block;
+  padding: 16px 24px;
+  font-size: 22px;
+  line-height: 1.4;
+}
 
 a {
   color: #2563eb;
