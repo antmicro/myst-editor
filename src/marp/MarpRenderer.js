@@ -1,6 +1,4 @@
 import { Marp } from "@marp-team/marp-core";
-import attributes from "markdown-it-attrs-myst";
-import bracketedSpans from "markdown-it-bracketed-spans";
 import { mapToken } from "../markdown/markdownUrlMapping";
 
 /** Slides print one per page, at their own size. */
@@ -57,8 +55,6 @@ const dataUrl = async (url) => {
  */
 export function createMarpRenderer({ theme } = {}) {
   const marp = new Marp({ html: true });
-  // MyST attributes, `{.class}` on the line before a block or after an inline element, and spans: `[text]{.class}`
-  marp.use(bracketedSpans).use(attributes, { allowedAttributes: ["id", "class"] });
   if (theme) marp.themeSet.default = marp.themeSet.add(theme);
 
   // What the deck being rendered sets, filled in by Marp as it parses the front matter
