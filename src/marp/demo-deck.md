@@ -2,6 +2,8 @@
 paginate: true
 scripts:
   - example-widget.js
+style: |
+  .from-front-matter { color: #16a34a; }
 ---
 
 <!-- _class: lead -->
@@ -32,17 +34,27 @@ Without `bg`, an image flows with the text like in any document.
 
 ---
 
-<style scoped>
-h2 { color: #2563eb; }
-li { font-style: italic; }
+<style>
+.from-style-tag { color: #dc2626; }
 </style>
 
-## Styles
+## Deck styles
 
-The theme sets the look of every deck, and a deck can add its own CSS on top:
+The theme sets the look of every deck, and a deck can add its own CSS on top, for all of its slides:
 
-- `<style scoped>` styles only its own slide, like this one's blue heading
-- `<style>`, or `style:` in the front matter, styles the whole deck
+- <span class="from-front-matter">Green, from `style:` in the front matter</span>
+- <span class="from-style-tag">Red, from a `<style>` tag, which applies to every slide wherever it is</span>
+
+---
+
+<style scoped>
+h2 { color: #2563eb; }
+p { font-style: italic; }
+</style>
+
+## Slide styles
+
+`<style scoped>` styles only its own slide, like this one's blue heading and italic paragraphs.
 
 ---
 
