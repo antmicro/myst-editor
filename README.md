@@ -124,6 +124,7 @@ scripts:
 - `scripts` - URLs of scripts for the slides, e.g. defining custom elements to use as interactive widgets
 
 The URLs of images, links and scripts then go through `mapUrl`.
+A deck can also add its own CSS on top of the theme, with [`<style>` or `style:`](https://marpit.marp.app/theme-css?id=tweak-style-through-markdown), or `<style scoped>` for a single slide.
 See [the demo](src/marp/marp.html) with [an example theme](src/marp/example-theme.css) and [widget](src/public/marp/example-widget.js); run `npm run dev` and open `/marp/marp.html`.
 
 ## Usage

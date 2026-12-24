@@ -32,6 +32,20 @@ Without `bg`, an image flows with the text like in any document.
 
 ---
 
+<style scoped>
+h2 { color: #2563eb; }
+li { font-style: italic; }
+</style>
+
+## Styles
+
+The theme sets the look of every deck, and a deck can add its own CSS on top:
+
+- `<style scoped>` styles only its own slide, like this one's blue heading
+- `<style>`, or `style:` in the front matter, styles the whole deck
+
+---
+
 ## Widgets
 
 Custom elements defined by the deck's `scripts` work on slides, e.g. compound growth:
