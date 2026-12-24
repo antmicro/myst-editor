@@ -125,6 +125,7 @@ scripts:
 
 The URLs of images, links and scripts then go through `mapUrl`.
 A deck can also add its own CSS on top of the theme, with [`<style>` or `style:`](https://marpit.marp.app/theme-css?id=tweak-style-through-markdown), or `<style scoped>` for a single slide.
+Its classes and identifiers go on parts of slides as in Jupyter Book 2, with [inline options](https://mystmd.org/guide/inline-options) of a `div` around blocks, `:::{div .callout}`, or a `span` around text, `` {span .highlight}`text` ``.
 See [the demo](src/marp/marp.html) with [an example theme](src/marp/example-theme.css) and [widget](src/public/marp/example-widget.js); run `npm run dev` and open `/marp/marp.html`.
 
 ## Usage

@@ -82,6 +82,39 @@ p { font-style: italic; }
 
 ---
 
+<style scoped>
+  .callout {
+    border-left: 6px solid #2563eb;
+    padding-left: 24px;
+  }
+  .callout img {
+    vertical-align: middle;
+    border: 3px solid #2563eb;
+    border-radius: 8px;
+  }
+  .highlight {
+    background: #fef08a;
+  }
+</style>
+
+## Classes
+
+:::{div .callout}
+![w:48](example-image.svg) A `div` gives a class to the blocks inside it.
+:::
+
+And a `span` gives one to a {span .highlight}`few words`.
+
+```md
+:::{div .callout}
+![w:48](example-image.svg) A `div` gives a class to the blocks inside it.
+:::
+
+And a `span` gives one to a {span .highlight}`few words`.
+```
+
+---
+
 ## Widgets
 
 Custom elements defined by the deck's `scripts` work on slides, e.g. compound growth:

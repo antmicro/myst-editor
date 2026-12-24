@@ -1,4 +1,5 @@
 import { Marp } from "@marp-team/marp-core";
+import container from "markdown-it-container";
 import { mapToken } from "../markdown/markdownUrlMapping";
 
 /** Slides print one per page, at their own size. */
@@ -56,6 +57,41 @@ const dataUrl = async (url) => {
 export function createMarpRenderer({ theme } = {}) {
   const marp = new Marp({ html: true });
   if (theme) marp.themeSet.default = marp.themeSet.add(theme);
+
+  // Classes and identifiers as in Jupyter Book 2, inline options of a div around blocks and a span around text:
+  // `:::{div .callout}` and {span .highlight}`text`, both with Markdown inside
+  const options = String.raw`((?:\s+(?:\.[\w-]+|#(?![0-9])[\w-]+))*)\s*\}`;
+  const attrs = (opts) => {
+    const classes = opts.match(/(?<=\.)[\w-]+/g)?.join(" ");
+    const [, id] = opts.match(/.*#([\w-]+)/) ?? [];
+    return [classes && ["class", classes], id && ["id", id]].filter(Boolean);
+  };
+  const div = new RegExp(String.raw`^\{div${options}$`);
+  marp.use(container, "div", {
+    validate: (params) => div.test(params.trim()),
+    render: (tokens, i, opts, env, slf) => {
+      if (tokens[i].nesting === 1) tokens[i].attrs = attrs(tokens[i].info.trim().match(div)[1]);
+      return slf.renderToken(tokens, i, opts);
+    },
+  });
+  const span = new RegExp(String.raw`^\{span${options}(\`+)`);
+  marp.markdown.inline.ruler.before("backticks", "span", (state, silent) => {
+    const [opening, opts, ticks] = state.src.slice(state.pos, state.posMax).match(span) ?? [];
+    if (!opening) return false;
+    const start = state.pos + opening.length;
+    // The body ends at the next run of as many backticks, as an inline code span does
+    const closing = new RegExp(`(?<!\`)${ticks}(?!\`)`, "g");
+    closing.lastIndex = start;
+    const end = closing.exec(state.src)?.index;
+    if (end === undefined || end >= state.posMax) return false;
+    if (!silent) {
+      state.push("span_open", "span", 1).attrs = attrs(opts);
+      state.md.inline.parse(state.src.slice(start, end), state.md, state.env, state.tokens);
+      state.push("span_close", "span", -1);
+    }
+    state.pos = end + ticks.length;
+    return true;
+  });
 
   // What the deck being rendered sets, filled in by Marp as it parses the front matter
   let deck;
