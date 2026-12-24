@@ -1,6 +1,6 @@
-var uD = Object.defineProperty;
-var cD = (e, t, r) => t in e ? uD(e, t, { enumerable: !0, configurable: !0, writable: !0, value: r }) : e[t] = r;
-var Vr = (e, t, r) => (cD(e, typeof t != "symbol" ? t + "" : t, r), r), vm = (e, t, r) => {
+var dD = Object.defineProperty;
+var TD = (e, t, r) => t in e ? dD(e, t, { enumerable: !0, configurable: !0, writable: !0, value: r }) : e[t] = r;
+var Vr = (e, t, r) => (TD(e, typeof t != "symbol" ? t + "" : t, r), r), vm = (e, t, r) => {
   if (!t.has(e))
     throw TypeError("Cannot " + r);
 };
@@ -9,13 +9,13 @@ var f3 = (e, t, r) => (vm(e, t, "read from private field"), r ? r.call(e) : t.ge
     throw TypeError("Cannot add the same private member more than once");
   t instanceof WeakSet ? t.add(e) : t.set(e, r);
 }, Em = (e, t, r, n) => (vm(e, t, "write to private field"), n ? n.call(e, r) : t.set(e, r), r);
-import { c as b, g as KS, r as z2, p as dD, B as is, a as TD, b as fD, m as QD } from "./MystEditor.js";
-var Ef = {}, XS = {}, I3 = {};
+import { c as b, g as JS, r as z2, p as fD, B as is, a as QD, b as pD, m as mD } from "./MystEditor.js";
+var Ef = {}, eL = {}, I3 = {};
 Object.defineProperty(I3, "__esModule", {
   value: !0
 });
 I3.marpitContainer = I3.default = void 0;
-class JS {
+class tL {
   constructor(t, r = {}) {
     Object.defineProperties(this, {
       attributes: {
@@ -34,13 +34,13 @@ class JS {
     Object.freeze(this);
   }
 }
-I3.marpitContainer = new JS("div", {
+I3.marpitContainer = new tL("div", {
   class: "marpit"
 });
-I3.default = JS;
+I3.default = tL;
 var Ks = {}, mo = {};
 const bm = {};
-function pD(e) {
+function _D(e) {
   let t = bm[e];
   if (t)
     return t;
@@ -57,7 +57,7 @@ function pD(e) {
 }
 function Xs(e, t) {
   typeof t != "string" && (t = Xs.defaultChars);
-  const r = pD(t);
+  const r = _D(t);
   return e.replace(/(%[a-f0-9]{2})+/gi, function(n) {
     let i = "";
     for (let a = 0, o = n.length; a < o; a += 3) {
@@ -98,7 +98,7 @@ function Xs(e, t) {
 Xs.defaultChars = ";/?:@&=+$,#";
 Xs.componentChars = "";
 const ym = {};
-function mD(e) {
+function hD(e) {
   let t = ym[e];
   if (t)
     return t;
@@ -113,7 +113,7 @@ function mD(e) {
 }
 function Js(e, t, r) {
   typeof t != "string" && (r = t, t = Js.defaultChars), typeof r > "u" && (r = !0);
-  const n = mD(t);
+  const n = hD(t);
   let i = "";
   for (let a = 0, o = e.length; a < o; a++) {
     const s = e.charCodeAt(a);
@@ -142,15 +142,15 @@ function Js(e, t, r) {
 }
 Js.defaultChars = ";/?:@&=+$,-_.!~*'()#";
 Js.componentChars = "-_.!~*'()";
-function _D(e) {
+function gD(e) {
   let t = "";
   return t += e.protocol || "", t += e.slashes ? "//" : "", t += e.auth ? e.auth + "@" : "", e.hostname && e.hostname.indexOf(":") !== -1 ? t += "[" + e.hostname + "]" : t += e.hostname || "", t += e.port ? ":" + e.port : "", t += e.pathname || "", t += e.search || "", t += e.hash || "", t;
 }
 function as() {
   this.protocol = null, this.slashes = null, this.auth = null, this.port = null, this.hostname = null, this.hash = null, this.search = null, this.pathname = null;
 }
-const hD = /^([a-z0-9.+-]+:)/i, gD = /:[0-9]*$/, vD = /^(\/\/?(?!\/)[^\?\s]*)(\?[^\s]*)?$/, ED = ["<", ">", '"', "`", " ", "\r", `
-`, "	"], bD = ["{", "}", "|", "\\", "^", "`"].concat(ED), yD = ["'"].concat(bD), Sm = ["%", "/", "?", ";", "#"].concat(yD), Lm = ["/", "?", "#"], SD = 255, xm = /^[+a-z0-9A-Z_-]{0,63}$/, LD = /^([+a-z0-9A-Z_-]{0,63})(.*)$/, Cm = {
+const vD = /^([a-z0-9.+-]+:)/i, ED = /:[0-9]*$/, bD = /^(\/\/?(?!\/)[^\?\s]*)(\?[^\s]*)?$/, yD = ["<", ">", '"', "`", " ", "\r", `
+`, "	"], SD = ["{", "}", "|", "\\", "^", "`"].concat(yD), LD = ["'"].concat(SD), Sm = ["%", "/", "?", ";", "#"].concat(LD), Lm = ["/", "?", "#"], xD = 255, xm = /^[+a-z0-9A-Z_-]{0,63}$/, CD = /^([+a-z0-9A-Z_-]{0,63})(.*)$/, Cm = {
   javascript: !0,
   "javascript:": !0
 }, Am = {
@@ -165,7 +165,7 @@ const hD = /^([a-z0-9.+-]+:)/i, gD = /:[0-9]*$/, vD = /^(\/\/?(?!\/)[^\?\s]*)(\?
   "gopher:": !0,
   "file:": !0
 };
-function xD(e, t) {
+function AD(e, t) {
   if (e && e instanceof as)
     return e;
   const r = new as();
@@ -174,11 +174,11 @@ function xD(e, t) {
 as.prototype.parse = function(e, t) {
   let r, n, i, a = e;
   if (a = a.trim(), !t && e.split("#").length === 1) {
-    const u = vD.exec(a);
+    const u = bD.exec(a);
     if (u)
       return this.pathname = u[1], u[2] && (this.search = u[2]), this;
   }
-  let o = hD.exec(a);
+  let o = vD.exec(a);
   if (o && (o = o[0], r = o.toLowerCase(), this.protocol = o, a = a.substr(o.length)), (t || o || a.match(/^\/\/[^@\/]+@[^@\/]+/)) && (i = a.substr(0, 2) === "//", i && !(o && Cm[o]) && (a = a.substr(2), this.slashes = !0)), !Cm[o] && (i || o && !Am[o])) {
     let u = -1;
     for (let Q = 0; Q < Lm.length; Q++)
@@ -200,14 +200,14 @@ as.prototype.parse = function(e, t) {
           for (let L = 0, x = g.length; L < x; L++)
             g.charCodeAt(L) > 127 ? y += "x" : y += g[L];
           if (!y.match(xm)) {
-            const L = Q.slice(0, h), x = Q.slice(h + 1), C = g.match(LD);
+            const L = Q.slice(0, h), x = Q.slice(h + 1), C = g.match(CD);
             C && (L.push(C[1]), x.unshift(C[2])), x.length && (a = x.join(".") + a), this.hostname = L.join(".");
             break;
           }
         }
       }
     }
-    this.hostname.length > SD && (this.hostname = ""), f && (this.hostname = this.hostname.substr(1, this.hostname.length - 2));
+    this.hostname.length > xD && (this.hostname = ""), f && (this.hostname = this.hostname.substr(1, this.hostname.length - 2));
   }
   const s = a.indexOf("#");
   s !== -1 && (this.hash = a.substr(s), a = a.slice(0, s));
@@ -215,21 +215,21 @@ as.prototype.parse = function(e, t) {
   return l !== -1 && (this.search = a.substr(l), a = a.slice(0, l)), a && (this.pathname = a), Am[r] && this.hostname && !this.pathname && (this.pathname = ""), this;
 };
 as.prototype.parseHost = function(e) {
-  let t = gD.exec(e);
+  let t = ED.exec(e);
   t && (t = t[0], t !== ":" && (this.port = t.substr(1)), e = e.substr(0, e.length - t.length)), e && (this.hostname = e);
 };
 mo.decode = Xs;
 mo.encode = Js;
-mo.format = _D;
-mo.parse = xD;
-var q2 = {}, CD = /[\0-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]/, AD = /[\0-\x1F\x7F-\x9F]/, DD = /[\xAD\u0600-\u0605\u061C\u06DD\u070F\u0890\u0891\u08E2\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u206F\uFEFF\uFFF9-\uFFFB]|\uD804[\uDCBD\uDCCD]|\uD80D[\uDC30-\uDC3F]|\uD82F[\uDCA0-\uDCA3]|\uD834[\uDD73-\uDD7A]|\uDB40[\uDC01\uDC20-\uDC7F]/, OD = /[!-#%-\*,-\/:;\?@\[-\]_\{\}\xA1\xA7\xAB\xB6\xB7\xBB\xBF\u037E\u0387\u055A-\u055F\u0589\u058A\u05BE\u05C0\u05C3\u05C6\u05F3\u05F4\u0609\u060A\u060C\u060D\u061B\u061D-\u061F\u066A-\u066D\u06D4\u0700-\u070D\u07F7-\u07F9\u0830-\u083E\u085E\u0964\u0965\u0970\u09FD\u0A76\u0AF0\u0C77\u0C84\u0DF4\u0E4F\u0E5A\u0E5B\u0F04-\u0F12\u0F14\u0F3A-\u0F3D\u0F85\u0FD0-\u0FD4\u0FD9\u0FDA\u104A-\u104F\u10FB\u1360-\u1368\u1400\u166E\u169B\u169C\u16EB-\u16ED\u1735\u1736\u17D4-\u17D6\u17D8-\u17DA\u1800-\u180A\u1944\u1945\u1A1E\u1A1F\u1AA0-\u1AA6\u1AA8-\u1AAD\u1B5A-\u1B60\u1B7D\u1B7E\u1BFC-\u1BFF\u1C3B-\u1C3F\u1C7E\u1C7F\u1CC0-\u1CC7\u1CD3\u2010-\u2027\u2030-\u2043\u2045-\u2051\u2053-\u205E\u207D\u207E\u208D\u208E\u2308-\u230B\u2329\u232A\u2768-\u2775\u27C5\u27C6\u27E6-\u27EF\u2983-\u2998\u29D8-\u29DB\u29FC\u29FD\u2CF9-\u2CFC\u2CFE\u2CFF\u2D70\u2E00-\u2E2E\u2E30-\u2E4F\u2E52-\u2E5D\u3001-\u3003\u3008-\u3011\u3014-\u301F\u3030\u303D\u30A0\u30FB\uA4FE\uA4FF\uA60D-\uA60F\uA673\uA67E\uA6F2-\uA6F7\uA874-\uA877\uA8CE\uA8CF\uA8F8-\uA8FA\uA8FC\uA92E\uA92F\uA95F\uA9C1-\uA9CD\uA9DE\uA9DF\uAA5C-\uAA5F\uAADE\uAADF\uAAF0\uAAF1\uABEB\uFD3E\uFD3F\uFE10-\uFE19\uFE30-\uFE52\uFE54-\uFE61\uFE63\uFE68\uFE6A\uFE6B\uFF01-\uFF03\uFF05-\uFF0A\uFF0C-\uFF0F\uFF1A\uFF1B\uFF1F\uFF20\uFF3B-\uFF3D\uFF3F\uFF5B\uFF5D\uFF5F-\uFF65]|\uD800[\uDD00-\uDD02\uDF9F\uDFD0]|\uD801\uDD6F|\uD802[\uDC57\uDD1F\uDD3F\uDE50-\uDE58\uDE7F\uDEF0-\uDEF6\uDF39-\uDF3F\uDF99-\uDF9C]|\uD803[\uDEAD\uDF55-\uDF59\uDF86-\uDF89]|\uD804[\uDC47-\uDC4D\uDCBB\uDCBC\uDCBE-\uDCC1\uDD40-\uDD43\uDD74\uDD75\uDDC5-\uDDC8\uDDCD\uDDDB\uDDDD-\uDDDF\uDE38-\uDE3D\uDEA9]|\uD805[\uDC4B-\uDC4F\uDC5A\uDC5B\uDC5D\uDCC6\uDDC1-\uDDD7\uDE41-\uDE43\uDE60-\uDE6C\uDEB9\uDF3C-\uDF3E]|\uD806[\uDC3B\uDD44-\uDD46\uDDE2\uDE3F-\uDE46\uDE9A-\uDE9C\uDE9E-\uDEA2\uDF00-\uDF09]|\uD807[\uDC41-\uDC45\uDC70\uDC71\uDEF7\uDEF8\uDF43-\uDF4F\uDFFF]|\uD809[\uDC70-\uDC74]|\uD80B[\uDFF1\uDFF2]|\uD81A[\uDE6E\uDE6F\uDEF5\uDF37-\uDF3B\uDF44]|\uD81B[\uDE97-\uDE9A\uDFE2]|\uD82F\uDC9F|\uD836[\uDE87-\uDE8B]|\uD83A[\uDD5E\uDD5F]/, MD = /[\$\+<->\^`\|~\xA2-\xA6\xA8\xA9\xAC\xAE-\xB1\xB4\xB8\xD7\xF7\u02C2-\u02C5\u02D2-\u02DF\u02E5-\u02EB\u02ED\u02EF-\u02FF\u0375\u0384\u0385\u03F6\u0482\u058D-\u058F\u0606-\u0608\u060B\u060E\u060F\u06DE\u06E9\u06FD\u06FE\u07F6\u07FE\u07FF\u0888\u09F2\u09F3\u09FA\u09FB\u0AF1\u0B70\u0BF3-\u0BFA\u0C7F\u0D4F\u0D79\u0E3F\u0F01-\u0F03\u0F13\u0F15-\u0F17\u0F1A-\u0F1F\u0F34\u0F36\u0F38\u0FBE-\u0FC5\u0FC7-\u0FCC\u0FCE\u0FCF\u0FD5-\u0FD8\u109E\u109F\u1390-\u1399\u166D\u17DB\u1940\u19DE-\u19FF\u1B61-\u1B6A\u1B74-\u1B7C\u1FBD\u1FBF-\u1FC1\u1FCD-\u1FCF\u1FDD-\u1FDF\u1FED-\u1FEF\u1FFD\u1FFE\u2044\u2052\u207A-\u207C\u208A-\u208C\u20A0-\u20C0\u2100\u2101\u2103-\u2106\u2108\u2109\u2114\u2116-\u2118\u211E-\u2123\u2125\u2127\u2129\u212E\u213A\u213B\u2140-\u2144\u214A-\u214D\u214F\u218A\u218B\u2190-\u2307\u230C-\u2328\u232B-\u2426\u2440-\u244A\u249C-\u24E9\u2500-\u2767\u2794-\u27C4\u27C7-\u27E5\u27F0-\u2982\u2999-\u29D7\u29DC-\u29FB\u29FE-\u2B73\u2B76-\u2B95\u2B97-\u2BFF\u2CE5-\u2CEA\u2E50\u2E51\u2E80-\u2E99\u2E9B-\u2EF3\u2F00-\u2FD5\u2FF0-\u2FFF\u3004\u3012\u3013\u3020\u3036\u3037\u303E\u303F\u309B\u309C\u3190\u3191\u3196-\u319F\u31C0-\u31E3\u31EF\u3200-\u321E\u322A-\u3247\u3250\u3260-\u327F\u328A-\u32B0\u32C0-\u33FF\u4DC0-\u4DFF\uA490-\uA4C6\uA700-\uA716\uA720\uA721\uA789\uA78A\uA828-\uA82B\uA836-\uA839\uAA77-\uAA79\uAB5B\uAB6A\uAB6B\uFB29\uFBB2-\uFBC2\uFD40-\uFD4F\uFDCF\uFDFC-\uFDFF\uFE62\uFE64-\uFE66\uFE69\uFF04\uFF0B\uFF1C-\uFF1E\uFF3E\uFF40\uFF5C\uFF5E\uFFE0-\uFFE6\uFFE8-\uFFEE\uFFFC\uFFFD]|\uD800[\uDD37-\uDD3F\uDD79-\uDD89\uDD8C-\uDD8E\uDD90-\uDD9C\uDDA0\uDDD0-\uDDFC]|\uD802[\uDC77\uDC78\uDEC8]|\uD805\uDF3F|\uD807[\uDFD5-\uDFF1]|\uD81A[\uDF3C-\uDF3F\uDF45]|\uD82F\uDC9C|\uD833[\uDF50-\uDFC3]|\uD834[\uDC00-\uDCF5\uDD00-\uDD26\uDD29-\uDD64\uDD6A-\uDD6C\uDD83\uDD84\uDD8C-\uDDA9\uDDAE-\uDDEA\uDE00-\uDE41\uDE45\uDF00-\uDF56]|\uD835[\uDEC1\uDEDB\uDEFB\uDF15\uDF35\uDF4F\uDF6F\uDF89\uDFA9\uDFC3]|\uD836[\uDC00-\uDDFF\uDE37-\uDE3A\uDE6D-\uDE74\uDE76-\uDE83\uDE85\uDE86]|\uD838[\uDD4F\uDEFF]|\uD83B[\uDCAC\uDCB0\uDD2E\uDEF0\uDEF1]|\uD83C[\uDC00-\uDC2B\uDC30-\uDC93\uDCA0-\uDCAE\uDCB1-\uDCBF\uDCC1-\uDCCF\uDCD1-\uDCF5\uDD0D-\uDDAD\uDDE6-\uDE02\uDE10-\uDE3B\uDE40-\uDE48\uDE50\uDE51\uDE60-\uDE65\uDF00-\uDFFF]|\uD83D[\uDC00-\uDED7\uDEDC-\uDEEC\uDEF0-\uDEFC\uDF00-\uDF76\uDF7B-\uDFD9\uDFE0-\uDFEB\uDFF0]|\uD83E[\uDC00-\uDC0B\uDC10-\uDC47\uDC50-\uDC59\uDC60-\uDC87\uDC90-\uDCAD\uDCB0\uDCB1\uDD00-\uDE53\uDE60-\uDE6D\uDE70-\uDE7C\uDE80-\uDE88\uDE90-\uDEBD\uDEBF-\uDEC5\uDECE-\uDEDB\uDEE0-\uDEE8\uDEF0-\uDEF8\uDF00-\uDF92\uDF94-\uDFCA]/, wD = /[ \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]/;
-q2.Any = CD;
-q2.Cc = AD;
-q2.Cf = DD;
-q2.P = OD;
-q2.S = MD;
-q2.Z = wD;
-var eL = {}, bf = {}, EQ = {};
+mo.format = gD;
+mo.parse = AD;
+var q2 = {}, DD = /[\0-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]/, OD = /[\0-\x1F\x7F-\x9F]/, MD = /[\xAD\u0600-\u0605\u061C\u06DD\u070F\u0890\u0891\u08E2\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u206F\uFEFF\uFFF9-\uFFFB]|\uD804[\uDCBD\uDCCD]|\uD80D[\uDC30-\uDC3F]|\uD82F[\uDCA0-\uDCA3]|\uD834[\uDD73-\uDD7A]|\uDB40[\uDC01\uDC20-\uDC7F]/, wD = /[!-#%-\*,-\/:;\?@\[-\]_\{\}\xA1\xA7\xAB\xB6\xB7\xBB\xBF\u037E\u0387\u055A-\u055F\u0589\u058A\u05BE\u05C0\u05C3\u05C6\u05F3\u05F4\u0609\u060A\u060C\u060D\u061B\u061D-\u061F\u066A-\u066D\u06D4\u0700-\u070D\u07F7-\u07F9\u0830-\u083E\u085E\u0964\u0965\u0970\u09FD\u0A76\u0AF0\u0C77\u0C84\u0DF4\u0E4F\u0E5A\u0E5B\u0F04-\u0F12\u0F14\u0F3A-\u0F3D\u0F85\u0FD0-\u0FD4\u0FD9\u0FDA\u104A-\u104F\u10FB\u1360-\u1368\u1400\u166E\u169B\u169C\u16EB-\u16ED\u1735\u1736\u17D4-\u17D6\u17D8-\u17DA\u1800-\u180A\u1944\u1945\u1A1E\u1A1F\u1AA0-\u1AA6\u1AA8-\u1AAD\u1B5A-\u1B60\u1B7D\u1B7E\u1BFC-\u1BFF\u1C3B-\u1C3F\u1C7E\u1C7F\u1CC0-\u1CC7\u1CD3\u2010-\u2027\u2030-\u2043\u2045-\u2051\u2053-\u205E\u207D\u207E\u208D\u208E\u2308-\u230B\u2329\u232A\u2768-\u2775\u27C5\u27C6\u27E6-\u27EF\u2983-\u2998\u29D8-\u29DB\u29FC\u29FD\u2CF9-\u2CFC\u2CFE\u2CFF\u2D70\u2E00-\u2E2E\u2E30-\u2E4F\u2E52-\u2E5D\u3001-\u3003\u3008-\u3011\u3014-\u301F\u3030\u303D\u30A0\u30FB\uA4FE\uA4FF\uA60D-\uA60F\uA673\uA67E\uA6F2-\uA6F7\uA874-\uA877\uA8CE\uA8CF\uA8F8-\uA8FA\uA8FC\uA92E\uA92F\uA95F\uA9C1-\uA9CD\uA9DE\uA9DF\uAA5C-\uAA5F\uAADE\uAADF\uAAF0\uAAF1\uABEB\uFD3E\uFD3F\uFE10-\uFE19\uFE30-\uFE52\uFE54-\uFE61\uFE63\uFE68\uFE6A\uFE6B\uFF01-\uFF03\uFF05-\uFF0A\uFF0C-\uFF0F\uFF1A\uFF1B\uFF1F\uFF20\uFF3B-\uFF3D\uFF3F\uFF5B\uFF5D\uFF5F-\uFF65]|\uD800[\uDD00-\uDD02\uDF9F\uDFD0]|\uD801\uDD6F|\uD802[\uDC57\uDD1F\uDD3F\uDE50-\uDE58\uDE7F\uDEF0-\uDEF6\uDF39-\uDF3F\uDF99-\uDF9C]|\uD803[\uDEAD\uDF55-\uDF59\uDF86-\uDF89]|\uD804[\uDC47-\uDC4D\uDCBB\uDCBC\uDCBE-\uDCC1\uDD40-\uDD43\uDD74\uDD75\uDDC5-\uDDC8\uDDCD\uDDDB\uDDDD-\uDDDF\uDE38-\uDE3D\uDEA9]|\uD805[\uDC4B-\uDC4F\uDC5A\uDC5B\uDC5D\uDCC6\uDDC1-\uDDD7\uDE41-\uDE43\uDE60-\uDE6C\uDEB9\uDF3C-\uDF3E]|\uD806[\uDC3B\uDD44-\uDD46\uDDE2\uDE3F-\uDE46\uDE9A-\uDE9C\uDE9E-\uDEA2\uDF00-\uDF09]|\uD807[\uDC41-\uDC45\uDC70\uDC71\uDEF7\uDEF8\uDF43-\uDF4F\uDFFF]|\uD809[\uDC70-\uDC74]|\uD80B[\uDFF1\uDFF2]|\uD81A[\uDE6E\uDE6F\uDEF5\uDF37-\uDF3B\uDF44]|\uD81B[\uDE97-\uDE9A\uDFE2]|\uD82F\uDC9F|\uD836[\uDE87-\uDE8B]|\uD83A[\uDD5E\uDD5F]/, RD = /[\$\+<->\^`\|~\xA2-\xA6\xA8\xA9\xAC\xAE-\xB1\xB4\xB8\xD7\xF7\u02C2-\u02C5\u02D2-\u02DF\u02E5-\u02EB\u02ED\u02EF-\u02FF\u0375\u0384\u0385\u03F6\u0482\u058D-\u058F\u0606-\u0608\u060B\u060E\u060F\u06DE\u06E9\u06FD\u06FE\u07F6\u07FE\u07FF\u0888\u09F2\u09F3\u09FA\u09FB\u0AF1\u0B70\u0BF3-\u0BFA\u0C7F\u0D4F\u0D79\u0E3F\u0F01-\u0F03\u0F13\u0F15-\u0F17\u0F1A-\u0F1F\u0F34\u0F36\u0F38\u0FBE-\u0FC5\u0FC7-\u0FCC\u0FCE\u0FCF\u0FD5-\u0FD8\u109E\u109F\u1390-\u1399\u166D\u17DB\u1940\u19DE-\u19FF\u1B61-\u1B6A\u1B74-\u1B7C\u1FBD\u1FBF-\u1FC1\u1FCD-\u1FCF\u1FDD-\u1FDF\u1FED-\u1FEF\u1FFD\u1FFE\u2044\u2052\u207A-\u207C\u208A-\u208C\u20A0-\u20C0\u2100\u2101\u2103-\u2106\u2108\u2109\u2114\u2116-\u2118\u211E-\u2123\u2125\u2127\u2129\u212E\u213A\u213B\u2140-\u2144\u214A-\u214D\u214F\u218A\u218B\u2190-\u2307\u230C-\u2328\u232B-\u2426\u2440-\u244A\u249C-\u24E9\u2500-\u2767\u2794-\u27C4\u27C7-\u27E5\u27F0-\u2982\u2999-\u29D7\u29DC-\u29FB\u29FE-\u2B73\u2B76-\u2B95\u2B97-\u2BFF\u2CE5-\u2CEA\u2E50\u2E51\u2E80-\u2E99\u2E9B-\u2EF3\u2F00-\u2FD5\u2FF0-\u2FFF\u3004\u3012\u3013\u3020\u3036\u3037\u303E\u303F\u309B\u309C\u3190\u3191\u3196-\u319F\u31C0-\u31E3\u31EF\u3200-\u321E\u322A-\u3247\u3250\u3260-\u327F\u328A-\u32B0\u32C0-\u33FF\u4DC0-\u4DFF\uA490-\uA4C6\uA700-\uA716\uA720\uA721\uA789\uA78A\uA828-\uA82B\uA836-\uA839\uAA77-\uAA79\uAB5B\uAB6A\uAB6B\uFB29\uFBB2-\uFBC2\uFD40-\uFD4F\uFDCF\uFDFC-\uFDFF\uFE62\uFE64-\uFE66\uFE69\uFF04\uFF0B\uFF1C-\uFF1E\uFF3E\uFF40\uFF5C\uFF5E\uFFE0-\uFFE6\uFFE8-\uFFEE\uFFFC\uFFFD]|\uD800[\uDD37-\uDD3F\uDD79-\uDD89\uDD8C-\uDD8E\uDD90-\uDD9C\uDDA0\uDDD0-\uDDFC]|\uD802[\uDC77\uDC78\uDEC8]|\uD805\uDF3F|\uD807[\uDFD5-\uDFF1]|\uD81A[\uDF3C-\uDF3F\uDF45]|\uD82F\uDC9C|\uD833[\uDF50-\uDFC3]|\uD834[\uDC00-\uDCF5\uDD00-\uDD26\uDD29-\uDD64\uDD6A-\uDD6C\uDD83\uDD84\uDD8C-\uDDA9\uDDAE-\uDDEA\uDE00-\uDE41\uDE45\uDF00-\uDF56]|\uD835[\uDEC1\uDEDB\uDEFB\uDF15\uDF35\uDF4F\uDF6F\uDF89\uDFA9\uDFC3]|\uD836[\uDC00-\uDDFF\uDE37-\uDE3A\uDE6D-\uDE74\uDE76-\uDE83\uDE85\uDE86]|\uD838[\uDD4F\uDEFF]|\uD83B[\uDCAC\uDCB0\uDD2E\uDEF0\uDEF1]|\uD83C[\uDC00-\uDC2B\uDC30-\uDC93\uDCA0-\uDCAE\uDCB1-\uDCBF\uDCC1-\uDCCF\uDCD1-\uDCF5\uDD0D-\uDDAD\uDDE6-\uDE02\uDE10-\uDE3B\uDE40-\uDE48\uDE50\uDE51\uDE60-\uDE65\uDF00-\uDFFF]|\uD83D[\uDC00-\uDED7\uDEDC-\uDEEC\uDEF0-\uDEFC\uDF00-\uDF76\uDF7B-\uDFD9\uDFE0-\uDFEB\uDFF0]|\uD83E[\uDC00-\uDC0B\uDC10-\uDC47\uDC50-\uDC59\uDC60-\uDC87\uDC90-\uDCAD\uDCB0\uDCB1\uDD00-\uDE53\uDE60-\uDE6D\uDE70-\uDE7C\uDE80-\uDE88\uDE90-\uDEBD\uDEBF-\uDEC5\uDECE-\uDEDB\uDEE0-\uDEE8\uDEF0-\uDEF8\uDF00-\uDF92\uDF94-\uDFCA]/, ND = /[ \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]/;
+q2.Any = DD;
+q2.Cc = OD;
+q2.Cf = MD;
+q2.P = wD;
+q2.S = RD;
+q2.Z = ND;
+var rL = {}, bf = {}, EQ = {};
 Object.defineProperty(EQ, "__esModule", { value: !0 });
 EQ.default = new Uint16Array(
   '\u1D41<\xD5\u0131\u028A\u049D\u057B\u05D0\u0675\u06DE\u07A2\u07D6\u080F\u0A4A\u0A91\u0DA1\u0E6D\u0F09\u0F26\u10CA\u1228\u12E1\u1415\u149D\u14C3\u14DF\u1525\0\0\0\0\0\0\u156B\u16CD\u198D\u1C12\u1DDD\u1F7E\u2060\u21B0\u228D\u23C0\u23FB\u2442\u2824\u2912\u2D08\u2E48\u2FCE\u3016\u32BA\u3639\u37AC\u38FE\u3A28\u3A71\u3AE0\u3B2E\u0800EMabcfglmnoprstu\\bfms\x7F\x84\x8B\x90\x95\x98\xA6\xB3\xB9\xC8\xCFlig\u803B\xC6\u40C6P\u803B&\u4026cute\u803B\xC1\u40C1reve;\u4102\u0100iyx}rc\u803B\xC2\u40C2;\u4410r;\uC000\u{1D504}rave\u803B\xC0\u40C0pha;\u4391acr;\u4100d;\u6A53\u0100gp\x9D\xA1on;\u4104f;\uC000\u{1D538}plyFunction;\u6061ing\u803B\xC5\u40C5\u0100cs\xBE\xC3r;\uC000\u{1D49C}ign;\u6254ilde\u803B\xC3\u40C3ml\u803B\xC4\u40C4\u0400aceforsu\xE5\xFB\xFE\u0117\u011C\u0122\u0127\u012A\u0100cr\xEA\xF2kslash;\u6216\u0176\xF6\xF8;\u6AE7ed;\u6306y;\u4411\u0180crt\u0105\u010B\u0114ause;\u6235noullis;\u612Ca;\u4392r;\uC000\u{1D505}pf;\uC000\u{1D539}eve;\u42D8c\xF2\u0113mpeq;\u624E\u0700HOacdefhilorsu\u014D\u0151\u0156\u0180\u019E\u01A2\u01B5\u01B7\u01BA\u01DC\u0215\u0273\u0278\u027Ecy;\u4427PY\u803B\xA9\u40A9\u0180cpy\u015D\u0162\u017Aute;\u4106\u0100;i\u0167\u0168\u62D2talDifferentialD;\u6145leys;\u612D\u0200aeio\u0189\u018E\u0194\u0198ron;\u410Cdil\u803B\xC7\u40C7rc;\u4108nint;\u6230ot;\u410A\u0100dn\u01A7\u01ADilla;\u40B8terDot;\u40B7\xF2\u017Fi;\u43A7rcle\u0200DMPT\u01C7\u01CB\u01D1\u01D6ot;\u6299inus;\u6296lus;\u6295imes;\u6297o\u0100cs\u01E2\u01F8kwiseContourIntegral;\u6232eCurly\u0100DQ\u0203\u020FoubleQuote;\u601Duote;\u6019\u0200lnpu\u021E\u0228\u0247\u0255on\u0100;e\u0225\u0226\u6237;\u6A74\u0180git\u022F\u0236\u023Aruent;\u6261nt;\u622FourIntegral;\u622E\u0100fr\u024C\u024E;\u6102oduct;\u6210nterClockwiseContourIntegral;\u6233oss;\u6A2Fcr;\uC000\u{1D49E}p\u0100;C\u0284\u0285\u62D3ap;\u624D\u0580DJSZacefios\u02A0\u02AC\u02B0\u02B4\u02B8\u02CB\u02D7\u02E1\u02E6\u0333\u048D\u0100;o\u0179\u02A5trahd;\u6911cy;\u4402cy;\u4405cy;\u440F\u0180grs\u02BF\u02C4\u02C7ger;\u6021r;\u61A1hv;\u6AE4\u0100ay\u02D0\u02D5ron;\u410E;\u4414l\u0100;t\u02DD\u02DE\u6207a;\u4394r;\uC000\u{1D507}\u0100af\u02EB\u0327\u0100cm\u02F0\u0322ritical\u0200ADGT\u0300\u0306\u0316\u031Ccute;\u40B4o\u0174\u030B\u030D;\u42D9bleAcute;\u42DDrave;\u4060ilde;\u42DCond;\u62C4ferentialD;\u6146\u0470\u033D\0\0\0\u0342\u0354\0\u0405f;\uC000\u{1D53B}\u0180;DE\u0348\u0349\u034D\u40A8ot;\u60DCqual;\u6250ble\u0300CDLRUV\u0363\u0372\u0382\u03CF\u03E2\u03F8ontourIntegra\xEC\u0239o\u0274\u0379\0\0\u037B\xBB\u0349nArrow;\u61D3\u0100eo\u0387\u03A4ft\u0180ART\u0390\u0396\u03A1rrow;\u61D0ightArrow;\u61D4e\xE5\u02CAng\u0100LR\u03AB\u03C4eft\u0100AR\u03B3\u03B9rrow;\u67F8ightArrow;\u67FAightArrow;\u67F9ight\u0100AT\u03D8\u03DErrow;\u61D2ee;\u62A8p\u0241\u03E9\0\0\u03EFrrow;\u61D1ownArrow;\u61D5erticalBar;\u6225n\u0300ABLRTa\u0412\u042A\u0430\u045E\u047F\u037Crrow\u0180;BU\u041D\u041E\u0422\u6193ar;\u6913pArrow;\u61F5reve;\u4311eft\u02D2\u043A\0\u0446\0\u0450ightVector;\u6950eeVector;\u695Eector\u0100;B\u0459\u045A\u61BDar;\u6956ight\u01D4\u0467\0\u0471eeVector;\u695Fector\u0100;B\u047A\u047B\u61C1ar;\u6957ee\u0100;A\u0486\u0487\u62A4rrow;\u61A7\u0100ct\u0492\u0497r;\uC000\u{1D49F}rok;\u4110\u0800NTacdfglmopqstux\u04BD\u04C0\u04C4\u04CB\u04DE\u04E2\u04E7\u04EE\u04F5\u0521\u052F\u0536\u0552\u055D\u0560\u0565G;\u414AH\u803B\xD0\u40D0cute\u803B\xC9\u40C9\u0180aiy\u04D2\u04D7\u04DCron;\u411Arc\u803B\xCA\u40CA;\u442Dot;\u4116r;\uC000\u{1D508}rave\u803B\xC8\u40C8ement;\u6208\u0100ap\u04FA\u04FEcr;\u4112ty\u0253\u0506\0\0\u0512mallSquare;\u65FBerySmallSquare;\u65AB\u0100gp\u0526\u052Aon;\u4118f;\uC000\u{1D53C}silon;\u4395u\u0100ai\u053C\u0549l\u0100;T\u0542\u0543\u6A75ilde;\u6242librium;\u61CC\u0100ci\u0557\u055Ar;\u6130m;\u6A73a;\u4397ml\u803B\xCB\u40CB\u0100ip\u056A\u056Fsts;\u6203onentialE;\u6147\u0280cfios\u0585\u0588\u058D\u05B2\u05CCy;\u4424r;\uC000\u{1D509}lled\u0253\u0597\0\0\u05A3mallSquare;\u65FCerySmallSquare;\u65AA\u0370\u05BA\0\u05BF\0\0\u05C4f;\uC000\u{1D53D}All;\u6200riertrf;\u6131c\xF2\u05CB\u0600JTabcdfgorst\u05E8\u05EC\u05EF\u05FA\u0600\u0612\u0616\u061B\u061D\u0623\u066C\u0672cy;\u4403\u803B>\u403Emma\u0100;d\u05F7\u05F8\u4393;\u43DCreve;\u411E\u0180eiy\u0607\u060C\u0610dil;\u4122rc;\u411C;\u4413ot;\u4120r;\uC000\u{1D50A};\u62D9pf;\uC000\u{1D53E}eater\u0300EFGLST\u0635\u0644\u064E\u0656\u065B\u0666qual\u0100;L\u063E\u063F\u6265ess;\u62DBullEqual;\u6267reater;\u6AA2ess;\u6277lantEqual;\u6A7Eilde;\u6273cr;\uC000\u{1D4A2};\u626B\u0400Aacfiosu\u0685\u068B\u0696\u069B\u069E\u06AA\u06BE\u06CARDcy;\u442A\u0100ct\u0690\u0694ek;\u42C7;\u405Eirc;\u4124r;\u610ClbertSpace;\u610B\u01F0\u06AF\0\u06B2f;\u610DizontalLine;\u6500\u0100ct\u06C3\u06C5\xF2\u06A9rok;\u4126mp\u0144\u06D0\u06D8ownHum\xF0\u012Fqual;\u624F\u0700EJOacdfgmnostu\u06FA\u06FE\u0703\u0707\u070E\u071A\u071E\u0721\u0728\u0744\u0778\u078B\u078F\u0795cy;\u4415lig;\u4132cy;\u4401cute\u803B\xCD\u40CD\u0100iy\u0713\u0718rc\u803B\xCE\u40CE;\u4418ot;\u4130r;\u6111rave\u803B\xCC\u40CC\u0180;ap\u0720\u072F\u073F\u0100cg\u0734\u0737r;\u412AinaryI;\u6148lie\xF3\u03DD\u01F4\u0749\0\u0762\u0100;e\u074D\u074E\u622C\u0100gr\u0753\u0758ral;\u622Bsection;\u62C2isible\u0100CT\u076C\u0772omma;\u6063imes;\u6062\u0180gpt\u077F\u0783\u0788on;\u412Ef;\uC000\u{1D540}a;\u4399cr;\u6110ilde;\u4128\u01EB\u079A\0\u079Ecy;\u4406l\u803B\xCF\u40CF\u0280cfosu\u07AC\u07B7\u07BC\u07C2\u07D0\u0100iy\u07B1\u07B5rc;\u4134;\u4419r;\uC000\u{1D50D}pf;\uC000\u{1D541}\u01E3\u07C7\0\u07CCr;\uC000\u{1D4A5}rcy;\u4408kcy;\u4404\u0380HJacfos\u07E4\u07E8\u07EC\u07F1\u07FD\u0802\u0808cy;\u4425cy;\u440Cppa;\u439A\u0100ey\u07F6\u07FBdil;\u4136;\u441Ar;\uC000\u{1D50E}pf;\uC000\u{1D542}cr;\uC000\u{1D4A6}\u0580JTaceflmost\u0825\u0829\u082C\u0850\u0863\u09B3\u09B8\u09C7\u09CD\u0A37\u0A47cy;\u4409\u803B<\u403C\u0280cmnpr\u0837\u083C\u0841\u0844\u084Dute;\u4139bda;\u439Bg;\u67EAlacetrf;\u6112r;\u619E\u0180aey\u0857\u085C\u0861ron;\u413Ddil;\u413B;\u441B\u0100fs\u0868\u0970t\u0500ACDFRTUVar\u087E\u08A9\u08B1\u08E0\u08E6\u08FC\u092F\u095B\u0390\u096A\u0100nr\u0883\u088FgleBracket;\u67E8row\u0180;BR\u0899\u089A\u089E\u6190ar;\u61E4ightArrow;\u61C6eiling;\u6308o\u01F5\u08B7\0\u08C3bleBracket;\u67E6n\u01D4\u08C8\0\u08D2eeVector;\u6961ector\u0100;B\u08DB\u08DC\u61C3ar;\u6959loor;\u630Aight\u0100AV\u08EF\u08F5rrow;\u6194ector;\u694E\u0100er\u0901\u0917e\u0180;AV\u0909\u090A\u0910\u62A3rrow;\u61A4ector;\u695Aiangle\u0180;BE\u0924\u0925\u0929\u62B2ar;\u69CFqual;\u62B4p\u0180DTV\u0937\u0942\u094CownVector;\u6951eeVector;\u6960ector\u0100;B\u0956\u0957\u61BFar;\u6958ector\u0100;B\u0965\u0966\u61BCar;\u6952ight\xE1\u039Cs\u0300EFGLST\u097E\u098B\u0995\u099D\u09A2\u09ADqualGreater;\u62DAullEqual;\u6266reater;\u6276ess;\u6AA1lantEqual;\u6A7Dilde;\u6272r;\uC000\u{1D50F}\u0100;e\u09BD\u09BE\u62D8ftarrow;\u61DAidot;\u413F\u0180npw\u09D4\u0A16\u0A1Bg\u0200LRlr\u09DE\u09F7\u0A02\u0A10eft\u0100AR\u09E6\u09ECrrow;\u67F5ightArrow;\u67F7ightArrow;\u67F6eft\u0100ar\u03B3\u0A0Aight\xE1\u03BFight\xE1\u03CAf;\uC000\u{1D543}er\u0100LR\u0A22\u0A2CeftArrow;\u6199ightArrow;\u6198\u0180cht\u0A3E\u0A40\u0A42\xF2\u084C;\u61B0rok;\u4141;\u626A\u0400acefiosu\u0A5A\u0A5D\u0A60\u0A77\u0A7C\u0A85\u0A8B\u0A8Ep;\u6905y;\u441C\u0100dl\u0A65\u0A6FiumSpace;\u605Flintrf;\u6133r;\uC000\u{1D510}nusPlus;\u6213pf;\uC000\u{1D544}c\xF2\u0A76;\u439C\u0480Jacefostu\u0AA3\u0AA7\u0AAD\u0AC0\u0B14\u0B19\u0D91\u0D97\u0D9Ecy;\u440Acute;\u4143\u0180aey\u0AB4\u0AB9\u0ABEron;\u4147dil;\u4145;\u441D\u0180gsw\u0AC7\u0AF0\u0B0Eative\u0180MTV\u0AD3\u0ADF\u0AE8ediumSpace;\u600Bhi\u0100cn\u0AE6\u0AD8\xEB\u0AD9eryThi\xEE\u0AD9ted\u0100GL\u0AF8\u0B06reaterGreate\xF2\u0673essLes\xF3\u0A48Line;\u400Ar;\uC000\u{1D511}\u0200Bnpt\u0B22\u0B28\u0B37\u0B3Areak;\u6060BreakingSpace;\u40A0f;\u6115\u0680;CDEGHLNPRSTV\u0B55\u0B56\u0B6A\u0B7C\u0BA1\u0BEB\u0C04\u0C5E\u0C84\u0CA6\u0CD8\u0D61\u0D85\u6AEC\u0100ou\u0B5B\u0B64ngruent;\u6262pCap;\u626DoubleVerticalBar;\u6226\u0180lqx\u0B83\u0B8A\u0B9Bement;\u6209ual\u0100;T\u0B92\u0B93\u6260ilde;\uC000\u2242\u0338ists;\u6204reater\u0380;EFGLST\u0BB6\u0BB7\u0BBD\u0BC9\u0BD3\u0BD8\u0BE5\u626Fqual;\u6271ullEqual;\uC000\u2267\u0338reater;\uC000\u226B\u0338ess;\u6279lantEqual;\uC000\u2A7E\u0338ilde;\u6275ump\u0144\u0BF2\u0BFDownHump;\uC000\u224E\u0338qual;\uC000\u224F\u0338e\u0100fs\u0C0A\u0C27tTriangle\u0180;BE\u0C1A\u0C1B\u0C21\u62EAar;\uC000\u29CF\u0338qual;\u62ECs\u0300;EGLST\u0C35\u0C36\u0C3C\u0C44\u0C4B\u0C58\u626Equal;\u6270reater;\u6278ess;\uC000\u226A\u0338lantEqual;\uC000\u2A7D\u0338ilde;\u6274ested\u0100GL\u0C68\u0C79reaterGreater;\uC000\u2AA2\u0338essLess;\uC000\u2AA1\u0338recedes\u0180;ES\u0C92\u0C93\u0C9B\u6280qual;\uC000\u2AAF\u0338lantEqual;\u62E0\u0100ei\u0CAB\u0CB9verseElement;\u620CghtTriangle\u0180;BE\u0CCB\u0CCC\u0CD2\u62EBar;\uC000\u29D0\u0338qual;\u62ED\u0100qu\u0CDD\u0D0CuareSu\u0100bp\u0CE8\u0CF9set\u0100;E\u0CF0\u0CF3\uC000\u228F\u0338qual;\u62E2erset\u0100;E\u0D03\u0D06\uC000\u2290\u0338qual;\u62E3\u0180bcp\u0D13\u0D24\u0D4Eset\u0100;E\u0D1B\u0D1E\uC000\u2282\u20D2qual;\u6288ceeds\u0200;EST\u0D32\u0D33\u0D3B\u0D46\u6281qual;\uC000\u2AB0\u0338lantEqual;\u62E1ilde;\uC000\u227F\u0338erset\u0100;E\u0D58\u0D5B\uC000\u2283\u20D2qual;\u6289ilde\u0200;EFT\u0D6E\u0D6F\u0D75\u0D7F\u6241qual;\u6244ullEqual;\u6247ilde;\u6249erticalBar;\u6224cr;\uC000\u{1D4A9}ilde\u803B\xD1\u40D1;\u439D\u0700Eacdfgmoprstuv\u0DBD\u0DC2\u0DC9\u0DD5\u0DDB\u0DE0\u0DE7\u0DFC\u0E02\u0E20\u0E22\u0E32\u0E3F\u0E44lig;\u4152cute\u803B\xD3\u40D3\u0100iy\u0DCE\u0DD3rc\u803B\xD4\u40D4;\u441Eblac;\u4150r;\uC000\u{1D512}rave\u803B\xD2\u40D2\u0180aei\u0DEE\u0DF2\u0DF6cr;\u414Cga;\u43A9cron;\u439Fpf;\uC000\u{1D546}enCurly\u0100DQ\u0E0E\u0E1AoubleQuote;\u601Cuote;\u6018;\u6A54\u0100cl\u0E27\u0E2Cr;\uC000\u{1D4AA}ash\u803B\xD8\u40D8i\u016C\u0E37\u0E3Cde\u803B\xD5\u40D5es;\u6A37ml\u803B\xD6\u40D6er\u0100BP\u0E4B\u0E60\u0100ar\u0E50\u0E53r;\u603Eac\u0100ek\u0E5A\u0E5C;\u63DEet;\u63B4arenthesis;\u63DC\u0480acfhilors\u0E7F\u0E87\u0E8A\u0E8F\u0E92\u0E94\u0E9D\u0EB0\u0EFCrtialD;\u6202y;\u441Fr;\uC000\u{1D513}i;\u43A6;\u43A0usMinus;\u40B1\u0100ip\u0EA2\u0EADncareplan\xE5\u069Df;\u6119\u0200;eio\u0EB9\u0EBA\u0EE0\u0EE4\u6ABBcedes\u0200;EST\u0EC8\u0EC9\u0ECF\u0EDA\u627Aqual;\u6AAFlantEqual;\u627Cilde;\u627Eme;\u6033\u0100dp\u0EE9\u0EEEuct;\u620Fortion\u0100;a\u0225\u0EF9l;\u621D\u0100ci\u0F01\u0F06r;\uC000\u{1D4AB};\u43A8\u0200Ufos\u0F11\u0F16\u0F1B\u0F1FOT\u803B"\u4022r;\uC000\u{1D514}pf;\u611Acr;\uC000\u{1D4AC}\u0600BEacefhiorsu\u0F3E\u0F43\u0F47\u0F60\u0F73\u0FA7\u0FAA\u0FAD\u1096\u10A9\u10B4\u10BEarr;\u6910G\u803B\xAE\u40AE\u0180cnr\u0F4E\u0F53\u0F56ute;\u4154g;\u67EBr\u0100;t\u0F5C\u0F5D\u61A0l;\u6916\u0180aey\u0F67\u0F6C\u0F71ron;\u4158dil;\u4156;\u4420\u0100;v\u0F78\u0F79\u611Cerse\u0100EU\u0F82\u0F99\u0100lq\u0F87\u0F8Eement;\u620Builibrium;\u61CBpEquilibrium;\u696Fr\xBB\u0F79o;\u43A1ght\u0400ACDFTUVa\u0FC1\u0FEB\u0FF3\u1022\u1028\u105B\u1087\u03D8\u0100nr\u0FC6\u0FD2gleBracket;\u67E9row\u0180;BL\u0FDC\u0FDD\u0FE1\u6192ar;\u61E5eftArrow;\u61C4eiling;\u6309o\u01F5\u0FF9\0\u1005bleBracket;\u67E7n\u01D4\u100A\0\u1014eeVector;\u695Dector\u0100;B\u101D\u101E\u61C2ar;\u6955loor;\u630B\u0100er\u102D\u1043e\u0180;AV\u1035\u1036\u103C\u62A2rrow;\u61A6ector;\u695Biangle\u0180;BE\u1050\u1051\u1055\u62B3ar;\u69D0qual;\u62B5p\u0180DTV\u1063\u106E\u1078ownVector;\u694FeeVector;\u695Cector\u0100;B\u1082\u1083\u61BEar;\u6954ector\u0100;B\u1091\u1092\u61C0ar;\u6953\u0100pu\u109B\u109Ef;\u611DndImplies;\u6970ightarrow;\u61DB\u0100ch\u10B9\u10BCr;\u611B;\u61B1leDelayed;\u69F4\u0680HOacfhimoqstu\u10E4\u10F1\u10F7\u10FD\u1119\u111E\u1151\u1156\u1161\u1167\u11B5\u11BB\u11BF\u0100Cc\u10E9\u10EEHcy;\u4429y;\u4428FTcy;\u442Ccute;\u415A\u0280;aeiy\u1108\u1109\u110E\u1113\u1117\u6ABCron;\u4160dil;\u415Erc;\u415C;\u4421r;\uC000\u{1D516}ort\u0200DLRU\u112A\u1134\u113E\u1149ownArrow\xBB\u041EeftArrow\xBB\u089AightArrow\xBB\u0FDDpArrow;\u6191gma;\u43A3allCircle;\u6218pf;\uC000\u{1D54A}\u0272\u116D\0\0\u1170t;\u621Aare\u0200;ISU\u117B\u117C\u1189\u11AF\u65A1ntersection;\u6293u\u0100bp\u118F\u119Eset\u0100;E\u1197\u1198\u628Fqual;\u6291erset\u0100;E\u11A8\u11A9\u6290qual;\u6292nion;\u6294cr;\uC000\u{1D4AE}ar;\u62C6\u0200bcmp\u11C8\u11DB\u1209\u120B\u0100;s\u11CD\u11CE\u62D0et\u0100;E\u11CD\u11D5qual;\u6286\u0100ch\u11E0\u1205eeds\u0200;EST\u11ED\u11EE\u11F4\u11FF\u627Bqual;\u6AB0lantEqual;\u627Dilde;\u627FTh\xE1\u0F8C;\u6211\u0180;es\u1212\u1213\u1223\u62D1rset\u0100;E\u121C\u121D\u6283qual;\u6287et\xBB\u1213\u0580HRSacfhiors\u123E\u1244\u1249\u1255\u125E\u1271\u1276\u129F\u12C2\u12C8\u12D1ORN\u803B\xDE\u40DEADE;\u6122\u0100Hc\u124E\u1252cy;\u440By;\u4426\u0100bu\u125A\u125C;\u4009;\u43A4\u0180aey\u1265\u126A\u126Fron;\u4164dil;\u4162;\u4422r;\uC000\u{1D517}\u0100ei\u127B\u1289\u01F2\u1280\0\u1287efore;\u6234a;\u4398\u0100cn\u128E\u1298kSpace;\uC000\u205F\u200ASpace;\u6009lde\u0200;EFT\u12AB\u12AC\u12B2\u12BC\u623Cqual;\u6243ullEqual;\u6245ilde;\u6248pf;\uC000\u{1D54B}ipleDot;\u60DB\u0100ct\u12D6\u12DBr;\uC000\u{1D4AF}rok;\u4166\u0AE1\u12F7\u130E\u131A\u1326\0\u132C\u1331\0\0\0\0\0\u1338\u133D\u1377\u1385\0\u13FF\u1404\u140A\u1410\u0100cr\u12FB\u1301ute\u803B\xDA\u40DAr\u0100;o\u1307\u1308\u619Fcir;\u6949r\u01E3\u1313\0\u1316y;\u440Eve;\u416C\u0100iy\u131E\u1323rc\u803B\xDB\u40DB;\u4423blac;\u4170r;\uC000\u{1D518}rave\u803B\xD9\u40D9acr;\u416A\u0100di\u1341\u1369er\u0100BP\u1348\u135D\u0100ar\u134D\u1350r;\u405Fac\u0100ek\u1357\u1359;\u63DFet;\u63B5arenthesis;\u63DDon\u0100;P\u1370\u1371\u62C3lus;\u628E\u0100gp\u137B\u137Fon;\u4172f;\uC000\u{1D54C}\u0400ADETadps\u1395\u13AE\u13B8\u13C4\u03E8\u13D2\u13D7\u13F3rrow\u0180;BD\u1150\u13A0\u13A4ar;\u6912ownArrow;\u61C5ownArrow;\u6195quilibrium;\u696Eee\u0100;A\u13CB\u13CC\u62A5rrow;\u61A5own\xE1\u03F3er\u0100LR\u13DE\u13E8eftArrow;\u6196ightArrow;\u6197i\u0100;l\u13F9\u13FA\u43D2on;\u43A5ing;\u416Ecr;\uC000\u{1D4B0}ilde;\u4168ml\u803B\xDC\u40DC\u0480Dbcdefosv\u1427\u142C\u1430\u1433\u143E\u1485\u148A\u1490\u1496ash;\u62ABar;\u6AEBy;\u4412ash\u0100;l\u143B\u143C\u62A9;\u6AE6\u0100er\u1443\u1445;\u62C1\u0180bty\u144C\u1450\u147Aar;\u6016\u0100;i\u144F\u1455cal\u0200BLST\u1461\u1465\u146A\u1474ar;\u6223ine;\u407Ceparator;\u6758ilde;\u6240ThinSpace;\u600Ar;\uC000\u{1D519}pf;\uC000\u{1D54D}cr;\uC000\u{1D4B1}dash;\u62AA\u0280cefos\u14A7\u14AC\u14B1\u14B6\u14BCirc;\u4174dge;\u62C0r;\uC000\u{1D51A}pf;\uC000\u{1D54E}cr;\uC000\u{1D4B2}\u0200fios\u14CB\u14D0\u14D2\u14D8r;\uC000\u{1D51B};\u439Epf;\uC000\u{1D54F}cr;\uC000\u{1D4B3}\u0480AIUacfosu\u14F1\u14F5\u14F9\u14FD\u1504\u150F\u1514\u151A\u1520cy;\u442Fcy;\u4407cy;\u442Ecute\u803B\xDD\u40DD\u0100iy\u1509\u150Drc;\u4176;\u442Br;\uC000\u{1D51C}pf;\uC000\u{1D550}cr;\uC000\u{1D4B4}ml;\u4178\u0400Hacdefos\u1535\u1539\u153F\u154B\u154F\u155D\u1560\u1564cy;\u4416cute;\u4179\u0100ay\u1544\u1549ron;\u417D;\u4417ot;\u417B\u01F2\u1554\0\u155BoWidt\xE8\u0AD9a;\u4396r;\u6128pf;\u6124cr;\uC000\u{1D4B5}\u0BE1\u1583\u158A\u1590\0\u15B0\u15B6\u15BF\0\0\0\0\u15C6\u15DB\u15EB\u165F\u166D\0\u1695\u169B\u16B2\u16B9\0\u16BEcute\u803B\xE1\u40E1reve;\u4103\u0300;Ediuy\u159C\u159D\u15A1\u15A3\u15A8\u15AD\u623E;\uC000\u223E\u0333;\u623Frc\u803B\xE2\u40E2te\u80BB\xB4\u0306;\u4430lig\u803B\xE6\u40E6\u0100;r\xB2\u15BA;\uC000\u{1D51E}rave\u803B\xE0\u40E0\u0100ep\u15CA\u15D6\u0100fp\u15CF\u15D4sym;\u6135\xE8\u15D3ha;\u43B1\u0100ap\u15DFc\u0100cl\u15E4\u15E7r;\u4101g;\u6A3F\u0264\u15F0\0\0\u160A\u0280;adsv\u15FA\u15FB\u15FF\u1601\u1607\u6227nd;\u6A55;\u6A5Clope;\u6A58;\u6A5A\u0380;elmrsz\u1618\u1619\u161B\u161E\u163F\u164F\u1659\u6220;\u69A4e\xBB\u1619sd\u0100;a\u1625\u1626\u6221\u0461\u1630\u1632\u1634\u1636\u1638\u163A\u163C\u163E;\u69A8;\u69A9;\u69AA;\u69AB;\u69AC;\u69AD;\u69AE;\u69AFt\u0100;v\u1645\u1646\u621Fb\u0100;d\u164C\u164D\u62BE;\u699D\u0100pt\u1654\u1657h;\u6222\xBB\xB9arr;\u637C\u0100gp\u1663\u1667on;\u4105f;\uC000\u{1D552}\u0380;Eaeiop\u12C1\u167B\u167D\u1682\u1684\u1687\u168A;\u6A70cir;\u6A6F;\u624Ad;\u624Bs;\u4027rox\u0100;e\u12C1\u1692\xF1\u1683ing\u803B\xE5\u40E5\u0180cty\u16A1\u16A6\u16A8r;\uC000\u{1D4B6};\u402Amp\u0100;e\u12C1\u16AF\xF1\u0288ilde\u803B\xE3\u40E3ml\u803B\xE4\u40E4\u0100ci\u16C2\u16C8onin\xF4\u0272nt;\u6A11\u0800Nabcdefiklnoprsu\u16ED\u16F1\u1730\u173C\u1743\u1748\u1778\u177D\u17E0\u17E6\u1839\u1850\u170D\u193D\u1948\u1970ot;\u6AED\u0100cr\u16F6\u171Ek\u0200ceps\u1700\u1705\u170D\u1713ong;\u624Cpsilon;\u43F6rime;\u6035im\u0100;e\u171A\u171B\u623Dq;\u62CD\u0176\u1722\u1726ee;\u62BDed\u0100;g\u172C\u172D\u6305e\xBB\u172Drk\u0100;t\u135C\u1737brk;\u63B6\u0100oy\u1701\u1741;\u4431quo;\u601E\u0280cmprt\u1753\u175B\u1761\u1764\u1768aus\u0100;e\u010A\u0109ptyv;\u69B0s\xE9\u170Cno\xF5\u0113\u0180ahw\u176F\u1771\u1773;\u43B2;\u6136een;\u626Cr;\uC000\u{1D51F}g\u0380costuvw\u178D\u179D\u17B3\u17C1\u17D5\u17DB\u17DE\u0180aiu\u1794\u1796\u179A\xF0\u0760rc;\u65EFp\xBB\u1371\u0180dpt\u17A4\u17A8\u17ADot;\u6A00lus;\u6A01imes;\u6A02\u0271\u17B9\0\0\u17BEcup;\u6A06ar;\u6605riangle\u0100du\u17CD\u17D2own;\u65BDp;\u65B3plus;\u6A04e\xE5\u1444\xE5\u14ADarow;\u690D\u0180ako\u17ED\u1826\u1835\u0100cn\u17F2\u1823k\u0180lst\u17FA\u05AB\u1802ozenge;\u69EBriangle\u0200;dlr\u1812\u1813\u1818\u181D\u65B4own;\u65BEeft;\u65C2ight;\u65B8k;\u6423\u01B1\u182B\0\u1833\u01B2\u182F\0\u1831;\u6592;\u65914;\u6593ck;\u6588\u0100eo\u183E\u184D\u0100;q\u1843\u1846\uC000=\u20E5uiv;\uC000\u2261\u20E5t;\u6310\u0200ptwx\u1859\u185E\u1867\u186Cf;\uC000\u{1D553}\u0100;t\u13CB\u1863om\xBB\u13CCtie;\u62C8\u0600DHUVbdhmptuv\u1885\u1896\u18AA\u18BB\u18D7\u18DB\u18EC\u18FF\u1905\u190A\u1910\u1921\u0200LRlr\u188E\u1890\u1892\u1894;\u6557;\u6554;\u6556;\u6553\u0280;DUdu\u18A1\u18A2\u18A4\u18A6\u18A8\u6550;\u6566;\u6569;\u6564;\u6567\u0200LRlr\u18B3\u18B5\u18B7\u18B9;\u655D;\u655A;\u655C;\u6559\u0380;HLRhlr\u18CA\u18CB\u18CD\u18CF\u18D1\u18D3\u18D5\u6551;\u656C;\u6563;\u6560;\u656B;\u6562;\u655Fox;\u69C9\u0200LRlr\u18E4\u18E6\u18E8\u18EA;\u6555;\u6552;\u6510;\u650C\u0280;DUdu\u06BD\u18F7\u18F9\u18FB\u18FD;\u6565;\u6568;\u652C;\u6534inus;\u629Flus;\u629Eimes;\u62A0\u0200LRlr\u1919\u191B\u191D\u191F;\u655B;\u6558;\u6518;\u6514\u0380;HLRhlr\u1930\u1931\u1933\u1935\u1937\u1939\u193B\u6502;\u656A;\u6561;\u655E;\u653C;\u6524;\u651C\u0100ev\u0123\u1942bar\u803B\xA6\u40A6\u0200ceio\u1951\u1956\u195A\u1960r;\uC000\u{1D4B7}mi;\u604Fm\u0100;e\u171A\u171Cl\u0180;bh\u1968\u1969\u196B\u405C;\u69C5sub;\u67C8\u016C\u1974\u197El\u0100;e\u1979\u197A\u6022t\xBB\u197Ap\u0180;Ee\u012F\u1985\u1987;\u6AAE\u0100;q\u06DC\u06DB\u0CE1\u19A7\0\u19E8\u1A11\u1A15\u1A32\0\u1A37\u1A50\0\0\u1AB4\0\0\u1AC1\0\0\u1B21\u1B2E\u1B4D\u1B52\0\u1BFD\0\u1C0C\u0180cpr\u19AD\u19B2\u19DDute;\u4107\u0300;abcds\u19BF\u19C0\u19C4\u19CA\u19D5\u19D9\u6229nd;\u6A44rcup;\u6A49\u0100au\u19CF\u19D2p;\u6A4Bp;\u6A47ot;\u6A40;\uC000\u2229\uFE00\u0100eo\u19E2\u19E5t;\u6041\xEE\u0693\u0200aeiu\u19F0\u19FB\u1A01\u1A05\u01F0\u19F5\0\u19F8s;\u6A4Don;\u410Ddil\u803B\xE7\u40E7rc;\u4109ps\u0100;s\u1A0C\u1A0D\u6A4Cm;\u6A50ot;\u410B\u0180dmn\u1A1B\u1A20\u1A26il\u80BB\xB8\u01ADptyv;\u69B2t\u8100\xA2;e\u1A2D\u1A2E\u40A2r\xE4\u01B2r;\uC000\u{1D520}\u0180cei\u1A3D\u1A40\u1A4Dy;\u4447ck\u0100;m\u1A47\u1A48\u6713ark\xBB\u1A48;\u43C7r\u0380;Ecefms\u1A5F\u1A60\u1A62\u1A6B\u1AA4\u1AAA\u1AAE\u65CB;\u69C3\u0180;el\u1A69\u1A6A\u1A6D\u42C6q;\u6257e\u0261\u1A74\0\0\u1A88rrow\u0100lr\u1A7C\u1A81eft;\u61BAight;\u61BB\u0280RSacd\u1A92\u1A94\u1A96\u1A9A\u1A9F\xBB\u0F47;\u64C8st;\u629Birc;\u629Aash;\u629Dnint;\u6A10id;\u6AEFcir;\u69C2ubs\u0100;u\u1ABB\u1ABC\u6663it\xBB\u1ABC\u02EC\u1AC7\u1AD4\u1AFA\0\u1B0Aon\u0100;e\u1ACD\u1ACE\u403A\u0100;q\xC7\xC6\u026D\u1AD9\0\0\u1AE2a\u0100;t\u1ADE\u1ADF\u402C;\u4040\u0180;fl\u1AE8\u1AE9\u1AEB\u6201\xEE\u1160e\u0100mx\u1AF1\u1AF6ent\xBB\u1AE9e\xF3\u024D\u01E7\u1AFE\0\u1B07\u0100;d\u12BB\u1B02ot;\u6A6Dn\xF4\u0246\u0180fry\u1B10\u1B14\u1B17;\uC000\u{1D554}o\xE4\u0254\u8100\xA9;s\u0155\u1B1Dr;\u6117\u0100ao\u1B25\u1B29rr;\u61B5ss;\u6717\u0100cu\u1B32\u1B37r;\uC000\u{1D4B8}\u0100bp\u1B3C\u1B44\u0100;e\u1B41\u1B42\u6ACF;\u6AD1\u0100;e\u1B49\u1B4A\u6AD0;\u6AD2dot;\u62EF\u0380delprvw\u1B60\u1B6C\u1B77\u1B82\u1BAC\u1BD4\u1BF9arr\u0100lr\u1B68\u1B6A;\u6938;\u6935\u0270\u1B72\0\0\u1B75r;\u62DEc;\u62DFarr\u0100;p\u1B7F\u1B80\u61B6;\u693D\u0300;bcdos\u1B8F\u1B90\u1B96\u1BA1\u1BA5\u1BA8\u622Arcap;\u6A48\u0100au\u1B9B\u1B9Ep;\u6A46p;\u6A4Aot;\u628Dr;\u6A45;\uC000\u222A\uFE00\u0200alrv\u1BB5\u1BBF\u1BDE\u1BE3rr\u0100;m\u1BBC\u1BBD\u61B7;\u693Cy\u0180evw\u1BC7\u1BD4\u1BD8q\u0270\u1BCE\0\0\u1BD2re\xE3\u1B73u\xE3\u1B75ee;\u62CEedge;\u62CFen\u803B\xA4\u40A4earrow\u0100lr\u1BEE\u1BF3eft\xBB\u1B80ight\xBB\u1BBDe\xE4\u1BDD\u0100ci\u1C01\u1C07onin\xF4\u01F7nt;\u6231lcty;\u632D\u0980AHabcdefhijlorstuwz\u1C38\u1C3B\u1C3F\u1C5D\u1C69\u1C75\u1C8A\u1C9E\u1CAC\u1CB7\u1CFB\u1CFF\u1D0D\u1D7B\u1D91\u1DAB\u1DBB\u1DC6\u1DCDr\xF2\u0381ar;\u6965\u0200glrs\u1C48\u1C4D\u1C52\u1C54ger;\u6020eth;\u6138\xF2\u1133h\u0100;v\u1C5A\u1C5B\u6010\xBB\u090A\u016B\u1C61\u1C67arow;\u690Fa\xE3\u0315\u0100ay\u1C6E\u1C73ron;\u410F;\u4434\u0180;ao\u0332\u1C7C\u1C84\u0100gr\u02BF\u1C81r;\u61CAtseq;\u6A77\u0180glm\u1C91\u1C94\u1C98\u803B\xB0\u40B0ta;\u43B4ptyv;\u69B1\u0100ir\u1CA3\u1CA8sht;\u697F;\uC000\u{1D521}ar\u0100lr\u1CB3\u1CB5\xBB\u08DC\xBB\u101E\u0280aegsv\u1CC2\u0378\u1CD6\u1CDC\u1CE0m\u0180;os\u0326\u1CCA\u1CD4nd\u0100;s\u0326\u1CD1uit;\u6666amma;\u43DDin;\u62F2\u0180;io\u1CE7\u1CE8\u1CF8\u40F7de\u8100\xF7;o\u1CE7\u1CF0ntimes;\u62C7n\xF8\u1CF7cy;\u4452c\u026F\u1D06\0\0\u1D0Arn;\u631Eop;\u630D\u0280lptuw\u1D18\u1D1D\u1D22\u1D49\u1D55lar;\u4024f;\uC000\u{1D555}\u0280;emps\u030B\u1D2D\u1D37\u1D3D\u1D42q\u0100;d\u0352\u1D33ot;\u6251inus;\u6238lus;\u6214quare;\u62A1blebarwedg\xE5\xFAn\u0180adh\u112E\u1D5D\u1D67ownarrow\xF3\u1C83arpoon\u0100lr\u1D72\u1D76ef\xF4\u1CB4igh\xF4\u1CB6\u0162\u1D7F\u1D85karo\xF7\u0F42\u026F\u1D8A\0\0\u1D8Ern;\u631Fop;\u630C\u0180cot\u1D98\u1DA3\u1DA6\u0100ry\u1D9D\u1DA1;\uC000\u{1D4B9};\u4455l;\u69F6rok;\u4111\u0100dr\u1DB0\u1DB4ot;\u62F1i\u0100;f\u1DBA\u1816\u65BF\u0100ah\u1DC0\u1DC3r\xF2\u0429a\xF2\u0FA6angle;\u69A6\u0100ci\u1DD2\u1DD5y;\u445Fgrarr;\u67FF\u0900Dacdefglmnopqrstux\u1E01\u1E09\u1E19\u1E38\u0578\u1E3C\u1E49\u1E61\u1E7E\u1EA5\u1EAF\u1EBD\u1EE1\u1F2A\u1F37\u1F44\u1F4E\u1F5A\u0100Do\u1E06\u1D34o\xF4\u1C89\u0100cs\u1E0E\u1E14ute\u803B\xE9\u40E9ter;\u6A6E\u0200aioy\u1E22\u1E27\u1E31\u1E36ron;\u411Br\u0100;c\u1E2D\u1E2E\u6256\u803B\xEA\u40EAlon;\u6255;\u444Dot;\u4117\u0100Dr\u1E41\u1E45ot;\u6252;\uC000\u{1D522}\u0180;rs\u1E50\u1E51\u1E57\u6A9Aave\u803B\xE8\u40E8\u0100;d\u1E5C\u1E5D\u6A96ot;\u6A98\u0200;ils\u1E6A\u1E6B\u1E72\u1E74\u6A99nters;\u63E7;\u6113\u0100;d\u1E79\u1E7A\u6A95ot;\u6A97\u0180aps\u1E85\u1E89\u1E97cr;\u4113ty\u0180;sv\u1E92\u1E93\u1E95\u6205et\xBB\u1E93p\u01001;\u1E9D\u1EA4\u0133\u1EA1\u1EA3;\u6004;\u6005\u6003\u0100gs\u1EAA\u1EAC;\u414Bp;\u6002\u0100gp\u1EB4\u1EB8on;\u4119f;\uC000\u{1D556}\u0180als\u1EC4\u1ECE\u1ED2r\u0100;s\u1ECA\u1ECB\u62D5l;\u69E3us;\u6A71i\u0180;lv\u1EDA\u1EDB\u1EDF\u43B5on\xBB\u1EDB;\u43F5\u0200csuv\u1EEA\u1EF3\u1F0B\u1F23\u0100io\u1EEF\u1E31rc\xBB\u1E2E\u0269\u1EF9\0\0\u1EFB\xED\u0548ant\u0100gl\u1F02\u1F06tr\xBB\u1E5Dess\xBB\u1E7A\u0180aei\u1F12\u1F16\u1F1Als;\u403Dst;\u625Fv\u0100;D\u0235\u1F20D;\u6A78parsl;\u69E5\u0100Da\u1F2F\u1F33ot;\u6253rr;\u6971\u0180cdi\u1F3E\u1F41\u1EF8r;\u612Fo\xF4\u0352\u0100ah\u1F49\u1F4B;\u43B7\u803B\xF0\u40F0\u0100mr\u1F53\u1F57l\u803B\xEB\u40EBo;\u60AC\u0180cip\u1F61\u1F64\u1F67l;\u4021s\xF4\u056E\u0100eo\u1F6C\u1F74ctatio\xEE\u0559nential\xE5\u0579\u09E1\u1F92\0\u1F9E\0\u1FA1\u1FA7\0\0\u1FC6\u1FCC\0\u1FD3\0\u1FE6\u1FEA\u2000\0\u2008\u205Allingdotse\xF1\u1E44y;\u4444male;\u6640\u0180ilr\u1FAD\u1FB3\u1FC1lig;\u8000\uFB03\u0269\u1FB9\0\0\u1FBDg;\u8000\uFB00ig;\u8000\uFB04;\uC000\u{1D523}lig;\u8000\uFB01lig;\uC000fj\u0180alt\u1FD9\u1FDC\u1FE1t;\u666Dig;\u8000\uFB02ns;\u65B1of;\u4192\u01F0\u1FEE\0\u1FF3f;\uC000\u{1D557}\u0100ak\u05BF\u1FF7\u0100;v\u1FFC\u1FFD\u62D4;\u6AD9artint;\u6A0D\u0100ao\u200C\u2055\u0100cs\u2011\u2052\u03B1\u201A\u2030\u2038\u2045\u2048\0\u2050\u03B2\u2022\u2025\u2027\u202A\u202C\0\u202E\u803B\xBD\u40BD;\u6153\u803B\xBC\u40BC;\u6155;\u6159;\u615B\u01B3\u2034\0\u2036;\u6154;\u6156\u02B4\u203E\u2041\0\0\u2043\u803B\xBE\u40BE;\u6157;\u615C5;\u6158\u01B6\u204C\0\u204E;\u615A;\u615D8;\u615El;\u6044wn;\u6322cr;\uC000\u{1D4BB}\u0880Eabcdefgijlnorstv\u2082\u2089\u209F\u20A5\u20B0\u20B4\u20F0\u20F5\u20FA\u20FF\u2103\u2112\u2138\u0317\u213E\u2152\u219E\u0100;l\u064D\u2087;\u6A8C\u0180cmp\u2090\u2095\u209Dute;\u41F5ma\u0100;d\u209C\u1CDA\u43B3;\u6A86reve;\u411F\u0100iy\u20AA\u20AErc;\u411D;\u4433ot;\u4121\u0200;lqs\u063E\u0642\u20BD\u20C9\u0180;qs\u063E\u064C\u20C4lan\xF4\u0665\u0200;cdl\u0665\u20D2\u20D5\u20E5c;\u6AA9ot\u0100;o\u20DC\u20DD\u6A80\u0100;l\u20E2\u20E3\u6A82;\u6A84\u0100;e\u20EA\u20ED\uC000\u22DB\uFE00s;\u6A94r;\uC000\u{1D524}\u0100;g\u0673\u061Bmel;\u6137cy;\u4453\u0200;Eaj\u065A\u210C\u210E\u2110;\u6A92;\u6AA5;\u6AA4\u0200Eaes\u211B\u211D\u2129\u2134;\u6269p\u0100;p\u2123\u2124\u6A8Arox\xBB\u2124\u0100;q\u212E\u212F\u6A88\u0100;q\u212E\u211Bim;\u62E7pf;\uC000\u{1D558}\u0100ci\u2143\u2146r;\u610Am\u0180;el\u066B\u214E\u2150;\u6A8E;\u6A90\u8300>;cdlqr\u05EE\u2160\u216A\u216E\u2173\u2179\u0100ci\u2165\u2167;\u6AA7r;\u6A7Aot;\u62D7Par;\u6995uest;\u6A7C\u0280adels\u2184\u216A\u2190\u0656\u219B\u01F0\u2189\0\u218Epro\xF8\u209Er;\u6978q\u0100lq\u063F\u2196les\xF3\u2088i\xED\u066B\u0100en\u21A3\u21ADrtneqq;\uC000\u2269\uFE00\xC5\u21AA\u0500Aabcefkosy\u21C4\u21C7\u21F1\u21F5\u21FA\u2218\u221D\u222F\u2268\u227Dr\xF2\u03A0\u0200ilmr\u21D0\u21D4\u21D7\u21DBrs\xF0\u1484f\xBB\u2024il\xF4\u06A9\u0100dr\u21E0\u21E4cy;\u444A\u0180;cw\u08F4\u21EB\u21EFir;\u6948;\u61ADar;\u610Firc;\u4125\u0180alr\u2201\u220E\u2213rts\u0100;u\u2209\u220A\u6665it\xBB\u220Alip;\u6026con;\u62B9r;\uC000\u{1D525}s\u0100ew\u2223\u2229arow;\u6925arow;\u6926\u0280amopr\u223A\u223E\u2243\u225E\u2263rr;\u61FFtht;\u623Bk\u0100lr\u2249\u2253eftarrow;\u61A9ightarrow;\u61AAf;\uC000\u{1D559}bar;\u6015\u0180clt\u226F\u2274\u2278r;\uC000\u{1D4BD}as\xE8\u21F4rok;\u4127\u0100bp\u2282\u2287ull;\u6043hen\xBB\u1C5B\u0AE1\u22A3\0\u22AA\0\u22B8\u22C5\u22CE\0\u22D5\u22F3\0\0\u22F8\u2322\u2367\u2362\u237F\0\u2386\u23AA\u23B4cute\u803B\xED\u40ED\u0180;iy\u0771\u22B0\u22B5rc\u803B\xEE\u40EE;\u4438\u0100cx\u22BC\u22BFy;\u4435cl\u803B\xA1\u40A1\u0100fr\u039F\u22C9;\uC000\u{1D526}rave\u803B\xEC\u40EC\u0200;ino\u073E\u22DD\u22E9\u22EE\u0100in\u22E2\u22E6nt;\u6A0Ct;\u622Dfin;\u69DCta;\u6129lig;\u4133\u0180aop\u22FE\u231A\u231D\u0180cgt\u2305\u2308\u2317r;\u412B\u0180elp\u071F\u230F\u2313in\xE5\u078Ear\xF4\u0720h;\u4131f;\u62B7ed;\u41B5\u0280;cfot\u04F4\u232C\u2331\u233D\u2341are;\u6105in\u0100;t\u2338\u2339\u621Eie;\u69DDdo\xF4\u2319\u0280;celp\u0757\u234C\u2350\u235B\u2361al;\u62BA\u0100gr\u2355\u2359er\xF3\u1563\xE3\u234Darhk;\u6A17rod;\u6A3C\u0200cgpt\u236F\u2372\u2376\u237By;\u4451on;\u412Ff;\uC000\u{1D55A}a;\u43B9uest\u803B\xBF\u40BF\u0100ci\u238A\u238Fr;\uC000\u{1D4BE}n\u0280;Edsv\u04F4\u239B\u239D\u23A1\u04F3;\u62F9ot;\u62F5\u0100;v\u23A6\u23A7\u62F4;\u62F3\u0100;i\u0777\u23AElde;\u4129\u01EB\u23B8\0\u23BCcy;\u4456l\u803B\xEF\u40EF\u0300cfmosu\u23CC\u23D7\u23DC\u23E1\u23E7\u23F5\u0100iy\u23D1\u23D5rc;\u4135;\u4439r;\uC000\u{1D527}ath;\u4237pf;\uC000\u{1D55B}\u01E3\u23EC\0\u23F1r;\uC000\u{1D4BF}rcy;\u4458kcy;\u4454\u0400acfghjos\u240B\u2416\u2422\u2427\u242D\u2431\u2435\u243Bppa\u0100;v\u2413\u2414\u43BA;\u43F0\u0100ey\u241B\u2420dil;\u4137;\u443Ar;\uC000\u{1D528}reen;\u4138cy;\u4445cy;\u445Cpf;\uC000\u{1D55C}cr;\uC000\u{1D4C0}\u0B80ABEHabcdefghjlmnoprstuv\u2470\u2481\u2486\u248D\u2491\u250E\u253D\u255A\u2580\u264E\u265E\u2665\u2679\u267D\u269A\u26B2\u26D8\u275D\u2768\u278B\u27C0\u2801\u2812\u0180art\u2477\u247A\u247Cr\xF2\u09C6\xF2\u0395ail;\u691Barr;\u690E\u0100;g\u0994\u248B;\u6A8Bar;\u6962\u0963\u24A5\0\u24AA\0\u24B1\0\0\0\0\0\u24B5\u24BA\0\u24C6\u24C8\u24CD\0\u24F9ute;\u413Amptyv;\u69B4ra\xEE\u084Cbda;\u43BBg\u0180;dl\u088E\u24C1\u24C3;\u6991\xE5\u088E;\u6A85uo\u803B\xAB\u40ABr\u0400;bfhlpst\u0899\u24DE\u24E6\u24E9\u24EB\u24EE\u24F1\u24F5\u0100;f\u089D\u24E3s;\u691Fs;\u691D\xEB\u2252p;\u61ABl;\u6939im;\u6973l;\u61A2\u0180;ae\u24FF\u2500\u2504\u6AABil;\u6919\u0100;s\u2509\u250A\u6AAD;\uC000\u2AAD\uFE00\u0180abr\u2515\u2519\u251Drr;\u690Crk;\u6772\u0100ak\u2522\u252Cc\u0100ek\u2528\u252A;\u407B;\u405B\u0100es\u2531\u2533;\u698Bl\u0100du\u2539\u253B;\u698F;\u698D\u0200aeuy\u2546\u254B\u2556\u2558ron;\u413E\u0100di\u2550\u2554il;\u413C\xEC\u08B0\xE2\u2529;\u443B\u0200cqrs\u2563\u2566\u256D\u257Da;\u6936uo\u0100;r\u0E19\u1746\u0100du\u2572\u2577har;\u6967shar;\u694Bh;\u61B2\u0280;fgqs\u258B\u258C\u0989\u25F3\u25FF\u6264t\u0280ahlrt\u2598\u25A4\u25B7\u25C2\u25E8rrow\u0100;t\u0899\u25A1a\xE9\u24F6arpoon\u0100du\u25AF\u25B4own\xBB\u045Ap\xBB\u0966eftarrows;\u61C7ight\u0180ahs\u25CD\u25D6\u25DErrow\u0100;s\u08F4\u08A7arpoon\xF3\u0F98quigarro\xF7\u21F0hreetimes;\u62CB\u0180;qs\u258B\u0993\u25FAlan\xF4\u09AC\u0280;cdgs\u09AC\u260A\u260D\u261D\u2628c;\u6AA8ot\u0100;o\u2614\u2615\u6A7F\u0100;r\u261A\u261B\u6A81;\u6A83\u0100;e\u2622\u2625\uC000\u22DA\uFE00s;\u6A93\u0280adegs\u2633\u2639\u263D\u2649\u264Bppro\xF8\u24C6ot;\u62D6q\u0100gq\u2643\u2645\xF4\u0989gt\xF2\u248C\xF4\u099Bi\xED\u09B2\u0180ilr\u2655\u08E1\u265Asht;\u697C;\uC000\u{1D529}\u0100;E\u099C\u2663;\u6A91\u0161\u2669\u2676r\u0100du\u25B2\u266E\u0100;l\u0965\u2673;\u696Alk;\u6584cy;\u4459\u0280;acht\u0A48\u2688\u268B\u2691\u2696r\xF2\u25C1orne\xF2\u1D08ard;\u696Bri;\u65FA\u0100io\u269F\u26A4dot;\u4140ust\u0100;a\u26AC\u26AD\u63B0che\xBB\u26AD\u0200Eaes\u26BB\u26BD\u26C9\u26D4;\u6268p\u0100;p\u26C3\u26C4\u6A89rox\xBB\u26C4\u0100;q\u26CE\u26CF\u6A87\u0100;q\u26CE\u26BBim;\u62E6\u0400abnoptwz\u26E9\u26F4\u26F7\u271A\u272F\u2741\u2747\u2750\u0100nr\u26EE\u26F1g;\u67ECr;\u61FDr\xEB\u08C1g\u0180lmr\u26FF\u270D\u2714eft\u0100ar\u09E6\u2707ight\xE1\u09F2apsto;\u67FCight\xE1\u09FDparrow\u0100lr\u2725\u2729ef\xF4\u24EDight;\u61AC\u0180afl\u2736\u2739\u273Dr;\u6985;\uC000\u{1D55D}us;\u6A2Dimes;\u6A34\u0161\u274B\u274Fst;\u6217\xE1\u134E\u0180;ef\u2757\u2758\u1800\u65CAnge\xBB\u2758ar\u0100;l\u2764\u2765\u4028t;\u6993\u0280achmt\u2773\u2776\u277C\u2785\u2787r\xF2\u08A8orne\xF2\u1D8Car\u0100;d\u0F98\u2783;\u696D;\u600Eri;\u62BF\u0300achiqt\u2798\u279D\u0A40\u27A2\u27AE\u27BBquo;\u6039r;\uC000\u{1D4C1}m\u0180;eg\u09B2\u27AA\u27AC;\u6A8D;\u6A8F\u0100bu\u252A\u27B3o\u0100;r\u0E1F\u27B9;\u601Arok;\u4142\u8400<;cdhilqr\u082B\u27D2\u2639\u27DC\u27E0\u27E5\u27EA\u27F0\u0100ci\u27D7\u27D9;\u6AA6r;\u6A79re\xE5\u25F2mes;\u62C9arr;\u6976uest;\u6A7B\u0100Pi\u27F5\u27F9ar;\u6996\u0180;ef\u2800\u092D\u181B\u65C3r\u0100du\u2807\u280Dshar;\u694Ahar;\u6966\u0100en\u2817\u2821rtneqq;\uC000\u2268\uFE00\xC5\u281E\u0700Dacdefhilnopsu\u2840\u2845\u2882\u288E\u2893\u28A0\u28A5\u28A8\u28DA\u28E2\u28E4\u0A83\u28F3\u2902Dot;\u623A\u0200clpr\u284E\u2852\u2863\u287Dr\u803B\xAF\u40AF\u0100et\u2857\u2859;\u6642\u0100;e\u285E\u285F\u6720se\xBB\u285F\u0100;s\u103B\u2868to\u0200;dlu\u103B\u2873\u2877\u287Bow\xEE\u048Cef\xF4\u090F\xF0\u13D1ker;\u65AE\u0100oy\u2887\u288Cmma;\u6A29;\u443Cash;\u6014asuredangle\xBB\u1626r;\uC000\u{1D52A}o;\u6127\u0180cdn\u28AF\u28B4\u28C9ro\u803B\xB5\u40B5\u0200;acd\u1464\u28BD\u28C0\u28C4s\xF4\u16A7ir;\u6AF0ot\u80BB\xB7\u01B5us\u0180;bd\u28D2\u1903\u28D3\u6212\u0100;u\u1D3C\u28D8;\u6A2A\u0163\u28DE\u28E1p;\u6ADB\xF2\u2212\xF0\u0A81\u0100dp\u28E9\u28EEels;\u62A7f;\uC000\u{1D55E}\u0100ct\u28F8\u28FDr;\uC000\u{1D4C2}pos\xBB\u159D\u0180;lm\u2909\u290A\u290D\u43BCtimap;\u62B8\u0C00GLRVabcdefghijlmoprstuvw\u2942\u2953\u297E\u2989\u2998\u29DA\u29E9\u2A15\u2A1A\u2A58\u2A5D\u2A83\u2A95\u2AA4\u2AA8\u2B04\u2B07\u2B44\u2B7F\u2BAE\u2C34\u2C67\u2C7C\u2CE9\u0100gt\u2947\u294B;\uC000\u22D9\u0338\u0100;v\u2950\u0BCF\uC000\u226B\u20D2\u0180elt\u295A\u2972\u2976ft\u0100ar\u2961\u2967rrow;\u61CDightarrow;\u61CE;\uC000\u22D8\u0338\u0100;v\u297B\u0C47\uC000\u226A\u20D2ightarrow;\u61CF\u0100Dd\u298E\u2993ash;\u62AFash;\u62AE\u0280bcnpt\u29A3\u29A7\u29AC\u29B1\u29CCla\xBB\u02DEute;\u4144g;\uC000\u2220\u20D2\u0280;Eiop\u0D84\u29BC\u29C0\u29C5\u29C8;\uC000\u2A70\u0338d;\uC000\u224B\u0338s;\u4149ro\xF8\u0D84ur\u0100;a\u29D3\u29D4\u666El\u0100;s\u29D3\u0B38\u01F3\u29DF\0\u29E3p\u80BB\xA0\u0B37mp\u0100;e\u0BF9\u0C00\u0280aeouy\u29F4\u29FE\u2A03\u2A10\u2A13\u01F0\u29F9\0\u29FB;\u6A43on;\u4148dil;\u4146ng\u0100;d\u0D7E\u2A0Aot;\uC000\u2A6D\u0338p;\u6A42;\u443Dash;\u6013\u0380;Aadqsx\u0B92\u2A29\u2A2D\u2A3B\u2A41\u2A45\u2A50rr;\u61D7r\u0100hr\u2A33\u2A36k;\u6924\u0100;o\u13F2\u13F0ot;\uC000\u2250\u0338ui\xF6\u0B63\u0100ei\u2A4A\u2A4Ear;\u6928\xED\u0B98ist\u0100;s\u0BA0\u0B9Fr;\uC000\u{1D52B}\u0200Eest\u0BC5\u2A66\u2A79\u2A7C\u0180;qs\u0BBC\u2A6D\u0BE1\u0180;qs\u0BBC\u0BC5\u2A74lan\xF4\u0BE2i\xED\u0BEA\u0100;r\u0BB6\u2A81\xBB\u0BB7\u0180Aap\u2A8A\u2A8D\u2A91r\xF2\u2971rr;\u61AEar;\u6AF2\u0180;sv\u0F8D\u2A9C\u0F8C\u0100;d\u2AA1\u2AA2\u62FC;\u62FAcy;\u445A\u0380AEadest\u2AB7\u2ABA\u2ABE\u2AC2\u2AC5\u2AF6\u2AF9r\xF2\u2966;\uC000\u2266\u0338rr;\u619Ar;\u6025\u0200;fqs\u0C3B\u2ACE\u2AE3\u2AEFt\u0100ar\u2AD4\u2AD9rro\xF7\u2AC1ightarro\xF7\u2A90\u0180;qs\u0C3B\u2ABA\u2AEAlan\xF4\u0C55\u0100;s\u0C55\u2AF4\xBB\u0C36i\xED\u0C5D\u0100;r\u0C35\u2AFEi\u0100;e\u0C1A\u0C25i\xE4\u0D90\u0100pt\u2B0C\u2B11f;\uC000\u{1D55F}\u8180\xAC;in\u2B19\u2B1A\u2B36\u40ACn\u0200;Edv\u0B89\u2B24\u2B28\u2B2E;\uC000\u22F9\u0338ot;\uC000\u22F5\u0338\u01E1\u0B89\u2B33\u2B35;\u62F7;\u62F6i\u0100;v\u0CB8\u2B3C\u01E1\u0CB8\u2B41\u2B43;\u62FE;\u62FD\u0180aor\u2B4B\u2B63\u2B69r\u0200;ast\u0B7B\u2B55\u2B5A\u2B5Flle\xEC\u0B7Bl;\uC000\u2AFD\u20E5;\uC000\u2202\u0338lint;\u6A14\u0180;ce\u0C92\u2B70\u2B73u\xE5\u0CA5\u0100;c\u0C98\u2B78\u0100;e\u0C92\u2B7D\xF1\u0C98\u0200Aait\u2B88\u2B8B\u2B9D\u2BA7r\xF2\u2988rr\u0180;cw\u2B94\u2B95\u2B99\u619B;\uC000\u2933\u0338;\uC000\u219D\u0338ghtarrow\xBB\u2B95ri\u0100;e\u0CCB\u0CD6\u0380chimpqu\u2BBD\u2BCD\u2BD9\u2B04\u0B78\u2BE4\u2BEF\u0200;cer\u0D32\u2BC6\u0D37\u2BC9u\xE5\u0D45;\uC000\u{1D4C3}ort\u026D\u2B05\0\0\u2BD6ar\xE1\u2B56m\u0100;e\u0D6E\u2BDF\u0100;q\u0D74\u0D73su\u0100bp\u2BEB\u2BED\xE5\u0CF8\xE5\u0D0B\u0180bcp\u2BF6\u2C11\u2C19\u0200;Ees\u2BFF\u2C00\u0D22\u2C04\u6284;\uC000\u2AC5\u0338et\u0100;e\u0D1B\u2C0Bq\u0100;q\u0D23\u2C00c\u0100;e\u0D32\u2C17\xF1\u0D38\u0200;Ees\u2C22\u2C23\u0D5F\u2C27\u6285;\uC000\u2AC6\u0338et\u0100;e\u0D58\u2C2Eq\u0100;q\u0D60\u2C23\u0200gilr\u2C3D\u2C3F\u2C45\u2C47\xEC\u0BD7lde\u803B\xF1\u40F1\xE7\u0C43iangle\u0100lr\u2C52\u2C5Ceft\u0100;e\u0C1A\u2C5A\xF1\u0C26ight\u0100;e\u0CCB\u2C65\xF1\u0CD7\u0100;m\u2C6C\u2C6D\u43BD\u0180;es\u2C74\u2C75\u2C79\u4023ro;\u6116p;\u6007\u0480DHadgilrs\u2C8F\u2C94\u2C99\u2C9E\u2CA3\u2CB0\u2CB6\u2CD3\u2CE3ash;\u62ADarr;\u6904p;\uC000\u224D\u20D2ash;\u62AC\u0100et\u2CA8\u2CAC;\uC000\u2265\u20D2;\uC000>\u20D2nfin;\u69DE\u0180Aet\u2CBD\u2CC1\u2CC5rr;\u6902;\uC000\u2264\u20D2\u0100;r\u2CCA\u2CCD\uC000<\u20D2ie;\uC000\u22B4\u20D2\u0100At\u2CD8\u2CDCrr;\u6903rie;\uC000\u22B5\u20D2im;\uC000\u223C\u20D2\u0180Aan\u2CF0\u2CF4\u2D02rr;\u61D6r\u0100hr\u2CFA\u2CFDk;\u6923\u0100;o\u13E7\u13E5ear;\u6927\u1253\u1A95\0\0\0\0\0\0\0\0\0\0\0\0\0\u2D2D\0\u2D38\u2D48\u2D60\u2D65\u2D72\u2D84\u1B07\0\0\u2D8D\u2DAB\0\u2DC8\u2DCE\0\u2DDC\u2E19\u2E2B\u2E3E\u2E43\u0100cs\u2D31\u1A97ute\u803B\xF3\u40F3\u0100iy\u2D3C\u2D45r\u0100;c\u1A9E\u2D42\u803B\xF4\u40F4;\u443E\u0280abios\u1AA0\u2D52\u2D57\u01C8\u2D5Alac;\u4151v;\u6A38old;\u69BClig;\u4153\u0100cr\u2D69\u2D6Dir;\u69BF;\uC000\u{1D52C}\u036F\u2D79\0\0\u2D7C\0\u2D82n;\u42DBave\u803B\xF2\u40F2;\u69C1\u0100bm\u2D88\u0DF4ar;\u69B5\u0200acit\u2D95\u2D98\u2DA5\u2DA8r\xF2\u1A80\u0100ir\u2D9D\u2DA0r;\u69BEoss;\u69BBn\xE5\u0E52;\u69C0\u0180aei\u2DB1\u2DB5\u2DB9cr;\u414Dga;\u43C9\u0180cdn\u2DC0\u2DC5\u01CDron;\u43BF;\u69B6pf;\uC000\u{1D560}\u0180ael\u2DD4\u2DD7\u01D2r;\u69B7rp;\u69B9\u0380;adiosv\u2DEA\u2DEB\u2DEE\u2E08\u2E0D\u2E10\u2E16\u6228r\xF2\u1A86\u0200;efm\u2DF7\u2DF8\u2E02\u2E05\u6A5Dr\u0100;o\u2DFE\u2DFF\u6134f\xBB\u2DFF\u803B\xAA\u40AA\u803B\xBA\u40BAgof;\u62B6r;\u6A56lope;\u6A57;\u6A5B\u0180clo\u2E1F\u2E21\u2E27\xF2\u2E01ash\u803B\xF8\u40F8l;\u6298i\u016C\u2E2F\u2E34de\u803B\xF5\u40F5es\u0100;a\u01DB\u2E3As;\u6A36ml\u803B\xF6\u40F6bar;\u633D\u0AE1\u2E5E\0\u2E7D\0\u2E80\u2E9D\0\u2EA2\u2EB9\0\0\u2ECB\u0E9C\0\u2F13\0\0\u2F2B\u2FBC\0\u2FC8r\u0200;ast\u0403\u2E67\u2E72\u0E85\u8100\xB6;l\u2E6D\u2E6E\u40B6le\xEC\u0403\u0269\u2E78\0\0\u2E7Bm;\u6AF3;\u6AFDy;\u443Fr\u0280cimpt\u2E8B\u2E8F\u2E93\u1865\u2E97nt;\u4025od;\u402Eil;\u6030enk;\u6031r;\uC000\u{1D52D}\u0180imo\u2EA8\u2EB0\u2EB4\u0100;v\u2EAD\u2EAE\u43C6;\u43D5ma\xF4\u0A76ne;\u660E\u0180;tv\u2EBF\u2EC0\u2EC8\u43C0chfork\xBB\u1FFD;\u43D6\u0100au\u2ECF\u2EDFn\u0100ck\u2ED5\u2EDDk\u0100;h\u21F4\u2EDB;\u610E\xF6\u21F4s\u0480;abcdemst\u2EF3\u2EF4\u1908\u2EF9\u2EFD\u2F04\u2F06\u2F0A\u2F0E\u402Bcir;\u6A23ir;\u6A22\u0100ou\u1D40\u2F02;\u6A25;\u6A72n\u80BB\xB1\u0E9Dim;\u6A26wo;\u6A27\u0180ipu\u2F19\u2F20\u2F25ntint;\u6A15f;\uC000\u{1D561}nd\u803B\xA3\u40A3\u0500;Eaceinosu\u0EC8\u2F3F\u2F41\u2F44\u2F47\u2F81\u2F89\u2F92\u2F7E\u2FB6;\u6AB3p;\u6AB7u\xE5\u0ED9\u0100;c\u0ECE\u2F4C\u0300;acens\u0EC8\u2F59\u2F5F\u2F66\u2F68\u2F7Eppro\xF8\u2F43urlye\xF1\u0ED9\xF1\u0ECE\u0180aes\u2F6F\u2F76\u2F7Approx;\u6AB9qq;\u6AB5im;\u62E8i\xED\u0EDFme\u0100;s\u2F88\u0EAE\u6032\u0180Eas\u2F78\u2F90\u2F7A\xF0\u2F75\u0180dfp\u0EEC\u2F99\u2FAF\u0180als\u2FA0\u2FA5\u2FAAlar;\u632Eine;\u6312urf;\u6313\u0100;t\u0EFB\u2FB4\xEF\u0EFBrel;\u62B0\u0100ci\u2FC0\u2FC5r;\uC000\u{1D4C5};\u43C8ncsp;\u6008\u0300fiopsu\u2FDA\u22E2\u2FDF\u2FE5\u2FEB\u2FF1r;\uC000\u{1D52E}pf;\uC000\u{1D562}rime;\u6057cr;\uC000\u{1D4C6}\u0180aeo\u2FF8\u3009\u3013t\u0100ei\u2FFE\u3005rnion\xF3\u06B0nt;\u6A16st\u0100;e\u3010\u3011\u403F\xF1\u1F19\xF4\u0F14\u0A80ABHabcdefhilmnoprstux\u3040\u3051\u3055\u3059\u30E0\u310E\u312B\u3147\u3162\u3172\u318E\u3206\u3215\u3224\u3229\u3258\u326E\u3272\u3290\u32B0\u32B7\u0180art\u3047\u304A\u304Cr\xF2\u10B3\xF2\u03DDail;\u691Car\xF2\u1C65ar;\u6964\u0380cdenqrt\u3068\u3075\u3078\u307F\u308F\u3094\u30CC\u0100eu\u306D\u3071;\uC000\u223D\u0331te;\u4155i\xE3\u116Emptyv;\u69B3g\u0200;del\u0FD1\u3089\u308B\u308D;\u6992;\u69A5\xE5\u0FD1uo\u803B\xBB\u40BBr\u0580;abcfhlpstw\u0FDC\u30AC\u30AF\u30B7\u30B9\u30BC\u30BE\u30C0\u30C3\u30C7\u30CAp;\u6975\u0100;f\u0FE0\u30B4s;\u6920;\u6933s;\u691E\xEB\u225D\xF0\u272El;\u6945im;\u6974l;\u61A3;\u619D\u0100ai\u30D1\u30D5il;\u691Ao\u0100;n\u30DB\u30DC\u6236al\xF3\u0F1E\u0180abr\u30E7\u30EA\u30EEr\xF2\u17E5rk;\u6773\u0100ak\u30F3\u30FDc\u0100ek\u30F9\u30FB;\u407D;\u405D\u0100es\u3102\u3104;\u698Cl\u0100du\u310A\u310C;\u698E;\u6990\u0200aeuy\u3117\u311C\u3127\u3129ron;\u4159\u0100di\u3121\u3125il;\u4157\xEC\u0FF2\xE2\u30FA;\u4440\u0200clqs\u3134\u3137\u313D\u3144a;\u6937dhar;\u6969uo\u0100;r\u020E\u020Dh;\u61B3\u0180acg\u314E\u315F\u0F44l\u0200;ips\u0F78\u3158\u315B\u109Cn\xE5\u10BBar\xF4\u0FA9t;\u65AD\u0180ilr\u3169\u1023\u316Esht;\u697D;\uC000\u{1D52F}\u0100ao\u3177\u3186r\u0100du\u317D\u317F\xBB\u047B\u0100;l\u1091\u3184;\u696C\u0100;v\u318B\u318C\u43C1;\u43F1\u0180gns\u3195\u31F9\u31FCht\u0300ahlrst\u31A4\u31B0\u31C2\u31D8\u31E4\u31EErrow\u0100;t\u0FDC\u31ADa\xE9\u30C8arpoon\u0100du\u31BB\u31BFow\xEE\u317Ep\xBB\u1092eft\u0100ah\u31CA\u31D0rrow\xF3\u0FEAarpoon\xF3\u0551ightarrows;\u61C9quigarro\xF7\u30CBhreetimes;\u62CCg;\u42DAingdotse\xF1\u1F32\u0180ahm\u320D\u3210\u3213r\xF2\u0FEAa\xF2\u0551;\u600Foust\u0100;a\u321E\u321F\u63B1che\xBB\u321Fmid;\u6AEE\u0200abpt\u3232\u323D\u3240\u3252\u0100nr\u3237\u323Ag;\u67EDr;\u61FEr\xEB\u1003\u0180afl\u3247\u324A\u324Er;\u6986;\uC000\u{1D563}us;\u6A2Eimes;\u6A35\u0100ap\u325D\u3267r\u0100;g\u3263\u3264\u4029t;\u6994olint;\u6A12ar\xF2\u31E3\u0200achq\u327B\u3280\u10BC\u3285quo;\u603Ar;\uC000\u{1D4C7}\u0100bu\u30FB\u328Ao\u0100;r\u0214\u0213\u0180hir\u3297\u329B\u32A0re\xE5\u31F8mes;\u62CAi\u0200;efl\u32AA\u1059\u1821\u32AB\u65B9tri;\u69CEluhar;\u6968;\u611E\u0D61\u32D5\u32DB\u32DF\u332C\u3338\u3371\0\u337A\u33A4\0\0\u33EC\u33F0\0\u3428\u3448\u345A\u34AD\u34B1\u34CA\u34F1\0\u3616\0\0\u3633cute;\u415Bqu\xEF\u27BA\u0500;Eaceinpsy\u11ED\u32F3\u32F5\u32FF\u3302\u330B\u330F\u331F\u3326\u3329;\u6AB4\u01F0\u32FA\0\u32FC;\u6AB8on;\u4161u\xE5\u11FE\u0100;d\u11F3\u3307il;\u415Frc;\u415D\u0180Eas\u3316\u3318\u331B;\u6AB6p;\u6ABAim;\u62E9olint;\u6A13i\xED\u1204;\u4441ot\u0180;be\u3334\u1D47\u3335\u62C5;\u6A66\u0380Aacmstx\u3346\u334A\u3357\u335B\u335E\u3363\u336Drr;\u61D8r\u0100hr\u3350\u3352\xEB\u2228\u0100;o\u0A36\u0A34t\u803B\xA7\u40A7i;\u403Bwar;\u6929m\u0100in\u3369\xF0nu\xF3\xF1t;\u6736r\u0100;o\u3376\u2055\uC000\u{1D530}\u0200acoy\u3382\u3386\u3391\u33A0rp;\u666F\u0100hy\u338B\u338Fcy;\u4449;\u4448rt\u026D\u3399\0\0\u339Ci\xE4\u1464ara\xEC\u2E6F\u803B\xAD\u40AD\u0100gm\u33A8\u33B4ma\u0180;fv\u33B1\u33B2\u33B2\u43C3;\u43C2\u0400;deglnpr\u12AB\u33C5\u33C9\u33CE\u33D6\u33DE\u33E1\u33E6ot;\u6A6A\u0100;q\u12B1\u12B0\u0100;E\u33D3\u33D4\u6A9E;\u6AA0\u0100;E\u33DB\u33DC\u6A9D;\u6A9Fe;\u6246lus;\u6A24arr;\u6972ar\xF2\u113D\u0200aeit\u33F8\u3408\u340F\u3417\u0100ls\u33FD\u3404lsetm\xE9\u336Ahp;\u6A33parsl;\u69E4\u0100dl\u1463\u3414e;\u6323\u0100;e\u341C\u341D\u6AAA\u0100;s\u3422\u3423\u6AAC;\uC000\u2AAC\uFE00\u0180flp\u342E\u3433\u3442tcy;\u444C\u0100;b\u3438\u3439\u402F\u0100;a\u343E\u343F\u69C4r;\u633Ff;\uC000\u{1D564}a\u0100dr\u344D\u0402es\u0100;u\u3454\u3455\u6660it\xBB\u3455\u0180csu\u3460\u3479\u349F\u0100au\u3465\u346Fp\u0100;s\u1188\u346B;\uC000\u2293\uFE00p\u0100;s\u11B4\u3475;\uC000\u2294\uFE00u\u0100bp\u347F\u348F\u0180;es\u1197\u119C\u3486et\u0100;e\u1197\u348D\xF1\u119D\u0180;es\u11A8\u11AD\u3496et\u0100;e\u11A8\u349D\xF1\u11AE\u0180;af\u117B\u34A6\u05B0r\u0165\u34AB\u05B1\xBB\u117Car\xF2\u1148\u0200cemt\u34B9\u34BE\u34C2\u34C5r;\uC000\u{1D4C8}tm\xEE\xF1i\xEC\u3415ar\xE6\u11BE\u0100ar\u34CE\u34D5r\u0100;f\u34D4\u17BF\u6606\u0100an\u34DA\u34EDight\u0100ep\u34E3\u34EApsilo\xEE\u1EE0h\xE9\u2EAFs\xBB\u2852\u0280bcmnp\u34FB\u355E\u1209\u358B\u358E\u0480;Edemnprs\u350E\u350F\u3511\u3515\u351E\u3523\u352C\u3531\u3536\u6282;\u6AC5ot;\u6ABD\u0100;d\u11DA\u351Aot;\u6AC3ult;\u6AC1\u0100Ee\u3528\u352A;\u6ACB;\u628Alus;\u6ABFarr;\u6979\u0180eiu\u353D\u3552\u3555t\u0180;en\u350E\u3545\u354Bq\u0100;q\u11DA\u350Feq\u0100;q\u352B\u3528m;\u6AC7\u0100bp\u355A\u355C;\u6AD5;\u6AD3c\u0300;acens\u11ED\u356C\u3572\u3579\u357B\u3326ppro\xF8\u32FAurlye\xF1\u11FE\xF1\u11F3\u0180aes\u3582\u3588\u331Bppro\xF8\u331Aq\xF1\u3317g;\u666A\u0680123;Edehlmnps\u35A9\u35AC\u35AF\u121C\u35B2\u35B4\u35C0\u35C9\u35D5\u35DA\u35DF\u35E8\u35ED\u803B\xB9\u40B9\u803B\xB2\u40B2\u803B\xB3\u40B3;\u6AC6\u0100os\u35B9\u35BCt;\u6ABEub;\u6AD8\u0100;d\u1222\u35C5ot;\u6AC4s\u0100ou\u35CF\u35D2l;\u67C9b;\u6AD7arr;\u697Bult;\u6AC2\u0100Ee\u35E4\u35E6;\u6ACC;\u628Blus;\u6AC0\u0180eiu\u35F4\u3609\u360Ct\u0180;en\u121C\u35FC\u3602q\u0100;q\u1222\u35B2eq\u0100;q\u35E7\u35E4m;\u6AC8\u0100bp\u3611\u3613;\u6AD4;\u6AD6\u0180Aan\u361C\u3620\u362Drr;\u61D9r\u0100hr\u3626\u3628\xEB\u222E\u0100;o\u0A2B\u0A29war;\u692Alig\u803B\xDF\u40DF\u0BE1\u3651\u365D\u3660\u12CE\u3673\u3679\0\u367E\u36C2\0\0\0\0\0\u36DB\u3703\0\u3709\u376C\0\0\0\u3787\u0272\u3656\0\0\u365Bget;\u6316;\u43C4r\xEB\u0E5F\u0180aey\u3666\u366B\u3670ron;\u4165dil;\u4163;\u4442lrec;\u6315r;\uC000\u{1D531}\u0200eiko\u3686\u369D\u36B5\u36BC\u01F2\u368B\0\u3691e\u01004f\u1284\u1281a\u0180;sv\u3698\u3699\u369B\u43B8ym;\u43D1\u0100cn\u36A2\u36B2k\u0100as\u36A8\u36AEppro\xF8\u12C1im\xBB\u12ACs\xF0\u129E\u0100as\u36BA\u36AE\xF0\u12C1rn\u803B\xFE\u40FE\u01EC\u031F\u36C6\u22E7es\u8180\xD7;bd\u36CF\u36D0\u36D8\u40D7\u0100;a\u190F\u36D5r;\u6A31;\u6A30\u0180eps\u36E1\u36E3\u3700\xE1\u2A4D\u0200;bcf\u0486\u36EC\u36F0\u36F4ot;\u6336ir;\u6AF1\u0100;o\u36F9\u36FC\uC000\u{1D565}rk;\u6ADA\xE1\u3362rime;\u6034\u0180aip\u370F\u3712\u3764d\xE5\u1248\u0380adempst\u3721\u374D\u3740\u3751\u3757\u375C\u375Fngle\u0280;dlqr\u3730\u3731\u3736\u3740\u3742\u65B5own\xBB\u1DBBeft\u0100;e\u2800\u373E\xF1\u092E;\u625Cight\u0100;e\u32AA\u374B\xF1\u105Aot;\u65ECinus;\u6A3Alus;\u6A39b;\u69CDime;\u6A3Bezium;\u63E2\u0180cht\u3772\u377D\u3781\u0100ry\u3777\u377B;\uC000\u{1D4C9};\u4446cy;\u445Brok;\u4167\u0100io\u378B\u378Ex\xF4\u1777head\u0100lr\u3797\u37A0eftarro\xF7\u084Fightarrow\xBB\u0F5D\u0900AHabcdfghlmoprstuw\u37D0\u37D3\u37D7\u37E4\u37F0\u37FC\u380E\u381C\u3823\u3834\u3851\u385D\u386B\u38A9\u38CC\u38D2\u38EA\u38F6r\xF2\u03EDar;\u6963\u0100cr\u37DC\u37E2ute\u803B\xFA\u40FA\xF2\u1150r\u01E3\u37EA\0\u37EDy;\u445Eve;\u416D\u0100iy\u37F5\u37FArc\u803B\xFB\u40FB;\u4443\u0180abh\u3803\u3806\u380Br\xF2\u13ADlac;\u4171a\xF2\u13C3\u0100ir\u3813\u3818sht;\u697E;\uC000\u{1D532}rave\u803B\xF9\u40F9\u0161\u3827\u3831r\u0100lr\u382C\u382E\xBB\u0957\xBB\u1083lk;\u6580\u0100ct\u3839\u384D\u026F\u383F\0\0\u384Arn\u0100;e\u3845\u3846\u631Cr\xBB\u3846op;\u630Fri;\u65F8\u0100al\u3856\u385Acr;\u416B\u80BB\xA8\u0349\u0100gp\u3862\u3866on;\u4173f;\uC000\u{1D566}\u0300adhlsu\u114B\u3878\u387D\u1372\u3891\u38A0own\xE1\u13B3arpoon\u0100lr\u3888\u388Cef\xF4\u382Digh\xF4\u382Fi\u0180;hl\u3899\u389A\u389C\u43C5\xBB\u13FAon\xBB\u389Aparrows;\u61C8\u0180cit\u38B0\u38C4\u38C8\u026F\u38B6\0\0\u38C1rn\u0100;e\u38BC\u38BD\u631Dr\xBB\u38BDop;\u630Eng;\u416Fri;\u65F9cr;\uC000\u{1D4CA}\u0180dir\u38D9\u38DD\u38E2ot;\u62F0lde;\u4169i\u0100;f\u3730\u38E8\xBB\u1813\u0100am\u38EF\u38F2r\xF2\u38A8l\u803B\xFC\u40FCangle;\u69A7\u0780ABDacdeflnoprsz\u391C\u391F\u3929\u392D\u39B5\u39B8\u39BD\u39DF\u39E4\u39E8\u39F3\u39F9\u39FD\u3A01\u3A20r\xF2\u03F7ar\u0100;v\u3926\u3927\u6AE8;\u6AE9as\xE8\u03E1\u0100nr\u3932\u3937grt;\u699C\u0380eknprst\u34E3\u3946\u394B\u3952\u395D\u3964\u3996app\xE1\u2415othin\xE7\u1E96\u0180hir\u34EB\u2EC8\u3959op\xF4\u2FB5\u0100;h\u13B7\u3962\xEF\u318D\u0100iu\u3969\u396Dgm\xE1\u33B3\u0100bp\u3972\u3984setneq\u0100;q\u397D\u3980\uC000\u228A\uFE00;\uC000\u2ACB\uFE00setneq\u0100;q\u398F\u3992\uC000\u228B\uFE00;\uC000\u2ACC\uFE00\u0100hr\u399B\u399Fet\xE1\u369Ciangle\u0100lr\u39AA\u39AFeft\xBB\u0925ight\xBB\u1051y;\u4432ash\xBB\u1036\u0180elr\u39C4\u39D2\u39D7\u0180;be\u2DEA\u39CB\u39CFar;\u62BBq;\u625Alip;\u62EE\u0100bt\u39DC\u1468a\xF2\u1469r;\uC000\u{1D533}tr\xE9\u39AEsu\u0100bp\u39EF\u39F1\xBB\u0D1C\xBB\u0D59pf;\uC000\u{1D567}ro\xF0\u0EFBtr\xE9\u39B4\u0100cu\u3A06\u3A0Br;\uC000\u{1D4CB}\u0100bp\u3A10\u3A18n\u0100Ee\u3980\u3A16\xBB\u397En\u0100Ee\u3992\u3A1E\xBB\u3990igzag;\u699A\u0380cefoprs\u3A36\u3A3B\u3A56\u3A5B\u3A54\u3A61\u3A6Airc;\u4175\u0100di\u3A40\u3A51\u0100bg\u3A45\u3A49ar;\u6A5Fe\u0100;q\u15FA\u3A4F;\u6259erp;\u6118r;\uC000\u{1D534}pf;\uC000\u{1D568}\u0100;e\u1479\u3A66at\xE8\u1479cr;\uC000\u{1D4CC}\u0AE3\u178E\u3A87\0\u3A8B\0\u3A90\u3A9B\0\0\u3A9D\u3AA8\u3AAB\u3AAF\0\0\u3AC3\u3ACE\0\u3AD8\u17DC\u17DFtr\xE9\u17D1r;\uC000\u{1D535}\u0100Aa\u3A94\u3A97r\xF2\u03C3r\xF2\u09F6;\u43BE\u0100Aa\u3AA1\u3AA4r\xF2\u03B8r\xF2\u09EBa\xF0\u2713is;\u62FB\u0180dpt\u17A4\u3AB5\u3ABE\u0100fl\u3ABA\u17A9;\uC000\u{1D569}im\xE5\u17B2\u0100Aa\u3AC7\u3ACAr\xF2\u03CEr\xF2\u0A01\u0100cq\u3AD2\u17B8r;\uC000\u{1D4CD}\u0100pt\u17D6\u3ADCr\xE9\u17D4\u0400acefiosu\u3AF0\u3AFD\u3B08\u3B0C\u3B11\u3B15\u3B1B\u3B21c\u0100uy\u3AF6\u3AFBte\u803B\xFD\u40FD;\u444F\u0100iy\u3B02\u3B06rc;\u4177;\u444Bn\u803B\xA5\u40A5r;\uC000\u{1D536}cy;\u4457pf;\uC000\u{1D56A}cr;\uC000\u{1D4CE}\u0100cm\u3B26\u3B29y;\u444El\u803B\xFF\u40FF\u0500acdefhiosw\u3B42\u3B48\u3B54\u3B58\u3B64\u3B69\u3B6D\u3B74\u3B7A\u3B80cute;\u417A\u0100ay\u3B4D\u3B52ron;\u417E;\u4437ot;\u417C\u0100et\u3B5D\u3B61tr\xE6\u155Fa;\u43B6r;\uC000\u{1D537}cy;\u4436grarr;\u61DDpf;\uC000\u{1D56B}cr;\uC000\u{1D4CF}\u0100jn\u3B85\u3B87;\u600Dj;\u600C'.split("").map(function(e) {
@@ -552,25 +552,25 @@ var os = {};
     [160, "&nbsp;"]
   ]));
 })(os);
-var RD = b && b.__importDefault || function(e) {
+var ID = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(H3, "__esModule", { value: !0 });
 H3.encodeNonAsciiHTML = H3.encodeHTML = void 0;
-var ND = RD(yQ), tL = os, ID = /[\t\n!-,./:-@[-`\f{-}$\x80-\uFFFF]/g;
-function HD(e) {
-  return rL(ID, e);
+var HD = ID(yQ), nL = os, kD = /[\t\n!-,./:-@[-`\f{-}$\x80-\uFFFF]/g;
+function PD(e) {
+  return iL(kD, e);
 }
-H3.encodeHTML = HD;
-function kD(e) {
-  return rL(tL.xmlReplacer, e);
+H3.encodeHTML = PD;
+function FD(e) {
+  return iL(nL.xmlReplacer, e);
 }
-H3.encodeNonAsciiHTML = kD;
-function rL(e, t) {
+H3.encodeNonAsciiHTML = FD;
+function iL(e, t) {
   for (var r = "", n = 0, i; (i = e.exec(t)) !== null; ) {
     var a = i.index;
     r += t.substring(n, a);
-    var o = t.charCodeAt(a), s = ND.default.get(o);
+    var o = t.charCodeAt(a), s = HD.default.get(o);
     if (typeof s == "object") {
       if (a + 1 < t.length) {
         var l = t.charCodeAt(a + 1), u = typeof s.n == "number" ? s.n === l ? s.o : void 0 : s.n.get(l);
@@ -584,7 +584,7 @@ function rL(e, t) {
     if (s !== void 0)
       r += s, n = a + 1;
     else {
-      var c = (0, tL.getCodePoint)(t, a);
+      var c = (0, nL.getCodePoint)(t, a);
       r += "&#x".concat(c.toString(16), ";"), n = e.lastIndex += Number(c !== o);
     }
   }
@@ -669,9 +669,9 @@ function rL(e, t) {
   } }), Object.defineProperty(e, "decodeXMLStrict", { enumerable: !0, get: function() {
     return d.decodeXML;
   } });
-})(eL);
+})(rL);
 var i5 = q2;
-function PD(e) {
+function VD(e) {
   const t = {};
   e = e || {}, t.src_Any = i5.Any.source, t.src_Cc = i5.Cc.source, t.src_Z = i5.Z.source, t.src_P = i5.P.source, t.src_ZPCc = [t.src_Z, t.src_P, t.src_Cc].join("|"), t.src_ZCc = [t.src_Z, t.src_Cc].join("|");
   const r = "[><\uFF5C]";
@@ -687,32 +687,32 @@ function Sf(e) {
 function el(e) {
   return Object.prototype.toString.call(e);
 }
-function FD(e) {
+function BD(e) {
   return el(e) === "[object String]";
 }
-function VD(e) {
+function UD(e) {
   return el(e) === "[object Object]";
 }
-function BD(e) {
+function GD(e) {
   return el(e) === "[object RegExp]";
 }
 function Dm(e) {
   return el(e) === "[object Function]";
 }
-function UD(e) {
+function zD(e) {
   return e.replace(/[.?*+^$[\]\\(){}|-]/g, "\\$&");
 }
-const nL = {
+const aL = {
   fuzzyLink: !0,
   fuzzyEmail: !0,
   fuzzyIP: !1
 };
-function GD(e) {
+function qD(e) {
   return Object.keys(e || {}).reduce(function(t, r) {
-    return t || nL.hasOwnProperty(r);
+    return t || aL.hasOwnProperty(r);
   }, !1);
 }
-const zD = {
+const $D = {
   "http:": {
     validate: function(e, t, r) {
       const n = e.slice(t);
@@ -744,8 +744,8 @@ const zD = {
       )), r.re.mailto.test(n) ? n.match(r.re.mailto)[0].length : 0;
     }
   }
-}, qD = "a[cdefgilmnoqrstuwxz]|b[abdefghijmnorstvwyz]|c[acdfghiklmnoruvwxyz]|d[ejkmoz]|e[cegrstu]|f[ijkmor]|g[abdefghilmnpqrstuwy]|h[kmnrtu]|i[delmnoqrst]|j[emop]|k[eghimnprwyz]|l[abcikrstuvy]|m[acdeghklmnopqrstuvwxyz]|n[acefgilopruz]|om|p[aefghklmnrstwy]|qa|r[eosuw]|s[abcdeghijklmnortuvxyz]|t[cdfghjklmnortvwz]|u[agksyz]|v[aceginu]|w[fs]|y[et]|z[amw]", $D = "biz|com|edu|gov|net|org|pro|web|xxx|aero|asia|coop|info|museum|name|shop|\u0440\u0444".split("|");
-function jD(e) {
+}, jD = "a[cdefgilmnoqrstuwxz]|b[abdefghijmnorstvwyz]|c[acdfghiklmnoruvwxyz]|d[ejkmoz]|e[cegrstu]|f[ijkmor]|g[abdefghilmnpqrstuwy]|h[kmnrtu]|i[delmnoqrst]|j[emop]|k[eghimnprwyz]|l[abcikrstuvy]|m[acdeghklmnopqrstuvwxyz]|n[acefgilopruz]|om|p[aefghklmnrstwy]|qa|r[eosuw]|s[abcdeghijklmnortuvxyz]|t[cdfghjklmnortvwz]|u[agksyz]|v[aceginu]|w[fs]|y[et]|z[amw]", YD = "biz|com|edu|gov|net|org|pro|web|xxx|aero|asia|coop|info|museum|name|shop|\u0440\u0444".split("|");
+function WD(e) {
   return function(t, r) {
     const n = t.slice(r);
     return e.test(n) ? n.match(e)[0].length : 0;
@@ -757,8 +757,8 @@ function Om() {
   };
 }
 function ss(e) {
-  const t = e.re = PD(e.__opts__), r = e.__tlds__.slice();
-  e.onCompile(), e.__tlds_replaced__ || r.push(qD), r.push(t.src_xn), t.src_tlds = r.join("|");
+  const t = e.re = VD(e.__opts__), r = e.__tlds__.slice();
+  e.onCompile(), e.__tlds_replaced__ || r.push(jD), r.push(t.src_xn), t.src_tlds = r.join("|");
   function n(s) {
     return s.replace("%TLDS%", t.src_tlds);
   }
@@ -773,11 +773,11 @@ function ss(e) {
     if (l === null)
       return;
     const u = { validate: null, link: null };
-    if (e.__compiled__[s] = u, VD(l)) {
-      BD(l.validate) ? u.validate = jD(l.validate) : Dm(l.validate) ? u.validate = l.validate : a(s, l), Dm(l.normalize) ? u.normalize = l.normalize : l.normalize ? a(s, l) : u.normalize = Om();
+    if (e.__compiled__[s] = u, UD(l)) {
+      GD(l.validate) ? u.validate = WD(l.validate) : Dm(l.validate) ? u.validate = l.validate : a(s, l), Dm(l.normalize) ? u.normalize = l.normalize : l.normalize ? a(s, l) : u.normalize = Om();
       return;
     }
-    if (FD(l)) {
+    if (BD(l)) {
       i.push(s);
       return;
     }
@@ -787,20 +787,20 @@ function ss(e) {
   }), e.__compiled__[""] = { validate: null, normalize: Om() };
   const o = Object.keys(e.__compiled__).filter(function(s) {
     return s.length > 0 && e.__compiled__[s];
-  }).map(UD).join("|");
+  }).map(zD).join("|");
   e.re.schema_test = RegExp(`(^|(?!_)(?:[><\uFF5C]|${t.src_ZPCc}))(${o})`, "i"), e.re.schema_search = RegExp(`(^|(?!_)(?:[><\uFF5C]|${t.src_ZPCc}))(${o})`, "ig"), e.re.schema_at_start = RegExp(`^${e.re.schema_search.source}`, "i"), e.re.pretest = RegExp(
     `(${e.re.schema_test.source})|(${e.re.host_fuzzy_test.source})|@`,
     "i"
   );
 }
-function iL(e, t, r, n) {
+function oL(e, t, r, n) {
   const i = e.slice(r, n);
   this.schema = t.toLowerCase(), this.index = r, this.lastIndex = n, this.raw = i, this.text = i, this.url = i;
 }
 function Tr(e, t) {
   if (!(this instanceof Tr))
     return new Tr(e, t);
-  t || GD(e) && (t = e, e = {}), this.__opts__ = Sf({}, nL, t), this.__schemas__ = Sf({}, zD, e), this.__compiled__ = {}, this.__tlds__ = $D, this.__tlds_replaced__ = !1, this.re = {}, ss(this);
+  t || qD(e) && (t = e, e = {}), this.__opts__ = Sf({}, aL, t), this.__schemas__ = Sf({}, $D, e), this.__compiled__ = {}, this.__tlds__ = YD, this.__tlds_replaced__ = !1, this.re = {}, ss(this);
 }
 Tr.prototype.add = function(t, r) {
   return this.__schemas__[t] = r, ss(this), this;
@@ -866,7 +866,7 @@ Tr.prototype.match = function(t) {
       break;
     if (f === T[0] ? c[0]++ : f === T[1] ? c[1]++ : c[2]++, f.index < d)
       continue;
-    const Q = new iL(t, f.schema, f.index, f.lastIndex);
+    const Q = new oL(t, f.schema, f.index, f.lastIndex);
     this.__compiled__[Q.schema].normalize(Q, this), r.push(Q), d = f.lastIndex;
   }
   return r.length ? r : null;
@@ -880,7 +880,7 @@ Tr.prototype.matchAtStart = function(t) {
   const n = this.testSchemaAt(t, r[2], r[0].length);
   if (!n)
     return null;
-  const i = new iL(t, r[2], r.index + r[1].length, r.index + r[0].length + n);
+  const i = new oL(t, r[2], r.index + r[1].length, r.index + r[0].length + n);
   return this.__compiled__[i.schema].normalize(i, this), i;
 };
 Tr.prototype.tlds = function(t, r) {
@@ -893,27 +893,27 @@ Tr.prototype.normalize = function(t) {
 };
 Tr.prototype.onCompile = function() {
 };
-var YD = Tr;
-const Zi = 2147483647, pn = 36, SQ = 1, $0 = 26, WD = 38, ZD = 700, aL = 72, oL = 128, sL = "-", KD = /^xn--/, XD = /[^\0-\x7F]/, JD = /[\x2E\u3002\uFF0E\uFF61]/g, eO = {
+var ZD = Tr;
+const Zi = 2147483647, pn = 36, SQ = 1, $0 = 26, KD = 38, XD = 700, sL = 72, lL = 128, uL = "-", JD = /^xn--/, eO = /[^\0-\x7F]/, tO = /[\x2E\u3002\uFF0E\uFF61]/g, rO = {
   overflow: "Overflow: input needs wider integers to process",
   "not-basic": "Illegal input >= 0x80 (not a basic code point)",
   "invalid-input": "Invalid input"
 }, y8 = pn - SQ, mn = Math.floor, S8 = String.fromCharCode;
 function A2(e) {
-  throw new RangeError(eO[e]);
+  throw new RangeError(rO[e]);
 }
-function tO(e, t) {
+function nO(e, t) {
   const r = [];
   let n = e.length;
   for (; n--; )
     r[n] = t(e[n]);
   return r;
 }
-function lL(e, t) {
+function cL(e, t) {
   const r = e.split("@");
   let n = "";
-  r.length > 1 && (n = r[0] + "@", e = r[1]), e = e.replace(JD, ".");
-  const i = e.split("."), a = tO(i, t).join(".");
+  r.length > 1 && (n = r[0] + "@", e = r[1]), e = e.replace(tO, ".");
+  const i = e.split("."), a = nO(i, t).join(".");
   return n + a;
 }
 function LQ(e) {
@@ -930,18 +930,18 @@ function LQ(e) {
   }
   return t;
 }
-const uL = (e) => String.fromCodePoint(...e), rO = function(e) {
+const dL = (e) => String.fromCodePoint(...e), iO = function(e) {
   return e >= 48 && e < 58 ? 26 + (e - 48) : e >= 65 && e < 91 ? e - 65 : e >= 97 && e < 123 ? e - 97 : pn;
 }, Mm = function(e, t) {
   return e + 22 + 75 * (e < 26) - ((t != 0) << 5);
-}, cL = function(e, t, r) {
+}, TL = function(e, t, r) {
   let n = 0;
-  for (e = r ? mn(e / ZD) : e >> 1, e += mn(e / t); e > y8 * $0 >> 1; n += pn)
+  for (e = r ? mn(e / XD) : e >> 1, e += mn(e / t); e > y8 * $0 >> 1; n += pn)
     e = mn(e / y8);
-  return mn(n + (y8 + 1) * e / (e + WD));
+  return mn(n + (y8 + 1) * e / (e + KD));
 }, xQ = function(e) {
   const t = [], r = e.length;
-  let n = 0, i = oL, a = aL, o = e.lastIndexOf(sL);
+  let n = 0, i = lL, a = sL, o = e.lastIndexOf(uL);
   o < 0 && (o = 0);
   for (let s = 0; s < o; ++s)
     e.charCodeAt(s) >= 128 && A2("not-basic"), t.push(e.charCodeAt(s));
@@ -949,7 +949,7 @@ const uL = (e) => String.fromCodePoint(...e), rO = function(e) {
     const l = n;
     for (let c = 1, d = pn; ; d += pn) {
       s >= r && A2("invalid-input");
-      const T = rO(e.charCodeAt(s++));
+      const T = iO(e.charCodeAt(s++));
       T >= pn && A2("invalid-input"), T > mn((Zi - n) / c) && A2("overflow"), n += T * c;
       const f = d <= a ? SQ : d >= a + $0 ? $0 : d - a;
       if (T < f)
@@ -958,19 +958,19 @@ const uL = (e) => String.fromCodePoint(...e), rO = function(e) {
       c > mn(Zi / Q) && A2("overflow"), c *= Q;
     }
     const u = t.length + 1;
-    a = cL(n - l, u, l == 0), mn(n / u) > Zi - i && A2("overflow"), i += mn(n / u), n %= u, t.splice(n++, 0, i);
+    a = TL(n - l, u, l == 0), mn(n / u) > Zi - i && A2("overflow"), i += mn(n / u), n %= u, t.splice(n++, 0, i);
   }
   return String.fromCodePoint(...t);
 }, CQ = function(e) {
   const t = [];
   e = LQ(e);
   const r = e.length;
-  let n = oL, i = 0, a = aL;
+  let n = lL, i = 0, a = sL;
   for (const l of e)
     l < 128 && t.push(S8(l));
   const o = t.length;
   let s = o;
-  for (o && t.push(sL); s < r; ) {
+  for (o && t.push(uL); s < r; ) {
     let l = Zi;
     for (const c of e)
       c >= n && c < l && (l = c);
@@ -988,40 +988,40 @@ const uL = (e) => String.fromCodePoint(...e), rO = function(e) {
             S8(Mm(f + Q % h, 0))
           ), d = mn(Q / h);
         }
-        t.push(S8(Mm(d, 0))), a = cL(i, u, s === o), i = 0, ++s;
+        t.push(S8(Mm(d, 0))), a = TL(i, u, s === o), i = 0, ++s;
       }
     ++i, ++n;
   }
   return t.join("");
-}, dL = function(e) {
-  return lL(e, function(t) {
-    return KD.test(t) ? xQ(t.slice(4).toLowerCase()) : t;
+}, fL = function(e) {
+  return cL(e, function(t) {
+    return JD.test(t) ? xQ(t.slice(4).toLowerCase()) : t;
   });
-}, TL = function(e) {
-  return lL(e, function(t) {
-    return XD.test(t) ? "xn--" + CQ(t) : t;
+}, QL = function(e) {
+  return cL(e, function(t) {
+    return eO.test(t) ? "xn--" + CQ(t) : t;
   });
-}, nO = {
+}, aO = {
   version: "2.3.1",
   ucs2: {
     decode: LQ,
-    encode: uL
+    encode: dL
   },
   decode: xQ,
   encode: CQ,
-  toASCII: TL,
-  toUnicode: dL
-}, iO = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  toASCII: QL,
+  toUnicode: fL
+}, oO = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   ucs2decode: LQ,
-  ucs2encode: uL,
+  ucs2encode: dL,
   decode: xQ,
   encode: CQ,
-  toASCII: TL,
-  toUnicode: dL,
-  default: nO
-}, Symbol.toStringTag, { value: "Module" })), aO = /* @__PURE__ */ KS(iO);
-var oO = Object.create, ls = Object.defineProperty, sO = Object.getOwnPropertyDescriptor, lO = Object.getOwnPropertyNames, uO = Object.getPrototypeOf, cO = Object.prototype.hasOwnProperty, fL = (e, t) => {
+  toASCII: QL,
+  toUnicode: fL,
+  default: aO
+}, Symbol.toStringTag, { value: "Module" })), sO = /* @__PURE__ */ JS(oO);
+var lO = Object.create, ls = Object.defineProperty, uO = Object.getOwnPropertyDescriptor, cO = Object.getOwnPropertyNames, dO = Object.getPrototypeOf, TO = Object.prototype.hasOwnProperty, pL = (e, t) => {
   let r = {};
   for (var n in e)
     ls(r, n, {
@@ -1029,15 +1029,15 @@ var oO = Object.create, ls = Object.defineProperty, sO = Object.getOwnPropertyDe
       enumerable: !0
     });
   return t || ls(r, Symbol.toStringTag, { value: "Module" }), r;
-}, dO = (e, t, r, n) => {
+}, fO = (e, t, r, n) => {
   if (t && typeof t == "object" || typeof t == "function")
-    for (var i = lO(t), a = 0, o = i.length, s; a < o; a++)
-      s = i[a], !cO.call(e, s) && s !== r && ls(e, s, {
+    for (var i = cO(t), a = 0, o = i.length, s; a < o; a++)
+      s = i[a], !TO.call(e, s) && s !== r && ls(e, s, {
         get: ((l) => t[l]).bind(null, s),
-        enumerable: !(n = sO(t, s)) || n.enumerable
+        enumerable: !(n = uO(t, s)) || n.enumerable
       });
   return e;
-}, tl = (e, t, r) => (r = e != null ? oO(uO(e)) : {}, dO(t || !e || !e.__esModule ? ls(r, "default", {
+}, tl = (e, t, r) => (r = e != null ? lO(dO(e)) : {}, fO(t || !e || !e.__esModule ? ls(r, "default", {
   value: e,
   enumerable: !0
 }) : r, e));
@@ -1045,39 +1045,39 @@ let _n = mo;
 _n = tl(_n, 1);
 let j0 = q2;
 j0 = tl(j0, 1);
-let QL = eL, Lf = YD;
+let mL = rL, Lf = ZD;
 Lf = tl(Lf, 1);
-let us = aO;
+let us = sO;
 us = tl(us, 1);
-var TO = /* @__PURE__ */ fL({
-  arrayReplaceAt: () => mO,
+var QO = /* @__PURE__ */ pL({
+  arrayReplaceAt: () => hO,
   asciiTrim: () => il,
   assign: () => rl,
   escapeHtml: () => P2,
-  escapeRE: () => xO,
+  escapeRE: () => AO,
   fromCodePoint: () => Y0,
-  has: () => pO,
+  has: () => _O,
   isMdAsciiPunct: () => K0,
-  isPunctChar: () => mL,
+  isPunctChar: () => hL,
   isPunctCharCode: () => Z0,
   isSpace: () => $t,
   isString: () => AQ,
   isValidEntityCode: () => DQ,
   isWhiteSpace: () => W0,
-  lib: () => CO,
+  lib: () => DO,
   normalizeReference: () => nl,
   unescapeAll: () => na,
-  unescapeMd: () => vO
+  unescapeMd: () => bO
 });
-function fO(e) {
+function pO(e) {
   return Object.prototype.toString.call(e);
 }
 function AQ(e) {
-  return fO(e) === "[object String]";
+  return pO(e) === "[object String]";
 }
-var QO = Object.prototype.hasOwnProperty;
-function pO(e, t) {
-  return QO.call(e, t);
+var mO = Object.prototype.hasOwnProperty;
+function _O(e, t) {
+  return mO.call(e, t);
 }
 function rl(e) {
   return Array.prototype.slice.call(arguments, 1).forEach(function(t) {
@@ -1090,7 +1090,7 @@ function rl(e) {
     }
   }), e;
 }
-function mO(e, t, r) {
+function hO(e, t, r) {
   return [].concat(e.slice(0, t), r, e.slice(t + 1));
 }
 function DQ(e) {
@@ -1104,38 +1104,38 @@ function Y0(e) {
   }
   return String.fromCharCode(e);
 }
-var pL = /\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g, _O = new RegExp(pL.source + "|" + /&([a-z#][a-z0-9]{1,31});/gi.source, "gi"), hO = /^#((?:x[a-f0-9]{1,8}|[0-9]{1,8}))$/i;
-function gO(e, t) {
-  if (t.charCodeAt(0) === 35 && hO.test(t)) {
+var _L = /\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g, gO = new RegExp(_L.source + "|" + /&([a-z#][a-z0-9]{1,31});/gi.source, "gi"), vO = /^#((?:x[a-f0-9]{1,8}|[0-9]{1,8}))$/i;
+function EO(e, t) {
+  if (t.charCodeAt(0) === 35 && vO.test(t)) {
     const n = t[1].toLowerCase() === "x" ? parseInt(t.slice(2), 16) : parseInt(t.slice(1), 10);
     return DQ(n) ? Y0(n) : e;
   }
-  const r = (0, QL.decodeHTML)(e);
+  const r = (0, mL.decodeHTML)(e);
   return r !== e ? r : e;
 }
-function vO(e) {
-  return e.indexOf("\\") < 0 ? e : e.replace(pL, "$1");
+function bO(e) {
+  return e.indexOf("\\") < 0 ? e : e.replace(_L, "$1");
 }
 function na(e) {
-  return e.indexOf("\\") < 0 && e.indexOf("&") < 0 ? e : e.replace(_O, function(t, r, n) {
-    return r || gO(t, n);
+  return e.indexOf("\\") < 0 && e.indexOf("&") < 0 ? e : e.replace(gO, function(t, r, n) {
+    return r || EO(t, n);
   });
 }
-var EO = /[&<>"]/, bO = /[&<>"]/g, yO = {
+var yO = /[&<>"]/, SO = /[&<>"]/g, LO = {
   "&": "&amp;",
   "<": "&lt;",
   ">": "&gt;",
   '"': "&quot;"
 };
-function SO(e) {
-  return yO[e];
+function xO(e) {
+  return LO[e];
 }
 function P2(e) {
-  return EO.test(e) ? e.replace(bO, SO) : e;
+  return yO.test(e) ? e.replace(SO, xO) : e;
 }
-var LO = /[.?*+^$[\]\\(){}|-]/g;
-function xO(e) {
-  return e.replace(LO, "\\$&");
+var CO = /[.?*+^$[\]\\(){}|-]/g;
+function AO(e) {
+  return e.replace(CO, "\\$&");
 }
 function $t(e) {
   switch (e) {
@@ -1164,11 +1164,11 @@ function W0(e) {
   }
   return !1;
 }
-function mL(e) {
+function hL(e) {
   return j0.P.test(e) || j0.S.test(e);
 }
 function Z0(e) {
-  return mL(Y0(e));
+  return hL(Y0(e));
 }
 function K0(e) {
   switch (e) {
@@ -1224,11 +1224,11 @@ function il(e) {
     ;
   return e.slice(t, r + 1);
 }
-var CO = {
+var DO = {
   mdurl: _n,
   ucmicro: j0
 };
-function AO(e, t, r) {
+function OO(e, t, r) {
   let n, i, a, o;
   const s = e.posMax, l = e.pos;
   for (e.pos = t + 1, n = 1; e.pos < s; ) {
@@ -1246,7 +1246,7 @@ function AO(e, t, r) {
   let u = -1;
   return i && (u = e.pos), e.pos = l, u;
 }
-function DO(e, t, r) {
+function MO(e, t, r) {
   let n, i = t;
   const a = {
     ok: !1,
@@ -1288,7 +1288,7 @@ function DO(e, t, r) {
   }
   return t === i || o !== 0 || (a.str = na(e.slice(t, i)), a.pos = i, a.ok = !0), a;
 }
-function OO(e, t, r, n) {
+function wO(e, t, r, n) {
   let i, a = t;
   const o = {
     ok: !1,
@@ -1316,10 +1316,10 @@ function OO(e, t, r, n) {
   }
   return o.can_continue = !0, o.str += na(e.slice(t, a)), o;
 }
-var MO = /* @__PURE__ */ fL({
-  parseLinkDestination: () => DO,
-  parseLinkLabel: () => AO,
-  parseLinkTitle: () => OO
+var RO = /* @__PURE__ */ pL({
+  parseLinkDestination: () => MO,
+  parseLinkLabel: () => OO,
+  parseLinkTitle: () => wO
 }), yn = {};
 yn.code_inline = function(e, t, r, n, i) {
   const a = e[t];
@@ -1561,21 +1561,21 @@ Wr.prototype.attrJoin = function(t, r) {
   const n = this.attrIndex(t);
   n < 0 ? this.attrPush([t, r]) : this.attrs[n][1] = this.attrs[n][1] + " " + r;
 };
-function _L(e, t, r) {
+function gL(e, t, r) {
   this.src = e, this.env = r, this.tokens = [], this.inlineMode = !1, this.md = t;
 }
-_L.prototype.Token = Wr;
-var wO = /\r\n?|\n/g, RO = /\0/g;
-function NO(e) {
+gL.prototype.Token = Wr;
+var NO = /\r\n?|\n/g, IO = /\0/g;
+function HO(e) {
   let t;
-  t = e.src.replace(wO, `
-`), t = t.replace(RO, "\uFFFD"), e.src = t;
+  t = e.src.replace(NO, `
+`), t = t.replace(IO, "\uFFFD"), e.src = t;
 }
-function IO(e) {
+function kO(e) {
   let t;
   e.inlineMode ? (t = new e.Token("inline", "", 0), t.content = e.src, t.map = [0, 1], t.children = [], e.tokens.push(t)) : e.md.block.parse(e.src, e.md, e.env, e.tokens);
 }
-function HO(e) {
+function PO(e) {
   var t;
   const r = e.tokens;
   !((t = e.env) === null || t === void 0) && t.references && (e.env.referenceBudget = Math.max(1e5, e.src.length));
@@ -1584,13 +1584,13 @@ function HO(e) {
     a.type === "inline" && e.md.inline.parse(a.content, e.md, e.env, a.children);
   }
 }
-function kO(e) {
+function FO(e) {
   return /^<a[>\s]/i.test(e);
 }
-function PO(e) {
+function VO(e) {
   return /^<\/a\s*>/i.test(e);
 }
-function FO(e) {
+function BO(e) {
   const t = e.tokens;
   if (!!e.md.options.linkify)
     for (let r = 0, n = t.length; r < n; r++) {
@@ -1605,7 +1605,7 @@ function FO(e) {
             s--;
           continue;
         }
-        if (l.type === "html_inline" && (kO(l.content) && o > 0 && o--, PO(l.content) && o++), !(o > 0) && l.type === "text" && e.md.linkify.test(l.content)) {
+        if (l.type === "html_inline" && (FO(l.content) && o > 0 && o--, VO(l.content) && o++), !(o > 0) && l.type === "text" && e.md.linkify.test(l.content)) {
           const u = l.content;
           let c = e.md.linkify.match(u);
           const d = [];
@@ -1659,35 +1659,35 @@ function FO(e) {
       }
     }
 }
-var hL = /\+-|\.\.|\?\?\?\?|!!!!|,,|--/, VO = /\((c|tm|r)\)/i, BO = /\((c|tm|r)\)/gi, UO = {
+var vL = /\+-|\.\.|\?\?\?\?|!!!!|,,|--/, UO = /\((c|tm|r)\)/i, GO = /\((c|tm|r)\)/gi, zO = {
   c: "\xA9",
   r: "\xAE",
   tm: "\u2122"
 };
-function GO(e, t) {
-  return UO[t.toLowerCase()];
-}
-function zO(e) {
-  let t = 0;
-  for (let r = e.length - 1; r >= 0; r--) {
-    const n = e[r];
-    n.type === "text" && !t && (n.content = n.content.replace(BO, GO)), n.type === "link_open" && n.info === "auto" && t--, n.type === "link_close" && n.info === "auto" && t++;
-  }
-}
-function qO(e) {
-  let t = 0;
-  for (let r = e.length - 1; r >= 0; r--) {
-    const n = e[r];
-    n.type === "text" && !t && hL.test(n.content) && (n.content = n.content.replace(/\+-/g, "\xB1").replace(/\.{2,}/g, "\u2026").replace(/([?!])…/g, "$1..").replace(/([?!]){4,}/g, "$1$1$1").replace(/,{2,}/g, ",").replace(/(^|[^-])---(?=[^-]|$)/gm, "$1\u2014").replace(/(^|\s)--(?=\s|$)/gm, "$1\u2013").replace(/(^|[^-\s])--(?=[^-\s]|$)/gm, "$1\u2013")), n.type === "link_open" && n.info === "auto" && t--, n.type === "link_close" && n.info === "auto" && t++;
-  }
+function qO(e, t) {
+  return zO[t.toLowerCase()];
 }
 function $O(e) {
+  let t = 0;
+  for (let r = e.length - 1; r >= 0; r--) {
+    const n = e[r];
+    n.type === "text" && !t && (n.content = n.content.replace(GO, qO)), n.type === "link_open" && n.info === "auto" && t--, n.type === "link_close" && n.info === "auto" && t++;
+  }
+}
+function jO(e) {
+  let t = 0;
+  for (let r = e.length - 1; r >= 0; r--) {
+    const n = e[r];
+    n.type === "text" && !t && vL.test(n.content) && (n.content = n.content.replace(/\+-/g, "\xB1").replace(/\.{2,}/g, "\u2026").replace(/([?!])…/g, "$1..").replace(/([?!]){4,}/g, "$1$1$1").replace(/,{2,}/g, ",").replace(/(^|[^-])---(?=[^-]|$)/gm, "$1\u2014").replace(/(^|\s)--(?=\s|$)/gm, "$1\u2013").replace(/(^|[^-\s])--(?=[^-\s]|$)/gm, "$1\u2013")), n.type === "link_open" && n.info === "auto" && t--, n.type === "link_close" && n.info === "auto" && t++;
+  }
+}
+function YO(e) {
   let t;
   if (!!e.md.options.typographer)
     for (t = e.tokens.length - 1; t >= 0; t--)
-      e.tokens[t].type === "inline" && (VO.test(e.tokens[t].content) && zO(e.tokens[t].children), hL.test(e.tokens[t].content) && qO(e.tokens[t].children));
+      e.tokens[t].type === "inline" && (UO.test(e.tokens[t].content) && $O(e.tokens[t].children), vL.test(e.tokens[t].content) && jO(e.tokens[t].children));
 }
-var jO = /['"]/, Rm = /['"]/g, Nm = "\u2019", YO = 1e3;
+var WO = /['"]/, Rm = /['"]/g, Nm = "\u2019", ZO = 1e3;
 function Im(e, t, r) {
   for (; e.length > r; ) {
     const n = e.pop();
@@ -1700,7 +1700,7 @@ function a5(e, t, r, n) {
     ch: n
   });
 }
-function WO(e, t) {
+function KO(e, t) {
   let r = "", n = 0;
   t.sort((i, a) => i.pos - a.pos);
   for (let i = 0; i < t.length; i++) {
@@ -1709,7 +1709,7 @@ function WO(e, t) {
   }
   return r + e.slice(n);
 }
-function ZO(e, t) {
+function XO(e, t) {
   let r;
   const n = [], i = {
     single: -1,
@@ -1763,7 +1763,7 @@ function ZO(e, t) {
           continue e;
         }
         if (f) {
-          if (n.length >= YO)
+          if (n.length >= ZO)
             return;
           n.push({
             tokenIdx: o,
@@ -1777,15 +1777,15 @@ function ZO(e, t) {
       }
   }
   Object.keys(a).forEach(function(o) {
-    e[o].content = WO(e[o].content, a[o]);
+    e[o].content = KO(e[o].content, a[o]);
   });
 }
-function KO(e) {
+function JO(e) {
   if (!!e.md.options.typographer)
     for (let t = e.tokens.length - 1; t >= 0; t--)
-      e.tokens[t].type !== "inline" || !jO.test(e.tokens[t].content) || ZO(e.tokens[t].children, e);
+      e.tokens[t].type !== "inline" || !WO.test(e.tokens[t].content) || XO(e.tokens[t].children, e);
 }
-function XO(e) {
+function eM(e) {
   let t, r;
   const n = e.tokens, i = n.length;
   for (let a = 0; a < i; a++) {
@@ -1800,13 +1800,13 @@ function XO(e) {
   }
 }
 var L8 = [
-  ["normalize", NO],
-  ["block", IO],
-  ["inline", HO],
-  ["linkify", FO],
-  ["replacements", $O],
-  ["smartquotes", KO],
-  ["text_join", XO]
+  ["normalize", HO],
+  ["block", kO],
+  ["inline", PO],
+  ["linkify", BO],
+  ["replacements", YO],
+  ["smartquotes", JO],
+  ["text_join", eM]
 ];
 function OQ() {
   this.ruler = new er();
@@ -1818,7 +1818,7 @@ OQ.prototype.process = function(e) {
   for (let r = 0, n = t.length; r < n; r++)
     t[r](e);
 };
-OQ.prototype.State = _L;
+OQ.prototype.State = gL;
 function Sn(e, t, r, n) {
   this.src = e, this.md = t, this.env = r, this.tokens = n, this.bMarks = [], this.eMarks = [], this.tShift = [], this.sCount = [], this.bsCount = [], this.blkIndent = 0, this.line = 0, this.lineMax = 0, this.tight = !1, this.ddIndent = -1, this.listIndent = -1, this.parentType = "root", this.level = 0;
   const i = this.src;
@@ -1906,7 +1906,7 @@ function Hm(e) {
     i === 124 && (a ? (s += e.substring(o, n - 1), o = n) : (t.push(s + e.substring(o, n)), s = "", o = n + 1)), a = i === 92, n++, i = e.charCodeAt(n);
   return t.push(s + e.substring(o)), t;
 }
-function JO(e, t, r, n) {
+function tM(e, t, r, n) {
   var i;
   if (t + 2 > r)
     return !1;
@@ -1995,7 +1995,7 @@ function JO(e, t, r, n) {
   }
   return L && (e.push("tbody_close", "tbody", -1), L[1] = a), e.push("table_close", "table", -1), v[1] = a, e.parentType = f, e.line = a, !0;
 }
-function eM(e, t, r) {
+function rM(e, t, r) {
   if (e.sCount[t] - e.blkIndent < 4)
     return !1;
   let n = t + 1, i = n;
@@ -2015,7 +2015,7 @@ function eM(e, t, r) {
   return a.content = e.getLines(t, i, 4 + e.blkIndent, !1) + `
 `, a.map = [t, e.line], !0;
 }
-function tM(e, t, r, n) {
+function nM(e, t, r, n) {
   let i = e.bMarks[t] + e.tShift[t], a = e.eMarks[t];
   if (e.sCount[t] - e.blkIndent >= 4 || i + 3 > a)
     return !1;
@@ -2042,7 +2042,7 @@ function tM(e, t, r, n) {
   const f = e.push("fence", "code", 0);
   return f.info = c, f.content = e.getLines(t + 1, d, l, !0), f.markup = u, f.map = [t, e.line], !0;
 }
-function rM(e, t, r, n) {
+function iM(e, t, r, n) {
   let i = e.bMarks[t] + e.tShift[t], a = e.eMarks[t];
   const o = e.lineMax;
   if (e.sCount[t] - e.blkIndent >= 4 || e.src.charCodeAt(i) !== 62)
@@ -2097,7 +2097,7 @@ function rM(e, t, r, n) {
     e.bMarks[L + t] = s[L], e.tShift[L + t] = c[L], e.sCount[L + t] = u[L], e.bsCount[L + t] = l[L];
   return e.blkIndent = h, !0;
 }
-function nM(e, t, r, n) {
+function aM(e, t, r, n) {
   const i = e.eMarks[t];
   if (e.sCount[t] - e.blkIndent >= 4)
     return !1;
@@ -2148,12 +2148,12 @@ function Pm(e, t) {
   }
   return i < n && (a = e.src.charCodeAt(i), !$t(a)) ? -1 : i;
 }
-function iM(e, t) {
+function oM(e, t) {
   const r = e.level + 2;
   for (let n = t + 2, i = e.tokens.length - 2; n < i; n++)
     e.tokens[n].level === r && e.tokens[n].type === "paragraph_open" && (e.tokens[n + 2].hidden = !0, e.tokens[n].hidden = !0, n += 2);
 }
-function aM(e, t, r, n) {
+function sM(e, t, r, n) {
   let i, a, o, s, l = t, u = !0;
   if (e.sCount[l] - e.blkIndent >= 4 || e.listIndent >= 0 && e.sCount[l] - e.listIndent >= 4 && e.sCount[l] < e.blkIndent)
     return !1;
@@ -2218,10 +2218,10 @@ function aM(e, t, r, n) {
     if (Q !== e.src.charCodeAt(f - 1))
       break;
   }
-  return d ? s = e.push("ordered_list_close", "ol", -1) : s = e.push("bullet_list_close", "ul", -1), s.markup = String.fromCharCode(Q), v[1] = l, e.line = l, e.parentType = L, u && iM(e, h), !0;
+  return d ? s = e.push("ordered_list_close", "ol", -1) : s = e.push("bullet_list_close", "ul", -1), s.markup = String.fromCharCode(Q), v[1] = l, e.line = l, e.parentType = L, u && oM(e, h), !0;
 }
 var C8 = 999;
-function oM(e) {
+function lM(e) {
   let t = e.length;
   for (let r = 0; r < e.length - 1; r++) {
     const n = e.charCodeAt(r);
@@ -2254,7 +2254,7 @@ function o5(e, t) {
   }
   return e.bMarks[t] + e.tShift[t];
 }
-function sM(e, t, r, n) {
+function uM(e, t, r, n) {
   const i = e.src;
   let a = e.bMarks[t] + e.tShift[t], o = t + 1;
   if (e.sCount[t] - e.blkIndent >= 4 || i.charCodeAt(a) !== 91)
@@ -2279,7 +2279,7 @@ function sM(e, t, r, n) {
     }
     a++;
   }
-  if (u < 0 || i.charCodeAt(u + 1) !== 58 || (l += i.slice(c, u), l.length > C8 && oM(l) > C8))
+  if (u < 0 || i.charCodeAt(u + 1) !== 58 || (l += i.slice(c, u), l.length > C8 && lM(l) > C8))
     return !1;
   for (a = u + 2; a < s; ) {
     const x = i.charCodeAt(a);
@@ -2335,7 +2335,7 @@ function sM(e, t, r, n) {
     href: T
   }), e.line = o), !0) : !1;
 }
-var lM = [
+var cM = [
   "address",
   "article",
   "aside",
@@ -2398,7 +2398,7 @@ var lM = [
   "tr",
   "track",
   "ul"
-], uM = "[a-zA-Z_:][a-zA-Z0-9:._-]*", cM = `(?:[^"'=<>\`\\x00-\\x20]+|'[^']*'|"[^"]*")`, k0 = "[ \\t\\n\\r]", dM = `<[A-Za-z][A-Za-z0-9\\-]*${`(?:${k0}+${uM}(?:${k0}*=${k0}*${cM})?)`}*${k0}*\\/?>`, TM = `<\\/[A-Za-z][A-Za-z0-9\\-]*${k0}*>`, gL = new RegExp("^(?:" + dM + "|" + TM + ")"), Q3 = [
+], dM = "[a-zA-Z_:][a-zA-Z0-9:._-]*", TM = `(?:[^"'=<>\`\\x00-\\x20]+|'[^']*'|"[^"]*")`, k0 = "[ \\t\\n\\r]", fM = `<[A-Za-z][A-Za-z0-9\\-]*${`(?:${k0}+${dM}(?:${k0}*=${k0}*${TM})?)`}*${k0}*\\/?>`, QM = `<\\/[A-Za-z][A-Za-z0-9\\-]*${k0}*>`, EL = new RegExp("^(?:" + fM + "|" + QM + ")"), Q3 = [
   [
     /^<(script|pre|style|textarea)(?=(\s|>|$))/i,
     /<\/(script|pre|style|textarea)>/i,
@@ -2425,17 +2425,17 @@ var lM = [
     !0
   ],
   [
-    new RegExp("^</?(" + lM.join("|") + ")(?=(\\s|/?>|$))", "i"),
+    new RegExp("^</?(" + cM.join("|") + ")(?=(\\s|/?>|$))", "i"),
     /^$/,
     !0
   ],
   [
-    new RegExp(gL.source + "\\s*$"),
+    new RegExp(EL.source + "\\s*$"),
     /^$/,
     !1
   ]
 ];
-function fM(e, t, r, n) {
+function pM(e, t, r, n) {
   let i = e.bMarks[t] + e.tShift[t], a = e.eMarks[t];
   if (e.sCount[t] - e.blkIndent >= 4 || !e.md.options.html || e.src.charCodeAt(i) !== 60)
     return !1;
@@ -2459,7 +2459,7 @@ function fM(e, t, r, n) {
   const c = e.push("html_block", "", 0);
   return c.map = [t, l], c.content = e.getLines(t, l, e.blkIndent, !0), !0;
 }
-function QM(e, t, r, n) {
+function mM(e, t, r, n) {
   let i = e.bMarks[t] + e.tShift[t], a = e.eMarks[t];
   if (e.sCount[t] - e.blkIndent >= 4)
     return !1;
@@ -2483,7 +2483,7 @@ function QM(e, t, r, n) {
   const d = e.push("heading_close", "h" + String(s), -1);
   return d.markup = "########".slice(0, s), !0;
 }
-function pM(e, t, r) {
+function _M(e, t, r) {
   const n = e.md.block.ruler.getRules("paragraph");
   if (e.sCount[t] - e.blkIndent >= 4)
     return !1;
@@ -2523,7 +2523,7 @@ function pM(e, t, r) {
   const d = e.push("heading_close", "h" + String(a), -1);
   return d.markup = String.fromCharCode(o), e.parentType = i, !0;
 }
-function mM(e, t, r) {
+function hM(e, t, r) {
   const n = e.md.block.ruler.getRules("paragraph"), i = e.parentType;
   let a = t + 1;
   for (e.parentType = "paragraph"; a < r && !e.isEmpty(a); a++) {
@@ -2548,32 +2548,12 @@ function mM(e, t, r) {
 var s5 = [
   [
     "table",
-    JO,
+    tM,
     ["paragraph", "reference"]
   ],
-  ["code", eM],
+  ["code", rM],
   [
     "fence",
-    tM,
-    [
-      "paragraph",
-      "reference",
-      "blockquote",
-      "list"
-    ]
-  ],
-  [
-    "blockquote",
-    rM,
-    [
-      "paragraph",
-      "reference",
-      "blockquote",
-      "list"
-    ]
-  ],
-  [
-    "hr",
     nM,
     [
       "paragraph",
@@ -2583,18 +2563,38 @@ var s5 = [
     ]
   ],
   [
-    "list",
+    "blockquote",
+    iM,
+    [
+      "paragraph",
+      "reference",
+      "blockquote",
+      "list"
+    ]
+  ],
+  [
+    "hr",
     aM,
+    [
+      "paragraph",
+      "reference",
+      "blockquote",
+      "list"
+    ]
+  ],
+  [
+    "list",
+    sM,
     [
       "paragraph",
       "reference",
       "blockquote"
     ]
   ],
-  ["reference", sM],
+  ["reference", uM],
   [
     "html_block",
-    fM,
+    pM,
     [
       "paragraph",
       "reference",
@@ -2603,15 +2603,15 @@ var s5 = [
   ],
   [
     "heading",
-    QM,
+    mM,
     [
       "paragraph",
       "reference",
       "blockquote"
     ]
   ],
-  ["lheading", pM],
-  ["paragraph", mM]
+  ["lheading", _M],
+  ["paragraph", hM]
 ];
 function al() {
   this.ruler = new er();
@@ -2689,7 +2689,7 @@ _o.prototype.scanDelims = function(e, t) {
   };
 };
 _o.prototype.Token = Wr;
-function _M(e) {
+function gM(e) {
   switch (e) {
     case 10:
     case 33:
@@ -2719,19 +2719,19 @@ function _M(e) {
       return !1;
   }
 }
-function hM(e, t) {
+function vM(e, t) {
   let r = e.pos;
-  for (; r < e.posMax && !_M(e.src.charCodeAt(r)); )
+  for (; r < e.posMax && !gM(e.src.charCodeAt(r)); )
     r++;
   return r === e.pos ? !1 : (t || (e.pending += e.src.slice(e.pos, r)), e.pos = r, !0);
 }
-function gM(e) {
+function EM(e) {
   return e >= 65 && e <= 90 || e >= 97 && e <= 122;
 }
-function vM(e) {
+function bM(e) {
   return e >= 65 && e <= 90 || e >= 97 && e <= 122 || e >= 48 && e <= 57 || e === 43 || e === 45 || e === 46;
 }
-function EM(e, t) {
+function yM(e, t) {
   if (!e.md.options.linkify || e.linkLevel > 0)
     return !1;
   const r = e.pos, n = e.posMax;
@@ -2739,9 +2739,9 @@ function EM(e, t) {
     return !1;
   const i = r - Math.min(10, e.pending.length, r);
   let a = r;
-  for (; a > i && vM(e.src.charCodeAt(a - 1)); )
+  for (; a > i && bM(e.src.charCodeAt(a - 1)); )
     a--;
-  if (a === r || !gM(e.src.charCodeAt(a)))
+  if (a === r || !EM(e.src.charCodeAt(a)))
     return !1;
   const o = r - a, s = e.md.linkify.matchAtStart(e.src.slice(a));
   if (!s)
@@ -2767,7 +2767,7 @@ function EM(e, t) {
   }
   return e.pos += l.length - o, !0;
 }
-function bM(e, t) {
+function SM(e, t) {
   let r = e.pos;
   if (e.src.charCodeAt(r) !== 10)
     return !1;
@@ -2793,7 +2793,7 @@ for (let e = 0; e < 256; e++)
 "\\!\"#$%&'()*+,./:;<=>?@[]^_`{|}~-".split("").forEach(function(e) {
   MQ[e.charCodeAt(0)] = 1;
 });
-function yM(e, t) {
+function LM(e, t) {
   let r = e.pos;
   const n = e.posMax;
   if (e.src.charCodeAt(r) !== 92 || (r++, r >= n))
@@ -2823,7 +2823,7 @@ function yM(e, t) {
   }
   return e.pos = r + 1, !0;
 }
-function SM(e, t) {
+function xM(e, t) {
   let r = e.pos;
   if (e.src.charCodeAt(r) !== 96)
     return !1;
@@ -2851,7 +2851,7 @@ function SM(e, t) {
   }
   return e.backticksScanned = !0, t || (e.pending += a), e.pos += o, !0;
 }
-function LM(e, t) {
+function CM(e, t) {
   const r = e.pos, n = e.src.charCodeAt(r);
   if (t || n !== 126)
     return !1;
@@ -2891,17 +2891,17 @@ function Fm(e, t) {
     o--, a !== o && (r = e.tokens[o], e.tokens[o] = e.tokens[a], e.tokens[a] = r);
   }
 }
-function xM(e) {
+function AM(e) {
   const t = e.tokens_meta, r = e.tokens_meta.length;
   Fm(e, e.delimiters);
   for (let n = 0; n < r; n++)
     t[n] && t[n].delimiters && Fm(e, t[n].delimiters);
 }
-var vL = {
-  tokenize: LM,
-  postProcess: xM
+var bL = {
+  tokenize: CM,
+  postProcess: AM
 };
-function CM(e, t) {
+function DM(e, t) {
   const r = e.pos, n = e.src.charCodeAt(r);
   if (t || n !== 95 && n !== 42)
     return !1;
@@ -2931,17 +2931,17 @@ function Vm(e, t) {
     u.type = o ? "strong_close" : "em_close", u.tag = o ? "strong" : "em", u.nesting = -1, u.markup = o ? s + s : s, u.content = "", o && (e.tokens[t[n - 1].token].content = "", e.tokens[t[i.end + 1].token].content = "", n--);
   }
 }
-function AM(e) {
+function OM(e) {
   const t = e.tokens_meta, r = e.tokens_meta.length;
   Vm(e, e.delimiters);
   for (let n = 0; n < r; n++)
     t[n] && t[n].delimiters && Vm(e, t[n].delimiters);
 }
-var EL = {
-  tokenize: CM,
-  postProcess: AM
+var yL = {
+  tokenize: DM,
+  postProcess: OM
 };
-function DM(e, t) {
+function MM(e, t) {
   let r, n, i, a, o = "", s = "", l = e.pos, u = !0;
   if (e.src.charCodeAt(e.pos) !== 91)
     return !1;
@@ -2983,7 +2983,7 @@ function DM(e, t) {
   }
   return e.pos = Q, e.posMax = d, !0;
 }
-function OM(e, t) {
+function wM(e, t) {
   let r, n, i, a, o, s, l, u, c = "";
   const d = e.pos, T = e.posMax;
   if (e.src.charCodeAt(e.pos) !== 33 || e.src.charCodeAt(e.pos + 1) !== 91)
@@ -3028,8 +3028,8 @@ function OM(e, t) {
   }
   return e.pos = a, e.posMax = T, !0;
 }
-var MM = /^([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)$/, wM = /^([a-zA-Z][a-zA-Z0-9+.-]{1,31}):([^<>\x00-\x20]*)$/;
-function RM(e, t) {
+var RM = /^([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)$/, NM = /^([a-zA-Z][a-zA-Z0-9+.-]{1,31}):([^<>\x00-\x20]*)$/;
+function IM(e, t) {
   let r = e.pos;
   if (e.src.charCodeAt(r) !== 60)
     return !1;
@@ -3044,7 +3044,7 @@ function RM(e, t) {
       break;
   }
   const a = e.src.slice(n + 1, r);
-  if (wM.test(a)) {
+  if (NM.test(a)) {
     const o = e.md.normalizeLink(a);
     if (!e.md.validateLink(o))
       return !1;
@@ -3058,7 +3058,7 @@ function RM(e, t) {
     }
     return e.pos += a.length + 2, !0;
   }
-  if (MM.test(a)) {
+  if (RM.test(a)) {
     const o = e.md.normalizeLink("mailto:" + a);
     if (!e.md.validateLink(o))
       return !1;
@@ -3074,17 +3074,17 @@ function RM(e, t) {
   }
   return !1;
 }
-function NM(e) {
+function HM(e) {
   return /^<a[>\s]/i.test(e);
 }
-function IM(e) {
+function kM(e) {
   return /^<\/a\s*>/i.test(e);
 }
-function bL(e) {
+function SL(e) {
   const t = e | 32;
   return t >= 97 && t <= 122;
 }
-function HM(e, t) {
+function PM(e, t) {
   const r = e.src;
   let n, i;
   if (r.startsWith("<!--", t)) {
@@ -3097,7 +3097,7 @@ function HM(e, t) {
     n = t + 9, i = "]]>";
   else if (r.charCodeAt(t + 1) === 63)
     n = t + 2, i = "?>";
-  else if (bL(r.charCodeAt(t + 2)))
+  else if (SL(r.charCodeAt(t + 2)))
     n = t + 3, i = ">";
   else
     return -1;
@@ -3106,7 +3106,7 @@ function HM(e, t) {
   const a = r.indexOf(i, n);
   return a < 0 ? (e.skipHtmlSpecial = !0, -1) : a + i.length;
 }
-function kM(e, t) {
+function FM(e, t) {
   if (!e.md.options.html)
     return !1;
   const r = e.posMax, n = e.pos;
@@ -3115,9 +3115,9 @@ function kM(e, t) {
   let i;
   const a = e.src.charCodeAt(n + 1);
   if (a === 33 || a === 63)
-    i = HM(e, n);
-  else if (a === 47 || bL(a)) {
-    const o = e.src.slice(n).match(gL);
+    i = PM(e, n);
+  else if (a === 47 || SL(a)) {
+    const o = e.src.slice(n).match(EL);
     i = o ? n + o[0].length : -1;
   } else
     return !1;
@@ -3125,17 +3125,17 @@ function kM(e, t) {
     return !1;
   if (!t) {
     const o = e.push("html_inline", "", 0);
-    o.content = e.src.slice(n, i), NM(o.content) && e.linkLevel++, IM(o.content) && e.linkLevel--;
+    o.content = e.src.slice(n, i), HM(o.content) && e.linkLevel++, kM(o.content) && e.linkLevel--;
   }
   return e.pos = i, !0;
 }
-var PM = /^&#((?:x[a-f0-9]{1,6}|[0-9]{1,7}));/i, FM = /^&([a-z][a-z0-9]{1,31});/i;
-function VM(e, t) {
+var VM = /^&#((?:x[a-f0-9]{1,6}|[0-9]{1,7}));/i, BM = /^&([a-z][a-z0-9]{1,31});/i;
+function UM(e, t) {
   const r = e.pos, n = e.posMax;
   if (e.src.charCodeAt(r) !== 38 || r + 1 >= n)
     return !1;
   if (e.src.charCodeAt(r + 1) === 35) {
-    const i = e.src.slice(r).match(PM);
+    const i = e.src.slice(r).match(VM);
     if (i) {
       if (!t) {
         const a = i[1][0].toLowerCase() === "x" ? parseInt(i[1].slice(1), 16) : parseInt(i[1], 10), o = e.push("text_special", "", 0);
@@ -3144,9 +3144,9 @@ function VM(e, t) {
       return e.pos += i[0].length, !0;
     }
   } else {
-    const i = e.src.slice(r).match(FM);
+    const i = e.src.slice(r).match(BM);
     if (i) {
-      const a = (0, QL.decodeHTMLStrict)(i[0]);
+      const a = (0, mL.decodeHTMLStrict)(i[0]);
       if (a !== i[0]) {
         if (!t) {
           const o = e.push("text_special", "", 0);
@@ -3192,13 +3192,13 @@ function Bm(e) {
     c !== -1 && (t[s.marker][(s.open ? 3 : 0) + (s.length || 0) % 3] = c);
   }
 }
-function BM(e) {
+function GM(e) {
   const t = e.tokens_meta, r = e.tokens_meta.length;
   Bm(e.delimiters);
   for (let n = 0; n < r; n++)
     t[n] && t[n].delimiters && Bm(t[n].delimiters);
 }
-function UM(e) {
+function zM(e) {
   let t, r, n = 0;
   const i = e.tokens, a = e.tokens.length;
   for (t = r = 0; t < a; t++)
@@ -3206,23 +3206,23 @@ function UM(e) {
   t !== r && (i.length = r);
 }
 var A8 = [
-  ["text", hM],
-  ["linkify", EM],
-  ["newline", bM],
-  ["escape", yM],
-  ["backticks", SM],
-  ["strikethrough", vL.tokenize],
-  ["emphasis", EL.tokenize],
-  ["link", DM],
-  ["image", OM],
-  ["autolink", RM],
-  ["html_inline", kM],
-  ["entity", VM]
+  ["text", vM],
+  ["linkify", yM],
+  ["newline", SM],
+  ["escape", LM],
+  ["backticks", xM],
+  ["strikethrough", bL.tokenize],
+  ["emphasis", yL.tokenize],
+  ["link", MM],
+  ["image", wM],
+  ["autolink", IM],
+  ["html_inline", FM],
+  ["entity", UM]
 ], D8 = [
-  ["balance_pairs", BM],
-  ["strikethrough", vL.postProcess],
-  ["emphasis", EL.postProcess],
-  ["fragments_join", UM]
+  ["balance_pairs", GM],
+  ["strikethrough", bL.postProcess],
+  ["emphasis", yL.postProcess],
+  ["fragments_join", zM]
 ];
 function ho() {
   this.ruler = new er();
@@ -3280,7 +3280,7 @@ ho.prototype.parse = function(e, t, r, n) {
     a[s](i);
 };
 ho.prototype.State = _o;
-var GM = {
+var qM = {
   default: {
     options: {
       html: !1,
@@ -3377,28 +3377,28 @@ var GM = {
       }
     }
   }
-}, zM = /^(vbscript|javascript|file|data):/, qM = /^data:image\/(gif|png|jpeg|webp);/;
-function $M(e) {
+}, $M = /^(vbscript|javascript|file|data):/, jM = /^data:image\/(gif|png|jpeg|webp);/;
+function YM(e) {
   const t = e.trim().toLowerCase();
-  return zM.test(t) ? qM.test(t) : !0;
+  return $M.test(t) ? jM.test(t) : !0;
 }
-var yL = [
+var LL = [
   "http:",
   "https:",
   "mailto:"
 ];
-function jM(e) {
+function WM(e) {
   const t = _n.parse(e, !0);
-  if (t.hostname && (!t.protocol || yL.indexOf(t.protocol) >= 0))
+  if (t.hostname && (!t.protocol || LL.indexOf(t.protocol) >= 0))
     try {
       t.hostname = us.default.toASCII(t.hostname);
     } catch {
     }
   return _n.encode(_n.format(t));
 }
-function YM(e) {
+function ZM(e) {
   const t = _n.parse(e, !0);
-  if (t.hostname && (!t.protocol || yL.indexOf(t.protocol) >= 0))
+  if (t.hostname && (!t.protocol || LL.indexOf(t.protocol) >= 0))
     try {
       t.hostname = us.default.toUnicode(t.hostname);
     } catch {
@@ -3408,7 +3408,7 @@ function YM(e) {
 function xr(e, t) {
   if (!(this instanceof xr))
     return new xr(e, t);
-  t || AQ(e) || (t = e || {}, e = "default"), this.inline = new ho(), this.block = new al(), this.core = new OQ(), this.renderer = new Xa(), this.linkify = new Lf.default(), this.validateLink = $M, this.normalizeLink = jM, this.normalizeLinkText = YM, this.utils = TO, this.helpers = rl({}, MO), this.options = {}, this.configure(e), t && this.set(t);
+  t || AQ(e) || (t = e || {}, e = "default"), this.inline = new ho(), this.block = new al(), this.core = new OQ(), this.renderer = new Xa(), this.linkify = new Lf.default(), this.validateLink = YM, this.normalizeLink = WM, this.normalizeLinkText = ZM, this.utils = QO, this.helpers = rl({}, RO), this.options = {}, this.configure(e), t && this.set(t);
 }
 xr.prototype.set = function(e) {
   return rl(this.options, e), this;
@@ -3417,7 +3417,7 @@ xr.prototype.configure = function(e) {
   const t = this;
   if (AQ(e)) {
     const r = e;
-    if (e = GM[r], !e)
+    if (e = qM[r], !e)
       throw new Error('Wrong `markdown-it` preset "' + r + '", check name');
   }
   if (!e)
@@ -3478,14 +3478,14 @@ xr.prototype.parseInline = function(e, t) {
 xr.prototype.renderInline = function(e, t) {
   return t = t || {}, this.renderer.render(this.parseInline(e, t), this.options, t);
 };
-var WM = xr, n2 = {};
+var KM = xr, n2 = {};
 Object.defineProperty(n2, "__esModule", {
   value: !0
 });
 n2.wrapArray = n2.default = void 0;
-const SL = (e) => e == null || e === !1 ? [] : e instanceof Array ? e : [e];
-n2.wrapArray = SL;
-n2.default = SL;
+const xL = (e) => e == null || e === !1 ? [] : e instanceof Array ? e : [e];
+n2.wrapArray = xL;
+n2.default = xL;
 var ia = {};
 function aa(e) {
   return function(t, ...r) {
@@ -3503,11 +3503,11 @@ Object.defineProperty(aa, "default", {
 Object.defineProperty(aa, "marpitPlugin", {
   value: aa
 });
-var u1 = aa, oa = {}, Ja = {}, wQ = { exports: {} }, Tt = String, LL = function() {
+var u1 = aa, oa = {}, Ja = {}, wQ = { exports: {} }, Tt = String, CL = function() {
   return { isColorSupported: !1, reset: Tt, bold: Tt, dim: Tt, italic: Tt, underline: Tt, inverse: Tt, hidden: Tt, strikethrough: Tt, black: Tt, red: Tt, green: Tt, yellow: Tt, blue: Tt, magenta: Tt, cyan: Tt, white: Tt, gray: Tt, bgBlack: Tt, bgRed: Tt, bgGreen: Tt, bgYellow: Tt, bgBlue: Tt, bgMagenta: Tt, bgCyan: Tt, bgWhite: Tt, blackBright: Tt, redBright: Tt, greenBright: Tt, yellowBright: Tt, blueBright: Tt, magentaBright: Tt, cyanBright: Tt, whiteBright: Tt, bgBlackBright: Tt, bgRedBright: Tt, bgGreenBright: Tt, bgYellowBright: Tt, bgBlueBright: Tt, bgMagentaBright: Tt, bgCyanBright: Tt, bgWhiteBright: Tt };
 };
-wQ.exports = LL();
-wQ.exports.createColors = LL;
+wQ.exports = CL();
+wQ.exports.createColors = CL;
 let Um = wQ.exports, Gm = z2;
 class X0 extends Error {
   constructor(t, r, n, i, a, o) {
@@ -3553,7 +3553,7 @@ class X0 extends Error {
 }
 var RQ = X0;
 X0.default = X0;
-const ZM = /[\t\n\f\r "#'()/;[\\\]{}]/, zm = {
+const XM = /[\t\n\f\r "#'()/;[\\\]{}]/, zm = {
   after: `
 `,
   beforeClose: `
@@ -3572,27 +3572,27 @@ const ZM = /[\t\n\f\r "#'()/;[\\\]{}]/, zm = {
   indent: "    ",
   semicolon: !1
 };
-function KM(e) {
+function JM(e) {
   return e[0].toUpperCase() + e.slice(1);
 }
 function qm(e, t) {
   let r = "@" + t.name, n = t.params ? e.rawValue(t, "params") : "", i = t.raws.afterName;
-  return typeof i > "u" ? i = n ? " " : "" : i === "" && n && !ZM.test(n[0]) && (i = " "), r + i + n;
+  return typeof i > "u" ? i = n ? " " : "" : i === "" && n && !XM.test(n[0]) && (i = " "), r + i + n;
 }
-function XM(e) {
+function ew(e) {
   if (!e.prop.startsWith("--"))
     return !1;
   let t = e.raws.before;
   return typeof t > "u" || !/[^\s;]$/.test(t);
 }
-function xL(e, t, r) {
+function AL(e, t, r) {
   let n = r.nodes, i = n.length - 1;
   for (; i > 0 && n[i].type === "comment"; )
     i -= 1;
   let a = e.raw(r, "semicolon"), o = r.type === "document";
   for (let s = n.length - 1; s >= 0; s--) {
     let l = n[s], u = i !== s || a;
-    !u && s < n.length - 1 && (l.type === "atrule" && !l.nodes || l.type === "decl" && XM(l)) && (u = !0), t.push({
+    !u && s < n.length - 1 && (l.type === "atrule" && !l.nodes || l.type === "decl" && ew(l)) && (u = !0), t.push({
       document: o,
       node: l,
       semicolon: u
@@ -3606,7 +3606,7 @@ function $m(e, t, r, n) {
     let s = a ? e.raw(r, "after") : e.raw(r, "after", "emptyBody");
     s && e.builder(s), e.builder("}", r, "end"), r.type === "rule" && r.raws.ownSemicolon && e.builder(r.raws.ownSemicolon, r, "end");
   };
-  a ? (t.push(o), xL(e, t, r)) : o();
+  a ? (t.push(o), AL(e, t, r)) : o();
 }
 class J0 {
   constructor(t) {
@@ -3646,7 +3646,7 @@ class J0 {
     let r = J0.prototype, n = ["atrule", "block", "body", "rule", "stringify"].every(
       (a) => this[a] === r[a]
     ), i = [];
-    for (xL(this, i, t); i.length > 0; ) {
+    for (AL(this, i, t); i.length > 0; ) {
       let a = i.pop();
       if (typeof a == "function") {
         a();
@@ -3682,7 +3682,7 @@ class J0 {
     if (n === "before" || n === "after")
       return this.beforeAfter(t, n);
     {
-      let l = "raw" + KM(n);
+      let l = "raw" + JM(n);
       this[l] ? i = this[l](o, t) : o.walk((u) => {
         if (i = u.raws[r], typeof i < "u")
           return !1;
@@ -3781,14 +3781,14 @@ class J0 {
     this[t.type](t, r);
   }
 }
-var CL = J0;
+var DL = J0;
 J0.default = J0;
-let JM = CL;
-const ew = /(<)(\/?style\b)/gi, tw = /(<)(!--)/g;
-function AL(e) {
-  return e.includes("<") ? e.replace(ew, "\\3c $2").replace(tw, "\\3c $2") : e;
+let tw = DL;
+const rw = /(<)(\/?style\b)/gi, nw = /(<)(!--)/g;
+function OL(e) {
+  return e.includes("<") ? e.replace(rw, "\\3c $2").replace(nw, "\\3c $2") : e;
 }
-function rw(e, t, r) {
+function iw(e, t, r) {
   let n = [], i = 0, a = 0;
   for (let o = 0; o < e.length; o += 3) {
     let s = a, l = i + e[o].length;
@@ -3798,19 +3798,19 @@ function rw(e, t, r) {
   }
   return n;
 }
-class nw extends JM {
+class aw extends tw {
   escapeHTML(t) {
     let r = this.builder, n, i;
     if (this.builder = (o, s, l) => {
       n ? (i += o, n.push(o, s, l)) : o.includes("<") ? (i = o, n = [o, s, l]) : r(o, s, l);
     }, t(), this.builder = r, !n)
       return;
-    let a = AL(i);
+    let a = OL(i);
     if (a === i)
       for (let o = 0; o < n.length; o += 3)
         r(n[o], n[o + 1], n[o + 2]);
     else {
-      let o = rw(n, i, a);
+      let o = iw(n, i, a);
       for (let s = 0; s < n.length; s += 3)
         r(o[s / 3], n[s + 1], n[s + 2]);
     }
@@ -3820,17 +3820,17 @@ class nw extends JM {
   }
 }
 function cs(e, t) {
-  let r = new nw(t);
+  let r = new aw(t);
   e.type === "root" || e.type === "document" ? r.stringify(e) : r.escapeHTML(() => r.stringify(e));
 }
 var ol = cs;
 cs.default = cs;
-cs.escapeHTML = AL;
+cs.escapeHTML = OL;
 var e4 = {};
 e4.isClean = Symbol("isClean");
 e4.my = Symbol("my");
-let iw = RQ, aw = CL, ow = ol, { isClean: j4, my: sw } = e4;
-function lw(e, t) {
+let ow = RQ, sw = DL, lw = ol, { isClean: j4, my: uw } = e4;
+function cw(e, t) {
   let r = new e.constructor(), n = [[e, r, t]];
   for (; n.length > 0; ) {
     let [i, a, o] = n.pop();
@@ -3879,7 +3879,7 @@ class sa {
     return this;
   }
   constructor(t = {}) {
-    this.raws = {}, this[j4] = !1, this[sw] = !0;
+    this.raws = {}, this[j4] = !1, this[uw] = !0;
     for (let r of Object.keys(t))
       if (r !== "__proto__")
         if (r === "nodes") {
@@ -3914,7 +3914,7 @@ class sa {
     delete this.raws.before, delete this.raws.after, t || delete this.raws.between;
   }
   clone(t = {}) {
-    let r = lw(this);
+    let r = cw(this);
     for (let n in t)
       r[n] = t[n];
     return r;
@@ -3937,7 +3937,7 @@ class sa {
         r
       );
     }
-    return new iw(t);
+    return new ow(t);
   }
   getProxyProcessor() {
     return {
@@ -4033,7 +4033,7 @@ class sa {
     }), { end: i, start: n };
   }
   raw(t, r) {
-    return new aw().raw(this, t, r);
+    return new sw().raw(this, t, r);
   }
   remove() {
     return this.parent && this.parent.removeChild(this), this.parent = void 0, this;
@@ -4092,7 +4092,7 @@ class sa {
   toProxy() {
     return this.proxyCache || (this.proxyCache = new Proxy(this, this.getProxyProcessor())), this.proxyCache;
   }
-  toString(t = ow) {
+  toString(t = lw) {
     t.stringify && (t = t.stringify);
     let r = "";
     return t(this, (n) => {
@@ -4108,16 +4108,16 @@ class sa {
 }
 var sl = sa;
 sa.default = sa;
-let uw = sl;
-class xf extends uw {
+let dw = sl;
+class xf extends dw {
   constructor(t) {
     super(t), this.type = "comment";
   }
 }
 var ll = xf;
 xf.default = xf;
-let cw = sl;
-class Cf extends cw {
+let Tw = sl;
+class Cf extends Tw {
   get variable() {
     return this.prop.startsWith("--") || this.prop[0] === "$";
   }
@@ -4127,8 +4127,8 @@ class Cf extends cw {
 }
 var ul = Cf;
 Cf.default = Cf;
-let DL = ll, OL = ul, jm = sl, { isClean: ML, my: wL } = e4, NQ, RL, NL, IQ;
-function dw(e) {
+let ML = ll, wL = ul, jm = sl, { isClean: RL, my: NL } = e4, NQ, IL, HL, IQ;
+function fw(e) {
   let t = e.slice();
   for (; t.length > 0; ) {
     let r = t.pop();
@@ -4140,11 +4140,11 @@ function dw(e) {
   }
   return e.slice();
 }
-function Tw(e) {
+function Qw(e) {
   let t = [e];
   for (; t.length > 0; ) {
     let r = t.pop();
-    if (r[ML] = !1, r.proxyOf.nodes)
+    if (r[RL] = !1, r.proxyOf.nodes)
       for (let n of r.proxyOf.nodes)
         t.push(n);
   }
@@ -4238,7 +4238,7 @@ class zr extends jm {
   }
   normalize(t, r) {
     if (typeof t == "string")
-      t = dw(RL(t).nodes);
+      t = fw(IL(t).nodes);
     else if (typeof t > "u")
       t = [];
     else if (Array.isArray(t)) {
@@ -4254,16 +4254,16 @@ class zr extends jm {
     else if (t.prop) {
       if (typeof t.value > "u")
         throw new Error("Value field is missed in node creation");
-      typeof t.value != "string" && (t.value = String(t.value)), t = [new OL(t)];
+      typeof t.value != "string" && (t.value = String(t.value)), t = [new wL(t)];
     } else if (t.selector || t.selectors)
       t = [new IQ(t)];
     else if (t.name)
       t = [new NQ(t)];
     else if (t.text)
-      t = [new DL(t)];
+      t = [new ML(t)];
     else
       throw new Error("Unknown node type in node creation");
-    return t.map((i) => (i[wL] || zr.rebuild(i), i = i.proxyOf, i.parent && i.parent.removeChild(i), i[ML] && Tw(i), i.raws || (i.raws = {}), typeof i.raws.before > "u" && r && typeof r.raws.before < "u" && (i.raws.before = r.raws.before.replace(/\S/g, "")), i.parent = this.proxyOf, i));
+    return t.map((i) => (i[NL] || zr.rebuild(i), i = i.proxyOf, i.parent && i.parent.removeChild(i), i[RL] && Qw(i), i.raws || (i.raws = {}), typeof i.raws.before > "u" && r && typeof r.raws.before < "u" && (i.raws.before = r.raws.before.replace(/\S/g, "")), i.parent = this.proxyOf, i));
   }
   prepend(...t) {
     t = t.reverse();
@@ -4369,7 +4369,7 @@ class zr extends jm {
   }
 }
 zr.registerParse = (e) => {
-  RL = e;
+  IL = e;
 };
 zr.registerRule = (e) => {
   IQ = e;
@@ -4378,7 +4378,7 @@ zr.registerAtRule = (e) => {
   NQ = e;
 };
 zr.registerRoot = (e) => {
-  NL = e;
+  HL = e;
 };
 var $2 = zr;
 zr.default = zr;
@@ -4386,13 +4386,13 @@ zr.rebuild = (e) => {
   let t = [e];
   for (; t.length > 0; ) {
     let r = t.pop();
-    if (r.type === "atrule" ? Object.setPrototypeOf(r, NQ.prototype) : r.type === "rule" ? Object.setPrototypeOf(r, IQ.prototype) : r.type === "decl" ? Object.setPrototypeOf(r, OL.prototype) : r.type === "comment" ? Object.setPrototypeOf(r, DL.prototype) : r.type === "root" && Object.setPrototypeOf(r, NL.prototype), r[wL] = !0, r.nodes)
+    if (r.type === "atrule" ? Object.setPrototypeOf(r, NQ.prototype) : r.type === "rule" ? Object.setPrototypeOf(r, IQ.prototype) : r.type === "decl" ? Object.setPrototypeOf(r, wL.prototype) : r.type === "comment" ? Object.setPrototypeOf(r, ML.prototype) : r.type === "root" && Object.setPrototypeOf(r, HL.prototype), r[NL] = !0, r.nodes)
       for (let n of r.nodes)
         t.push(n);
   }
 };
-let IL = $2;
-class ds extends IL {
+let kL = $2;
+class ds extends kL {
   constructor(t) {
     super(t), this.type = "atrule";
   }
@@ -4405,40 +4405,40 @@ class ds extends IL {
 }
 var HQ = ds;
 ds.default = ds;
-IL.registerAtRule(ds);
-let fw = $2, HL, kL;
-class eo extends fw {
+kL.registerAtRule(ds);
+let pw = $2, PL, FL;
+class eo extends pw {
   constructor(t) {
     super({ type: "document", ...t }), this.nodes || (this.nodes = []);
   }
   toResult(t = {}) {
-    return new HL(new kL(), this, t).stringify();
+    return new PL(new FL(), this, t).stringify();
   }
 }
 eo.registerLazyResult = (e) => {
-  HL = e;
+  PL = e;
 };
 eo.registerProcessor = (e) => {
-  kL = e;
+  FL = e;
 };
 var kQ = eo;
 eo.default = eo;
-let Qw = "useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict", pw = (e, t = 21) => (r = t) => {
+let mw = "useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict", _w = (e, t = 21) => (r = t) => {
   let n = "", i = r | 0;
   for (; i-- > 0; )
     n += e[Math.random() * e.length | 0];
   return n;
-}, mw = (e = 21) => {
+}, hw = (e = 21) => {
   let t = "", r = e | 0;
   for (; r-- > 0; )
-    t += Qw[Math.random() * 64 | 0];
+    t += mw[Math.random() * 64 | 0];
   return t;
 };
-const _w = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const gw = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  nanoid: mw,
-  customAlphabet: pw
-}, Symbol.toStringTag, { value: "Module" })), hw = /* @__PURE__ */ KS(_w);
+  nanoid: hw,
+  customAlphabet: _w
+}, Symbol.toStringTag, { value: "Module" })), vw = /* @__PURE__ */ JS(gw);
 function dn(e) {
   if (typeof e != "string")
     throw new TypeError("Path must be a string. Received " + JSON.stringify(e));
@@ -4476,7 +4476,7 @@ function Ym(e, t) {
   }
   return r;
 }
-function gw(e, t) {
+function Ew(e, t) {
   var r = t.dir || t.root, n = t.base || (t.name || "") + (t.ext || "");
   return r ? r === t.root ? r + n : r + e + n : n;
 }
@@ -4484,7 +4484,7 @@ var Ki = {
   resolve: function() {
     for (var t = "", r = !1, n, i = arguments.length - 1; i >= -1 && !r; i--) {
       var a;
-      i >= 0 ? a = arguments[i] : (n === void 0 && (n = dD.cwd()), a = n), dn(a), a.length !== 0 && (t = a + "/" + t, r = a.charCodeAt(0) === 47);
+      i >= 0 ? a = arguments[i] : (n === void 0 && (n = fD.cwd()), a = n), dn(a), a.length !== 0 && (t = a + "/" + t, r = a.charCodeAt(0) === 47);
     }
     return t = Ym(t, !r), r ? t.length > 0 ? "/" + t : "/" : t.length > 0 ? t : ".";
   },
@@ -4600,7 +4600,7 @@ var Ki = {
   format: function(t) {
     if (t === null || typeof t != "object")
       throw new TypeError('The "pathObject" argument must be of type Object. Received type ' + typeof t);
-    return gw("/", t);
+    return Ew("/", t);
   },
   parse: function(t) {
     dn(t);
@@ -4628,15 +4628,15 @@ var Ki = {
 };
 Ki.posix = Ki;
 var PQ = Ki;
-let { existsSync: vw, readFileSync: Ew, realpathSync: bw } = z2, { dirname: l5, isAbsolute: yw, join: Sw, relative: Lw, sep: xw } = PQ, { SourceMapConsumer: Wm, SourceMapGenerator: Zm } = z2;
+let { existsSync: bw, readFileSync: yw, realpathSync: Sw } = z2, { dirname: l5, isAbsolute: Lw, join: xw, relative: Cw, sep: Aw } = PQ, { SourceMapConsumer: Wm, SourceMapGenerator: Zm } = z2;
 function Km(e) {
   try {
-    return bw(e);
+    return Sw(e);
   } catch {
     return e;
   }
 }
-function Cw(e) {
+function Dw(e) {
   return is ? is.from(e, "base64").toString() : window.atob(e);
 }
 class Af {
@@ -4656,7 +4656,7 @@ class Af {
       return decodeURIComponent(t.substr(o[0].length));
     let s = t.match(r) || t.match(n);
     if (s)
-      return Cw(t.substr(s[0].length));
+      return Dw(t.substr(s[0].length));
     let l = t.slice(22);
     throw l = l.slice(0, l.indexOf(",")), new Error("Unsupported source map encoding " + l);
   }
@@ -4677,12 +4677,12 @@ class Af {
     if (!n && !this.unsafeMap) {
       if (!/\.map$/i.test(t) || !r)
         return;
-      let i = Lw(Km(l5(r)), Km(t));
-      if (i === ".." || i.startsWith(".." + xw) || yw(i))
+      let i = Cw(Km(l5(r)), Km(t));
+      if (i === ".." || i.startsWith(".." + Aw) || Lw(i))
         return;
     }
-    if (this.root = l5(t), vw(t))
-      return this.mapFile = t, Ew(t, "utf-8").toString().trim();
+    if (this.root = l5(t), bw(t))
+      return this.mapFile = t, yw(t, "utf-8").toString().trim();
   }
   loadMap(t, r) {
     if (r === !1)
@@ -4716,7 +4716,7 @@ class Af {
         return this.decodeInline(this.annotation);
       if (this.annotation) {
         let n = this.annotation;
-        t && (n = Sw(l5(t), n));
+        t && (n = xw(l5(t), n));
         let i = this.loadFile(n, t, !1);
         if (i)
           try {
@@ -4735,9 +4735,9 @@ class Af {
     return !!(this.consumer().sourcesContent && this.consumer().sourcesContent.length > 0);
   }
 }
-var PL = Af;
+var VL = Af;
 Af.default = Af;
-let { nanoid: Aw } = hw, { isAbsolute: Df, resolve: K5 } = PQ, { SourceMapConsumer: Dw, SourceMapGenerator: Ow } = z2, { fileURLToPath: Xm, pathToFileURL: u5 } = z2, Jm = RQ, Mw = PL, O8 = z2, M8 = Symbol("lineToIndexCache"), ww = Boolean(Dw && Ow), e_ = Boolean(K5 && Df);
+let { nanoid: Ow } = vw, { isAbsolute: Df, resolve: K5 } = PQ, { SourceMapConsumer: Mw, SourceMapGenerator: ww } = z2, { fileURLToPath: Xm, pathToFileURL: u5 } = z2, Jm = RQ, Rw = VL, O8 = z2, M8 = Symbol("lineToIndexCache"), Nw = Boolean(Mw && ww), e_ = Boolean(K5 && Df);
 function t_(e) {
   if (e[M8])
     return e[M8];
@@ -4754,15 +4754,15 @@ class Ts {
   constructor(t, r = {}) {
     if (t === null || typeof t > "u" || typeof t == "object" && !t.toString)
       throw new Error(`PostCSS received ${t} instead of CSS string`);
-    if (this.css = t.toString(), this.css[0] === "\uFEFF" || this.css[0] === "\uFFFE" ? (this.hasBOM = !0, this.css = this.css.slice(1)) : this.hasBOM = !1, this.document = this.css, r.document && (this.document = r.document.toString()), r.from && (!e_ || /^\w+:\/\//.test(r.from) || Df(r.from) ? this.file = r.from : this.file = K5(r.from)), e_ && ww) {
-      let n = new Mw(this.css, r);
+    if (this.css = t.toString(), this.css[0] === "\uFEFF" || this.css[0] === "\uFFFE" ? (this.hasBOM = !0, this.css = this.css.slice(1)) : this.hasBOM = !1, this.document = this.css, r.document && (this.document = r.document.toString()), r.from && (!e_ || /^\w+:\/\//.test(r.from) || Df(r.from) ? this.file = r.from : this.file = K5(r.from)), e_ && Nw) {
+      let n = new Rw(this.css, r);
       if (n.text) {
         this.map = n;
         let i = n.consumer().file;
         !this.file && i && (this.file = this.mapResolve(i));
       }
     }
-    this.file || (this.id = "<input css " + Aw(6) + ">"), this.map && (this.map.file = this.from);
+    this.file || (this.id = "<input css " + Ow(6) + ">"), this.map && (this.map.file = this.from);
   }
   error(t, r, n, i = {}) {
     let a, o, s, l, u;
@@ -4883,8 +4883,8 @@ class Ts {
 var cl = Ts;
 Ts.default = Ts;
 O8 && O8.registerInput && O8.registerInput(Ts);
-let FL = $2, VL, BL;
-class la extends FL {
+let BL = $2, UL, GL;
+class la extends BL {
   constructor(t) {
     super(t), this.type = "root", this.nodes || (this.nodes = []);
   }
@@ -4907,18 +4907,18 @@ class la extends FL {
     return !r && n === 0 && this.nodes.length > 1 && (this.nodes[1].raws.before = this.nodes[n].raws.before), super.removeChild(t);
   }
   toResult(t = {}) {
-    return new VL(new BL(), this, t).stringify();
+    return new UL(new GL(), this, t).stringify();
   }
 }
 la.registerLazyResult = (e) => {
-  VL = e;
+  UL = e;
 };
 la.registerProcessor = (e) => {
-  BL = e;
+  GL = e;
 };
 var go = la;
 la.default = la;
-FL.registerRoot(la);
+BL.registerRoot(la);
 let to = {
   comma(e) {
     return to.split(e, [","], !0);
@@ -4961,12 +4961,12 @@ let to = {
     return (r || d !== "") && n.push(d), n;
   }
 };
-var UL = to;
+var zL = to;
 to.default = to;
-let GL = $2, Rw = UL;
-class fs extends GL {
+let qL = $2, Iw = zL;
+class fs extends qL {
   get selectors() {
-    return Rw.comma(this.selector);
+    return Iw.comma(this.selector);
   }
   set selectors(t) {
     let r = this.selector ? this.selector.match(/,\s*/) : null, n = r ? r[0] : "," + this.raw("between", "beforeOpen");
@@ -4978,18 +4978,18 @@ class fs extends GL {
 }
 var FQ = fs;
 fs.default = fs;
-GL.registerRule(fs);
-let Nw = HQ, Iw = ll, Hw = ul, kw = cl, Pw = PL, Fw = go, Vw = FQ;
+qL.registerRule(fs);
+let Hw = HQ, kw = ll, Pw = ul, Fw = cl, Vw = VL, Bw = go, Uw = FQ;
 function r_(e, t) {
   return e.inputs ? e.inputs.map((r) => {
-    let n = { ...r, __proto__: kw.prototype };
+    let n = { ...r, __proto__: Fw.prototype };
     return n.map && (n.map = {
       ...n.map,
-      __proto__: Pw.prototype
+      __proto__: Vw.prototype
     }), n;
   }) : t;
 }
-function Bw(e, t, r) {
+function Gw(e, t, r) {
   let n = { ...e };
   if (delete n.inputs, delete n.nodes, n.source) {
     let { inputId: a, ...o } = n.source;
@@ -4997,15 +4997,15 @@ function Bw(e, t, r) {
   }
   let i;
   if (n.type === "root")
-    i = new Fw(n);
+    i = new Bw(n);
   else if (n.type === "decl")
-    i = new Hw(n);
+    i = new Pw(n);
   else if (n.type === "rule")
-    i = new Vw(n);
+    i = new Uw(n);
   else if (n.type === "comment")
-    i = new Iw(n);
+    i = new kw(n);
   else if (n.type === "atrule")
-    i = new Nw(n);
+    i = new Hw(n);
   else
     throw new Error("Unknown node type: " + e.type);
   if (r) {
@@ -5034,7 +5034,7 @@ function Qs(e, t) {
       continue;
     }
     n.pop();
-    let o = Bw(
+    let o = Gw(
       i.json,
       i.inputs,
       a ? i.children : void 0
@@ -5043,10 +5043,10 @@ function Qs(e, t) {
   }
   return r;
 }
-var Uw = Qs;
+var zw = Qs;
 Qs.default = Qs;
-let { dirname: X5, relative: zL, resolve: qL, sep: $L } = PQ, { SourceMapConsumer: jL, SourceMapGenerator: J5 } = z2, { pathToFileURL: n_ } = z2, Gw = cl, zw = Boolean(jL && J5), qw = Boolean(X5 && qL && zL && $L);
-class $w {
+let { dirname: X5, relative: $L, resolve: jL, sep: YL } = PQ, { SourceMapConsumer: WL, SourceMapGenerator: J5 } = z2, { pathToFileURL: n_ } = z2, qw = cl, $w = Boolean(WL && J5), jw = Boolean(X5 && jL && $L && YL);
+class Yw {
   constructor(t, r, n, i) {
     this.stringify = t, this.mapOpts = n.map || {}, this.root = r, this.opts = n, this.css = i, this.originalCSS = i, this.usesFileUrls = !this.mapOpts.from && this.mapOpts.absolute, this.memoizedFileURLs = /* @__PURE__ */ new Map(), this.memoizedPaths = /* @__PURE__ */ new Map(), this.memoizedURLs = /* @__PURE__ */ new Map();
   }
@@ -5062,7 +5062,7 @@ class $w {
   applyPrevMaps() {
     for (let t of this.previous()) {
       let r = this.toUrl(this.path(t.file)), n = t.root || X5(t.file), i;
-      this.mapOpts.sourcesContent === !1 ? (i = new jL(t.text), i.sourcesContent && (i.sourcesContent = null)) : i = t.consumer(), this.map.applySourceMap(i, r, this.toUrl(this.path(n)));
+      this.mapOpts.sourcesContent === !1 ? (i = new WL(t.text), i.sourcesContent && (i.sourcesContent = null)) : i = t.consumer(), this.map.applySourceMap(i, r, this.toUrl(this.path(n)));
     }
   }
   clearAnnotation() {
@@ -5088,7 +5088,7 @@ class $w {
     }
   }
   generate() {
-    if (this.clearAnnotation(), qw && zw && this.isMap())
+    if (this.clearAnnotation(), jw && $w && this.isMap())
       return this.generateMap();
     {
       let t = "";
@@ -5159,8 +5159,8 @@ class $w {
     if (r)
       return r;
     let n = this.opts.to ? X5(this.opts.to) : ".";
-    typeof this.mapOpts.annotation == "string" && (n = X5(qL(n, this.mapOpts.annotation)));
-    let i = zL(n, t);
+    typeof this.mapOpts.annotation == "string" && (n = X5(jL(n, this.mapOpts.annotation)));
+    let i = $L(n, t);
     return this.memoizedPaths.set(t, i), i;
   }
   previous() {
@@ -5173,7 +5173,7 @@ class $w {
           }
         });
       else {
-        let t = new Gw(this.originalCSS, this.opts);
+        let t = new qw(this.originalCSS, this.opts);
         t.map && this.previousMaps.push(t.map);
       }
     return this.previousMaps;
@@ -5218,15 +5218,15 @@ class $w {
     let r = this.memoizedURLs.get(t);
     if (r)
       return r;
-    $L === "\\" && (t = t.replace(/\\/g, "/"));
+    YL === "\\" && (t = t.replace(/\\/g, "/"));
     let n = encodeURI(t).replace(/[#?]/g, encodeURIComponent);
     return this.memoizedURLs.set(t, n), n;
   }
 }
-var YL = $w;
-const i_ = "'".charCodeAt(0), jw = '"'.charCodeAt(0), c5 = "\\".charCodeAt(0), a_ = "/".charCodeAt(0), Y4 = `
-`.charCodeAt(0), d5 = " ".charCodeAt(0), T5 = "\f".charCodeAt(0), f5 = "	".charCodeAt(0), W4 = "\r".charCodeAt(0), Yw = "[".charCodeAt(0), Ww = "]".charCodeAt(0), Zw = "(".charCodeAt(0), Kw = ")".charCodeAt(0), Xw = "{".charCodeAt(0), Jw = "}".charCodeAt(0), eR = ";".charCodeAt(0), tR = "*".charCodeAt(0), rR = ":".charCodeAt(0), nR = "@".charCodeAt(0), Q5 = /[\t\n\f\r "#'()/;[\\\]{}]/g, p5 = /[\t\n\f\r !"#'():;@[\\\]{}]|\/(?=\*)/g, iR = /.[\r\n"'(/\\]/, o_ = /[\da-f]/i, aR = /(^|[\t\n\f\r "'(),/:;[\]{}])url$/i, s_ = /[\t\n\f\r ]*["']/y;
-var oR = function(t, r = {}) {
+var ZL = Yw;
+const i_ = "'".charCodeAt(0), Ww = '"'.charCodeAt(0), c5 = "\\".charCodeAt(0), a_ = "/".charCodeAt(0), Y4 = `
+`.charCodeAt(0), d5 = " ".charCodeAt(0), T5 = "\f".charCodeAt(0), f5 = "	".charCodeAt(0), W4 = "\r".charCodeAt(0), Zw = "[".charCodeAt(0), Kw = "]".charCodeAt(0), Xw = "(".charCodeAt(0), Jw = ")".charCodeAt(0), eR = "{".charCodeAt(0), tR = "}".charCodeAt(0), rR = ";".charCodeAt(0), nR = "*".charCodeAt(0), iR = ":".charCodeAt(0), aR = "@".charCodeAt(0), Q5 = /[\t\n\f\r "#'()/;[\\\]{}]/g, p5 = /[\t\n\f\r !"#'():;@[\\\]{}]|\/(?=\*)/g, oR = /.[\r\n"'(/\\]/, o_ = /[\da-f]/i, sR = /(^|[\t\n\f\r "'(),/:;[\]{}])url$/i, s_ = /[\t\n\f\r ]*["']/y;
+var lR = function(t, r = {}) {
   let n = t.css.valueOf(), i = r.ignoreErrors, a, o, s, l, u, c, d, T, f = n.length, Q = 0, h = [], v = -1;
   function g() {
     return Q;
@@ -5256,19 +5256,19 @@ var oR = function(t, r = {}) {
         c = ["space", n.slice(Q, l)], Q = l - 1;
         break;
       }
-      case Yw:
-      case Ww:
-      case Xw:
-      case Jw:
-      case rR:
+      case Zw:
+      case Kw:
       case eR:
-      case Kw: {
+      case tR:
+      case iR:
+      case rR:
+      case Jw: {
         let H = String.fromCharCode(a);
         c = [H, H, Q];
         break;
       }
-      case Zw: {
-        if (s_.lastIndex = Q + 1, aR.test(n.substring(Q - 4, Q)) && !s_.test(n)) {
+      case Xw: {
+        if (s_.lastIndex = Q + 1, sR.test(n.substring(Q - 4, Q)) && !s_.test(n)) {
           l = Q;
           do {
             if (d = !1, l = n.indexOf(")", l + 1), l === -1)
@@ -5282,11 +5282,11 @@ var oR = function(t, r = {}) {
           } while (d);
           c = ["brackets", n.slice(Q, l + 1), Q, l], Q = l;
         } else
-          Q <= v ? c = ["(", "(", Q] : (l = n.indexOf(")", Q + 1), o = n.slice(Q, l + 1), l === -1 || iR.test(o) ? (v = l === -1 ? f : l, c = ["(", "(", Q]) : (c = ["brackets", o, Q, l], Q = l));
+          Q <= v ? c = ["(", "(", Q] : (l = n.indexOf(")", Q + 1), o = n.slice(Q, l + 1), l === -1 || oR.test(o) ? (v = l === -1 ? f : l, c = ["(", "(", Q]) : (c = ["brackets", o, Q, l], Q = l));
         break;
       }
       case i_:
-      case jw: {
+      case Ww: {
         u = a === i_ ? "'" : '"', l = Q;
         do {
           if (d = !1, l = n.indexOf(u, l + 1), l === -1)
@@ -5301,7 +5301,7 @@ var oR = function(t, r = {}) {
         c = ["string", n.slice(Q, l + 1), Q, l], Q = l;
         break;
       }
-      case nR: {
+      case aR: {
         Q5.lastIndex = Q + 1, Q5.test(n), Q5.lastIndex === 0 ? l = n.length - 1 : l = Q5.lastIndex - 2, c = ["at-word", n.slice(Q, l + 1), Q, l], Q = l;
         break;
       }
@@ -5317,7 +5317,7 @@ var oR = function(t, r = {}) {
         break;
       }
       default: {
-        a === a_ && n.charCodeAt(Q + 1) === tR ? (l = n.indexOf("*/", Q + 2) + 1, l === 0 && (i || w ? l = n.length : y("comment")), c = ["comment", n.slice(Q, l + 1), Q, l], Q = l) : (p5.lastIndex = Q + 1, p5.test(n), p5.lastIndex === 0 ? l = n.length - 1 : l = p5.lastIndex - 2, c = ["word", n.slice(Q, l + 1), Q, l], Q = l);
+        a === a_ && n.charCodeAt(Q + 1) === nR ? (l = n.indexOf("*/", Q + 2) + 1, l === 0 && (i || w ? l = n.length : y("comment")), c = ["comment", n.slice(Q, l + 1), Q, l], Q = l) : (p5.lastIndex = Q + 1, p5.test(n), p5.lastIndex === 0 ? l = n.length - 1 : l = p5.lastIndex - 2, c = ["word", n.slice(Q, l + 1), Q, l], Q = l);
         break;
       }
     }
@@ -5333,12 +5333,12 @@ var oR = function(t, r = {}) {
     position: g
   };
 };
-let sR = HQ, lR = ll, uR = ul, cR = go, l_ = FQ, dR = oR;
+let uR = HQ, cR = ll, dR = ul, TR = go, l_ = FQ, fR = lR;
 const u_ = {
   empty: !0,
   space: !0
 };
-function TR(e) {
+function QR(e) {
   for (let t = e.length - 1; t >= 0; t--) {
     let r = e[t], n = r[3] || r[2];
     if (n)
@@ -5351,12 +5351,12 @@ function w8(e, t, r) {
     n += e[i][1];
   return n;
 }
-class fR {
+class pR {
   constructor(t) {
-    this.input = t, this.root = new cR(), this.current = this.root, this.spaces = "", this.semicolon = !1, this.createTokenizer(), this.root.source = { input: t, start: { column: 1, line: 1, offset: 0 } };
+    this.input = t, this.root = new TR(), this.current = this.root, this.spaces = "", this.semicolon = !1, this.createTokenizer(), this.root.source = { input: t, start: { column: 1, line: 1, offset: 0 } };
   }
   atrule(t) {
-    let r = new sR();
+    let r = new uR();
     r.name = t[1].slice(1), r.name === "" && this.unnamedAtrule(r, t), this.init(r, t[2]);
     let n, i, a, o = !1, s = !1, l = [], u = [];
     for (; !this.tokenizer.endOfFile(); ) {
@@ -5414,7 +5414,7 @@ class fR {
     return !1;
   }
   comment(t) {
-    let r = new lR();
+    let r = new cR();
     this.init(r, t[2]), r.source.end = this.getPosition(t[3] || t[2]), r.source.end.offset++;
     let n = t[1].slice(2, -2);
     if (!n.trim())
@@ -5425,14 +5425,14 @@ class fR {
     }
   }
   createTokenizer() {
-    this.tokenizer = dR(this.input);
+    this.tokenizer = fR(this.input);
   }
   decl(t, r) {
-    let n = new uR();
+    let n = new dR();
     this.init(n, t[0][2]);
     let i = t[t.length - 1];
     i[0] === ";" && (this.semicolon = !0, t.pop()), n.source.end = this.getPosition(
-      i[3] || i[2] || TR(t)
+      i[3] || i[2] || QR(t)
     ), n.source.end.offset++;
     let a = 0;
     for (; t[a][0] !== "word"; )
@@ -5656,10 +5656,10 @@ class fR {
     );
   }
 }
-var QR = fR;
-let pR = $2, mR = cl, _R = QR;
+var mR = pR;
+let _R = $2, hR = cl, gR = mR;
 function ps(e, t) {
-  let r = new mR(e, t), n = new _R(r);
+  let r = new hR(e, t), n = new gR(r);
   try {
     n.parse();
   } catch (i) {
@@ -5672,12 +5672,12 @@ You tried to parse Less with the standard CSS parser; try again with the postcss
 }
 var VQ = ps;
 ps.default = ps;
-pR.registerParse(ps);
-let hR = $2, { my: gR } = e4;
+_R.registerParse(ps);
+let vR = $2, { my: ER } = e4;
 class Of {
   constructor(t, r = {}) {
     if (this.type = "warning", this.text = t, r.node && r.node.source) {
-      r.node[gR] || hR.rebuild(r.node);
+      r.node[ER] || vR.rebuild(r.node);
       let n = r.node.rangeBy(r);
       this.line = n.start.line, this.column = n.start.column, this.endLine = n.end.line, this.endColumn = n.end.column;
     }
@@ -5693,9 +5693,9 @@ class Of {
     }).message : this.plugin ? this.plugin + ": " + this.text : this.text;
   }
 }
-var WL = Of;
+var KL = Of;
 Of.default = Of;
-let vR = WL;
+let bR = KL;
 class Mf {
   get content() {
     return this.css;
@@ -5708,7 +5708,7 @@ class Mf {
   }
   warn(t, r = {}) {
     r.plugin || this.lastPlugin && this.lastPlugin.postcssPlugin && (r.plugin = this.lastPlugin.postcssPlugin);
-    let n = new vR(t, r);
+    let n = new bR(t, r);
     return this.messages.push(n), n;
   }
   warnings() {
@@ -5718,18 +5718,18 @@ class Mf {
 var BQ = Mf;
 Mf.default = Mf;
 let c_ = {};
-var ZL = function(t) {
+var XL = function(t) {
   c_[t] || (c_[t] = !0, typeof console < "u" && console.warn && console.warn(t));
 };
-let ER = $2, bR = kQ, yR = YL, SR = VQ, d_ = BQ, LR = go, xR = ol, { isClean: Ur, my: CR } = e4, AR = ZL;
-const DR = {
+let yR = $2, SR = kQ, LR = ZL, xR = VQ, d_ = BQ, CR = go, AR = ol, { isClean: Ur, my: DR } = e4, OR = XL;
+const MR = {
   atrule: "AtRule",
   comment: "Comment",
   decl: "Declaration",
   document: "Document",
   root: "Root",
   rule: "Rule"
-}, OR = {
+}, wR = {
   AtRule: !0,
   AtRuleExit: !0,
   Comment: !0,
@@ -5746,7 +5746,7 @@ const DR = {
   RootExit: !0,
   Rule: !0,
   RuleExit: !0
-}, MR = {
+}, RR = {
   Once: !0,
   postcssPlugin: !0,
   prepare: !0
@@ -5755,7 +5755,7 @@ function Z4(e) {
   return typeof e == "object" && typeof e.then == "function";
 }
 function wf(e) {
-  let t = !1, r = DR[e.type];
+  let t = !1, r = MR[e.type];
   return e.type === "decl" ? t = e.prop.toLowerCase() : e.type === "atrule" && (t = e.name.toLowerCase()), t && e.append ? [
     r,
     r + "-" + t,
@@ -5819,14 +5819,14 @@ class F2 {
     else if (r instanceof F2 || r instanceof d_)
       i = f_(r.root), r.map && (typeof n.map > "u" && (n.map = {}), n.map.inline || (n.map.inline = !1), n.map.prev = r.map);
     else {
-      let a = SR;
+      let a = xR;
       n.syntax && (a = n.syntax.parse), n.parser && (a = n.parser), a.parse && (a = a.parse);
       try {
         i = a(r, n);
       } catch (o) {
         this.processed = !0, this.error = o;
       }
-      i && !i[CR] && ER.rebuild(i);
+      i && !i[DR] && yR.rebuild(i);
     }
     this.result = new d_(t, i, n), this.helpers = { ...Rf, postcss: Rf, result: this.result }, this.plugins = this.processor.plugins.map((a) => typeof a == "object" && a.prepare ? { ...a, ...a.prepare(this.result) } : a);
   }
@@ -5866,11 +5866,11 @@ class F2 {
     for (let r of this.plugins)
       if (typeof r == "object")
         for (let n in r) {
-          if (!OR[n] && /^[A-Z]/.test(n))
+          if (!wR[n] && /^[A-Z]/.test(n))
             throw new Error(
               `Unknown event ${n} in ${r.postcssPlugin}. Try to update PostCSS (${this.processor.version} now).`
             );
-          if (!MR[n])
+          if (!RR[n])
             if (typeof r[n] == "object")
               for (let i in r[n])
                 i === "*" ? t(r, n, r[n][i]) : t(
@@ -5951,7 +5951,7 @@ class F2 {
     if (this.stringified)
       return this.result;
     this.stringified = !0, this.sync();
-    let t = this.result.opts, r = xR;
+    let t = this.result.opts, r = AR;
     t.syntax && (r = t.syntax.stringify), t.stringifier && (r = t.stringifier), r.stringify && (r = r.stringify);
     let n = this.result.root.source;
     if (t.map === void 0 && !(n && n.input && n.input.map)) {
@@ -5960,7 +5960,7 @@ class F2 {
         o += s;
       }), this.result.css = o, this.result;
     }
-    let a = new yR(r, this.result.root, this.result.opts).generate();
+    let a = new LR(r, this.result.root, this.result.opts).generate();
     return this.result.css = a[0], this.result.map = a[1], this.result;
   }
   sync() {
@@ -5989,7 +5989,7 @@ class F2 {
     return this.result;
   }
   then(t, r) {
-    return {}.NODE_ENV !== "production" && ("from" in this.opts || AR(
+    return {}.NODE_ENV !== "production" && ("from" in this.opts || OR(
       "Without `from` option PostCSS could generate wrong source map and will not find Browserslist config. Set it to CSS file path or to `undefined` to prevent this warning."
     )), this.async().then(t, r);
   }
@@ -6097,11 +6097,11 @@ class F2 {
 F2.registerPostcss = (e) => {
   Rf = e;
 };
-var KL = F2;
+var JL = F2;
 F2.default = F2;
-LR.registerLazyResult(F2);
-bR.registerLazyResult(F2);
-let wR = YL, RR = VQ, NR = BQ, R8 = ol, IR = ZL;
+CR.registerLazyResult(F2);
+SR.registerLazyResult(F2);
+let NR = ZL, IR = VQ, HR = BQ, R8 = ol, kR = XL;
 class Nf {
   get content() {
     return this.result.css;
@@ -6124,7 +6124,7 @@ class Nf {
   get root() {
     if (this._root)
       return this._root;
-    let t, r = RR;
+    let t, r = IR;
     try {
       t = r(this._css, this._opts);
     } catch (n) {
@@ -6140,14 +6140,14 @@ class Nf {
   constructor(t, r, n) {
     r = r.toString(), this.stringified = !1, this._processor = t, this._css = r, this._opts = n, this._map = void 0;
     let i = R8;
-    this.result = new NR(this._processor, void 0, this._opts), this.result.css = r;
+    this.result = new HR(this._processor, void 0, this._opts), this.result.css = r;
     let a = this;
     Object.defineProperty(this.result, "root", {
       get() {
         return a.root;
       }
     });
-    let o = new wR(i, void 0, this._opts, r);
+    let o = new NR(i, void 0, this._opts, r);
     if (o.isMap()) {
       let [s, l] = o.generate();
       s && (this.result.css = s), l && (this.result.map = l);
@@ -6170,7 +6170,7 @@ class Nf {
     return this.result;
   }
   then(t, r) {
-    return {}.NODE_ENV !== "production" && ("from" in this._opts || IR(
+    return {}.NODE_ENV !== "production" && ("from" in this._opts || kR(
       "Without `from` option PostCSS could generate wrong source map and will not find Browserslist config. Set it to CSS file path or to `undefined` to prevent this warning."
     )), this.async().then(t, r);
   }
@@ -6181,9 +6181,9 @@ class Nf {
     return [];
   }
 }
-var HR = Nf;
+var PR = Nf;
 Nf.default = Nf;
-let kR = kQ, PR = KL, FR = HR, VR = go;
+let FR = kQ, VR = JL, BR = PR, UR = go;
 class ro {
   constructor(t = []) {
     this.version = "8.5.35", this.plugins = this.normalize(t);
@@ -6207,17 +6207,17 @@ class ro {
     return r;
   }
   process(t, r = {}) {
-    return !this.plugins.length && !r.parser && !r.stringifier && !r.syntax ? new FR(this, t, r) : new PR(this, t, r);
+    return !this.plugins.length && !r.parser && !r.stringifier && !r.syntax ? new BR(this, t, r) : new VR(this, t, r);
   }
   use(t) {
     return this.plugins = this.plugins.concat(this.normalize([t])), this;
   }
 }
-var BR = ro;
+var GR = ro;
 ro.default = ro;
-VR.registerProcessor(ro);
-kR.registerProcessor(ro);
-let XL = HQ, JL = ll, UR = $2, GR = RQ, ex = ul, tx = kQ, zR = Uw, qR = cl, $R = KL, jR = UL, YR = sl, WR = VQ, UQ = BR, ZR = BQ, rx = go, nx = FQ, KR = ol, XR = WL;
+UR.registerProcessor(ro);
+FR.registerProcessor(ro);
+let ex = HQ, tx = ll, zR = $2, qR = RQ, rx = ul, nx = kQ, $R = zw, jR = cl, YR = JL, WR = zL, ZR = sl, KR = VQ, UQ = GR, XR = BQ, ix = go, ax = FQ, JR = ol, eN = KL;
 function Nt(...e) {
   return e.length === 1 && Array.isArray(e[0]) && (e = e[0]), new UQ(e);
 }
@@ -6243,30 +6243,30 @@ https://www.w3ctech.com/topic/2226`
     return Nt([i(l)]).process(o, s);
   }, i;
 };
-Nt.stringify = KR;
-Nt.parse = WR;
-Nt.fromJSON = zR;
-Nt.list = jR;
-Nt.comment = (e) => new JL(e);
-Nt.atRule = (e) => new XL(e);
-Nt.decl = (e) => new ex(e);
-Nt.rule = (e) => new nx(e);
-Nt.root = (e) => new rx(e);
-Nt.document = (e) => new tx(e);
-Nt.CssSyntaxError = GR;
-Nt.Declaration = ex;
-Nt.Container = UR;
+Nt.stringify = JR;
+Nt.parse = KR;
+Nt.fromJSON = $R;
+Nt.list = WR;
+Nt.comment = (e) => new tx(e);
+Nt.atRule = (e) => new ex(e);
+Nt.decl = (e) => new rx(e);
+Nt.rule = (e) => new ax(e);
+Nt.root = (e) => new ix(e);
+Nt.document = (e) => new nx(e);
+Nt.CssSyntaxError = qR;
+Nt.Declaration = rx;
+Nt.Container = zR;
 Nt.Processor = UQ;
-Nt.Document = tx;
-Nt.Comment = JL;
-Nt.Warning = XR;
-Nt.AtRule = XL;
-Nt.Result = ZR;
-Nt.Input = qR;
-Nt.Rule = nx;
-Nt.Root = rx;
-Nt.Node = YR;
-$R.registerPostcss(Nt);
+Nt.Document = nx;
+Nt.Comment = tx;
+Nt.Warning = eN;
+Nt.AtRule = ex;
+Nt.Result = XR;
+Nt.Input = jR;
+Nt.Rule = ax;
+Nt.Root = ix;
+Nt.Node = ZR;
+YR.registerPostcss(Nt);
 var dl = Nt;
 Nt.default = Nt;
 Object.defineProperty(Ja, "__esModule", {
@@ -6313,8 +6313,8 @@ Object.defineProperty(Ln, "__esModule", {
   value: !0
 });
 Ln.default = void 0;
-Ln.wrapTokens = ix;
-function ix(e, t, r, n = []) {
+Ln.wrapTokens = ox;
+function ox(e, t, r, n = []) {
   const {
     tag: i
   } = r;
@@ -6330,16 +6330,16 @@ function ix(e, t, r, n = []) {
     !["open", "close", "tag"].includes(s) && r[s] != null && a.attrSet(s, r[s]);
   return [a, ...n, o];
 }
-Ln.default = ix;
+Ln.default = ox;
 Object.defineProperty(oa, "__esModule", {
   value: !0
 });
 oa.default = oa.advancedBackground = void 0;
-var N8 = ax(Ja), Di = Ln, JR = ax(u1);
-function ax(e) {
+var N8 = sx(Ja), Di = Ln, tN = sx(u1);
+function sx(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function eN(e) {
+function rN(e) {
   e.core.ruler.after("marpit_directives_apply", "marpit_advanced_background", (t) => {
     let r;
     const n = [];
@@ -6425,18 +6425,18 @@ function eN(e) {
     return (l = o.meta) != null && l.marpitBackgroundAlt ? `${s}<figcaption>${e.utils.escapeHtml(o.meta.marpitBackgroundAlt)}</figcaption>` : s;
   };
 }
-const tN = oa.advancedBackground = (0, JR.default)(eN);
-oa.default = tN;
+const nN = oa.advancedBackground = (0, tN.default)(rN);
+oa.default = nN;
 var ca = {};
 Object.defineProperty(ca, "__esModule", {
   value: !0
 });
 ca.default = ca.backgroundImageApply = void 0;
-var rN = nN(u1);
-function nN(e) {
+var iN = aN(u1);
+function aN(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function iN(e) {
+function oN(e) {
   e.core.ruler.after("marpit_inline_svg", "marpit_apply_background_image", ({
     inlineMode: t,
     tokens: r
@@ -6514,15 +6514,15 @@ function iN(e) {
     }
   });
 }
-const aN = ca.backgroundImageApply = (0, rN.default)(iN);
-ca.default = aN;
+const sN = ca.backgroundImageApply = (0, iN.default)(oN);
+ca.default = sN;
 var da = {};
 Object.defineProperty(da, "__esModule", {
   value: !0
 });
 da.default = da.backgroundImageParse = void 0;
-var oN = sN(u1);
-function sN(e) {
+var lN = uN(u1);
+function uN(e) {
   return e && e.__esModule ? e : { default: e };
 }
 const p_ = {
@@ -6530,8 +6530,8 @@ const p_ = {
   contain: "contain",
   cover: "cover",
   fit: "contain"
-}, lN = /^(left|right)(?::((?:\d*\.)?\d+%))?$/;
-function uN(e) {
+}, cN = /^(left|right)(?::((?:\d*\.)?\d+%))?$/;
+function dN(e) {
   e.inline.ruler2.after("marpit_parse_image", "marpit_background_image", ({
     tokens: t
   }) => {
@@ -6547,7 +6547,7 @@ function uN(e) {
               continue;
             let a = !1;
             i.content === "bg" && (a = !0), p_[i.content] && (n.backgroundSize = p_[i.content], a = !0);
-            const o = i.content.match(lN);
+            const o = i.content.match(cN);
             if (o) {
               const [, s, l] = o;
               n.backgroundSplit = s, n.backgroundSplitSize = l, a = !0;
@@ -6558,31 +6558,31 @@ function uN(e) {
       }
   });
 }
-const cN = da.backgroundImageParse = (0, oN.default)(uN);
-da.default = cN;
+const TN = da.backgroundImageParse = (0, lN.default)(dN);
+da.default = TN;
 Object.defineProperty(ia, "__esModule", {
   value: !0
 });
 ia.default = ia.backgroundImage = void 0;
-var dN = Tl(u1), TN = Tl(oa), fN = Tl(ca), QN = Tl(da);
+var fN = Tl(u1), QN = Tl(oa), pN = Tl(ca), mN = Tl(da);
 function Tl(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function pN(e) {
-  (0, QN.default)(e), (0, fN.default)(e), (0, TN.default)(e);
+function _N(e) {
+  (0, mN.default)(e), (0, pN.default)(e), (0, QN.default)(e);
 }
-const mN = ia.backgroundImage = (0, dN.default)(pN);
-ia.default = mN;
+const hN = ia.backgroundImage = (0, fN.default)(_N);
+ia.default = hN;
 var Ta = {};
 Object.defineProperty(Ta, "__esModule", {
   value: !0
 });
 Ta.default = Ta.collect = void 0;
-var _N = hN(u1);
-function hN(e) {
+var gN = vN(u1);
+function vN(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function gN(e) {
+function EN(e) {
   const {
     marpit: t
   } = e;
@@ -6606,9 +6606,9 @@ function gN(e) {
           l.type === "marpit_comment" && a(l);
   });
 }
-const vN = Ta.collect = (0, _N.default)(gN);
-Ta.default = vN;
-var V2 = {}, k3 = {}, ox = {};
+const bN = Ta.collect = (0, gN.default)(EN);
+Ta.default = bN;
+var V2 = {}, k3 = {}, lx = {};
 /*! js-yaml 5.6.1 https://github.com/nodeca/js-yaml @license MIT */
 (function(e) {
   Object.defineProperty(e, Symbol.toStringTag, { value: "Module" });
@@ -7237,7 +7237,7 @@ var V2 = {}, k3 = {}, ox = {};
     }
     return D;
   }
-  var wr = class sx {
+  var wr = class ux {
     constructor(D) {
       lt(this, "tags", void 0), lt(
         this,
@@ -7344,7 +7344,7 @@ var V2 = {}, k3 = {}, ox = {};
       let R = [];
       for (const P of D)
         R = R.concat(P);
-      return new sx([...this.tags, ...R]);
+      return new ux([...this.tags, ...R]);
     }
   }, rn = new wr([
     a,
@@ -7499,7 +7499,7 @@ ${le}`;
 
 ${_.mark.snippet}`), `${_.reason} ${R}`) : _.reason;
   }
-  var Yt = class lx extends Error {
+  var Yt = class cx extends Error {
     constructor(D, R) {
       super(), lt(this, "reason", void 0), lt(this, "mark", void 0), this.name = "YAMLException", this.reason = D, this.mark = R, this.message = jt(this, !1), Error.captureStackTrace && Error.captureStackTrace(this, this.constructor);
     }
@@ -7519,7 +7519,7 @@ ${_.mark.snippet}`), `${_.reason} ${R}`) : _.reason;
         line: j,
         column: R - ee
       };
-      throw te.snippet = We(te), new lx(P, te);
+      throw te.snippet = We(te), new cx(P, te);
     }
   }, mt = {
     DOCUMENT: 1,
@@ -9331,13 +9331,13 @@ ${" ".repeat(_.indent * D)}`;
   }
   var $6 = mt.DOCUMENT, j6 = mt.SEQUENCE, Y6 = mt.MAPPING, Q8 = mt.SCALAR, W6 = mt.ALIAS, Z6 = mt.POP, hm = Y.PLAIN, un = Y.SINGLE_QUOTED, K6 = Y.DOUBLE_QUOTED, p8 = Y.LITERAL_BLOCK, m8 = Y.FOLDED_BLOCK, _8 = Pt.BLOCK, h8 = Pt.FLOW, q4 = J.CLIP, g8 = J.STRIP, v8 = J.KEEP;
   e.CHOMPING_CLIP = q4, e.CHOMPING_KEEP = v8, e.CHOMPING_MODE = J, e.CHOMPING_STRIP = g8, e.COLLECTION_STYLE = Pt, e.COLLECTION_STYLE_BLOCK = _8, e.COLLECTION_STYLE_FLOW = h8, e.CORE_SCHEMA = Mn, e.DEFAULT_SCALAR_STYLE_RULES = Qi, e.DUMP_SCHEMA = O, e.EVENT_ALIAS = W6, e.EVENT_DOCUMENT = $6, e.EVENT_ID = mt, e.EVENT_MAPPING = Y6, e.EVENT_POP = Z6, e.EVENT_SCALAR = Q8, e.EVENT_SEQUENCE = j6, e.FAILSAFE_SCHEMA = rn, e.JSON_SCHEMA = _4, e.NOT_RESOLVED = t, e.SCALAR_STYLE = Y, e.SCALAR_STYLE_DOUBLE_QUOTED = K6, e.SCALAR_STYLE_FOLDED_BLOCK = m8, e.SCALAR_STYLE_LITERAL_BLOCK = p8, e.SCALAR_STYLE_PLAIN = hm, e.SCALAR_STYLE_SINGLE_QUOTED = un, e.Schema = wr, e.VISIT_BREAK = _6, e.VISIT_SKIP = x4, e.YAML11_SCHEMA = Gt, e.YAMLException = Yt, e.binaryTag = Ct, e.boolCoreTag = f, e.boolJsonTag = v, e.boolYaml11Tag = L, e.constructFromEvents = In, e.defineMappingTag = i, e.defineScalarTag = r, e.defineSequenceTag = n, e.dump = z6, e.eventsToAst = z4, e.floatCoreTag = Ie, e.floatJsonTag = Be, e.floatYaml11Tag = bt, e.getScalarValue = f2, e.intCoreTag = V, e.intJsonTag = oe, e.intYaml11Tag = re, e.jsToAst = l3, e.legacyMapTag = Ht, e.load = fi, e.loadAll = Ti, e.mapTag = f1, e.mergeTag = n1, e.nullCoreTag = s, e.nullJsonTag = l, e.nullYaml11Tag = c, e.omapTag = c2, e.pairsTag = d2, e.parseEvents = p6, e.present = U6, e.realMapTag = N, e.seqTag = Or, e.setTag = k1, e.strTag = a, e.timestampTag = Dn, e.visit = C4;
-})(ox);
+})(lx);
 var gn = {};
 Object.defineProperty(gn, "__esModule", {
   value: !0
 });
 gn.locals = gn.globals = gn.default = void 0;
-const EN = gn.globals = Object.assign(/* @__PURE__ */ Object.create(null), {
+const yN = gn.globals = Object.assign(/* @__PURE__ */ Object.create(null), {
   headingDivider: (e) => {
     const t = [1, 2, 3, 4, 5, 6], r = (i) => Array.isArray(i) || Number.isNaN(i) ? i : Number.parseInt(i, 10), n = r(e);
     if (Array.isArray(n)) {
@@ -9361,7 +9361,7 @@ const EN = gn.globals = Object.assign(/* @__PURE__ */ Object.create(null), {
   lang: (e) => ({
     lang: e
   })
-}), bN = gn.locals = Object.assign(/* @__PURE__ */ Object.create(null), {
+}), SN = gn.locals = Object.assign(/* @__PURE__ */ Object.create(null), {
   backgroundColor: (e) => ({
     backgroundColor: e
   }),
@@ -9398,24 +9398,24 @@ const EN = gn.globals = Object.assign(/* @__PURE__ */ Object.create(null), {
     };
   }
 });
-gn.default = [...Object.keys(EN), ...Object.keys(bN)];
+gn.default = [...Object.keys(yN), ...Object.keys(SN)];
 Object.defineProperty(k3, "__esModule", {
   value: !0
 });
 k3.yaml = k3.default = void 0;
-var m_ = ox, yN = SN(gn);
-function SN(e) {
+var m_ = lx, LN = xN(gn);
+function xN(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const LN = (e) => {
+const CN = (e) => {
   const t = /* @__PURE__ */ new Set();
   for (const r of e) {
     const n = "_?" + r.replace(/[.*+?^=!:${}()|[\]\\/]/g, "\\$&");
     t.add(n), t.add(`"${n}"`), t.add(`'${n}'`);
   }
   return [...t.values()];
-}, xN = `["'{|>~&*`;
-function CN(e) {
+}, AN = `["'{|>~&*`;
+function DN(e) {
   try {
     const t = (0, m_.load)(e, {
       schema: m_.FAILSAFE_SCHEMA
@@ -9425,13 +9425,13 @@ function CN(e) {
     return !1;
   }
 }
-function AN(e, t) {
-  const r = `(?:${LN(t).join("|")})`, n = new RegExp(`^(${r}\\s*:)(.+)$`);
+function ON(e, t) {
+  const r = `(?:${CN(t).join("|")})`, n = new RegExp(`^(${r}\\s*:)(.+)$`);
   let i = "";
   for (const a of e.split(/\r?\n/))
     i += `${a.replace(n, (o, s, l) => {
       const u = l.trim();
-      if (u.length === 0 || xN.includes(u[0]))
+      if (u.length === 0 || AN.includes(u[0]))
         return o;
       const c = l.length - l.trimLeft().length, d = l.substring(0, c);
       return `${s}${d}"${u.split('"').join('\\"')}"`;
@@ -9439,33 +9439,33 @@ function AN(e, t) {
 `;
   return i.trim();
 }
-const ux = (e, t = !1) => CN(t ? AN(e, [...yN.default, ...Array.isArray(t) ? t : []]) : e);
-k3.yaml = ux;
-k3.default = ux;
+const dx = (e, t = !1) => DN(t ? ON(e, [...LN.default, ...Array.isArray(t) ? t : []]) : e);
+k3.yaml = dx;
+k3.default = dx;
 Object.defineProperty(V2, "__esModule", {
   value: !0
 });
 V2.default = V2.comment = void 0;
-V2.markAsParsed = cx;
-var DN = MN(u1), ON = k3;
-function MN(e) {
+V2.markAsParsed = Tx;
+var MN = RN(u1), wN = k3;
+function RN(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const __ = /<!--+\s*([\s\S]*?)\s*--+>/, wN = /^<!--/, h_ = /-->/, RN = [
+const __ = /<!--+\s*([\s\S]*?)\s*--+>/, NN = /^<!--/, h_ = /-->/, IN = [
   /^prettier-ignore(-(start|end))?$/,
   /^markdownlint-((disable|enable).*|capture|restore)$/,
   /^lint (disable|enable|ignore).*$/
 ];
-function cx(e, t) {
+function Tx(e, t) {
   e.meta = e.meta || {}, e.meta.marpitCommentParsed = t;
 }
-function NN(e) {
+function HN(e) {
   const t = (r, n) => {
-    const i = (0, ON.yaml)(n, !!e.marpit.options.looseYAML);
+    const i = (0, wN.yaml)(n, !!e.marpit.options.looseYAML);
     r.meta = r.meta || {}, r.meta.marpitParsedDirectives = i === !1 ? {} : i;
-    for (const a of RN)
+    for (const a of IN)
       if (a.test(n.trim())) {
-        cx(r, "well-known-magic-comment");
+        Tx(r, "well-known-magic-comment");
         break;
       }
   };
@@ -9474,7 +9474,7 @@ function NN(e) {
     if (r.src.charCodeAt(o) !== 60)
       return !1;
     let s = r.eMarks[n], l = r.src.slice(o, s);
-    if (!wN.test(l))
+    if (!NN.test(l))
       return !1;
     if (a)
       return !0;
@@ -9504,38 +9504,38 @@ function NN(e) {
     return r.pos += o[0].length, !0;
   });
 }
-const IN = V2.comment = (0, DN.default)(NN);
-V2.default = IN;
+const kN = V2.comment = (0, MN.default)(HN);
+V2.default = kN;
 var fa = {};
 Object.defineProperty(fa, "__esModule", {
   value: !0
 });
 fa.default = fa.container = void 0;
-var HN = n2, kN = Ln, PN = FN(u1);
-function FN(e) {
+var PN = n2, FN = Ln, VN = BN(u1);
+function BN(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function VN(e) {
-  const t = (0, HN.wrapArray)(e.marpit.options.container);
+function UN(e) {
+  const t = (0, PN.wrapArray)(e.marpit.options.container);
   if (!t)
     return;
   const r = [...t].reverse();
   e.core.ruler.push("marpit_containers", (n) => {
     if (!n.inlineMode)
       for (const i of r)
-        n.tokens = (0, kN.wrapTokens)(n.Token, "marpit_containers", i, n.tokens);
+        n.tokens = (0, FN.wrapTokens)(n.Token, "marpit_containers", i, n.tokens);
   });
 }
-const BN = fa.container = (0, PN.default)(VN);
-fa.default = BN;
-var Qa = {}, UN = 1 / 0, GN = "[object Symbol]", zN = /[^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f]+/g, qN = /[\xc0-\xd6\xd8-\xf6\xf8-\xff\u0100-\u017f]/g, dx = "\\ud800-\\udfff", $N = "\\u0300-\\u036f\\ufe20-\\ufe23", jN = "\\u20d0-\\u20f0", Tx = "\\u2700-\\u27bf", fx = "a-z\\xdf-\\xf6\\xf8-\\xff", YN = "\\xac\\xb1\\xd7\\xf7", WN = "\\x00-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\xbf", ZN = "\\u2000-\\u206f", KN = " \\t\\x0b\\f\\xa0\\ufeff\\n\\r\\u2028\\u2029\\u1680\\u180e\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u202f\\u205f\\u3000", Qx = "A-Z\\xc0-\\xd6\\xd8-\\xde", XN = "\\ufe0e\\ufe0f", px = YN + WN + ZN + KN, zQ = "['\u2019]", g_ = "[" + px + "]", mx = "[" + $N + jN + "]", _x = "\\d+", JN = "[" + Tx + "]", hx = "[" + fx + "]", gx = "[^" + dx + px + _x + Tx + fx + Qx + "]", eI = "\\ud83c[\\udffb-\\udfff]", tI = "(?:" + mx + "|" + eI + ")", rI = "[^" + dx + "]", vx = "(?:\\ud83c[\\udde6-\\uddff]){2}", Ex = "[\\ud800-\\udbff][\\udc00-\\udfff]", $i = "[" + Qx + "]", nI = "\\u200d", v_ = "(?:" + hx + "|" + gx + ")", iI = "(?:" + $i + "|" + gx + ")", E_ = "(?:" + zQ + "(?:d|ll|m|re|s|t|ve))?", b_ = "(?:" + zQ + "(?:D|LL|M|RE|S|T|VE))?", bx = tI + "?", yx = "[" + XN + "]?", aI = "(?:" + nI + "(?:" + [rI, vx, Ex].join("|") + ")" + yx + bx + ")*", oI = yx + bx + aI, sI = "(?:" + [JN, vx, Ex].join("|") + ")" + oI, lI = RegExp(zQ, "g"), uI = RegExp(mx, "g"), cI = RegExp([
-  $i + "?" + hx + "+" + E_ + "(?=" + [g_, $i, "$"].join("|") + ")",
-  iI + "+" + b_ + "(?=" + [g_, $i + v_, "$"].join("|") + ")",
+const GN = fa.container = (0, VN.default)(UN);
+fa.default = GN;
+var Qa = {}, zN = 1 / 0, qN = "[object Symbol]", $N = /[^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f]+/g, jN = /[\xc0-\xd6\xd8-\xf6\xf8-\xff\u0100-\u017f]/g, fx = "\\ud800-\\udfff", YN = "\\u0300-\\u036f\\ufe20-\\ufe23", WN = "\\u20d0-\\u20f0", Qx = "\\u2700-\\u27bf", px = "a-z\\xdf-\\xf6\\xf8-\\xff", ZN = "\\xac\\xb1\\xd7\\xf7", KN = "\\x00-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\xbf", XN = "\\u2000-\\u206f", JN = " \\t\\x0b\\f\\xa0\\ufeff\\n\\r\\u2028\\u2029\\u1680\\u180e\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u202f\\u205f\\u3000", mx = "A-Z\\xc0-\\xd6\\xd8-\\xde", eI = "\\ufe0e\\ufe0f", _x = ZN + KN + XN + JN, zQ = "['\u2019]", g_ = "[" + _x + "]", hx = "[" + YN + WN + "]", gx = "\\d+", tI = "[" + Qx + "]", vx = "[" + px + "]", Ex = "[^" + fx + _x + gx + Qx + px + mx + "]", rI = "\\ud83c[\\udffb-\\udfff]", nI = "(?:" + hx + "|" + rI + ")", iI = "[^" + fx + "]", bx = "(?:\\ud83c[\\udde6-\\uddff]){2}", yx = "[\\ud800-\\udbff][\\udc00-\\udfff]", $i = "[" + mx + "]", aI = "\\u200d", v_ = "(?:" + vx + "|" + Ex + ")", oI = "(?:" + $i + "|" + Ex + ")", E_ = "(?:" + zQ + "(?:d|ll|m|re|s|t|ve))?", b_ = "(?:" + zQ + "(?:D|LL|M|RE|S|T|VE))?", Sx = nI + "?", Lx = "[" + eI + "]?", sI = "(?:" + aI + "(?:" + [iI, bx, yx].join("|") + ")" + Lx + Sx + ")*", lI = Lx + Sx + sI, uI = "(?:" + [tI, bx, yx].join("|") + ")" + lI, cI = RegExp(zQ, "g"), dI = RegExp(hx, "g"), TI = RegExp([
+  $i + "?" + vx + "+" + E_ + "(?=" + [g_, $i, "$"].join("|") + ")",
+  oI + "+" + b_ + "(?=" + [g_, $i + v_, "$"].join("|") + ")",
   $i + "?" + v_ + "+" + E_,
   $i + "+" + b_,
-  _x,
-  sI
-].join("|"), "g"), dI = /[a-z][A-Z]|[A-Z]{2,}[a-z]|[0-9][a-zA-Z]|[a-zA-Z][0-9]|[^a-zA-Z0-9 ]/, TI = {
+  gx,
+  uI
+].join("|"), "g"), fI = /[a-z][A-Z]|[A-Z]{2,}[a-z]|[0-9][a-zA-Z]|[a-zA-Z][0-9]|[^a-zA-Z0-9 ]/, QI = {
   \u00C0: "A",
   \u00C1: "A",
   \u00C2: "A",
@@ -9726,70 +9726,70 @@ var Qa = {}, UN = 1 / 0, GN = "[object Symbol]", zN = /[^\x00-\x2f\x3a-\x40\x5b-
   \u0153: "oe",
   \u0149: "'n",
   \u017F: "ss"
-}, fI = typeof b == "object" && b && b.Object === Object && b, QI = typeof self == "object" && self && self.Object === Object && self, pI = fI || QI || Function("return this")();
-function mI(e, t, r, n) {
+}, pI = typeof b == "object" && b && b.Object === Object && b, mI = typeof self == "object" && self && self.Object === Object && self, _I = pI || mI || Function("return this")();
+function hI(e, t, r, n) {
   var i = -1, a = e ? e.length : 0;
   for (n && a && (r = e[++i]); ++i < a; )
     r = t(r, e[i], i, e);
   return r;
 }
-function _I(e) {
-  return e.match(zN) || [];
+function gI(e) {
+  return e.match($N) || [];
 }
-function hI(e) {
+function vI(e) {
   return function(t) {
     return e == null ? void 0 : e[t];
   };
 }
-var gI = hI(TI);
-function vI(e) {
-  return dI.test(e);
+var EI = vI(QI);
+function bI(e) {
+  return fI.test(e);
 }
-function EI(e) {
-  return e.match(cI) || [];
+function yI(e) {
+  return e.match(TI) || [];
 }
-var bI = Object.prototype, yI = bI.toString, y_ = pI.Symbol, S_ = y_ ? y_.prototype : void 0, L_ = S_ ? S_.toString : void 0;
-function SI(e) {
+var SI = Object.prototype, LI = SI.toString, y_ = _I.Symbol, S_ = y_ ? y_.prototype : void 0, L_ = S_ ? S_.toString : void 0;
+function xI(e) {
   if (typeof e == "string")
     return e;
-  if (CI(e))
+  if (DI(e))
     return L_ ? L_.call(e) : "";
   var t = e + "";
-  return t == "0" && 1 / e == -UN ? "-0" : t;
-}
-function LI(e) {
-  return function(t) {
-    return mI(OI(AI(t).replace(lI, "")), e, "");
-  };
-}
-function xI(e) {
-  return !!e && typeof e == "object";
+  return t == "0" && 1 / e == -zN ? "-0" : t;
 }
 function CI(e) {
-  return typeof e == "symbol" || xI(e) && yI.call(e) == GN;
-}
-function Sx(e) {
-  return e == null ? "" : SI(e);
+  return function(t) {
+    return hI(wI(OI(t).replace(cI, "")), e, "");
+  };
 }
 function AI(e) {
-  return e = Sx(e), e && e.replace(qN, gI).replace(uI, "");
+  return !!e && typeof e == "object";
 }
-var DI = LI(function(e, t, r) {
+function DI(e) {
+  return typeof e == "symbol" || AI(e) && LI.call(e) == qN;
+}
+function xx(e) {
+  return e == null ? "" : xI(e);
+}
+function OI(e) {
+  return e = xx(e), e && e.replace(jN, EI).replace(dI, "");
+}
+var MI = CI(function(e, t, r) {
   return e + (r ? "-" : "") + t.toLowerCase();
 });
-function OI(e, t, r) {
-  return e = Sx(e), t = r ? void 0 : t, t === void 0 ? vI(e) ? EI(e) : _I(e) : e.match(t) || [];
+function wI(e, t, r) {
+  return e = xx(e), t = r ? void 0 : t, t === void 0 ? bI(e) ? yI(e) : gI(e) : e.match(t) || [];
 }
-var MI = DI;
+var RI = MI;
 Object.defineProperty(Qa, "__esModule", {
   value: !0
 });
 Qa.default = Qa.apply = void 0;
-var wI = fl(MI), RI = fl(Ja), NI = fl(u1), II = fl(gn);
+var NI = fl(RI), II = fl(Ja), HI = fl(u1), kI = fl(gn);
 function fl(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function HI(e, t = {}) {
+function PI(e, t = {}) {
   const {
     marpit: r
   } = e, {
@@ -9797,7 +9797,7 @@ function HI(e, t = {}) {
   } = r.options, i = t.dataset === void 0 ? !0 : !!t.dataset, a = t.css === void 0 ? !0 : !!t.css, {
     global: o,
     local: s
-  } = r.customDirectives, l = [...Object.keys(o), ...Object.keys(s), ...II.default];
+  } = r.customDirectives, l = [...Object.keys(o), ...Object.keys(s), ...kI.default];
   e.core.ruler.after("marpit_directives_parse", "marpit_directives_apply", (u) => {
     if (u.inlineMode)
       return;
@@ -9808,12 +9808,12 @@ function HI(e, t = {}) {
         marpitDirectives: f
       } = T.meta || {};
       if (T.type === "marpit_slide_open" && ((f == null ? void 0 : f.paginate) === "skip" || (f == null ? void 0 : f.paginate) === "hold" || (c += 1)), f) {
-        const Q = new RI.default(T.attrGet("style"));
+        const Q = new II.default(T.attrGet("style"));
         for (const v of Object.keys(f))
           if (l.includes(v)) {
             const g = f[v];
             if (g) {
-              const y = (0, wI.default)(v);
+              const y = (0, NI.default)(v);
               i && T.attrSet(`data-${y}`, g), a && Q.set(`--${y}`, g);
             }
           }
@@ -9826,9 +9826,9 @@ function HI(e, t = {}) {
       T.attrSet("data-marpit-pagination-total", c);
   });
 }
-const kI = Qa.apply = (0, NI.default)(HI);
-Qa.default = kI;
-var pa = {}, PI = function(t, r) {
+const FI = Qa.apply = (0, HI.default)(PI);
+Qa.default = FI;
+var pa = {}, VI = function(t, r) {
   var n = 3, i = "-", a = i.charCodeAt(0), o = i.length;
   function s(l, u, c, d) {
     var T, f, Q, h, v, g, y, L = !1, x = l.bMarks[u] + l.tShift[u], C = l.eMarks[u];
@@ -9872,11 +9872,11 @@ Object.defineProperty(pa, "__esModule", {
   value: !0
 });
 pa.parse = pa.default = void 0;
-var FI = xx(PI), VI = xx(u1), m5 = V2, Un = Lx(gn), BI = k3;
-function Lx(e, t) {
+var BI = Ax(VI), UI = Ax(u1), m5 = V2, Un = Cx(gn), GI = k3;
+function Cx(e, t) {
   if (typeof WeakMap == "function")
     var r = /* @__PURE__ */ new WeakMap(), n = /* @__PURE__ */ new WeakMap();
-  return (Lx = function(i, a) {
+  return (Cx = function(i, a) {
     if (!a && i && i.__esModule)
       return i;
     var o, s, l = { __proto__: null, default: i };
@@ -9892,11 +9892,11 @@ function Lx(e, t) {
     return l;
   })(e, t);
 }
-function xx(e) {
+function Ax(e) {
   return e && e.__esModule ? e : { default: e };
 }
 const _5 = (e) => e.type === "marpit_comment" && e.meta.marpitParsedDirectives;
-function UI(e, t = {}) {
+function zI(e, t = {}) {
   const {
     marpit: r
   } = e, n = (o, s) => {
@@ -9911,9 +9911,9 @@ function UI(e, t = {}) {
   let a = {};
   i && (e.core.ruler.before("block", "marpit_directives_front_matter", (o) => {
     a = {}, o.inlineMode || (r.lastGlobalDirectives = {});
-  }), e.use(FI.default, (o) => {
+  }), e.use(BI.default, (o) => {
     a.text = o;
-    const s = (0, BI.yaml)(o, r.options.looseYAML ? [...Object.keys(r.customDirectives.global), ...Object.keys(r.customDirectives.local)] : !1);
+    const s = (0, GI.yaml)(o, r.options.looseYAML ? [...Object.keys(r.customDirectives.global), ...Object.keys(r.customDirectives.local)] : !1);
     s !== !1 && (a.yaml = s);
   })), e.core.ruler.after("inline", "marpit_directives_global_parse", (o) => {
     if (o.inlineMode)
@@ -9991,23 +9991,23 @@ function UI(e, t = {}) {
       };
   });
 }
-const GI = pa.parse = (0, VI.default)(UI);
-pa.default = GI;
+const qI = pa.parse = (0, UI.default)(zI);
+pa.default = qI;
 var ma = {};
 Object.defineProperty(ma, "__esModule", {
   value: !0
 });
 ma.fragment = ma.default = void 0;
-var zI = qI(u1);
-function qI(e) {
+var $I = jI(u1);
+function jI(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const $I = ["*", ")"];
-function jI(e) {
+const YI = ["*", ")"];
+function WI(e) {
   e.core.ruler.after("marpit_directives_parse", "marpit_fragment", (t) => {
     if (!t.inlineMode)
       for (const r of t.tokens)
-        r.type === "list_item_open" && $I.includes(r.markup) && (r.meta = r.meta || {}, r.meta.marpitFragment = !0);
+        r.type === "list_item_open" && YI.includes(r.markup) && (r.meta = r.meta || {}, r.meta.marpitFragment = !0);
   }), e.core.ruler.after("marpit_fragment", "marpit_apply_fragment", (t) => {
     if (t.inlineMode)
       return;
@@ -10019,25 +10019,25 @@ function jI(e) {
       n.meta && n.meta.marpitSlideElement === 1 ? (r.slide = n, r.count = 0) : n.meta && n.meta.marpitSlideElement === -1 ? r.slide && r.count > 0 && r.slide.attrSet("data-marpit-fragments", r.count) : n.meta && n.meta.marpitFragment && (r.count += 1, n.meta.marpitFragment = r.count, n.attrSet("data-marpit-fragment", r.count));
   });
 }
-const YI = ma.fragment = (0, zI.default)(jI);
-ma.default = YI;
+const ZI = ma.fragment = (0, $I.default)(WI);
+ma.default = ZI;
 var _a = {};
 Object.defineProperty(_a, "__esModule", {
   value: !0
 });
 _a.headerAndFooter = _a.default = void 0;
-var WI = Ln, ZI = KI(u1);
-function KI(e) {
+var KI = Ln, XI = JI(u1);
+function JI(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function XI(e) {
+function eH(e) {
   e.core.ruler.after("marpit_directives_apply", "marpit_header_and_footer", (t) => {
     if (t.inlineMode)
       return;
     const r = /* @__PURE__ */ new Map(), n = (s) => {
       let l = r.get(s);
       return l || (l = e.parseInline(s, t.env), delete l.map, r.set(s, l)), l;
-    }, i = (s, l) => (0, WI.wrapTokens)(t.Token, `marpit_${s}`, {
+    }, i = (s, l) => (0, KI.wrapTokens)(t.Token, `marpit_${s}`, {
       tag: s,
       close: {
         block: !0
@@ -10050,30 +10050,30 @@ function XI(e) {
     t.tokens = o;
   });
 }
-const JI = _a.headerAndFooter = (0, ZI.default)(XI);
-_a.default = JI;
+const tH = _a.headerAndFooter = (0, XI.default)(eH);
+_a.default = tH;
 var ha = {}, j2 = {};
 Object.defineProperty(j2, "__esModule", {
   value: !0
 });
 j2.default = void 0;
-j2.split = Cx;
-function Cx(e, t, r = !1) {
+j2.split = Dx;
+function Dx(e, t, r = !1) {
   const n = [[]];
   for (const i of e)
     t(i) ? n.push(r ? [i] : []) : n[n.length - 1].push(i);
   return n;
 }
-j2.default = Cx;
+j2.default = Dx;
 Object.defineProperty(ha, "__esModule", {
   value: !0
 });
 ha.headingDivider = ha.default = void 0;
-var eH = j2, tH = rH(u1);
-function rH(e) {
+var rH = j2, nH = iH(u1);
+function iH(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function nH(e) {
+function aH(e) {
   const {
     marpit: t
   } = e;
@@ -10082,7 +10082,7 @@ function nH(e) {
     if (t.lastGlobalDirectives && Object.prototype.hasOwnProperty.call(t.lastGlobalDirectives, "headingDivider") && (n = t.lastGlobalDirectives.headingDivider), r.inlineMode || n === !1 || (Number.isInteger(n) && n >= 1 && n <= 6 && (n = [...Array(n).keys()].map((s) => s + 1)), !Array.isArray(n)))
       return;
     const i = n.map((s) => `h${s}`), a = (s) => s.type === "heading_open" && i.includes(s.tag), o = [];
-    for (const s of (0, eH.split)(r.tokens, a, !0)) {
+    for (const s of (0, rH.split)(r.tokens, a, !0)) {
       const [l] = s;
       if (l && a(l) && o.some((u) => !u.hidden)) {
         const u = new r.Token("hr", "", 0);
@@ -10093,18 +10093,18 @@ function nH(e) {
     r.tokens = o;
   });
 }
-const iH = ha.headingDivider = (0, tH.default)(nH);
-ha.default = iH;
+const oH = ha.headingDivider = (0, nH.default)(aH);
+ha.default = oH;
 var ga = {}, va = {};
 Object.defineProperty(va, "__esModule", {
   value: !0
 });
 va.default = va.applyImage = void 0;
-var aH = Ax(Ja), oH = Ax(u1);
-function Ax(e) {
+var sH = Ox(Ja), lH = Ox(u1);
+function Ox(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function sH(e) {
+function uH(e) {
   e.inline.ruler2.push("marpit_apply_image", ({
     tokens: t
   }) => {
@@ -10114,7 +10114,7 @@ function sH(e) {
           filters: n,
           height: i,
           width: a
-        } = r.meta.marpitImage, o = new aH.default(r.attrGet("style"));
+        } = r.meta.marpitImage, o = new sH.default(r.attrGet("style"));
         if (a && !a.endsWith("%") && o.set("width", a), i && !i.endsWith("%") && o.set("height", i), n) {
           const l = [];
           for (const u of n)
@@ -10126,27 +10126,27 @@ function sH(e) {
       }
   });
 }
-const lH = va.applyImage = (0, oH.default)(sH);
-va.default = lH;
+const cH = va.applyImage = (0, lH.default)(uH);
+va.default = cH;
 var Ea = {};
 Object.defineProperty(Ea, "__esModule", {
   value: !0
 });
 Ea.parseImage = Ea.default = void 0;
-var uH = cH(u1);
-function cH(e) {
+var dH = TH(u1);
+function TH(e) {
   return e && e.__esModule ? e : { default: e };
 }
 const qr = (e) => e.replace(/[\\;:()]/g, (t) => `\\${t[0].codePointAt(0).toString(16)} `), tr = /* @__PURE__ */ new Map();
 tr.set(/^(\d*\.)?\d+%$/, (e) => ({
   size: e[0]
 }));
-const Dx = (e) => `${e}${/^(\d*\.)?\d+$/.test(e) ? "px" : ""}`;
+const Mx = (e) => `${e}${/^(\d*\.)?\d+$/.test(e) ? "px" : ""}`;
 tr.set(/^w(?:idth)?:((?:\d*\.)?\d+(?:%|ch|cm|em|ex|in|mm|pc|pt|px)?|auto)$/, (e) => ({
-  width: Dx(e[1])
+  width: Mx(e[1])
 }));
 tr.set(/^h(?:eight)?:((?:\d*\.)?\d+(?:%|ch|cm|em|ex|in|mm|pc|pt|px)?|auto)$/, (e) => ({
-  height: Dx(e[1])
+  height: Mx(e[1])
 }));
 tr.set(/^blur(?::(.+))?$/, (e, t) => ({
   filters: [...t.filters, ["blur", qr(e[1] || "10px")]]
@@ -10186,7 +10186,7 @@ tr.set(/^saturate(?::(.+))?$/, (e, t) => ({
 tr.set(/^sepia(?::(.+))?$/, (e, t) => ({
   filters: [...t.filters, ["sepia", qr(e[1] || "1")]]
 }));
-function dH(e) {
+function fH(e) {
   const {
     process: t
   } = e.core;
@@ -10247,31 +10247,31 @@ function dH(e) {
       }
   });
 }
-const TH = Ea.parseImage = (0, uH.default)(dH);
-Ea.default = TH;
+const QH = Ea.parseImage = (0, dH.default)(fH);
+Ea.default = QH;
 Object.defineProperty(ga, "__esModule", {
   value: !0
 });
 ga.image = ga.default = void 0;
-var fH = qQ(u1), QH = qQ(va), pH = qQ(Ea);
+var pH = qQ(u1), mH = qQ(va), _H = qQ(Ea);
 function qQ(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function mH(e) {
-  (0, pH.default)(e), (0, QH.default)(e);
+function hH(e) {
+  (0, _H.default)(e), (0, mH.default)(e);
 }
-const _H = ga.image = (0, fH.default)(mH);
-ga.default = _H;
+const gH = ga.image = (0, pH.default)(hH);
+ga.default = gH;
 var ba = {};
 Object.defineProperty(ba, "__esModule", {
   value: !0
 });
 ba.inlineSVG = ba.default = void 0;
-var hH = j2, x_ = Ln, gH = vH(u1);
-function vH(e) {
+var vH = j2, x_ = Ln, EH = bH(u1);
+function bH(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function EH(e) {
+function yH(e) {
   const {
     marpit: t
   } = e;
@@ -10282,7 +10282,7 @@ function EH(e) {
       themeSet: n,
       lastGlobalDirectives: i
     } = t, a = n.getThemeProp(i.theme, "widthPixel"), o = n.getThemeProp(i.theme, "heightPixel"), s = [];
-    for (const l of (0, hH.split)(r.tokens, (u) => u.meta && u.meta.marpitSlideElement === 1, !0))
+    for (const l of (0, vH.split)(r.tokens, (u) => u.meta && u.meta.marpitSlideElement === 1, !0))
       if (l.length > 0) {
         for (const u of l)
           u.meta && u.meta.marpitSlideElement && delete u.meta.marpitSlideElement;
@@ -10309,31 +10309,31 @@ function EH(e) {
     r.tokens = s;
   });
 }
-const bH = ba.inlineSVG = (0, gH.default)(EH);
-ba.default = bH;
+const SH = ba.inlineSVG = (0, EH.default)(yH);
+ba.default = SH;
 var R2 = {};
 Object.defineProperty(R2, "__esModule", {
   value: !0
 });
 R2.slide = R2.defaultAnchorCallback = R2.default = void 0;
-var yH = j2, SH = Ln, LH = xH(u1);
-function xH(e) {
+var LH = j2, xH = Ln, CH = AH(u1);
+function AH(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const Ox = (e) => `${e + 1}`;
-R2.defaultAnchorCallback = Ox;
-function CH(e, t = {}) {
-  const r = t.anchor === void 0 ? !0 : t.anchor, n = (() => typeof r == "function" ? r : r ? Ox : () => {
+const wx = (e) => `${e + 1}`;
+R2.defaultAnchorCallback = wx;
+function DH(e, t = {}) {
+  const r = t.anchor === void 0 ? !0 : t.anchor, n = (() => typeof r == "function" ? r : r ? wx : () => {
   })();
   e.core.ruler.push("marpit_slide", (i) => {
     if (i.inlineMode)
       return;
-    const a = (0, yH.split)(i.tokens, (s) => s.type === "hr" && s.level === 0, !0), {
+    const a = (0, LH.split)(i.tokens, (s) => s.type === "hr" && s.level === 0, !0), {
       length: o
     } = a;
     i.tokens = a.reduce((s, l, u) => {
       const c = l[0] && l[0].type === "hr" ? l[0] : void 0, d = c || l.find((T) => T.map);
-      return [...s, ...(0, SH.wrapTokens)(i.Token, "marpit_slide", {
+      return [...s, ...(0, xH.wrapTokens)(i.Token, "marpit_slide", {
         ...t.attributes || {},
         tag: "section",
         id: n(u),
@@ -10358,19 +10358,19 @@ function CH(e, t = {}) {
     }, []);
   });
 }
-const AH = R2.slide = (0, LH.default)(CH);
-R2.default = AH;
+const OH = R2.slide = (0, CH.default)(DH);
+R2.default = OH;
 var ya = {};
 Object.defineProperty(ya, "__esModule", {
   value: !0
 });
 ya.slideContainer = ya.default = void 0;
-var DH = j2, OH = n2, MH = Ln, wH = RH(u1);
-function RH(e) {
+var MH = j2, wH = n2, RH = Ln, NH = IH(u1);
+function IH(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function NH(e) {
-  const t = (0, OH.wrapArray)(e.marpit.options.slideContainer);
+function HH(e) {
+  const t = (0, wH.wrapArray)(e.marpit.options.slideContainer);
   if (!t)
     return;
   const r = [...t].reverse();
@@ -10378,20 +10378,20 @@ function NH(e) {
     if (n.inlineMode)
       return;
     const i = [];
-    for (const a of (0, DH.split)(n.tokens, (o) => o.meta && o.meta.marpitSlideElement === 1, !0))
-      a.length > 0 && i.push(...r.reduce((o, s) => (0, MH.wrapTokens)(n.Token, "marpit_slide_containers", s, o), a));
+    for (const a of (0, MH.split)(n.tokens, (o) => o.meta && o.meta.marpitSlideElement === 1, !0))
+      a.length > 0 && i.push(...r.reduce((o, s) => (0, RH.wrapTokens)(n.Token, "marpit_slide_containers", s, o), a));
     n.tokens = i;
   });
 }
-const IH = ya.slideContainer = (0, wH.default)(NH);
-ya.default = IH;
+const kH = ya.slideContainer = (0, NH.default)(HH);
+ya.default = kH;
 var Sa = {}, Kt = {};
 Object.defineProperty(Kt, "__esModule", {
   value: !0
 });
 Kt.default = void 0;
-Kt.plugin = Mx;
-function Mx(e, t) {
+Kt.plugin = Rx;
+function Rx(e, t) {
   return Object.defineProperty(function(...n) {
     const i = t.apply(this, n);
     return Object.defineProperty(typeof i == "function" ? {
@@ -10403,30 +10403,30 @@ function Mx(e, t) {
     value: !0
   });
 }
-Kt.default = Mx;
+Kt.default = Rx;
 Object.defineProperty(Sa, "__esModule", {
   value: !0
 });
 Sa.default = Sa.assign = void 0;
-var C_ = $Q(dl), wx = $Q(Kt), HH = $Q(u1);
+var C_ = $Q(dl), Nx = $Q(Kt), PH = $Q(u1);
 function $Q(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const Rx = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", kH = Rx.length, Nx = (e) => `data-marpit-scope-${e}`, PH = (e = 8) => {
+const Ix = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", FH = Ix.length, Hx = (e) => `data-marpit-scope-${e}`, VH = (e = 8) => {
   let t = "";
   for (let r = 0; r < e; r += 1)
-    t += Rx[Math.floor(Math.random() * kH)];
+    t += Ix[Math.floor(Math.random() * FH)];
   return t;
-}, FH = (0, wx.default)("marpit-style-assign-postcss-inject-scope", (e, t) => (r) => r.each(function n(i) {
+}, BH = (0, Nx.default)("marpit-style-assign-postcss-inject-scope", (e, t) => (r) => r.each(function n(i) {
   const {
     type: a,
     name: o
   } = i;
   a === "atrule" ? o === "keyframes" && i.params ? (t.add(i.params), i.params += `-${e}`) : (o === "media" || o === "supports") && i.each(n) : a === "rule" && (i.selectors = i.selectors.map((s) => {
     const l = /^section(?![\w-])/.test(s) ? s.slice(7) : ` ${s}`;
-    return `section[${Nx(e)}]${l}`;
+    return `section[${Hx(e)}]${l}`;
   }));
-})), VH = (0, wx.default)("marpit-style-assign-postcss-scope-keyframes", (e, t) => (r) => {
+})), UH = (0, Nx.default)("marpit-style-assign-postcss-scope-keyframes", (e, t) => (r) => {
   if (t.size === 0)
     return;
   const n = new RegExp(`\\b(${[...t.values()].map((i) => i.replace(/[.*+\-?^${}()|[\]\\]/g, "\\$&")).join("|")})(?!\\()\\b`);
@@ -10434,7 +10434,7 @@ const Rx = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", kH 
     i.value = i.value.replace(n, (a) => `${a}-${e}`);
   });
 });
-function BH(e) {
+function GH(e) {
   const {
     marpit: t
   } = e;
@@ -10453,7 +10453,7 @@ function BH(e) {
             key: o,
             keyframeSet: s,
             styles: l
-          } = i.meta.marpitStyleScoped, u = (0, C_.default)([VH(o, s)]);
+          } = i.meta.marpitStyleScoped, u = (0, C_.default)([UH(o, s)]);
           i.meta.marpitStyleScoped.styles = l.map((c) => {
             try {
               return u.process(c).css;
@@ -10474,8 +10474,8 @@ function BH(e) {
           let {
             key: l
           } = i.meta.marpitStyleScoped;
-          l || (l = PH(), i.meta.marpitStyleScoped.key = l, i.attrSet(Nx(l), "")), i.meta.marpitStyleScoped.styles = i.meta.marpitStyleScoped.styles || [], i.meta.marpitStyleScoped.keyframeSet = i.meta.marpitStyleScoped.keyframeSet || /* @__PURE__ */ new Set();
-          const u = (0, C_.default)([FH(l, i.meta.marpitStyleScoped.keyframeSet)]);
+          l || (l = VH(), i.meta.marpitStyleScoped.key = l, i.attrSet(Hx(l), "")), i.meta.marpitStyleScoped.styles = i.meta.marpitStyleScoped.styles || [], i.meta.marpitStyleScoped.keyframeSet = i.meta.marpitStyleScoped.keyframeSet || /* @__PURE__ */ new Set();
+          const u = (0, C_.default)([BH(l, i.meta.marpitStyleScoped.keyframeSet)]);
           try {
             i.meta.marpitStyleScoped.styles.push(u.process(o).css);
           } catch {
@@ -10485,25 +10485,25 @@ function BH(e) {
       }
   });
 }
-const UH = Sa.assign = (0, HH.default)(BH);
-Sa.default = UH;
+const zH = Sa.assign = (0, PH.default)(GH);
+Sa.default = zH;
 var La = {};
 Object.defineProperty(La, "__esModule", {
   value: !0
 });
 La.parse = La.default = void 0;
-var GH = zH(u1);
-function zH(e) {
+var qH = $H(u1);
+function $H(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const qH = /<style([\s\S]*?)>([\s\S]*?)<\/style>/i, $H = /^<style(?=(\s|>|$))/i, A_ = /<\/style>/i, jH = /\bscoped\b/i;
-function YH(e) {
+const jH = /<style([\s\S]*?)>([\s\S]*?)<\/style>/i, YH = /^<style(?=(\s|>|$))/i, A_ = /<\/style>/i, WH = /\bscoped\b/i;
+function ZH(e) {
   e.block.ruler.before("html_block", "marpit_style_parse", (t, r, n, i) => {
     let a = t.bMarks[r] + t.tShift[r];
     if (t.src.charCodeAt(a) !== 60)
       return !1;
     let o = t.eMarks[r], s = t.src.slice(a, o);
-    if (!$H.test(s))
+    if (!YH.test(s))
       return !1;
     if (i)
       return !0;
@@ -10514,26 +10514,26 @@ function YH(e) {
     t.line = l;
     const u = t.push("marpit_style", "", 0);
     u.map = [r, l], u.markup = t.getLines(r, l, t.blkIndent, !0), u.meta = {}, u.hidden = !0;
-    const c = qH.exec(u.markup);
+    const c = jH.exec(u.markup);
     if (c) {
       const [, d, T] = c;
-      u.content = T.trim(), u.meta.marpitStyleScoped = jH.test(d.trim());
+      u.content = T.trim(), u.meta.marpitStyleScoped = WH.test(d.trim());
     }
     return !0;
   });
 }
-const WH = La.parse = (0, GH.default)(YH);
-La.default = WH;
+const KH = La.parse = (0, qH.default)(ZH);
+La.default = KH;
 var xa = {};
 Object.defineProperty(xa, "__esModule", {
   value: !0
 });
 xa.sweep = xa.default = void 0;
-var ZH = KH(u1);
-function KH(e) {
+var XH = JH(u1);
+function JH(e) {
   return e && e.__esModule ? e : { default: e };
 }
-function XH(e) {
+function ek(e) {
   e.core.ruler.after("inline", "marpit_sweep", (t) => {
     if (!t.inlineMode)
       for (const r of t.tokens)
@@ -10559,18 +10559,18 @@ function XH(e) {
       }
   });
 }
-const JH = xa.sweep = (0, ZH.default)(XH);
-xa.default = JH;
+const tk = xa.sweep = (0, XH.default)(ek);
+xa.default = tk;
 var vo = {}, Ca = {};
 Object.defineProperty(Ca, "__esModule", {
   value: !0
 });
 Ca.default = Ca.advancedBackground = void 0;
-var ek = tk(Kt);
-function tk(e) {
+var rk = nk(Kt);
+function nk(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const rk = Ca.advancedBackground = (0, ek.default)("marpit-postcss-advanced-background", () => (e) => {
+const ik = Ca.advancedBackground = (0, rk.default)("marpit-postcss-advanced-background", () => (e) => {
   e.last.after(`
 section[data-marpit-advanced-background="background"] {
   columns: initial !important;
@@ -10643,40 +10643,40 @@ section[data-marpit-advanced-background-split] {
 }
 `.trim());
 });
-Ca.default = rk;
+Ca.default = ik;
 var Aa = {};
 Object.defineProperty(Aa, "__esModule", {
   value: !0
 });
 Aa.default = Aa.after = void 0;
-var nk = ik(Kt);
-function ik(e) {
+var ak = ok(Kt);
+function ok(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const ak = Aa.after = (0, nk.default)("marpit-pack-after", (e) => (t) => t.last.after(e));
-Aa.default = ak;
+const sk = Aa.after = (0, ak.default)("marpit-pack-after", (e) => (t) => t.last.after(e));
+Aa.default = sk;
 var P3 = {};
 Object.defineProperty(P3, "__esModule", {
   value: !0
 });
 P3.default = P3.before = void 0;
-var ok = sk(Kt);
-function sk(e) {
+var lk = uk(Kt);
+function uk(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const lk = P3.before = (0, ok.default)("marpit-pack-before", (e) => (t) => t.first.before(e));
-P3.default = lk;
+const ck = P3.before = (0, lk.default)("marpit-pack-before", (e) => (t) => t.first.before(e));
+P3.default = ck;
 var N2 = {};
 /*! https://mths.be/cssesc v3.0.0 by @mathias */
-var uk = {}, ck = uk.hasOwnProperty, dk = function(t, r) {
+var dk = {}, Tk = dk.hasOwnProperty, fk = function(t, r) {
   if (!t)
     return r;
   var n = {};
   for (var i in r)
-    n[i] = ck.call(t, i) ? t[i] : r[i];
+    n[i] = Tk.call(t, i) ? t[i] : r[i];
   return n;
-}, Tk = /[ -,\.\/:-@\[-\^`\{-~]/, fk = /[ -,\.\/:-@\[\]\^`\{-~]/, Qk = /(^|\\+)?(\\[A-F0-9]{1,6})\x20(?![a-fA-F0-9\x20])/g, jQ = function e(t, r) {
-  r = dk(r, e.options), r.quotes != "single" && r.quotes != "double" && (r.quotes = "single");
+}, Qk = /[ -,\.\/:-@\[-\^`\{-~]/, pk = /[ -,\.\/:-@\[\]\^`\{-~]/, mk = /(^|\\+)?(\\[A-F0-9]{1,6})\x20(?![a-fA-F0-9\x20])/g, jQ = function e(t, r) {
+  r = fk(r, e.options), r.quotes != "single" && r.quotes != "double" && (r.quotes = "single");
   for (var n = r.quotes == "double" ? '"' : "'", i = r.isIdentifier, a = t.charAt(0), o = "", s = 0, l = t.length; s < l; ) {
     var u = t.charAt(s++), c = u.charCodeAt(), d = void 0;
     if (c < 32 || c > 126) {
@@ -10686,10 +10686,10 @@ var uk = {}, ck = uk.hasOwnProperty, dk = function(t, r) {
       }
       d = "\\" + c.toString(16).toUpperCase() + " ";
     } else
-      r.escapeEverything ? Tk.test(u) ? d = "\\" + u : d = "\\" + c.toString(16).toUpperCase() + " " : /[\t\n\f\r\x0B]/.test(u) ? d = "\\" + c.toString(16).toUpperCase() + " " : u == "\\" || !i && (u == '"' && n == u || u == "'" && n == u) || i && fk.test(u) ? d = "\\" + u : d = u;
+      r.escapeEverything ? Qk.test(u) ? d = "\\" + u : d = "\\" + c.toString(16).toUpperCase() + " " : /[\t\n\f\r\x0B]/.test(u) ? d = "\\" + c.toString(16).toUpperCase() + " " : u == "\\" || !i && (u == '"' && n == u || u == "'" && n == u) || i && pk.test(u) ? d = "\\" + u : d = u;
     o += d;
   }
-  return i && (/^-[-\d]/.test(o) ? o = "\\-" + o.slice(1) : /\d/.test(a) && (o = "\\3" + a + " " + o.slice(1))), o = o.replace(Qk, function(f, Q, h) {
+  return i && (/^-[-\d]/.test(o) ? o = "\\-" + o.slice(1) : /\d/.test(a) && (o = "\\3" + a + " " + o.slice(1))), o = o.replace(mk, function(f, Q, h) {
     return Q && Q.length % 2 ? f : (Q || "") + h;
   }), !i && r.wrap ? n + o + n : o;
 };
@@ -10700,40 +10700,40 @@ jQ.options = {
   wrap: !1
 };
 jQ.version = "3.0.0";
-var Ix = jQ;
+var kx = jQ;
 Object.defineProperty(N2, "__esModule", {
   value: !0
 });
 N2.postprocess = N2.default = N2.containerQuery = void 0;
-var pk = kx(Ix), Hx = kx(Kt);
-function kx(e) {
+var _k = Fx(kx), Px = Fx(Kt);
+function Fx(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const mk = ["none", "inherit", "initial", "revert", "revert-layer", "unset"], D_ = /\bsection:marpit-container-query\b/g, _k = N2.containerQuery = (0, Hx.default)("marpit-postcss-container-query", (e = void 0, t = !0) => (r) => {
-  const n = (Array.isArray(e) ? e : [e]).filter((o) => o && !mk.includes(o)), a = `
+const hk = ["none", "inherit", "initial", "revert", "revert-layer", "unset"], D_ = /\bsection:marpit-container-query\b/g, gk = N2.containerQuery = (0, Px.default)("marpit-postcss-container-query", (e = void 0, t = !0) => (r) => {
+  const n = (Array.isArray(e) ? e : [e]).filter((o) => o && !hk.includes(o)), a = `
 section:marpit-container-query {
   container-type: size;${n.length > 0 ? `
-  container-name: ${n.map((o) => t ? (0, pk.default)(o.toString(), {
+  container-name: ${n.map((o) => t ? (0, _k.default)(o.toString(), {
     isIdentifier: !0
   }) : o.toString()).join(" ")};` : ""}
 }
 `.trim();
   r.first ? r.first.before(a) : r.append(a);
 });
-N2.postprocess = (0, Hx.default)("marpit-postcss-container-query-postprocess", () => (e) => e.walkRules(D_, (t) => {
+N2.postprocess = (0, Px.default)("marpit-postcss-container-query-postprocess", () => (e) => e.walkRules(D_, (t) => {
   t.selectors = t.selectors.map((r) => r.replace(D_, ":where(section)"));
 }));
-N2.default = _k;
+N2.default = gk;
 var Da = {};
 Object.defineProperty(Da, "__esModule", {
   value: !0
 });
 Da.importHoisting = Da.default = void 0;
-var hk = gk(Kt);
-function gk(e) {
+var vk = Ek(Kt);
+function Ek(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const vk = Da.importHoisting = (0, hk.default)("marpit-postcss-import-hoisting", () => (e) => {
+const bk = Da.importHoisting = (0, vk.default)("marpit-postcss-import-hoisting", () => (e) => {
   const t = {
     charset: void 0,
     imports: []
@@ -10753,17 +10753,17 @@ const vk = Da.importHoisting = (0, hk.default)("marpit-postcss-import-hoisting",
     r.before(a);
   });
 });
-Da.default = vk;
+Da.default = bk;
 var Oa = {}, B2 = {};
 Object.defineProperty(B2, "__esModule", {
   value: !0
 });
 B2.importParse = B2.default = void 0;
-var Ek = bk(Kt);
-function bk(e) {
+var yk = Sk(Kt);
+function Sk(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const yk = B2.importParse = (0, Ek.default)("marpit-postcss-import-parse", () => (e, {
+const Lk = B2.importParse = (0, yk.default)("marpit-postcss-import-parse", () => (e, {
   result: t
 }) => {
   const r = {
@@ -10789,17 +10789,17 @@ const yk = B2.importParse = (0, Ek.default)("marpit-postcss-import-parse", () =>
       i.type !== "comment" && (n = !1);
   }), t.marpitImport = [...r.importTheme, ...r.import];
 });
-B2.default = yk;
+B2.default = Lk;
 Object.defineProperty(Oa, "__esModule", {
   value: !0
 });
 Oa.importReplace = Oa.default = void 0;
-var O_ = Px(Kt), Sk = Px(B2);
-function Px(e) {
+var O_ = Vx(Kt), xk = Vx(B2);
+function Vx(e) {
   return e && e.__esModule ? e : { default: e };
 }
 const YQ = (e, t = []) => (0, O_.default)("marpit-postcss-import-replace", () => ({
-  plugins: [(0, Sk.default)(), (0, O_.default)("marpit-postcss-import-replace-processor", () => (r, {
+  plugins: [(0, xk.default)(), (0, O_.default)("marpit-postcss-import-replace-processor", () => (r, {
     postcss: n
   }) => {
     const i = [];
@@ -10826,22 +10826,22 @@ Object.defineProperty(Ma, "__esModule", {
   value: !0
 });
 Ma.importSuppress = Ma.default = void 0;
-var M_ = Fx(Kt), Lk = Fx(B2);
-function Fx(e) {
+var M_ = Bx(Kt), Ck = Bx(B2);
+function Bx(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const xk = Ma.importSuppress = (0, M_.default)("marpit-postcss-import-suppress", (e) => ({
-  plugins: [(0, Lk.default)(), (0, M_.default)("marpit-postcss-import-suppress", () => (t) => {
+const Ak = Ma.importSuppress = (0, M_.default)("marpit-postcss-import-suppress", (e) => ({
+  plugins: [(0, Ck.default)(), (0, M_.default)("marpit-postcss-import-suppress", () => (t) => {
     t.walk((r) => {
       r.marpitImportParse && e.has(r.marpitImportParse) && r.replaceWith(`${r.raw("before")}/* ${r.toString()}; */`);
     });
   })()]
 }));
-Ma.default = xk;
-var F3 = {}, Vx = { exports: {} }, WQ = {}, ZQ = {}, Ql = {}, Eo = {}, t4 = {}, pl = {};
+Ma.default = Ak;
+var F3 = {}, Ux = { exports: {} }, WQ = {}, ZQ = {}, Ql = {}, Eo = {}, t4 = {}, pl = {};
 Object.defineProperty(pl, "__esModule", { value: !0 });
-pl.default = Dk;
-function Ck(e) {
+pl.default = Mk;
+function Dk(e) {
   for (var t = e.toLowerCase(), r = "", n = 0; n < 6 && t[n] !== void 0; n++) {
     var i = t.charCodeAt(n), a = i >= 97 && i <= 102 || i >= 48 && i <= 57;
     if (!a)
@@ -10857,14 +10857,14 @@ function Ck(e) {
     return u || l === 0 || l > 1114111 ? ["\uFFFD", o] : [String.fromCodePoint(l), o];
   }
 }
-var Ak = /\\/;
-function Dk(e) {
-  var t = Ak.test(e);
+var Ok = /\\/;
+function Mk(e) {
+  var t = Ok.test(e);
   if (!t)
     return e;
   for (var r = "", n = 0; n < e.length; n++) {
     if (e[n] === "\\") {
-      var i = Ck(e.slice(n + 1, n + 9));
+      var i = Dk(e.slice(n + 1, n + 9));
       if (i !== void 0) {
         r += i[0], n += i[1];
         continue;
@@ -10882,8 +10882,8 @@ function Dk(e) {
 }
 var KQ = {};
 Object.defineProperty(KQ, "__esModule", { value: !0 });
-KQ.default = Ok;
-function Ok(e) {
+KQ.default = wk;
+function wk(e) {
   for (var t = [], r = 1; r < arguments.length; r++)
     t[r - 1] = arguments[r];
   for (; t.length > 0; ) {
@@ -10896,8 +10896,8 @@ function Ok(e) {
 }
 var XQ = {};
 Object.defineProperty(XQ, "__esModule", { value: !0 });
-XQ.default = Mk;
-function Mk(e) {
+XQ.default = Rk;
+function Rk(e) {
   for (var t = [], r = 1; r < arguments.length; r++)
     t[r - 1] = arguments[r];
   for (; t.length > 0; ) {
@@ -10907,8 +10907,8 @@ function Mk(e) {
 }
 var JQ = {};
 Object.defineProperty(JQ, "__esModule", { value: !0 });
-JQ.default = wk;
-function wk(e) {
+JQ.default = Nk;
+function Nk(e) {
   for (var t = "", r = e.indexOf("/*"), n = 0; r >= 0; ) {
     t = t + e.slice(n, r);
     var i = e.indexOf("*/", r + 2);
@@ -10918,17 +10918,17 @@ function wk(e) {
   }
   return t = t + e.slice(n), t;
 }
-var Bx = {};
+var Gx = {};
 (function(e) {
   Object.defineProperty(e, "__esModule", { value: !0 }), e.MAX_NESTING_DEPTH = void 0, e.default = t, e.MAX_NESTING_DEPTH = 256;
   function t(r) {
     return Number.isSafeInteger(r) && r >= 0 ? r : e.MAX_NESTING_DEPTH;
   }
-})(Bx);
+})(Gx);
 var ep = {};
 Object.defineProperty(ep, "__esModule", { value: !0 });
-ep.default = Rk;
-function Rk(e) {
+ep.default = Ik;
+function Ik(e) {
   if (e === void 0 || e === 1 / 0)
     return 1 / 0;
   if (Number.isSafeInteger(e) && e >= 0)
@@ -10956,7 +10956,7 @@ function Rk(e) {
   Object.defineProperty(e, "stripComments", { enumerable: !0, get: function() {
     return t(a).default;
   } });
-  var o = Bx;
+  var o = Gx;
   Object.defineProperty(e, "resolveMaxNestingDepth", { enumerable: !0, get: function() {
     return t(o).default;
   } }), Object.defineProperty(e, "MAX_NESTING_DEPTH", { enumerable: !0, get: function() {
@@ -10983,7 +10983,7 @@ var ms = t4, If = function(e, t, r) {
       }) : n[i] = If(a, n, r + 1);
     }
   return n;
-}, Nk = function() {
+}, Hk = function() {
   function e(t) {
     t === void 0 && (t = {}), Object.assign(this, t), this.spaces = this.spaces || {}, this.spaces.before = this.spaces.before || "", this.spaces.after = this.spaces.after || "";
   }
@@ -11047,7 +11047,7 @@ var ms = t4, If = function(e, t, r) {
     return this.toString();
   }, e;
 }();
-xn.default = Nk;
+xn.default = Hk;
 var ft = {};
 Object.defineProperty(ft, "__esModule", { value: !0 });
 ft.UNIVERSAL = ft.ATTRIBUTE = ft.CLASS = ft.COMBINATOR = ft.COMMENT = ft.ID = ft.NESTING = ft.PSEUDO = ft.ROOT = ft.SELECTOR = ft.STRING = ft.TAG = void 0;
@@ -11063,7 +11063,7 @@ ft.COMBINATOR = "combinator";
 ft.CLASS = "class";
 ft.ATTRIBUTE = "attribute";
 ft.UNIVERSAL = "universal";
-var Ik = b && b.__extends || function() {
+var kk = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -11081,7 +11081,7 @@ var Ik = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), Hk = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+}(), Pk = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -11089,11 +11089,11 @@ var Ik = b && b.__extends || function() {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), kk = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), Fk = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), Pk = b && b.__importStar || function() {
+}), Vk = b && b.__importStar || function() {
   var e = function(t) {
     return e = Object.getOwnPropertyNames || function(r) {
       var n = [];
@@ -11108,10 +11108,10 @@ var Ik = b && b.__extends || function() {
     var r = {};
     if (t != null)
       for (var n = e(t), i = 0; i < n.length; i++)
-        n[i] !== "default" && Hk(r, t, n[i]);
-    return kk(r, t), r;
+        n[i] !== "default" && Pk(r, t, n[i]);
+    return Fk(r, t), r;
   };
-}(), Fk = b && b.__values || function(e) {
+}(), Bk = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -11146,12 +11146,12 @@ var Ik = b && b.__extends || function() {
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
   return e.concat(a || Array.prototype.slice.call(t));
-}, Vk = b && b.__importDefault || function(e) {
+}, Uk = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Eo, "__esModule", { value: !0 });
-var I8 = t4, Bk = Vk(xn), Gn = Pk(ft), Uk = function(e) {
-  Ik(t, e);
+var I8 = t4, Gk = Uk(xn), Gn = Vk(ft), zk = function(e) {
+  kk(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
     return n.nodes || (n.nodes = []), n;
@@ -11194,7 +11194,7 @@ var I8 = t4, Bk = Vk(xn), Gn = Pk(ft), Uk = function(e) {
   }, t.prototype.removeAll = function() {
     var r, n;
     try {
-      for (var i = Fk(this.nodes), a = i.next(); !a.done; a = i.next()) {
+      for (var i = Bk(this.nodes), a = i.next(); !a.done; a = i.next()) {
         var o = a.value;
         o.parent = void 0;
       }
@@ -11345,9 +11345,9 @@ var I8 = t4, Bk = Vk(xn), Gn = Pk(ft), Uk = function(e) {
   }, t.prototype._stringifyChild = function(r, n, i, a) {
     return typeof r._stringify == "function" ? r._stringify(n, i, a) : String(r);
   }, t;
-}(Bk.default);
-Eo.default = Uk;
-var Gk = b && b.__extends || function() {
+}(Gk.default);
+Eo.default = zk;
+var qk = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -11365,15 +11365,15 @@ var Gk = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), zk = b && b.__importDefault || function(e) {
+}(), $k = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Ql, "__esModule", { value: !0 });
-var qk = zk(Eo), $k = ft, jk = function(e) {
-  Gk(t, e);
+var jk = $k(Eo), Yk = ft, Wk = function(e) {
+  qk(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
-    return n.type = $k.ROOT, n;
+    return n.type = Yk.ROOT, n;
   }
   return t.prototype._stringify = function(r, n, i) {
     var a = this, o = this.reduce(function(s, l) {
@@ -11389,9 +11389,9 @@ var qk = zk(Eo), $k = ft, jk = function(e) {
     enumerable: !1,
     configurable: !0
   }), t;
-}(qk.default);
-Ql.default = jk;
-var ml = {}, Yk = b && b.__extends || function() {
+}(jk.default);
+Ql.default = Wk;
+var ml = {}, Zk = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -11409,19 +11409,19 @@ var ml = {}, Yk = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), Wk = b && b.__importDefault || function(e) {
+}(), Kk = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(ml, "__esModule", { value: !0 });
-var Zk = Wk(Eo), Kk = ft, Xk = function(e) {
-  Yk(t, e);
+var Xk = Kk(Eo), Jk = ft, eP = function(e) {
+  Zk(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
-    return n.type = Kk.SELECTOR, n;
+    return n.type = Jk.SELECTOR, n;
   }
   return t;
-}(Zk.default);
-ml.default = Xk;
+}(Xk.default);
+ml.default = eP;
 var _l = {}, bo = {};
 /*!
  * Adapted from cssesc v3.0.0 <https://mths.be/cssesc>
@@ -11448,29 +11448,29 @@ var _l = {}, bo = {};
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 Object.defineProperty(bo, "__esModule", { value: !0 });
-bo.default = oP;
-var Jk = {
+bo.default = lP;
+var tP = {
   escapeEverything: !1,
   isIdentifier: !1,
   quotes: "single",
   wrap: !1
-}, eP = Object.prototype.hasOwnProperty;
-function tP(e, t) {
+}, rP = Object.prototype.hasOwnProperty;
+function nP(e, t) {
   if (!e)
     return t;
   var r = {};
   for (var n in t)
-    r[n] = eP.call(e, n) ? e[n] : t[n];
+    r[n] = rP.call(e, n) ? e[n] : t[n];
   return r;
 }
-var rP = /[ -,./:-@[-^`{-~]/, nP = /[ -,./:-@[\]^`{-~]/, N_ = 92, Ux = 32;
-function Gx(e) {
+var iP = /[ -,./:-@[-^`{-~]/, aP = /[ -,./:-@[\]^`{-~]/, N_ = 92, zx = 32;
+function qx(e) {
   return e >= 48 && e <= 57 || e >= 65 && e <= 70;
 }
-function iP(e) {
-  return Gx(e) || e >= 97 && e <= 102 || e === Ux;
+function oP(e) {
+  return qx(e) || e >= 97 && e <= 102 || e === zx;
 }
-function aP(e) {
+function sP(e) {
   for (var t = e.length, r = "", n = 0, i = 0; i < t; ) {
     if (e.charCodeAt(i) !== N_) {
       i++;
@@ -11478,15 +11478,15 @@ function aP(e) {
     }
     for (var a = i + 1; a < t && e.charCodeAt(a) === N_; )
       a++;
-    for (var o = a; o < t && o - a < 7 && Gx(e.charCodeAt(o)); )
+    for (var o = a; o < t && o - a < 7 && qx(e.charCodeAt(o)); )
       o++;
     var s = o - a;
-    s >= 1 && s <= 6 && e.charCodeAt(o) === Ux && !iP(e.charCodeAt(o + 1)) ? ((a - i - 1) % 2 === 0 && (r += e.slice(n, o), n = o + 1), i = o + 1) : i = a;
+    s >= 1 && s <= 6 && e.charCodeAt(o) === zx && !oP(e.charCodeAt(o + 1)) ? ((a - i - 1) % 2 === 0 && (r += e.slice(n, o), n = o + 1), i = o + 1) : i = a;
   }
   return n === 0 ? e : r + e.slice(n);
 }
-function oP(e, t) {
-  t = tP(t, Jk), t.quotes !== "single" && t.quotes !== "double" && (t.quotes = "single");
+function lP(e, t) {
+  t = nP(t, tP), t.quotes !== "single" && t.quotes !== "double" && (t.quotes = "single");
   for (var r = t.quotes === "double" ? '"' : "'", n = t.isIdentifier, i = e.charAt(0), a = "", o = 0, s = e.length; o < s; ) {
     var l = e.charAt(o++), u = l.charCodeAt(0), c = void 0;
     if (u < 32 || u > 126) {
@@ -11496,12 +11496,12 @@ function oP(e, t) {
       }
       c = "\\" + u.toString(16).toUpperCase() + " ";
     } else
-      t.escapeEverything ? rP.test(l) ? c = "\\" + l : c = "\\" + u.toString(16).toUpperCase() + " " : l === "\\" || !n && (l === '"' && r === l || l === "'" && r === l) || n && nP.test(l) ? c = "\\" + l : c = l;
+      t.escapeEverything ? iP.test(l) ? c = "\\" + l : c = "\\" + u.toString(16).toUpperCase() + " " : l === "\\" || !n && (l === '"' && r === l || l === "'" && r === l) || n && aP.test(l) ? c = "\\" + l : c = l;
     a += c;
   }
-  return n && (/^-[-\d]/.test(a) ? a = "\\-" + a.slice(1) : /\d/.test(i) && (a = "\\3" + i + " " + a.slice(1))), a = aP(a), !n && t.wrap ? r + a + r : a;
+  return n && (/^-[-\d]/.test(a) ? a = "\\-" + a.slice(1) : /\d/.test(i) && (a = "\\3" + i + " " + a.slice(1))), a = sP(a), !n && t.wrap ? r + a + r : a;
 }
-var sP = b && b.__extends || function() {
+var uP = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -11519,15 +11519,15 @@ var sP = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), zx = b && b.__importDefault || function(e) {
+}(), $x = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(_l, "__esModule", { value: !0 });
-var lP = zx(bo), uP = t4, cP = zx(xn), dP = ft, TP = function(e) {
-  sP(t, e);
+var cP = $x(bo), dP = t4, TP = $x(xn), fP = ft, QP = function(e) {
+  uP(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
-    return n.type = dP.CLASS, n._constructed = !0, n;
+    return n.type = fP.CLASS, n._constructed = !0, n;
   }
   return Object.defineProperty(t.prototype, "value", {
     get: function() {
@@ -11535,8 +11535,8 @@ var lP = zx(bo), uP = t4, cP = zx(xn), dP = ft, TP = function(e) {
     },
     set: function(r) {
       if (this._constructed) {
-        var n = (0, lP.default)(r, { isIdentifier: !0 });
-        n !== r ? ((0, uP.ensureObject)(this, "raws"), this.raws.value = n) : this.raws && delete this.raws.value;
+        var n = (0, cP.default)(r, { isIdentifier: !0 });
+        n !== r ? ((0, dP.ensureObject)(this, "raws"), this.raws.value = n) : this.raws && delete this.raws.value;
       }
       this._value = r;
     },
@@ -11545,9 +11545,9 @@ var lP = zx(bo), uP = t4, cP = zx(xn), dP = ft, TP = function(e) {
   }), t.prototype.valueToString = function() {
     return "." + e.prototype.valueToString.call(this);
   }, t;
-}(cP.default);
-_l.default = TP;
-var hl = {}, fP = b && b.__extends || function() {
+}(TP.default);
+_l.default = QP;
+var hl = {}, pP = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -11565,20 +11565,20 @@ var hl = {}, fP = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), QP = b && b.__importDefault || function(e) {
+}(), mP = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(hl, "__esModule", { value: !0 });
-var pP = QP(xn), mP = ft, _P = function(e) {
-  fP(t, e);
+var _P = mP(xn), hP = ft, gP = function(e) {
+  pP(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
-    return n.type = mP.COMMENT, n;
+    return n.type = hP.COMMENT, n;
   }
   return t;
-}(pP.default);
-hl.default = _P;
-var gl = {}, hP = b && b.__extends || function() {
+}(_P.default);
+hl.default = gP;
+var gl = {}, vP = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -11596,22 +11596,22 @@ var gl = {}, hP = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), gP = b && b.__importDefault || function(e) {
+}(), EP = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(gl, "__esModule", { value: !0 });
-var vP = gP(xn), EP = ft, bP = function(e) {
-  hP(t, e);
+var bP = EP(xn), yP = ft, SP = function(e) {
+  vP(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
-    return n.type = EP.ID, n;
+    return n.type = yP.ID, n;
   }
   return t.prototype.valueToString = function() {
     return "#" + e.prototype.valueToString.call(this);
   }, t;
-}(vP.default);
-gl.default = bP;
-var vl = {}, yo = {}, yP = b && b.__extends || function() {
+}(bP.default);
+gl.default = SP;
+var vl = {}, yo = {}, LP = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -11629,12 +11629,12 @@ var vl = {}, yo = {}, yP = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), qx = b && b.__importDefault || function(e) {
+}(), jx = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(yo, "__esModule", { value: !0 });
-var SP = qx(bo), LP = t4, xP = qx(xn), CP = function(e) {
-  yP(t, e);
+var xP = jx(bo), CP = t4, AP = jx(xn), DP = function(e) {
+  LP(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -11647,8 +11647,8 @@ var SP = qx(bo), LP = t4, xP = qx(xn), CP = function(e) {
         this._namespace = r, this.raws && delete this.raws.namespace;
         return;
       }
-      var n = (0, SP.default)(r, { isIdentifier: !0 });
-      this._namespace = r, n !== r ? ((0, LP.ensureObject)(this, "raws"), this.raws.namespace = n) : this.raws && delete this.raws.namespace;
+      var n = (0, xP.default)(r, { isIdentifier: !0 });
+      this._namespace = r, n !== r ? ((0, CP.ensureObject)(this, "raws"), this.raws.namespace = n) : this.raws && delete this.raws.namespace;
     },
     enumerable: !1,
     configurable: !0
@@ -11676,9 +11676,9 @@ var SP = qx(bo), LP = t4, xP = qx(xn), CP = function(e) {
   }, t.prototype.valueToString = function() {
     return this.qualifiedName(e.prototype.valueToString.call(this));
   }, t;
-}(xP.default);
-yo.default = CP;
-var AP = b && b.__extends || function() {
+}(AP.default);
+yo.default = DP;
+var OP = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -11696,20 +11696,20 @@ var AP = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), DP = b && b.__importDefault || function(e) {
+}(), MP = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(vl, "__esModule", { value: !0 });
-var OP = DP(yo), MP = ft, wP = function(e) {
-  AP(t, e);
+var wP = MP(yo), RP = ft, NP = function(e) {
+  OP(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
-    return n.type = MP.TAG, n;
+    return n.type = RP.TAG, n;
   }
   return t;
-}(OP.default);
-vl.default = wP;
-var El = {}, RP = b && b.__extends || function() {
+}(wP.default);
+vl.default = NP;
+var El = {}, IP = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -11720,27 +11720,27 @@ var El = {}, RP = b && b.__extends || function() {
   };
   return function(t, r) {
     if (typeof r != "function" && r !== null)
-      throw new TypeError("Class extends value " + $x(r) + " is not a constructor or null");
+      throw new TypeError("Class extends value " + Yx(r) + " is not a constructor or null");
     e(t, r);
     function n() {
       this.constructor = t;
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), NP = b && b.__importDefault || function(e) {
+}(), HP = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(El, "__esModule", { value: !0 });
-var IP = NP(xn), HP = ft, $x = function(e) {
-  RP(t, e);
+var kP = HP(xn), PP = ft, Yx = function(e) {
+  IP(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
-    return n.type = HP.STRING, n;
+    return n.type = PP.STRING, n;
   }
   return t;
-}(IP.default);
-El.default = $x;
-var bl = {}, kP = b && b.__extends || function() {
+}(kP.default);
+El.default = Yx;
+var bl = {}, FP = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -11758,15 +11758,15 @@ var bl = {}, kP = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), PP = b && b.__importDefault || function(e) {
+}(), VP = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(bl, "__esModule", { value: !0 });
-var FP = PP(Eo), VP = ft, BP = function(e) {
-  kP(t, e);
+var BP = VP(Eo), UP = ft, GP = function(e) {
+  FP(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
-    return n.type = VP.PSEUDO, n;
+    return n.type = UP.PSEUDO, n;
   }
   return t.prototype._stringify = function(r, n, i) {
     var a = this;
@@ -11777,10 +11777,10 @@ var FP = PP(Eo), VP = ft, BP = function(e) {
     }).join(",") + ")" : "";
     return [this.rawSpaceBefore, this.stringifyProperty("value"), o, this.rawSpaceAfter].join("");
   }, t;
-}(FP.default);
-bl.default = BP;
-var So = {}, UP = GP;
-function GP(e, t) {
+}(BP.default);
+bl.default = GP;
+var So = {}, zP = qP;
+function qP(e, t) {
   if (H8("noDeprecation"))
     return e;
   var r = !1;
@@ -11804,7 +11804,7 @@ function H8(e) {
   var t = b.localStorage[e];
   return t == null ? !1 : String(t).toLowerCase() === "true";
 }
-var zP = b && b.__extends || function() {
+var $P = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -11827,31 +11827,31 @@ var zP = b && b.__extends || function() {
 }, k8;
 Object.defineProperty(So, "__esModule", { value: !0 });
 So.unescapeValue = rp;
-var K4 = tp(bo), qP = tp(pl), $P = tp(yo), jP = ft, no = UP, YP = /^('|")([^]*)\1$/, WP = no(function() {
-}, "Assigning an attribute a value containing characters that might need to be escaped is deprecated. Call attribute.setValue() instead."), ZP = no(function() {
-}, "Assigning attr.quoted is deprecated and has no effect. Assign to attr.quoteMark instead."), KP = no(function() {
+var K4 = tp(bo), jP = tp(pl), YP = tp(yo), WP = ft, no = zP, ZP = /^('|")([^]*)\1$/, KP = no(function() {
+}, "Assigning an attribute a value containing characters that might need to be escaped is deprecated. Call attribute.setValue() instead."), XP = no(function() {
+}, "Assigning attr.quoted is deprecated and has no effect. Assign to attr.quoteMark instead."), JP = no(function() {
 }, "Constructing an Attribute selector with a value without specifying quoteMark is deprecated. Note: The value should be unescaped now.");
 function rp(e) {
-  var t = !1, r = null, n = e, i = n.match(YP);
-  return i && (r = i[1], n = i[2]), n = (0, qP.default)(n), n !== e && (t = !0), {
+  var t = !1, r = null, n = e, i = n.match(ZP);
+  return i && (r = i[1], n = i[2]), n = (0, jP.default)(n), n !== e && (t = !0), {
     deprecatedUsage: t,
     unescaped: n,
     quoteMark: r
   };
 }
-function XP(e) {
+function eF(e) {
   if (e.quoteMark !== void 0 || e.value === void 0)
     return e;
-  KP();
+  JP();
   var t = rp(e.value), r = t.quoteMark, n = t.unescaped;
   return e.raws || (e.raws = {}), e.raws.value === void 0 && (e.raws.value = e.value), e.value = n, e.quoteMark = r, e;
 }
-var JP = function(e) {
-  zP(t, e);
+var tF = function(e) {
+  $P(t, e);
   function t(r) {
     r === void 0 && (r = {});
-    var n = e.call(this, XP(r)) || this;
-    return n.type = jP.ATTRIBUTE, n.raws = n.raws || {}, Object.defineProperty(n.raws, "unquoted", {
+    var n = e.call(this, eF(r)) || this;
+    return n.type = WP.ATTRIBUTE, n.raws = n.raws || {}, Object.defineProperty(n.raws, "unquoted", {
       get: no(function() {
         return n.value;
       }, "attr.raws.unquoted is deprecated. Call attr.value instead."),
@@ -11892,7 +11892,7 @@ var JP = function(e) {
       return r === "'" || r === '"';
     },
     set: function(r) {
-      ZP();
+      XP();
     },
     enumerable: !1,
     configurable: !0
@@ -11937,7 +11937,7 @@ var JP = function(e) {
     set: function(r) {
       if (this._constructed) {
         var n = rp(r), i = n.deprecatedUsage, a = n.unescaped, o = n.quoteMark;
-        if (i && WP(), a === this._value && o === this._quoteMark)
+        if (i && KP(), a === this._value && o === this._quoteMark)
           return;
         this._value = a, this._quoteMark = o, this._syncRawValue();
       } else
@@ -12016,8 +12016,8 @@ var JP = function(e) {
     }
     return n.push("]"), n.push(this.rawSpaceAfter), n.join("");
   }, t.NO_QUOTE = null, t.SINGLE_QUOTE = "'", t.DOUBLE_QUOTE = '"', t;
-}($P.default);
-So.default = JP;
+}(YP.default);
+So.default = tF;
 var P8 = (k8 = {
   "'": { quotes: "single", wrap: !0 },
   '"': { quotes: "double", wrap: !0 }
@@ -12025,7 +12025,7 @@ var P8 = (k8 = {
 function I_(e, t) {
   return "".concat(t.before).concat(e).concat(t.after);
 }
-var yl = {}, eF = b && b.__extends || function() {
+var yl = {}, rF = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -12043,20 +12043,20 @@ var yl = {}, eF = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), tF = b && b.__importDefault || function(e) {
+}(), nF = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(yl, "__esModule", { value: !0 });
-var rF = tF(yo), nF = ft, iF = function(e) {
-  eF(t, e);
+var iF = nF(yo), aF = ft, oF = function(e) {
+  rF(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
-    return n.type = nF.UNIVERSAL, n.value = "*", n;
+    return n.type = aF.UNIVERSAL, n.value = "*", n;
   }
   return t;
-}(rF.default);
-yl.default = iF;
-var Sl = {}, aF = b && b.__extends || function() {
+}(iF.default);
+yl.default = oF;
+var Sl = {}, sF = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -12074,15 +12074,15 @@ var Sl = {}, aF = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), oF = b && b.__importDefault || function(e) {
+}(), lF = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Sl, "__esModule", { value: !0 });
-var sF = oF(xn), lF = ft, uF = function(e) {
-  aF(t, e);
+var uF = lF(xn), cF = ft, dF = function(e) {
+  sF(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
-    return n.type = lF.COMBINATOR, n._constructed = !0, n;
+    return n.type = cF.COMBINATOR, n._constructed = !0, n;
   }
   return Object.defineProperty(t.prototype, "value", {
     get: function() {
@@ -12094,9 +12094,9 @@ var sF = oF(xn), lF = ft, uF = function(e) {
     enumerable: !1,
     configurable: !0
   }), t;
-}(sF.default);
-Sl.default = uF;
-var Ll = {}, cF = b && b.__extends || function() {
+}(uF.default);
+Sl.default = dF;
+var Ll = {}, TF = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -12114,23 +12114,23 @@ var Ll = {}, cF = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), dF = b && b.__importDefault || function(e) {
+}(), fF = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Ll, "__esModule", { value: !0 });
-var TF = dF(xn), fF = ft, QF = function(e) {
-  cF(t, e);
+var QF = fF(xn), pF = ft, mF = function(e) {
+  TF(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
-    return n.type = fF.NESTING, n.value = "&", n;
+    return n.type = pF.NESTING, n.value = "&", n;
   }
   return t;
-}(TF.default);
-Ll.default = QF;
+}(QF.default);
+Ll.default = mF;
 var np = {};
 Object.defineProperty(np, "__esModule", { value: !0 });
-np.default = pF;
-function pF(e) {
+np.default = _F;
+function _F(e) {
   return e.sort(function(t, r) {
     return t - r;
   });
@@ -12139,7 +12139,7 @@ var Lo = {}, ip = {};
 (function(e) {
   Object.defineProperty(e, "__esModule", { value: !0 }), e.combinator = e.word = e.comment = e.str = e.tab = e.newline = e.feed = e.cr = e.backslash = e.bang = e.slash = e.doubleQuote = e.singleQuote = e.space = e.greaterThan = e.pipe = e.equals = e.plus = e.caret = e.tilde = e.dollar = e.closeSquare = e.openSquare = e.closeParenthesis = e.openParenthesis = e.semicolon = e.colon = e.comma = e.at = e.asterisk = e.ampersand = void 0, e.ampersand = 38, e.asterisk = 42, e.at = 64, e.comma = 44, e.colon = 58, e.semicolon = 59, e.openParenthesis = 40, e.closeParenthesis = 41, e.openSquare = 91, e.closeSquare = 93, e.dollar = 36, e.tilde = 126, e.caret = 94, e.plus = 43, e.equals = 61, e.pipe = 124, e.greaterThan = 62, e.space = 32, e.singleQuote = 39, e.doubleQuote = 34, e.slash = 47, e.bang = 33, e.backslash = 92, e.cr = 13, e.feed = 12, e.newline = 10, e.tab = 9, e.str = e.singleQuote, e.comment = -1, e.word = -2, e.combinator = -3;
 })(ip);
-var mF = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+var hF = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -12147,11 +12147,11 @@ var mF = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), _F = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), gF = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), hF = b && b.__importStar || function() {
+}), vF = b && b.__importStar || function() {
   var e = function(t) {
     return e = Object.getOwnPropertyNames || function(r) {
       var n = [];
@@ -12166,28 +12166,28 @@ var mF = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
     var r = {};
     if (t != null)
       for (var n = e(t), i = 0; i < n.length; i++)
-        n[i] !== "default" && mF(r, t, n[i]);
-    return _F(r, t), r;
+        n[i] !== "default" && hF(r, t, n[i]);
+    return gF(r, t), r;
   };
 }(), Oi, Ft;
 Object.defineProperty(Lo, "__esModule", { value: !0 });
 Lo.FIELDS = void 0;
-Lo.default = yF;
-var we = hF(ip), gF = (Oi = {}, Oi[we.tab] = !0, Oi[we.newline] = !0, Oi[we.cr] = !0, Oi[we.feed] = !0, Oi), vF = (Ft = {}, Ft[we.space] = !0, Ft[we.tab] = !0, Ft[we.newline] = !0, Ft[we.cr] = !0, Ft[we.feed] = !0, Ft[we.ampersand] = !0, Ft[we.asterisk] = !0, Ft[we.bang] = !0, Ft[we.comma] = !0, Ft[we.colon] = !0, Ft[we.semicolon] = !0, Ft[we.openParenthesis] = !0, Ft[we.closeParenthesis] = !0, Ft[we.openSquare] = !0, Ft[we.closeSquare] = !0, Ft[we.singleQuote] = !0, Ft[we.doubleQuote] = !0, Ft[we.plus] = !0, Ft[we.pipe] = !0, Ft[we.tilde] = !0, Ft[we.greaterThan] = !0, Ft[we.equals] = !0, Ft[we.dollar] = !0, Ft[we.caret] = !0, Ft[we.slash] = !0, Ft), Hf = {}, H_ = "0123456789abcdefABCDEF";
+Lo.default = LF;
+var we = vF(ip), EF = (Oi = {}, Oi[we.tab] = !0, Oi[we.newline] = !0, Oi[we.cr] = !0, Oi[we.feed] = !0, Oi), bF = (Ft = {}, Ft[we.space] = !0, Ft[we.tab] = !0, Ft[we.newline] = !0, Ft[we.cr] = !0, Ft[we.feed] = !0, Ft[we.ampersand] = !0, Ft[we.asterisk] = !0, Ft[we.bang] = !0, Ft[we.comma] = !0, Ft[we.colon] = !0, Ft[we.semicolon] = !0, Ft[we.openParenthesis] = !0, Ft[we.closeParenthesis] = !0, Ft[we.openSquare] = !0, Ft[we.closeSquare] = !0, Ft[we.singleQuote] = !0, Ft[we.doubleQuote] = !0, Ft[we.plus] = !0, Ft[we.pipe] = !0, Ft[we.tilde] = !0, Ft[we.greaterThan] = !0, Ft[we.equals] = !0, Ft[we.dollar] = !0, Ft[we.caret] = !0, Ft[we.slash] = !0, Ft), Hf = {}, H_ = "0123456789abcdefABCDEF";
 for (var F8 = 0; F8 < H_.length; F8++)
   Hf[H_.charCodeAt(F8)] = !0;
-function EF(e, t) {
+function yF(e, t) {
   var r = t, n;
   do {
-    if (n = e.charCodeAt(r), vF[n])
+    if (n = e.charCodeAt(r), bF[n])
       return r - 1;
-    n === we.backslash ? r = bF(e, r) + 1 : r++;
+    n === we.backslash ? r = SF(e, r) + 1 : r++;
   } while (r < e.length);
   return r - 1;
 }
-function bF(e, t) {
+function SF(e, t) {
   var r = t, n = e.charCodeAt(r + 1);
-  if (!gF[n])
+  if (!EF[n])
     if (Hf[n]) {
       var i = 0;
       do
@@ -12207,7 +12207,7 @@ Lo.FIELDS = {
   START_POS: 5,
   END_POS: 6
 };
-function yF(e) {
+function LF(e) {
   var t = [], r = e.css.valueOf(), n = r.length, i = -1, a = 1, o = 0, s = 0, l, u, c, d, T, f, Q, h, v, g, y, L, x;
   function C(M, w) {
     if (e.safe)
@@ -12264,7 +12264,7 @@ function yF(e) {
         break;
       default:
         l === we.slash && r.charCodeAt(o + 1) === we.asterisk ? (v = r.indexOf("*/", o + 2) + 1, v === 0 && C("comment", "*/"), u = r.slice(o, v + 1), h = u.split(`
-`), Q = h.length - 1, Q > 0 ? (g = a + Q, y = v - h[Q].length) : (g = a, y = i), x = we.comment, a = g, d = g, c = v - y) : l === we.slash ? (v = o, x = l, d = a, c = o - i, s = v + 1) : (v = EF(r, o), x = we.word, d = a, c = v - i), s = v + 1;
+`), Q = h.length - 1, Q > 0 ? (g = a + Q, y = v - h[Q].length) : (g = a, y = i), x = we.comment, a = g, d = g, c = v - y) : l === we.slash ? (v = o, x = l, d = a, c = o - i, s = v + 1) : (v = yF(r, o), x = we.word, d = a, c = v - i), s = v + 1;
         break;
     }
     t.push([
@@ -12288,7 +12288,7 @@ var _s = b && b.__assign || function() {
     }
     return e;
   }, _s.apply(this, arguments);
-}, SF = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+}, xF = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -12296,7 +12296,7 @@ var _s = b && b.__assign || function() {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), LF = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), CF = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
@@ -12315,8 +12315,8 @@ var _s = b && b.__assign || function() {
     var r = {};
     if (t != null)
       for (var n = e(t), i = 0; i < n.length; i++)
-        n[i] !== "default" && SF(r, t, n[i]);
-    return LF(r, t), r;
+        n[i] !== "default" && xF(r, t, n[i]);
+    return CF(r, t), r;
   };
 }(), k_ = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
@@ -12346,7 +12346,7 @@ var _s = b && b.__assign || function() {
   return e && e.__esModule ? e : { default: e };
 }, p3, V8;
 Object.defineProperty(ZQ, "__esModule", { value: !0 });
-var xF = Ar(Ql), B8 = Ar(ml), CF = Ar(_l), F_ = Ar(hl), AF = Ar(gl), DF = Ar(vl), h5 = Ar(El), OF = Ar(bl), V_ = xl(So), MF = Ar(yl), U8 = Ar(Sl), wF = Ar(Ll), RF = Ar(np), _e = xl(Lo), Me = xl(ip), B_ = xl(ft), Mt = t4, kf = (p3 = {}, p3[Me.space] = !0, p3[Me.cr] = !0, p3[Me.feed] = !0, p3[Me.newline] = !0, p3[Me.tab] = !0, p3), NF = _s(_s({}, kf), (V8 = {}, V8[Me.comment] = !0, V8));
+var AF = Ar(Ql), B8 = Ar(ml), DF = Ar(_l), F_ = Ar(hl), OF = Ar(gl), MF = Ar(vl), h5 = Ar(El), wF = Ar(bl), V_ = xl(So), RF = Ar(yl), U8 = Ar(Sl), NF = Ar(Ll), IF = Ar(np), _e = xl(Lo), Me = xl(ip), B_ = xl(ft), Mt = t4, kf = (p3 = {}, p3[Me.space] = !0, p3[Me.cr] = !0, p3[Me.feed] = !0, p3[Me.newline] = !0, p3[Me.tab] = !0, p3), HF = _s(_s({}, kf), (V8 = {}, V8[Me.comment] = !0, V8));
 function U_(e) {
   return {
     line: e[_e.FIELDS.START_LINE],
@@ -12393,7 +12393,7 @@ function z_(e, t) {
     r--;
   return (t - r) % 2 === 1;
 }
-function IF(e) {
+function kF(e) {
   if (!e)
     return !1;
   var t = e.lastIndexOf("{");
@@ -12402,10 +12402,10 @@ function IF(e) {
   var r = e[t - 1];
   return r === "#" || r === "@";
 }
-function HF() {
+function PF() {
   return Array.from(new Set(Array.prototype.concat.apply([], arguments)));
 }
-var kF = function() {
+var FF = function() {
   function e(t, r) {
     r === void 0 && (r = {}), this.rule = t, this.options = Object.assign({ lossy: !1, safe: !1 }, r), this.position = 0, this.nestingDepth = 0, this.maxNestingDepth = (0, Mt.resolveMaxNestingDepth)(this.options.maxNestingDepth), this.commentPrefixes = /* @__PURE__ */ new WeakMap(), this.css = typeof this.rule == "string" ? this.rule : this.rule.selector;
     var n = (0, Mt.resolveMaxInputLength)(this.options.maxInputLength);
@@ -12417,7 +12417,7 @@ var kF = function() {
       safe: this.options.safe
     });
     var i = G8(this.tokens[0], this.tokens[this.tokens.length - 1]);
-    this.root = new xF.default({ source: i }), this.root.errorGenerator = this._errorGenerator();
+    this.root = new AF.default({ source: i }), this.root.errorGenerator = this._errorGenerator();
     var a = new B8.default({
       source: { start: { line: 1, column: 1 } },
       sourceIndex: 0
@@ -12490,7 +12490,7 @@ var kF = function() {
             i.value += "$", g && (i.raws.value = g + "$");
             break;
           }
-          if (l === "attribute" && IF(i.attribute) && !(f && f[_e.FIELDS.TYPE] === Me.equals)) {
+          if (l === "attribute" && kF(i.attribute) && !(f && f[_e.FIELDS.TYPE] === Me.equals)) {
             var y = (0, Mt.getProp)(i, "raws", "attribute");
             i.attribute = (i.attribute || "") + "$", y && (i.raws.attribute = y + "$"), l = "attribute", u = !1;
             break;
@@ -12723,7 +12723,7 @@ var kF = function() {
       }
     }
     var r = this.currToken;
-    this.newNode(new wF.default({
+    this.newNode(new NF.default({
       value: this.content(),
       source: m3(r),
       sourceIndex: r[_e.FIELDS.START_POS]
@@ -12766,7 +12766,7 @@ var kF = function() {
       return this.expected(["pseudo-class", "pseudo-element"], this.position - 1);
     if (this.currToken[_e.FIELDS.TYPE] === Me.word)
       this.splitWord(!1, function(i, a) {
-        r += i, t.newNode(new OF.default({
+        r += i, t.newNode(new wF.default({
           value: r,
           source: G8(n, t.currToken),
           sourceIndex: n[_e.FIELDS.START_POS]
@@ -12795,7 +12795,7 @@ var kF = function() {
     if (r && this.content(r) === "|")
       return this.position++, this.namespace();
     var n = this.currToken;
-    this.newNode(new MF.default({
+    this.newNode(new RF.default({
       value: this.content(),
       source: m3(n),
       sourceIndex: n[_e.FIELDS.START_POS]
@@ -12821,7 +12821,7 @@ var kF = function() {
         return !T.has(v);
       });
     }
-    var f = new Set(u), Q = new Set(c), h = (0, RF.default)(HF(P_(P_([0], k_(u), !1), k_(c), !1)));
+    var f = new Set(u), Q = new Set(c), h = (0, IF.default)(PF(P_(P_([0], k_(u), !1), k_(c), !1)));
     h.forEach(function(v, g) {
       var y = h[g + 1] || a.length, L = a.slice(v, y);
       if (g === 0 && r)
@@ -12833,21 +12833,21 @@ var kF = function() {
           source: w,
           sourceIndex: M
         };
-        x = new CF.default(Mi(H, "value"));
+        x = new DF.default(Mi(H, "value"));
       } else if (Q.has(v)) {
         var V = {
           value: L.slice(1),
           source: w,
           sourceIndex: M
         };
-        x = new AF.default(Mi(V, "value"));
+        x = new OF.default(Mi(V, "value"));
       } else {
         var q = {
           value: L,
           source: w,
           sourceIndex: M
         };
-        Mi(q, "value"), x = new DF.default(q);
+        Mi(q, "value"), x = new MF.default(q);
       }
       n.newNode(x, t), t = null;
     }), this.position++;
@@ -12948,7 +12948,7 @@ var kF = function() {
   }), e.prototype.locateNextMeaningfulToken = function(t) {
     t === void 0 && (t = this.position + 1);
     for (var r = t; r < this.tokens.length; )
-      if (NF[this.tokens[r][_e.FIELDS.TYPE]]) {
+      if (HF[this.tokens[r][_e.FIELDS.TYPE]]) {
         r++;
         continue;
       } else
@@ -12956,8 +12956,8 @@ var kF = function() {
     return -1;
   }, e;
 }();
-ZQ.default = kF;
-var PF = b && b.__values || function(e) {
+ZQ.default = FF;
+var VF = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -12968,17 +12968,17 @@ var PF = b && b.__values || function(e) {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, FF = b && b.__importDefault || function(e) {
+}, BF = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(WQ, "__esModule", { value: !0 });
-var VF = FF(ZQ), BF = ["ast", "astSync", "transform", "transformSync", "process", "processSync"], UF = function() {
+var UF = BF(ZQ), GF = ["ast", "astSync", "transform", "transformSync", "process", "processSync"], zF = function() {
   function e(t, r) {
     var n, i;
     this.func = t || function() {
     }, this.funcRes = null, this.options = r;
     try {
-      for (var a = PF(BF), o = a.next(); !o.done; o = a.next()) {
+      for (var a = VF(GF), o = a.next(); !o.done; o = a.next()) {
         var s = o.value;
         this[s] = this[s].bind(this);
       }
@@ -13003,7 +13003,7 @@ var VF = FF(ZQ), BF = ["ast", "astSync", "transform", "transformSync", "process"
     return r.lossless === !1;
   }, e.prototype._root = function(t, r) {
     r === void 0 && (r = {});
-    var n = new VF.default(t, this._parseOptions(r));
+    var n = new UF.default(t, this._parseOptions(r));
     return n.root;
   }, e.prototype._parseOptions = function(t) {
     var r = Object.assign({}, this.options, t);
@@ -13060,61 +13060,61 @@ var VF = FF(ZQ), BF = ["ast", "astSync", "transform", "transformSync", "process"
     return n.string || n.root.toString(this._stringifyOptions(r));
   }, e;
 }();
-WQ.default = UF;
-var jx = {}, qt = {}, Dr = b && b.__importDefault || function(e) {
+WQ.default = zF;
+var Wx = {}, qt = {}, Dr = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(qt, "__esModule", { value: !0 });
 qt.universal = qt.tag = qt.string = qt.selector = qt.root = qt.pseudo = qt.nesting = qt.id = qt.comment = qt.combinator = qt.className = qt.attribute = void 0;
-var GF = Dr(So), zF = Dr(_l), qF = Dr(Sl), $F = Dr(hl), jF = Dr(gl), YF = Dr(Ll), WF = Dr(bl), ZF = Dr(Ql), KF = Dr(ml), XF = Dr(El), JF = Dr(vl), eV = Dr(yl), tV = function(e) {
-  return new GF.default(e);
-};
-qt.attribute = tV;
-var rV = function(e) {
-  return new zF.default(e);
-};
-qt.className = rV;
-var nV = function(e) {
+var qF = Dr(So), $F = Dr(_l), jF = Dr(Sl), YF = Dr(hl), WF = Dr(gl), ZF = Dr(Ll), KF = Dr(bl), XF = Dr(Ql), JF = Dr(ml), eV = Dr(El), tV = Dr(vl), rV = Dr(yl), nV = function(e) {
   return new qF.default(e);
 };
-qt.combinator = nV;
+qt.attribute = nV;
 var iV = function(e) {
   return new $F.default(e);
 };
-qt.comment = iV;
+qt.className = iV;
 var aV = function(e) {
   return new jF.default(e);
 };
-qt.id = aV;
+qt.combinator = aV;
 var oV = function(e) {
   return new YF.default(e);
 };
-qt.nesting = oV;
+qt.comment = oV;
 var sV = function(e) {
   return new WF.default(e);
 };
-qt.pseudo = sV;
+qt.id = sV;
 var lV = function(e) {
   return new ZF.default(e);
 };
-qt.root = lV;
+qt.nesting = lV;
 var uV = function(e) {
   return new KF.default(e);
 };
-qt.selector = uV;
+qt.pseudo = uV;
 var cV = function(e) {
   return new XF.default(e);
 };
-qt.string = cV;
+qt.root = cV;
 var dV = function(e) {
   return new JF.default(e);
 };
-qt.tag = dV;
+qt.selector = dV;
 var TV = function(e) {
   return new eV.default(e);
 };
-qt.universal = TV;
-var Yx = {};
+qt.string = TV;
+var fV = function(e) {
+  return new tV.default(e);
+};
+qt.tag = fV;
+var QV = function(e) {
+  return new rV.default(e);
+};
+qt.universal = QV;
+var Zx = {};
 (function(e) {
   var t;
   Object.defineProperty(e, "__esModule", { value: !0 }), e.isUniversal = e.isTag = e.isString = e.isSelector = e.isRoot = e.isPseudo = e.isNesting = e.isIdentifier = e.isComment = e.isCombinator = e.isClassName = e.isAttribute = void 0, e.isNode = i, e.isPseudoElement = o, e.isPseudoClass = s, e.isContainer = l, e.isNamespace = u;
@@ -13138,7 +13138,7 @@ var Yx = {};
   function u(c) {
     return (0, e.isAttribute)(c) || (0, e.isTag)(c);
   }
-})(Yx);
+})(Zx);
 (function(e) {
   var t = b && b.__createBinding || (Object.create ? function(n, i, a, o) {
     o === void 0 && (o = a);
@@ -13152,9 +13152,9 @@ var Yx = {};
     for (var a in n)
       a !== "default" && !Object.prototype.hasOwnProperty.call(i, a) && t(i, n, a);
   };
-  Object.defineProperty(e, "__esModule", { value: !0 }), r(ft, e), r(qt, e), r(Yx, e);
-})(jx);
-var fV = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+  Object.defineProperty(e, "__esModule", { value: !0 }), r(ft, e), r(qt, e), r(Zx, e);
+})(Wx);
+var pV = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -13162,11 +13162,11 @@ var fV = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), QV = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), mV = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), pV = b && b.__importStar || function() {
+}), _V = b && b.__importStar || function() {
   var e = function(t) {
     return e = Object.getOwnPropertyNames || function(r) {
       var n = [];
@@ -13181,18 +13181,18 @@ var fV = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
     var r = {};
     if (t != null)
       for (var n = e(t), i = 0; i < n.length; i++)
-        n[i] !== "default" && fV(r, t, n[i]);
-    return QV(r, t), r;
+        n[i] !== "default" && pV(r, t, n[i]);
+    return mV(r, t), r;
   };
-}(), mV = b && b.__importDefault || function(e) {
+}(), hV = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
-}, _V = mV(WQ), hV = pV(jx), ap = function(e, t) {
-  return new _V.default(e, t);
+}, gV = hV(WQ), vV = _V(Wx), ap = function(e, t) {
+  return new gV.default(e, t);
 };
-Object.assign(ap, hV);
+Object.assign(ap, vV);
 delete ap.__esModule;
 var xo = ap, U0 = {}, es = xo;
-function Wx(e, t) {
+function Kx(e, t) {
   return e.a === t.a ? e.b === t.b ? e.c - t.c : e.b - t.b : e.a - t.a;
 }
 function hs(e, t) {
@@ -13213,7 +13213,7 @@ function hs(e, t) {
     i += 1;
   else if (e.type === "attribute")
     i += 1;
-  else if (gV(e))
+  else if (EV(e))
     switch (e.value.toLowerCase()) {
       case "::slotted":
         if (a += 1, e.nodes && e.nodes.length > 0) {
@@ -13225,7 +13225,7 @@ function hs(e, t) {
       case "::view-transition-image-pair":
       case "::view-transition-old":
       case "::view-transition-new":
-        return e.nodes && e.nodes.length === 1 && e.nodes[0].type === "selector" && vV(e.nodes[0]) ? { a: 0, b: 0, c: 0 } : { a: 0, b: 0, c: 1 };
+        return e.nodes && e.nodes.length === 1 && e.nodes[0].type === "selector" && bV(e.nodes[0]) ? { a: 0, b: 0, c: 0 } : { a: 0, b: 0, c: 1 };
       default:
         a += 1;
     }
@@ -13293,21 +13293,21 @@ function P0(e, t) {
   let r = { a: 0, b: 0, c: 0 };
   return e.forEach((n) => {
     const i = hs(n, t);
-    Wx(i, r) < 0 || (r = i);
+    Kx(i, r) < 0 || (r = i);
   }), r;
 }
-function gV(e) {
+function EV(e) {
   return es.isPseudoElement(e);
 }
-function vV(e) {
+function bV(e) {
   if (!e || !e.nodes)
     return !1;
   const t = e.nodes.filter((r) => r.type !== "comment");
   return t.length === 0 || t.length === 1 && t[0].type === "universal";
 }
-U0.compare = Wx, U0.selectorSpecificity = hs, U0.specificityOfMostSpecificListItem = P0;
+U0.compare = Kx, U0.selectorSpecificity = hs, U0.specificityOfMostSpecificListItem = P0;
 var i1 = xo, q_ = U0;
-function EV(e) {
+function yV(e) {
   const t = i1().astSync(e);
   let r = !0;
   return t.walk((n) => {
@@ -13324,7 +13324,7 @@ function EV(e) {
     }
   }), r;
 }
-function bV(e) {
+function SV(e) {
   if (!e || !e.nodes || e.nodes.length === 1)
     return;
   const t = [];
@@ -13354,10 +13354,10 @@ function b2(e, t) {
   return i1.isPseudoElement(e) ? $_.pseudoElement : $_[t];
 }
 const $_ = { universal: 0, tag: 1, pseudoElement: 2, id: 3, class: 4, attribute: 5, pseudo: 6, selector: 7, string: 8, root: 9, comment: 10 };
-function yV(e) {
+function LV(e) {
   return !(!e || !e.nodes) && e.type === "selector" && e.nodes.length === 3 && !(!e.nodes[0] || e.nodes[0].type !== "pseudo" || e.nodes[0].value !== ":-csstools-matches") && !(!e.nodes[1] || e.nodes[1].type !== "combinator" || e.nodes[1].value !== "+" && e.nodes[1].value !== "~") && !(!e.nodes[2] || e.nodes[2].type !== "pseudo" || e.nodes[2].value !== ":-csstools-matches") && !(!e.nodes[0].nodes || e.nodes[0].nodes.length !== 1) && e.nodes[0].nodes[0].type === "selector" && !(!e.nodes[0].nodes[0].nodes || e.nodes[0].nodes[0].nodes.length !== 3) && !(!e.nodes[0].nodes[0].nodes || e.nodes[0].nodes[0].nodes[1].type !== "combinator" || e.nodes[0].nodes[0].nodes[1].value !== ">") && !(!e.nodes[2].nodes || e.nodes[2].nodes.length !== 1) && e.nodes[2].nodes[0].type === "selector" && !(!e.nodes[2].nodes[0].nodes || e.nodes[2].nodes[0].nodes.length !== 3) && !(!e.nodes[2].nodes[0].nodes || e.nodes[2].nodes[0].nodes[1].type !== "combinator" || e.nodes[2].nodes[0].nodes[1].value !== ">") && (e.nodes[0].nodes[0].insertAfter(e.nodes[0].nodes[0].nodes[0], e.nodes[2].nodes[0].nodes[0].clone()), e.nodes[2].nodes[0].nodes[1].remove(), e.nodes[2].nodes[0].nodes[0].remove(), e.nodes[0].replaceWith(e.nodes[0].nodes[0]), e.nodes[2].replaceWith(e.nodes[2].nodes[0]), !0);
 }
-function SV(e) {
+function xV(e) {
   if (!e || !e.nodes || !i1.isSelector(e) || e.nodes.length !== 2)
     return !1;
   let t = -1, r = -1;
@@ -13368,7 +13368,7 @@ function SV(e) {
   const i = e.nodes[r];
   return !!i && !i1.isCombinator(i) && !i1.isPseudoElement(i) && (n.nodes[0].append(i.clone()), n.replaceWith(...n.nodes[0].nodes), i.remove(), !0);
 }
-function LV(e) {
+function CV(e) {
   if (!e || !e.nodes || !i1.isSelector(e))
     return !1;
   let t = -1;
@@ -13402,7 +13402,7 @@ function LV(e) {
     a.remove();
   }), !0;
 }
-function xV(e) {
+function AV(e) {
   if (!e || !e.nodes || e.type !== "selector")
     return !1;
   let t = -1;
@@ -13437,7 +13437,7 @@ function xV(e) {
     e.append(s);
   }), !0;
 }
-function CV(e, t, r, n) {
+function DV(e, t, r, n) {
   return e.flatMap((i) => {
     if (i.indexOf(":-csstools-matches") === -1 && i.toLowerCase().indexOf(":is") === -1)
       return i;
@@ -13462,17 +13462,17 @@ function CV(e, t, r, n) {
             if (!o.nodes[0].some((s) => s.type === "combinator"))
               return void o.replaceWith(...o.nodes[0].nodes);
           }
-          a.nodes.length !== 1 || a.nodes[0].type !== "selector" || a.nodes[0].nodes.length !== 1 || a.nodes[0].nodes[0] !== o ? yV(o.parent) || SV(o.parent) || LV(o.parent) || xV(o.parent) || (t.onComplexSelector === "warning" && r(), o.value = ":is") : o.replaceWith(...o.nodes[0].nodes);
+          a.nodes.length !== 1 || a.nodes[0].type !== "selector" || a.nodes[0].nodes.length !== 1 || a.nodes[0].nodes[0] !== o ? LV(o.parent) || xV(o.parent) || CV(o.parent) || AV(o.parent) || (t.onComplexSelector === "warning" && r(), o.value = ":is") : o.replaceWith(...o.nodes[0].nodes);
         } else
           o.remove();
     }), a.walk((o) => {
       o.type === "selector" && "nodes" in o && o.nodes.length === 1 && o.nodes[0].type === "selector" && o.replaceWith(o.nodes[0]);
     }), a.walk((o) => {
-      "nodes" in o && bV(o);
+      "nodes" in o && SV(o);
     }), a.toString();
   }).filter((i) => !!i);
 }
-function Zx(e, t, r = 0) {
+function Xx(e, t, r = 0) {
   const n = ":not(#" + t.specificityMatchingName + ")", i = ":not(." + t.specificityMatchingName + ")", a = ":not(" + t.specificityMatchingName + ")";
   return e.flatMap((o) => {
     if (o.toLowerCase().indexOf(":is") === -1)
@@ -13509,7 +13509,7 @@ function Zx(e, t, r = 0) {
     }), !l.length)
       return [o];
     let u = [];
-    return AV(...l).forEach((c) => {
+    return OV(...l).forEach((c) => {
       var T;
       let d = "";
       for (let f = 0; f < c.length; f++) {
@@ -13517,10 +13517,10 @@ function Zx(e, t, r = 0) {
         d += o.substring(((T = c[f - 1]) == null ? void 0 : T.end) || 0, c[f].start), d += ":-csstools-matches(" + Q.option + ")", f === c.length - 1 && (d += o.substring(c[f].end));
       }
       u.push(d);
-    }), s && r < 10 && (u = Zx(u, t, r + 1)), u;
+    }), s && r < 10 && (u = Xx(u, t, r + 1)), u;
   }).filter((o) => !!o);
 }
-function AV(...e) {
+function OV(...e) {
   const t = [], r = e.length - 1;
   return function n(i, a) {
     for (let o = 0, s = e[a].length; o < s; o++) {
@@ -13529,12 +13529,12 @@ function AV(...e) {
     }
   }([], 0), t;
 }
-const DV = /:is\(/i, j_ = (e) => {
+const MV = /:is\(/i, j_ = (e) => {
   const t = { specificityMatchingName: "does-not-exist", ...e || {} };
   return { postcssPlugin: "postcss-is-pseudo-class", prepare() {
     const r = /* @__PURE__ */ new WeakSet();
     return { postcssPlugin: "postcss-is-pseudo-class", Rule(n, { result: i }) {
-      if (!n.selector || !DV.test(n.selector) || r.has(n))
+      if (!n.selector || !MV.test(n.selector) || r.has(n))
         return;
       let a = !1;
       const o = () => {
@@ -13546,12 +13546,12 @@ const DV = /:is\(/i, j_ = (e) => {
       };
       try {
         let u = !1;
-        const c = [], d = CV(Zx(n.selectors, { specificityMatchingName: t.specificityMatchingName }), { onComplexSelector: t.onComplexSelector }, o, l);
+        const c = [], d = DV(Xx(n.selectors, { specificityMatchingName: t.specificityMatchingName }), { onComplexSelector: t.onComplexSelector }, o, l);
         if (Array.from(new Set(d)).forEach((T) => {
           if (n.selectors.indexOf(T) > -1)
             c.push(T);
           else {
-            if (EV(T))
+            if (yV(T))
               return c.push(T), void (u = !0);
             r.add(n), n.cloneBefore({ selector: T }), u = !0;
           }
@@ -13568,13 +13568,13 @@ const DV = /:is\(/i, j_ = (e) => {
     } };
   } };
 };
-j_.postcss = !0, Vx.exports = j_;
-var Kx = { exports: {} }, Pf = {}, X1 = xo;
+j_.postcss = !0, Ux.exports = j_;
+var Jx = { exports: {} }, Pf = {}, X1 = xo;
 function Gr(e) {
   var t;
   return { sourceIndex: (t = e.sourceIndex) != null ? t : 0, source: e.source };
 }
-function OV(e) {
+function wV(e) {
   const t = [];
   let r = [];
   e.each((i) => {
@@ -13609,7 +13609,7 @@ function Y_(e) {
 }
 const W_ = { universal: 0, tag: 1, pseudoElement: 2, nesting: 3, id: 4, class: 5, attribute: 6, pseudo: 7, comment: 8 };
 function Z_(e, t = !1) {
-  if (t || !MV(e.nodes)) {
+  if (t || !RV(e.nodes)) {
     const r = X1.pseudo({ value: ":is", ...Gr(e) });
     return e.nodes.forEach((n) => {
       r.append(n.clone());
@@ -13617,10 +13617,10 @@ function Z_(e, t = !1) {
   }
   return e.nodes[0].nodes.map((r) => r.clone());
 }
-function MV(e) {
+function RV(e) {
   return e.length === 1 && !e[0].nodes.some((t) => t.type === "combinator" || X1.isPseudoElement(t));
 }
-function wV(e, t) {
+function NV(e, t) {
   if (t < 2)
     throw new Error("n must be greater than 1");
   if (e.length < 2)
@@ -13659,7 +13659,7 @@ Pf.flattenNestedSelector = function(t, r) {
     }
     let c = [];
     if (u > 1 && r.nodes.length > 1)
-      c = wV(r.nodes, u), l = c.length;
+      c = NV(r.nodes, u), l = c.length;
     else {
       l = r.nodes.length;
       for (let d = 0; d < r.nodes.length; d++) {
@@ -13698,7 +13698,7 @@ Pf.flattenNestedSelector = function(t, r) {
         d && (u.add(d), ((T = d.parent) == null ? void 0 : T.type) === "pseudo" && ((f = d.parent.value) == null ? void 0 : f.toLowerCase()) === ":has" ? c.replaceWith(...Z_(r, !0)) : c.replaceWith(...Z_(r)));
       });
       for (const c of u)
-        OV(c);
+        wV(c);
     }
     l.walk((u) => {
       u.type === "combinator" && u.value.trim() !== "" ? (u.rawSpaceAfter = " ", u.rawSpaceBefore = " ") : (u.rawSpaceAfter = "", u.rawSpaceBefore = "");
@@ -13709,8 +13709,8 @@ Pf.flattenNestedSelector = function(t, r) {
     a.append(s);
   }), a;
 };
-var C1 = xo, RV = U0, NV = Pf;
-const IV = C1.pseudo({ value: ":is" });
+var C1 = xo, IV = U0, HV = Pf;
+const kV = C1.pseudo({ value: ":is" });
 function A3(e) {
   if (!e || !e.nodes)
     return;
@@ -13722,7 +13722,7 @@ function A3(e) {
         t.push(r), r = [e.nodes[i]];
       else {
         if (e.nodes[i].type === "tag" && r.find((a) => a.type === "tag")) {
-          const a = IV.clone({}), o = e.nodes[i];
+          const a = kV.clone({}), o = e.nodes[i];
           o.replaceWith(a), a.append(C1.selector({ nodes: [o], value: void 0 }));
         }
         r.push(e.nodes[i]);
@@ -13754,7 +13754,7 @@ function X_(e) {
 function O3(e) {
   return e && e.type === "rule";
 }
-function HV(e, t) {
+function PV(e, t) {
   let r, n = e.parent;
   for (; n; ) {
     if (n.type === "rule" || M3(n) && n.name === "scope")
@@ -13817,24 +13817,24 @@ function r4(e, t) {
   t.before(e), t.raws.semicolon = !0;
 }
 var sp = ["container", "document", "media", "supports", "layer", "starting-style"];
-function kV(e, t) {
+function FV(e, t) {
   var r, n;
   op(t), r4(e, t), e.params = (r = t.params, n = e.params, gs(r).map((i) => gs(n).map((a) => `${i} and ${a}`).join(", ")).join(", ")), i2(t);
 }
-function PV(e, t) {
+function VV(e, t) {
   return sp.includes(e.name) && e.name === t.name;
 }
-function FV(e, t, r, n, i) {
+function BV(e, t, r, n, i) {
   if (op(t), r4(e, t), e.nodes) {
     const a = t.clone().removeAll().append(e.nodes);
     e.append(a), i2(t), n(a, r, i);
   } else
     i2(t);
 }
-function VV(e) {
+function UV(e) {
   return sp.includes(e.name);
 }
-function BV(e, t) {
+function GV(e, t) {
   if (t < 2)
     throw new Error("n must be greater than 1");
   if (e.length < 2)
@@ -13859,16 +13859,16 @@ function BV(e, t) {
     n.push(i), r[r.length - 1]++;
   }
 }
-function UV(e) {
-  const t = e.map((n) => C1().astSync(n)).map((n) => RV.selectorSpecificity(n)), r = t[0];
+function zV(e) {
+  const t = e.map((n) => C1().astSync(n)).map((n) => IV.selectorSpecificity(n)), r = t[0];
   for (let n = 1; n < t.length; n++)
     if (r.a !== t[n].a || r.b !== t[n].b || r.c !== t[n].c)
       return !1;
   return !0;
 }
-function Xx(e, t, r) {
+function eC(e, t, r) {
   let n = [];
-  n = UV(e) || r.noIsPseudoSelector ? e.map((a) => C1().astSync(a)) : [C1().astSync(`:is(${e.join(",")})`)];
+  n = zV(e) || r.noIsPseudoSelector ? e.map((a) => C1().astSync(a)) : [C1().astSync(`:is(${e.join(",")})`)];
   const i = [];
   for (let a = 0; a < t.length; a++) {
     let o, s = t[a];
@@ -13886,7 +13886,7 @@ function Xx(e, t, r) {
     if (C1().astSync(s).walkNesting(() => {
       u++;
     }), u > 1 && n.length > 1)
-      l = BV(n, u), o = l.length;
+      l = GV(n, u), o = l.length;
     else {
       o = n.length;
       for (let c = 0; c < n.length; c++) {
@@ -13918,11 +13918,11 @@ function Xx(e, t, r) {
           const C = f.parent;
           return f.replaceWith(...Q.clone().nodes), void (C && A3(C));
         }
-        if (GV(f)) {
+        if (qV(f)) {
           const C = f.parent;
           return f.replaceWith(...Q.clone().nodes), void (C && A3(C));
         }
-        if (zV(f)) {
+        if ($V(f)) {
           const C = f.parent;
           return f.replaceWith(...Q.clone().nodes), void (C && A3(C));
         }
@@ -13939,7 +13939,7 @@ function vs(e) {
 function Ff(e, t = null) {
   return vs(e) || !e.parent || e.parent.nodes.find((r) => r.type === "combinator") ? !1 : !(!!e.parent.nodes.find((r) => r.type === "nesting") && t && !Ff(t));
 }
-function GV(e) {
+function qV(e) {
   if (!e.parent || e.parent.nodes.indexOf(e) !== 0)
     return !1;
   for (let t = 1; t < e.parent.nodes.length; t++)
@@ -13947,7 +13947,7 @@ function GV(e) {
       return !1;
   return !0;
 }
-function zV(e) {
+function $V(e) {
   if (vs(e))
     return !0;
   if (!e.parent)
@@ -13957,10 +13957,10 @@ function zV(e) {
       return !1;
   return !0;
 }
-function qV(e, t, r, n, i) {
+function jV(e, t, r, n, i) {
   let a = [];
   try {
-    a = Xx(t.selectors, gs(e.params), i);
+    a = eC(t.selectors, gs(e.params), i);
   } catch (s) {
     return void e.warn(r, `Failed to parse selectors : "${t.selector}" / "${e.params}" with message: "${s instanceof Error ? s.message : s}"`);
   }
@@ -13970,46 +13970,46 @@ function qV(e, t, r, n, i) {
   const o = t.clone().removeAll().append(e.nodes);
   o.raws.semicolon = !0, o.selectors = a, e.replaceWith(o), i2(t), n(o, r, i);
 }
-function $V(e) {
+function YV(e) {
   return gs(e.params).every((t) => t.split("&").length >= 2 && t.indexOf("|") === -1);
 }
-function jV(e, t, r, n) {
+function WV(e, t, r, n) {
   let i = [];
   try {
-    i = Xx(t.selectors, e.selectors, n);
+    i = eC(t.selectors, e.selectors, n);
   } catch (a) {
     return void e.warn(r, `Failed to parse selectors : "${t.selector}" / "${e.selector}" with message: "${a instanceof Error ? a.message : a}"`);
   }
   !i.length || (op(t), r4(e, t), e.selectors = i, e.type === "rule" && t.type === "rule" && e.selector === t.selector && e.append(...t.nodes), i2(t));
 }
-function YV(e) {
+function ZV(e) {
   return e.selectors.every((t) => t.indexOf("|") === -1);
 }
 function ts(e, t, r) {
   e.each((n) => {
     const i = n.parent;
     X_(n) && !r.silenceAtNestWarning && e.warn(t, `\`@nest\` was removed from the CSS Nesting specification and will be removed from PostCSS Nesting in the next major version.
-Change \`@nest ${n.params} {}\` to \`${n.params} {}\` to migrate to the latest standard.`), O3(n) && O3(i) && YV(n) ? jV(n, i, t, r) : X_(n) && O3(i) && $V(n) ? qV(n, i, t, ts, r) : M3(n) && O3(i) && VV(n) ? FV(n, i, t, ts, r) : M3(n) && M3(i) && PV(n, i) && kV(n, i), "nodes" in n && n.nodes.length && ts(n, t, r);
+Change \`@nest ${n.params} {}\` to \`${n.params} {}\` to migrate to the latest standard.`), O3(n) && O3(i) && ZV(n) ? WV(n, i, t, r) : X_(n) && O3(i) && YV(n) ? jV(n, i, t, ts, r) : M3(n) && O3(i) && UV(n) ? BV(n, i, t, ts, r) : M3(n) && M3(i) && VV(n, i) && FV(n, i), "nodes" in n && n.nodes.length && ts(n, t, r);
   });
 }
-const Jx = (e) => {
+const tC = (e) => {
   const t = Object.assign({ noIsPseudoSelector: !1, silenceAtNestWarning: !1 }, e);
   return { postcssPlugin: "postcss-nesting", Rule(r, { result: n }) {
-    ts(r, n, t), r.selector.includes("&") && HV(r, n);
+    ts(r, n, t), r.selector.includes("&") && PV(r, n);
   } };
 };
-Jx.postcss = !0;
+tC.postcss = !0;
 const eh = C1();
-function eC(e, t, r, n) {
+function rC(e, t, r, n) {
   let i;
   try {
-    i = NV.resolveNestedSelector(eh.astSync(t), eh.astSync(r));
+    i = HV.resolveNestedSelector(eh.astSync(t), eh.astSync(r));
   } catch (a) {
     return e.warn(n, `Failed to parse selectors : "${r}" / "${t}" with message: "${a instanceof Error ? a.message : a}"`), !1;
   }
   return !!i && i.toString();
 }
-function WV(e, t) {
+function KV(e, t) {
   {
     let n = e.parent;
     for (; n; ) {
@@ -14025,109 +14025,109 @@ function WV(e, t) {
       return void e.warn(t, `Failed to parse selector : "${e.selector}" with message: "${i instanceof Error ? i.message : i}"`);
     }
   }
-  const r = eC(e, e.selector, ":scope", t);
+  const r = rC(e, e.selector, ":scope", t);
   r && (e.selector = r);
 }
-function ZV(e, t, r, n) {
+function XV(e, t, r, n) {
   if (r4(e, t), e.nodes) {
     const i = t.clone().removeAll().append(e.nodes);
     e.append(i), i2(t), n(i, r);
   } else
     i2(t);
 }
-function KV(e) {
+function JV(e) {
   return sp.includes(e.name);
 }
-function XV(e, t, r) {
-  const n = eC(e, e.selector, t.selector, r);
+function eB(e, t, r) {
+  const n = rC(e, e.selector, t.selector, r);
   !n || (r4(e, t), e.selector = n, e.type === "rule" && t.type === "rule" && e.selector === t.selector && e.append(...t.nodes), i2(t));
 }
-function JV(e) {
+function tB(e) {
   return e.selectors.every((t) => t.indexOf("|") === -1);
 }
 function Vf(e, t) {
   e.each((r) => {
     const n = r.parent;
-    O3(r) && O3(n) && JV(r) ? XV(r, n, t) : M3(r) && O3(n) && KV(r) && ZV(r, n, t, Vf), "nodes" in r && r.nodes.length && Vf(r, t);
+    O3(r) && O3(n) && tB(r) ? eB(r, n, t) : M3(r) && O3(n) && JV(r) && XV(r, n, t, Vf), "nodes" in r && r.nodes.length && Vf(r, t);
   });
 }
-const tC = () => ({ postcssPlugin: "postcss-nesting", Rule(e, { result: t }) {
-  Vf(e, t), e.selector.includes("&") && WV(e, t);
+const nC = () => ({ postcssPlugin: "postcss-nesting", Rule(e, { result: t }) {
+  Vf(e, t), e.selector.includes("&") && KV(e, t);
 }, AtRule: { nest(e) {
   throw e.error(`\`@nest\` was removed from the CSS Nesting specification and will be removed from PostCSS Nesting in the next major version.
 Change \`@nest ${e.params} {}\` to \`${e.params} {}\` to migrate to the latest standard.`);
 } } });
-tC.postcss = !0;
+nC.postcss = !0;
 const th = (e) => {
   const t = Object.assign({ edition: "2024-02" }, e);
   switch (t.edition) {
     case "2021":
-      return Jx(e);
+      return tC(e);
     case "2024-02":
-      return tC();
+      return nC();
     default:
       throw new Error(`Invalid edition: ${t.edition}`);
   }
 };
-th.postcss = !0, Kx.exports = th;
+th.postcss = !0, Jx.exports = th;
 Object.defineProperty(F3, "__esModule", {
   value: !0
 });
 F3.nesting = F3.default = void 0;
-var eB = lp(Vx.exports), tB = lp(Kx.exports), rB = lp(Kt);
+var rB = lp(Ux.exports), nB = lp(Jx.exports), iB = lp(Kt);
 function lp(e) {
   return e && e.__esModule ? e : { default: e };
 }
 const {
-  Rule: nB
-} = (0, tB.default)(), iB = /:is\((?:section|:root)\b/, aB = F3.nesting = (0, rB.default)("marpit-postcss-nesting", () => (e, t) => {
+  Rule: aB
+} = (0, nB.default)(), oB = /:is\((?:section|:root)\b/, sB = F3.nesting = (0, iB.default)("marpit-postcss-nesting", () => (e, t) => {
   const r = [];
   e.walk((i) => {
     i.type === "rule" && (r.push(i), i.__marpitNestingOriginalSelector = i.selector);
-  }), e.walkRules((i) => nB(i, t));
+  }), e.walkRules((i) => aB(i, t));
   const {
     Rule: n
-  } = (0, eB.default)({
+  } = (0, rB.default)({
     onComplexSelector: "warning"
   }).prepare();
   for (const i of r)
-    i.__marpitNestingOriginalSelector !== i.selector && iB.test(i.selector) && n(i, t), delete i.__marpitNestingOriginalSelector;
+    i.__marpitNestingOriginalSelector !== i.selector && oB.test(i.selector) && n(i, t), delete i.__marpitNestingOriginalSelector;
 });
-F3.default = aB;
+F3.default = sB;
 var wa = {};
 Object.defineProperty(wa, "__esModule", {
   value: !0
 });
 wa.pagination = wa.default = void 0;
-var oB = sB(Kt);
-function sB(e) {
+var lB = uB(Kt);
+function uB(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const lB = wa.pagination = (0, oB.default)("marpit-postcss-pagination", () => (e) => {
+const cB = wa.pagination = (0, lB.default)("marpit-postcss-pagination", () => (e) => {
   e.walkRules((t) => {
     t.selectors.some((r) => /^section(?![\w-])[^\s>+~]*::?after$/.test(r.replace(/\[.*?\]/g, ""))) && t.walkDecls("content", (r) => {
       r.value.includes("attr(data-marpit-pagination)") || r.replaceWith(`${r.raw("before")}/* ${r.toString()}; */`);
     });
   });
 });
-wa.default = lB;
+wa.default = cB;
 var I2 = {};
 Object.defineProperty(I2, "__esModule", {
   value: !0
 });
 I2.printable = I2.postprocess = I2.default = void 0;
-var rC = uB(Kt);
-function uB(e) {
+var iC = dB(Kt);
+function dB(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const cB = `
+const TB = `
 html, body {
   background-color: #fff;
   margin: 0;
   page-break-inside: avoid;
   break-inside: avoid-page;
 }
-`.trim(), dB = I2.printable = (0, rC.default)("marpit-postcss-printable", (e) => (t) => {
+`.trim(), fB = I2.printable = (0, iC.default)("marpit-postcss-printable", (e) => (t) => {
   t.walkAtRules("media", (r) => {
     r.params === "marpit-print" && r.remove();
   }), t.first.before(`
@@ -14159,34 +14159,34 @@ html, body {
 }
 `.trim());
 });
-I2.postprocess = (0, rC.default)("marpit-postcss-printable-postprocess", () => (e) => e.walkAtRules("media", (t) => {
-  t.params === "marpit-print" && (t.params = "print", t.first.before(cB));
+I2.postprocess = (0, iC.default)("marpit-postcss-printable-postprocess", () => (e) => e.walkAtRules("media", (t) => {
+  t.params === "marpit-print" && (t.params = "print", t.first.before(TB));
 }));
-I2.default = dB;
+I2.default = fB;
 var Ra = {};
 Object.defineProperty(Ra, "__esModule", {
   value: !0
 });
 Ra.pseudoSelectorPrepend = Ra.default = void 0;
-var TB = fB(Kt);
-function fB(e) {
+var QB = pB(Kt);
+function pB(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const QB = Ra.pseudoSelectorPrepend = (0, TB.default)("marpit-postcss-pseudo-selector-prepend", () => (e) => e.walkRules((t) => {
+const mB = Ra.pseudoSelectorPrepend = (0, QB.default)("marpit-postcss-pseudo-selector-prepend", () => (e) => e.walkRules((t) => {
   const {
     type: r,
     name: n
   } = t.parent || {};
   r === "atrule" && n === "keyframes" || (t.selectors = t.selectors.map((i) => /^section(?![\w-])/.test(i) ? `:marpit-container > :marpit-slide${i.slice(7)}` : i.startsWith(":marpit-container") ? i : `:marpit-container > :marpit-slide ${i}`));
 }));
-Ra.default = QB;
+Ra.default = mB;
 var Na = {};
 Object.defineProperty(Na, "__esModule", {
   value: !0
 });
 Na.pseudoSelectorReplace = Na.default = void 0;
-var rh = nC(Ix), pB = nC(Kt), nh = n2;
-function nC(e) {
+var rh = aC(kx), _B = aC(Kt), nh = n2;
+function aC(e) {
   return e && e.__esModule ? e : { default: e };
 }
 const ih = (e) => e.map((t) => {
@@ -14197,7 +14197,7 @@ const ih = (e) => e.map((t) => {
   return t.id && (n += `#${(0, rh.default)(t.id, {
     isIdentifier: !0
   })}`), n;
-}).join(" > "), mB = Na.pseudoSelectorReplace = (0, pB.default)("marpit-postcss-pseudo-selector-replace", (e, t = {
+}).join(" > "), hB = Na.pseudoSelectorReplace = (0, _B.default)("marpit-postcss-pseudo-selector-replace", (e, t = {
   tag: "section"
 }) => {
   const r = ih([...(0, nh.wrapArray)(e)]), n = ih([...(0, nh.wrapArray)(t)]);
@@ -14205,17 +14205,17 @@ const ih = (e) => e.map((t) => {
     a.selectors = a.selectors.map((o) => o.replace(/:marpit-container(?![\w-])/g, r).replace(/:marpit-slide(?![\w-])/g, n).replace(/^\s*>\s*/, ""));
   });
 });
-Na.default = mB;
+Na.default = hB;
 var Zn = {};
 Object.defineProperty(Zn, "__esModule", {
   value: !0
 });
 Zn.rootFontSizeCustomProp = Zn.rootFontSize = Zn.default = void 0;
-var _B = hB(Kt);
-function hB(e) {
+var gB = vB(Kt);
+function vB(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const gB = Zn.rootFontSizeCustomProp = "--marpit-root-font-size", vB = Zn.rootFontSize = (0, _B.default)("marpit-postcss-root-font-size", () => (e, t) => e.walkRules((r) => {
+const EB = Zn.rootFontSizeCustomProp = "--marpit-root-font-size", bB = Zn.rootFontSize = (0, gB.default)("marpit-postcss-root-font-size", () => (e, t) => e.walkRules((r) => {
   const n = /* @__PURE__ */ new Set();
   for (const a of r.selectors) {
     const o = a.split(/(\s+|\s*[>~+]\s*)/), s = o.pop(), l = s.match(/[.:#[]/), u = l ? s.slice(0, l.index) : s;
@@ -14232,62 +14232,62 @@ const gB = Zn.rootFontSizeCustomProp = "--marpit-root-font-size", vB = Zn.rootFo
   });
   r.walkDecls("font-size", (a) => {
     i.append(a.clone({
-      prop: gB
+      prop: EB
     }));
   }), i.nodes.length > 0 && r.parent.insertAfter(r, i);
 }));
-Zn.default = vB;
+Zn.default = bB;
 var Kn = {};
 Object.defineProperty(Kn, "__esModule", {
   value: !0
 });
 Kn.rootIncreasingSpecificity = Kn.pseudoClass = Kn.default = void 0;
-var EB = bB(Kt);
-function bB(e) {
+var yB = SB(Kt);
+function SB(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const yB = Kn.pseudoClass = ":marpit-root", SB = new RegExp(`\\b(?:section)?${yB}\\b`, "g"), LB = Kn.rootIncreasingSpecificity = (0, EB.default)("marpit-postcss-root-increasing-specificity", () => (e) => e.walkRules((t) => {
-  t.selectors = t.selectors.map((r) => r.replace(SB, ":where(section):not([\\20 root])"));
+const LB = Kn.pseudoClass = ":marpit-root", xB = new RegExp(`\\b(?:section)?${LB}\\b`, "g"), CB = Kn.rootIncreasingSpecificity = (0, yB.default)("marpit-postcss-root-increasing-specificity", () => (e) => e.walkRules((t) => {
+  t.selectors = t.selectors.map((r) => r.replace(xB, ":where(section):not([\\20 root])"));
 }));
-Kn.default = LB;
+Kn.default = CB;
 var Ia = {};
 Object.defineProperty(Ia, "__esModule", {
   value: !0
 });
 Ia.rem = Ia.default = void 0;
-var xB = AB(Kt), CB = Zn;
-function AB(e) {
+var AB = OB(Kt), DB = Zn;
+function OB(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const DB = /("[^"]*"|'[^']*'|(?:attr|url|var)\([^)]*\))/g, OB = Ia.rem = (0, xB.default)("marpit-postcss-rem", () => (e) => e.walkDecls((t) => {
-  t.value = t.value.split(DB).map((r, n) => n % 2 ? r : r.replace(/(\d*\.?\d+)rem\b/g, (i, a) => `calc(var(${CB.rootFontSizeCustomProp}, 1rem) * ${a})`)).join("");
+const MB = /("[^"]*"|'[^']*'|(?:attr|url|var)\([^)]*\))/g, wB = Ia.rem = (0, AB.default)("marpit-postcss-rem", () => (e) => e.walkDecls((t) => {
+  t.value = t.value.split(MB).map((r, n) => n % 2 ? r : r.replace(/(\d*\.?\d+)rem\b/g, (i, a) => `calc(var(${DB.rootFontSizeCustomProp}, 1rem) * ${a})`)).join("");
 }));
-Ia.default = OB;
+Ia.default = wB;
 var V3 = {};
 Object.defineProperty(V3, "__esModule", {
   value: !0
 });
 V3.rootReplace = V3.default = void 0;
-var MB = wB(Kt);
-function wB(e) {
+var RB = NB(Kt);
+function NB(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const RB = V3.rootReplace = (0, MB.default)("marpit-postcss-root-replace", ({
+const IB = V3.rootReplace = (0, RB.default)("marpit-postcss-root-replace", ({
   pseudoClass: e
 } = {}) => (t) => t.walkRules((r) => {
   r.selectors = r.selectors.map((n) => n.replace(/(^|[\s>+~(])(?:section)?:root\b/g, (i, a) => `${a}section${e || ""}`));
 }));
-V3.default = RB;
+V3.default = IB;
 var Ha = {}, B3 = {}, n4 = {}, ka = {};
 Object.defineProperty(ka, "__esModule", {
   value: !0
 });
 ka.meta = ka.default = void 0;
-var NB = IB(Kt);
-function IB(e) {
+var HB = kB(Kt);
+function kB(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const HB = ka.meta = (0, NB.default)("marpit-postcss-meta", (e = {}) => (t, {
+const PB = ka.meta = (0, HB.default)("marpit-postcss-meta", (e = {}) => (t, {
   result: r
 }) => {
   const n = e.metaType || {};
@@ -14297,17 +14297,17 @@ const HB = ka.meta = (0, NB.default)("marpit-postcss-meta", (e = {}) => (t, {
     });
   });
 });
-ka.default = HB;
+ka.default = PB;
 var Pa = {};
 Object.defineProperty(Pa, "__esModule", {
   value: !0
 });
 Pa.sectionSize = Pa.default = void 0;
-var kB = PB(Kt);
-function PB(e) {
+var FB = VB(Kt);
+function VB(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const FB = Pa.sectionSize = (0, kB.default)("marpit-postcss-section-size", ({
+const BB = Pa.sectionSize = (0, FB.default)("marpit-postcss-section-size", ({
   preferedPseudoClass: e
 } = {}) => {
   const t = new RegExp(`^section${e ? `(${e})?` : ""}$`);
@@ -14330,7 +14330,7 @@ const FB = Pa.sectionSize = (0, kB.default)("marpit-postcss-section-size", ({
     }, l && (n.marpitSectionSize.width = l), u && (n.marpitSectionSize.height = u);
   };
 });
-Pa.default = FB;
+Pa.default = BB;
 var Co = {};
 Object.defineProperty(Co, "__esModule", {
   value: !0
@@ -14341,11 +14341,11 @@ Object.defineProperty(n4, "__esModule", {
   value: !0
 });
 n4.default = void 0;
-var VB = W3(dl), BB = W3(B2), UB = W3(ka), GB = W3(F3), ah = Kn, zB = W3(V3), qB = W3(Pa), $B = W3(Co);
+var UB = W3(dl), GB = W3(B2), zB = W3(ka), qB = W3(F3), ah = Kn, $B = W3(V3), jB = W3(Pa), YB = W3(Co);
 function W3(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const jB = {
+const WB = {
   cm: (e) => e * 960 / 25.4,
   in: (e) => e * 96,
   mm: (e) => e * 96 / 25.4,
@@ -14362,9 +14362,9 @@ const jB = {
   const [, r, n] = t, i = Number.parseFloat(r);
   if (Number.isNaN(i))
     return;
-  const a = jB[n.toLowerCase()];
+  const a = WB[n.toLowerCase()];
   return a ? a(i) : void 0;
-}, X4 = (e) => `${e}Memoized`, YB = {
+}, X4 = (e) => `${e}Memoized`, ZB = {
   theme: String
 };
 class up {
@@ -14374,18 +14374,18 @@ class up {
   static fromCSS(t, r = {}) {
     const n = {
       ...r.metaType || {},
-      ...YB
+      ...ZB
     }, {
       css: i,
       result: a
-    } = (0, VB.default)([!!r.cssNesting && GB.default, (0, UB.default)({
+    } = (0, UB.default)([!!r.cssNesting && qB.default, (0, zB.default)({
       metaType: n
-    }), (0, zB.default)({
+    }), (0, $B.default)({
       pseudoClass: ah.pseudoClass
-    }), (0, qB.default)({
+    }), (0, jB.default)({
       preferedPseudoClass: ah.pseudoClass
-    }), BB.default].filter((s) => s)).process(t);
-    if (!r[$B.default] && !a.marpitMeta.theme)
+    }), GB.default].filter((s) => s)).process(t);
+    if (!r[YB.default] && !a.marpitMeta.theme)
       throw new Error("Marpit theme CSS requires @theme meta.");
     const o = new up(a.marpitMeta.theme, i);
     return o.importRules = [...a.marpitImport], o.meta = Object.freeze({
@@ -14417,11 +14417,11 @@ Object.defineProperty(B3, "__esModule", {
   value: !0
 });
 B3.scaffoldTheme = B3.default = void 0;
-var WB = iC(n4), ZB = iC(Co);
-function iC(e) {
+var KB = oC(n4), XB = oC(Co);
+function oC(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const KB = `
+const JB = `
 section {
   width: 1280px;
   height: 720px;
@@ -14458,38 +14458,38 @@ section:not([data-marpit-pagination])::after {
 video::-webkit-media-controls {
   will-change: transform;
 }
-`.trim(), XB = B3.scaffoldTheme = WB.default.fromCSS(KB, {
-  [ZB.default]: !0
+`.trim(), eU = B3.scaffoldTheme = KB.default.fromCSS(JB, {
+  [XB.default]: !0
 });
-B3.default = XB;
+B3.default = eU;
 Object.defineProperty(Ha, "__esModule", {
   value: !0
 });
 Ha.scaffold = Ha.default = void 0;
-var JB = B3, eU = tU(P3);
-function tU(e) {
+var tU = B3, rU = nU(P3);
+function nU(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const rU = Ha.scaffold = Object.defineProperty({
-  ...(0, eU.default)(JB.scaffoldTheme.css)
+const iU = Ha.scaffold = Object.defineProperty({
+  ...(0, rU.default)(tU.scaffoldTheme.css)
 }, "postcssPlugin", {
   value: "marpit-pack-scaffold"
 });
-Ha.default = rU;
+Ha.default = iU;
 var Fa = {};
 Object.defineProperty(Fa, "__esModule", {
   value: !0
 });
 Fa.svgBackdrop = Fa.default = void 0;
-var nU = iU(Kt);
-function iU(e) {
+var aU = oU(Kt);
+function oU(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const aU = /(?:\b|^)::backdrop$/, oU = Fa.svgBackdrop = (0, nU.default)("marpit-postcss-svg-backdrop", () => (e, t) => {
+const sU = /(?:\b|^)::backdrop$/, lU = Fa.svgBackdrop = (0, aU.default)("marpit-postcss-svg-backdrop", () => (e, t) => {
   e.walkRules((r) => {
     const n = /* @__PURE__ */ new Set();
     for (const i of r.selectors) {
-      if (!i.match(aU))
+      if (!i.match(sU))
         continue;
       const a = i.match(/[.:#[]/), o = i.slice(0, a.index);
       if (o === "section" || o === "") {
@@ -14507,12 +14507,12 @@ const aU = /(?:\b|^)::backdrop$/, oU = Fa.svgBackdrop = (0, nU.default)("marpit-
     }));
   });
 });
-Fa.default = oU;
+Fa.default = lU;
 Object.defineProperty(vo, "__esModule", {
   value: !0
 });
 vo.default = void 0;
-var sU = D1(dl), lU = D1(Ca), uU = D1(Aa), cU = D1(P3), sh = Cl(N2), lh = D1(Da), dU = D1(Oa), TU = D1(Ma), fU = D1(F3), QU = D1(wa), uh = Cl(I2), pU = D1(Ra), mU = D1(Na), _U = D1(Zn), ch = Cl(Kn), hU = D1(Ia), gU = D1(V3), vU = D1(Ha), EU = D1(Fa), g5 = D1(n4), q8 = D1(B3);
+var uU = D1(dl), cU = D1(Ca), dU = D1(Aa), TU = D1(P3), sh = Cl(N2), lh = D1(Da), fU = D1(Oa), QU = D1(Ma), pU = D1(F3), mU = D1(wa), uh = Cl(I2), _U = D1(Ra), hU = D1(Na), gU = D1(Zn), ch = Cl(Kn), vU = D1(Ia), EU = D1(V3), bU = D1(Ha), yU = D1(Fa), g5 = D1(n4), q8 = D1(B3);
 function Cl(e, t) {
   if (typeof WeakMap == "function")
     var r = /* @__PURE__ */ new WeakMap(), n = /* @__PURE__ */ new WeakMap();
@@ -14535,12 +14535,12 @@ function Cl(e, t) {
 function D1(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const bU = {
+const SU = {
   cssNesting: !1
 };
 var po;
-class yU {
-  constructor(t = bU) {
+class LU {
+  constructor(t = SU) {
     b8(this, po, []);
     this.default = void 0, this.metaType = {}, this.cssNesting = !!t.cssNesting, Object.defineProperty(this, "themeMap", {
       value: /* @__PURE__ */ new Map()
@@ -14597,20 +14597,20 @@ class yU {
       tag: "foreignObject"
     }] : [], {
       tag: "section"
-    }], o = typeof r.containerQuery == "string" || Array.isArray(r.containerQuery) ? r.containerQuery : void 0, s = (d, T) => (0, sU.default)([this.cssNesting && (0, fU.default)(), ...T].filter((f) => f)).process(d).css, l = (d) => {
+    }], o = typeof r.containerQuery == "string" || Array.isArray(r.containerQuery) ? r.containerQuery : void 0, s = (d, T) => (0, uU.default)([this.cssNesting && (0, pU.default)(), ...T].filter((f) => f)).process(d).css, l = (d) => {
       if (!!d)
         try {
-          return s(d, [(0, TU.default)(this)]);
+          return s(d, [(0, QU.default)(this)]);
         } catch {
           return;
         }
     }, u = l(r.after), c = l(r.before);
-    return s(n.css, [c && (0, cU.default)(c), u && (0, uU.default)(u), r.containerQuery && (0, sh.default)(o), lh.default, (0, dU.default)(this), r.printable && (0, uh.default)({
+    return s(n.css, [c && (0, TU.default)(c), u && (0, dU.default)(u), r.containerQuery && (0, sh.default)(o), lh.default, (0, fU.default)(this), r.printable && (0, uh.default)({
       width: this.getThemeProp(n, "width"),
       height: this.getThemeProp(n, "height")
-    }), n !== q8.default && vU.default, i.enabled && lU.default, i.enabled && i.backdropSelector && EU.default, QU.default, (0, gU.default)({
+    }), n !== q8.default && bU.default, i.enabled && cU.default, i.enabled && i.backdropSelector && yU.default, mU.default, (0, EU.default)({
       pseudoClass: ch.pseudoClass
-    }), _U.default, pU.default, (0, mU.default)(r.containers, a), ch.default, r.printable && uh.postprocess, r.containerQuery && sh.postprocess, hU.default, lh.default, ...f3(this, po)]);
+    }), gU.default, _U.default, (0, hU.default)(r.containers, a), ch.default, r.printable && uh.postprocess, r.containerQuery && sh.postprocess, vU.default, lh.default, ...f3(this, po)]);
   }
   themes() {
     return this.themeMap.values();
@@ -14632,16 +14632,16 @@ class yU {
   }
 }
 po = new WeakMap();
-vo.default = yU;
+vo.default = LU;
 Object.defineProperty(Ks, "__esModule", {
   value: !0
 });
 Ks.default = void 0;
-var dh = R1(WM), SU = I3, $8 = n2, LU = R1(ia), xU = R1(Ta), CU = R1(V2), AU = R1(fa), DU = R1(Qa), OU = R1(pa), MU = R1(ma), wU = R1(_a), RU = R1(ha), NU = R1(ga), IU = R1(ba), Th = aC(R2), HU = R1(ya), kU = R1(Sa), PU = R1(La), FU = R1(xa), VU = R1(vo);
-function aC(e, t) {
+var dh = R1(KM), xU = I3, $8 = n2, CU = R1(ia), AU = R1(Ta), DU = R1(V2), OU = R1(fa), MU = R1(Qa), wU = R1(pa), RU = R1(ma), NU = R1(_a), IU = R1(ha), HU = R1(ga), kU = R1(ba), Th = sC(R2), PU = R1(ya), FU = R1(Sa), VU = R1(La), BU = R1(xa), UU = R1(vo);
+function sC(e, t) {
   if (typeof WeakMap == "function")
     var r = /* @__PURE__ */ new WeakMap(), n = /* @__PURE__ */ new WeakMap();
-  return (aC = function(i, a) {
+  return (sC = function(i, a) {
     if (!a && i && i.__esModule)
       return i;
     var o, s, l = { __proto__: null, default: i };
@@ -14660,9 +14660,9 @@ function aC(e, t) {
 function R1(e) {
   return e && e.__esModule ? e : { default: e };
 }
-const BU = {
+const GU = {
   anchor: !0,
-  container: SU.marpitContainer,
+  container: xU.marpitContainer,
   cssContainerQuery: !1,
   cssNesting: !0,
   headingDivider: !1,
@@ -14677,13 +14677,13 @@ const BU = {
   backdropSelector: !0
 };
 var M2;
-class UU {
+class zU {
   constructor(t = {}) {
     b8(this, M2, void 0);
     Object.defineProperty(this, "options", {
       enumerable: !0,
       value: Object.freeze({
-        ...BU,
+        ...GU,
         ...t
       })
     }), Object.defineProperty(this, "customDirectives", {
@@ -14691,7 +14691,7 @@ class UU {
         global: /* @__PURE__ */ Object.create(null),
         local: /* @__PURE__ */ Object.create(null)
       })
-    }), this.themeSet = new VU.default({
+    }), this.themeSet = new UU.default({
       cssNesting: this.options.cssNesting
     }), this.applyMarkdownItPlugins((() => this.options.markdown ? typeof this.options.markdown == "object" && typeof this.options.markdown.parse == "function" && typeof this.options.markdown.renderer == "object" ? this.options.markdown : new dh.default(...(0, $8.wrapArray)(this.options.markdown)) : new dh.default("commonmark"))());
   }
@@ -14715,9 +14715,9 @@ class UU {
       if (i)
         return (0, Th.defaultAnchorCallback)(...n);
     };
-    t.use(CU.default).use(PU.default).use(Th.default, {
+    t.use(DU.default).use(VU.default).use(Th.default, {
       anchor: r
-    }).use(OU.default).use(DU.default).use(wU.default).use(RU.default).use(HU.default).use(AU.default).use(IU.default).use(NU.default).use(LU.default).use(FU.default).use(kU.default).use(MU.default).use(xU.default);
+    }).use(wU.default).use(MU.default).use(NU.default).use(IU.default).use(PU.default).use(OU.default).use(kU.default).use(HU.default).use(CU.default).use(BU.default).use(FU.default).use(RU.default).use(AU.default);
   }
   render(t, r = {}) {
     return {
@@ -14757,7 +14757,7 @@ class UU {
   }
 }
 M2 = new WeakMap();
-Ks.default = UU;
+Ks.default = zU;
 (function(e) {
   Object.defineProperty(e, "__esModule", {
     value: !0
@@ -14787,30 +14787,30 @@ Ks.default = UU;
     return o && o.__esModule ? o : { default: o };
   }
   e.default = r.default;
-})(XS);
-var oC = { exports: {} };
+})(eL);
+var lC = { exports: {} };
 (function(e) {
   e.exports = u1;
-})(oC);
+})(lC);
 var Bf = { exports: {} }, t1 = {}, io = { exports: {} }, Z3 = {};
-function sC() {
+function uC() {
   var e = {};
   return e["align-content"] = !1, e["align-items"] = !1, e["align-self"] = !1, e["alignment-adjust"] = !1, e["alignment-baseline"] = !1, e.all = !1, e["anchor-point"] = !1, e.animation = !1, e["animation-delay"] = !1, e["animation-direction"] = !1, e["animation-duration"] = !1, e["animation-fill-mode"] = !1, e["animation-iteration-count"] = !1, e["animation-name"] = !1, e["animation-play-state"] = !1, e["animation-timing-function"] = !1, e.azimuth = !1, e["backface-visibility"] = !1, e.background = !0, e["background-attachment"] = !0, e["background-clip"] = !0, e["background-color"] = !0, e["background-image"] = !0, e["background-origin"] = !0, e["background-position"] = !0, e["background-repeat"] = !0, e["background-size"] = !0, e["baseline-shift"] = !1, e.binding = !1, e.bleed = !1, e["bookmark-label"] = !1, e["bookmark-level"] = !1, e["bookmark-state"] = !1, e.border = !0, e["border-bottom"] = !0, e["border-bottom-color"] = !0, e["border-bottom-left-radius"] = !0, e["border-bottom-right-radius"] = !0, e["border-bottom-style"] = !0, e["border-bottom-width"] = !0, e["border-collapse"] = !0, e["border-color"] = !0, e["border-image"] = !0, e["border-image-outset"] = !0, e["border-image-repeat"] = !0, e["border-image-slice"] = !0, e["border-image-source"] = !0, e["border-image-width"] = !0, e["border-left"] = !0, e["border-left-color"] = !0, e["border-left-style"] = !0, e["border-left-width"] = !0, e["border-radius"] = !0, e["border-right"] = !0, e["border-right-color"] = !0, e["border-right-style"] = !0, e["border-right-width"] = !0, e["border-spacing"] = !0, e["border-style"] = !0, e["border-top"] = !0, e["border-top-color"] = !0, e["border-top-left-radius"] = !0, e["border-top-right-radius"] = !0, e["border-top-style"] = !0, e["border-top-width"] = !0, e["border-width"] = !0, e.bottom = !1, e["box-decoration-break"] = !0, e["box-shadow"] = !0, e["box-sizing"] = !0, e["box-snap"] = !0, e["box-suppress"] = !0, e["break-after"] = !0, e["break-before"] = !0, e["break-inside"] = !0, e["caption-side"] = !1, e.chains = !1, e.clear = !0, e.clip = !1, e["clip-path"] = !1, e["clip-rule"] = !1, e.color = !0, e["color-interpolation-filters"] = !0, e["column-count"] = !1, e["column-fill"] = !1, e["column-gap"] = !1, e["column-rule"] = !1, e["column-rule-color"] = !1, e["column-rule-style"] = !1, e["column-rule-width"] = !1, e["column-span"] = !1, e["column-width"] = !1, e.columns = !1, e.contain = !1, e.content = !1, e["counter-increment"] = !1, e["counter-reset"] = !1, e["counter-set"] = !1, e.crop = !1, e.cue = !1, e["cue-after"] = !1, e["cue-before"] = !1, e.cursor = !1, e.direction = !1, e.display = !0, e["display-inside"] = !0, e["display-list"] = !0, e["display-outside"] = !0, e["dominant-baseline"] = !1, e.elevation = !1, e["empty-cells"] = !1, e.filter = !1, e.flex = !1, e["flex-basis"] = !1, e["flex-direction"] = !1, e["flex-flow"] = !1, e["flex-grow"] = !1, e["flex-shrink"] = !1, e["flex-wrap"] = !1, e.float = !1, e["float-offset"] = !1, e["flood-color"] = !1, e["flood-opacity"] = !1, e["flow-from"] = !1, e["flow-into"] = !1, e.font = !0, e["font-family"] = !0, e["font-feature-settings"] = !0, e["font-kerning"] = !0, e["font-language-override"] = !0, e["font-size"] = !0, e["font-size-adjust"] = !0, e["font-stretch"] = !0, e["font-style"] = !0, e["font-synthesis"] = !0, e["font-variant"] = !0, e["font-variant-alternates"] = !0, e["font-variant-caps"] = !0, e["font-variant-east-asian"] = !0, e["font-variant-ligatures"] = !0, e["font-variant-numeric"] = !0, e["font-variant-position"] = !0, e["font-weight"] = !0, e.grid = !1, e["grid-area"] = !1, e["grid-auto-columns"] = !1, e["grid-auto-flow"] = !1, e["grid-auto-rows"] = !1, e["grid-column"] = !1, e["grid-column-end"] = !1, e["grid-column-start"] = !1, e["grid-row"] = !1, e["grid-row-end"] = !1, e["grid-row-start"] = !1, e["grid-template"] = !1, e["grid-template-areas"] = !1, e["grid-template-columns"] = !1, e["grid-template-rows"] = !1, e["hanging-punctuation"] = !1, e.height = !0, e.hyphens = !1, e.icon = !1, e["image-orientation"] = !1, e["image-resolution"] = !1, e["ime-mode"] = !1, e["initial-letters"] = !1, e["inline-box-align"] = !1, e["justify-content"] = !1, e["justify-items"] = !1, e["justify-self"] = !1, e.left = !1, e["letter-spacing"] = !0, e["lighting-color"] = !0, e["line-box-contain"] = !1, e["line-break"] = !1, e["line-grid"] = !1, e["line-height"] = !1, e["line-snap"] = !1, e["line-stacking"] = !1, e["line-stacking-ruby"] = !1, e["line-stacking-shift"] = !1, e["line-stacking-strategy"] = !1, e["list-style"] = !0, e["list-style-image"] = !0, e["list-style-position"] = !0, e["list-style-type"] = !0, e.margin = !0, e["margin-bottom"] = !0, e["margin-left"] = !0, e["margin-right"] = !0, e["margin-top"] = !0, e["marker-offset"] = !1, e["marker-side"] = !1, e.marks = !1, e.mask = !1, e["mask-box"] = !1, e["mask-box-outset"] = !1, e["mask-box-repeat"] = !1, e["mask-box-slice"] = !1, e["mask-box-source"] = !1, e["mask-box-width"] = !1, e["mask-clip"] = !1, e["mask-image"] = !1, e["mask-origin"] = !1, e["mask-position"] = !1, e["mask-repeat"] = !1, e["mask-size"] = !1, e["mask-source-type"] = !1, e["mask-type"] = !1, e["max-height"] = !0, e["max-lines"] = !1, e["max-width"] = !0, e["min-height"] = !0, e["min-width"] = !0, e["move-to"] = !1, e["nav-down"] = !1, e["nav-index"] = !1, e["nav-left"] = !1, e["nav-right"] = !1, e["nav-up"] = !1, e["object-fit"] = !1, e["object-position"] = !1, e.opacity = !1, e.order = !1, e.orphans = !1, e.outline = !1, e["outline-color"] = !1, e["outline-offset"] = !1, e["outline-style"] = !1, e["outline-width"] = !1, e.overflow = !1, e["overflow-wrap"] = !1, e["overflow-x"] = !1, e["overflow-y"] = !1, e.padding = !0, e["padding-bottom"] = !0, e["padding-left"] = !0, e["padding-right"] = !0, e["padding-top"] = !0, e.page = !1, e["page-break-after"] = !1, e["page-break-before"] = !1, e["page-break-inside"] = !1, e["page-policy"] = !1, e.pause = !1, e["pause-after"] = !1, e["pause-before"] = !1, e.perspective = !1, e["perspective-origin"] = !1, e.pitch = !1, e["pitch-range"] = !1, e["play-during"] = !1, e.position = !1, e["presentation-level"] = !1, e.quotes = !1, e["region-fragment"] = !1, e.resize = !1, e.rest = !1, e["rest-after"] = !1, e["rest-before"] = !1, e.richness = !1, e.right = !1, e.rotation = !1, e["rotation-point"] = !1, e["ruby-align"] = !1, e["ruby-merge"] = !1, e["ruby-position"] = !1, e["shape-image-threshold"] = !1, e["shape-outside"] = !1, e["shape-margin"] = !1, e.size = !1, e.speak = !1, e["speak-as"] = !1, e["speak-header"] = !1, e["speak-numeral"] = !1, e["speak-punctuation"] = !1, e["speech-rate"] = !1, e.stress = !1, e["string-set"] = !1, e["tab-size"] = !1, e["table-layout"] = !1, e["text-align"] = !0, e["text-align-last"] = !0, e["text-combine-upright"] = !0, e["text-decoration"] = !0, e["text-decoration-color"] = !0, e["text-decoration-line"] = !0, e["text-decoration-skip"] = !0, e["text-decoration-style"] = !0, e["text-emphasis"] = !0, e["text-emphasis-color"] = !0, e["text-emphasis-position"] = !0, e["text-emphasis-style"] = !0, e["text-height"] = !0, e["text-indent"] = !0, e["text-justify"] = !0, e["text-orientation"] = !0, e["text-overflow"] = !0, e["text-shadow"] = !0, e["text-space-collapse"] = !0, e["text-transform"] = !0, e["text-underline-position"] = !0, e["text-wrap"] = !0, e.top = !1, e.transform = !1, e["transform-origin"] = !1, e["transform-style"] = !1, e.transition = !1, e["transition-delay"] = !1, e["transition-duration"] = !1, e["transition-property"] = !1, e["transition-timing-function"] = !1, e["unicode-bidi"] = !1, e["vertical-align"] = !1, e.visibility = !1, e["voice-balance"] = !1, e["voice-duration"] = !1, e["voice-family"] = !1, e["voice-pitch"] = !1, e["voice-range"] = !1, e["voice-rate"] = !1, e["voice-stress"] = !1, e["voice-volume"] = !1, e.volume = !1, e["white-space"] = !1, e.widows = !1, e.width = !0, e["will-change"] = !1, e["word-break"] = !0, e["word-spacing"] = !0, e["word-wrap"] = !0, e["wrap-flow"] = !1, e["wrap-through"] = !1, e["writing-mode"] = !1, e["z-index"] = !1, e;
 }
-function GU(e, t, r) {
+function qU(e, t, r) {
 }
-function zU(e, t, r) {
+function $U(e, t, r) {
 }
-var qU = /javascript\s*\:/img;
-function $U(e, t) {
-  return qU.test(t) ? "" : t;
+var jU = /javascript\s*\:/img;
+function YU(e, t) {
+  return jU.test(t) ? "" : t;
 }
-Z3.whiteList = sC();
-Z3.getDefaultWhiteList = sC;
-Z3.onAttr = GU;
-Z3.onIgnoreAttr = zU;
-Z3.safeAttrValue = $U;
-var jU = {
+Z3.whiteList = uC();
+Z3.getDefaultWhiteList = uC;
+Z3.onAttr = qU;
+Z3.onIgnoreAttr = $U;
+Z3.safeAttrValue = YU;
+var WU = {
   indexOf: function(e, t) {
     var r, n;
     if (Array.prototype.indexOf)
@@ -14833,8 +14833,8 @@ var jU = {
   trimRight: function(e) {
     return String.prototype.trimRight ? e.trimRight() : e.replace(/(\s*$)/g, "");
   }
-}, J4 = jU;
-function YU(e, t) {
+}, J4 = WU;
+function ZU(e, t) {
   e = J4.trimRight(e), e[e.length - 1] !== ";" && (e += ";");
   var r = e.length, n = !1, i = 0, a = 0, o = "";
   function s() {
@@ -14863,23 +14863,23 @@ function YU(e, t) {
   }
   return J4.trim(o);
 }
-var WU = YU, v5 = Z3, ZU = WU;
+var KU = ZU, v5 = Z3, XU = KU;
 function Qh(e) {
   return e == null;
 }
-function KU(e) {
+function JU(e) {
   var t = {};
   for (var r in e)
     t[r] = e[r];
   return t;
 }
-function lC(e) {
-  e = KU(e || {}), e.whiteList = e.whiteList || v5.whiteList, e.onAttr = e.onAttr || v5.onAttr, e.onIgnoreAttr = e.onIgnoreAttr || v5.onIgnoreAttr, e.safeAttrValue = e.safeAttrValue || v5.safeAttrValue, this.options = e;
+function cC(e) {
+  e = JU(e || {}), e.whiteList = e.whiteList || v5.whiteList, e.onAttr = e.onAttr || v5.onAttr, e.onIgnoreAttr = e.onIgnoreAttr || v5.onIgnoreAttr, e.safeAttrValue = e.safeAttrValue || v5.safeAttrValue, this.options = e;
 }
-lC.prototype.process = function(e) {
+cC.prototype.process = function(e) {
   if (e = e || "", e = e.toString(), !e)
     return "";
-  var t = this, r = t.options, n = r.whiteList, i = r.onAttr, a = r.onIgnoreAttr, o = r.safeAttrValue, s = ZU(e, function(l, u, c, d, T) {
+  var t = this, r = t.options, n = r.whiteList, i = r.onAttr, a = r.onIgnoreAttr, o = r.safeAttrValue, s = XU(e, function(l, u, c, d, T) {
     var f = n[c], Q = !1;
     if (f === !0 ? Q = f : typeof f == "function" ? Q = f(d) : f instanceof RegExp && (Q = f.test(d)), Q !== !0 && (Q = !1), d = o(c, d), !!d) {
       var h = {
@@ -14900,9 +14900,9 @@ lC.prototype.process = function(e) {
   });
   return s;
 };
-var XU = lC;
+var eG = cC;
 (function(e, t) {
-  var r = Z3, n = XU;
+  var r = Z3, n = eG;
   function i(o, s) {
     var l = new n(s);
     return l.process(o);
@@ -14936,8 +14936,8 @@ var cp = {
     var t = /\s|\n|\t/, r = t.exec(e);
     return r ? r.index : -1;
   }
-}, JU = io.exports.FilterCSS, eG = io.exports.getDefaultWhiteList, ao = cp;
-function uC() {
+}, tG = io.exports.FilterCSS, rG = io.exports.getDefaultWhiteList, ao = cp;
+function dC() {
   return {
     a: ["target", "href", "title"],
     abbr: ["title"],
@@ -15029,20 +15029,20 @@ function uC() {
     ]
   };
 }
-var cC = new JU();
-function tG(e, t, r) {
-}
-function rG(e, t, r) {
-}
+var TC = new tG();
 function nG(e, t, r) {
 }
 function iG(e, t, r) {
 }
-function dC(e) {
-  return e.replace(oG, "&lt;").replace(sG, "&gt;");
+function aG(e, t, r) {
 }
-function aG(e, t, r, n) {
-  if (r = _C(r), t === "href" || t === "src") {
+function oG(e, t, r) {
+}
+function fC(e) {
+  return e.replace(lG, "&lt;").replace(uG, "&gt;");
+}
+function sG(e, t, r, n) {
+  if (r = gC(r), t === "href" || t === "src") {
     if (r = ao.trim(r), r === "#")
       return "#";
     if (!(r.substr(0, 7) === "http://" || r.substr(0, 8) === "https://" || r.substr(0, 7) === "mailto:" || r.substr(0, 4) === "tel:" || r.substr(0, 11) === "data:image/" || r.substr(0, 6) === "ftp://" || r.substr(0, 2) === "./" || r.substr(0, 3) === "../" || r[0] === "#" || r[0] === "/"))
@@ -15056,40 +15056,40 @@ function aG(e, t, r, n) {
   } else if (t === "style") {
     if (ph.lastIndex = 0, ph.test(r) || (mh.lastIndex = 0, mh.test(r) && (E5.lastIndex = 0, E5.test(r))))
       return "";
-    n !== !1 && (n = n || cC, r = n.process(r));
+    n !== !1 && (n = n || TC, r = n.process(r));
   }
-  return r = hC(r), r;
+  return r = vC(r), r;
 }
-var oG = /</g, sG = />/g, lG = /"/g, uG = /&quot;/g, cG = /&#([a-zA-Z0-9]*);?/gim, dG = /&colon;?/gim, TG = /&newline;?/gim, E5 = /((j\s*a\s*v\s*a|v\s*b|l\s*i\s*v\s*e)\s*s\s*c\s*r\s*i\s*p\s*t\s*|m\s*o\s*c\s*h\s*a):/gi, ph = /e\s*x\s*p\s*r\s*e\s*s\s*s\s*i\s*o\s*n\s*\(.*/gi, mh = /u\s*r\s*l\s*\(.*/gi;
-function TC(e) {
-  return e.replace(lG, "&quot;");
-}
-function fC(e) {
-  return e.replace(uG, '"');
-}
+var lG = /</g, uG = />/g, cG = /"/g, dG = /&quot;/g, TG = /&#([a-zA-Z0-9]*);?/gim, fG = /&colon;?/gim, QG = /&newline;?/gim, E5 = /((j\s*a\s*v\s*a|v\s*b|l\s*i\s*v\s*e)\s*s\s*c\s*r\s*i\s*p\s*t\s*|m\s*o\s*c\s*h\s*a):/gi, ph = /e\s*x\s*p\s*r\s*e\s*s\s*s\s*i\s*o\s*n\s*\(.*/gi, mh = /u\s*r\s*l\s*\(.*/gi;
 function QC(e) {
-  return e.replace(cG, function(r, n) {
+  return e.replace(cG, "&quot;");
+}
+function pC(e) {
+  return e.replace(dG, '"');
+}
+function mC(e) {
+  return e.replace(TG, function(r, n) {
     return n[0] === "x" || n[0] === "X" ? String.fromCharCode(parseInt(n.substr(1), 16)) : String.fromCharCode(parseInt(n, 10));
   });
 }
-function pC(e) {
-  return e.replace(dG, ":").replace(TG, " ");
+function _C(e) {
+  return e.replace(fG, ":").replace(QG, " ");
 }
-function mC(e) {
+function hC(e) {
   for (var t = "", r = 0, n = e.length; r < n; r++)
     t += e.charCodeAt(r) < 32 ? " " : e.charAt(r);
   return ao.trim(t);
 }
-function _C(e) {
-  return e = fC(e), e = QC(e), e = pC(e), e = mC(e), e;
+function gC(e) {
+  return e = pC(e), e = mC(e), e = _C(e), e = hC(e), e;
 }
-function hC(e) {
-  return e = TC(e), e = dC(e), e;
+function vC(e) {
+  return e = QC(e), e = fC(e), e;
 }
-function fG() {
+function pG() {
   return "";
 }
-function QG(e, t) {
+function mG(e, t) {
   typeof t != "function" && (t = function() {
   });
   var r = !Array.isArray(e);
@@ -15119,7 +15119,7 @@ function QG(e, t) {
     }
   };
 }
-function pG(e) {
+function _G(e) {
   for (var t = "", r = 0; r < e.length; ) {
     var n = e.indexOf("<!--", r);
     if (n === -1) {
@@ -15134,44 +15134,44 @@ function pG(e) {
   }
   return t;
 }
-function mG(e) {
+function hG(e) {
   var t = e.split("");
   return t = t.filter(function(r) {
     var n = r.charCodeAt(0);
     return n === 127 ? !1 : n <= 31 ? n === 10 || n === 13 : !0;
   }), t.join("");
 }
-t1.whiteList = uC();
-t1.getDefaultWhiteList = uC;
-t1.onTag = tG;
-t1.onIgnoreTag = rG;
-t1.onTagAttr = nG;
-t1.onIgnoreTagAttr = iG;
-t1.safeAttrValue = aG;
-t1.escapeHtml = dC;
-t1.escapeQuote = TC;
-t1.unescapeQuote = fC;
-t1.escapeHtmlEntities = QC;
-t1.escapeDangerHtml5Entities = pC;
-t1.clearNonPrintableCharacter = mC;
-t1.friendlyAttrValue = _C;
-t1.escapeAttrValue = hC;
-t1.onIgnoreTagStripAll = fG;
-t1.StripTagBody = QG;
-t1.stripCommentTag = pG;
-t1.stripBlankChar = mG;
+t1.whiteList = dC();
+t1.getDefaultWhiteList = dC;
+t1.onTag = nG;
+t1.onIgnoreTag = iG;
+t1.onTagAttr = aG;
+t1.onIgnoreTagAttr = oG;
+t1.safeAttrValue = sG;
+t1.escapeHtml = fC;
+t1.escapeQuote = QC;
+t1.unescapeQuote = pC;
+t1.escapeHtmlEntities = mC;
+t1.escapeDangerHtml5Entities = _C;
+t1.clearNonPrintableCharacter = hC;
+t1.friendlyAttrValue = gC;
+t1.escapeAttrValue = vC;
+t1.onIgnoreTagStripAll = pG;
+t1.StripTagBody = mG;
+t1.stripCommentTag = _G;
+t1.stripBlankChar = hG;
 t1.attributeWrapSign = '"';
-t1.cssFilter = cC;
-t1.getDefaultCSSWhiteList = eG;
+t1.cssFilter = TC;
+t1.getDefaultCSSWhiteList = rG;
 var Al = {}, D2 = cp;
-function _G(e) {
+function gG(e) {
   var t = D2.spaceIndex(e), r;
   return t === -1 ? r = e.slice(1, -1) : r = e.slice(1, t + 1), r = D2.trim(r).toLowerCase(), r.slice(0, 1) === "/" && (r = r.slice(1)), r.slice(-1) === "/" && (r = r.slice(0, -1)), r;
 }
-function hG(e) {
+function vG(e) {
   return e.slice(0, 2) === "</";
 }
-function gG(e, t, r) {
+function EG(e, t, r) {
   var n = "", i = 0, a = !1, o = !1, s = 0, l = e.length, u = "", c = "";
   e:
     for (s = 0; s < l; s++) {
@@ -15187,12 +15187,12 @@ function gG(e, t, r) {
           continue;
         }
         if (d === ">" || s === l - 1) {
-          n += r(e.slice(i, a)), c = e.slice(a, s + 1), u = _G(c), n += t(
+          n += r(e.slice(i, a)), c = e.slice(a, s + 1), u = gG(c), n += t(
             a,
             n.length,
             u,
             c,
-            hG(c)
+            vG(c)
           ), i = s + 1, a = !1;
           continue;
         }
@@ -15211,11 +15211,11 @@ function gG(e, t, r) {
     }
   return i < l && (n += r(e.substr(i))), n;
 }
-var vG = /[^a-zA-Z0-9\\_:.-]/gim;
-function EG(e, t) {
+var bG = /[^a-zA-Z0-9\\_:.-]/gim;
+function yG(e, t) {
   var r = 0, n = 0, i = [], a = !1, o = e.length;
   function s(T, f) {
-    if (T = D2.trim(T), T = T.replace(vG, "").toLowerCase(), !(T.length < 1)) {
+    if (T = D2.trim(T), T = T.replace(bG, "").toLowerCase(), !(T.length < 1)) {
       var Q = t(T, f || "");
       Q && i.push(Q);
     }
@@ -15223,7 +15223,7 @@ function EG(e, t) {
   for (var l = 0; l < o; l++) {
     var u = e.charAt(l), c, d;
     if (a === !1 && u === "=") {
-      a = e.slice(r, l), r = l + 1, n = e.charAt(r) === '"' || e.charAt(r) === "'" ? r : yG(e, l + 1);
+      a = e.slice(r, l), r = l + 1, n = e.charAt(r) === '"' || e.charAt(r) === "'" ? r : LG(e, l + 1);
       continue;
     }
     if (a !== !1 && l === n) {
@@ -15234,14 +15234,14 @@ function EG(e, t) {
     }
     if (/\s|\n|\t/.test(u))
       if (e = e.replace(/\s|\n|\t/g, " "), a === !1)
-        if (d = bG(e, l), d === -1) {
+        if (d = SG(e, l), d === -1) {
           c = D2.trim(e.slice(r, l)), s(c), a = !1, r = l + 1;
           continue;
         } else {
           l = d - 1;
           continue;
         }
-      else if (d = SG(e, l - 1), d === -1) {
+      else if (d = xG(e, l - 1), d === -1) {
         c = D2.trim(e.slice(r, l)), c = _h(c), s(a, c), a = !1, r = l + 1;
         continue;
       } else
@@ -15249,40 +15249,40 @@ function EG(e, t) {
   }
   return r < e.length && (a === !1 ? s(e.slice(r)) : s(a, _h(D2.trim(e.slice(r))))), D2.trim(i.join(" "));
 }
-function bG(e, t) {
+function SG(e, t) {
   for (; t < e.length; t++) {
     var r = e[t];
     if (r !== " ")
       return r === "=" ? t : -1;
   }
 }
-function yG(e, t) {
+function LG(e, t) {
   for (; t < e.length; t++) {
     var r = e[t];
     if (r !== " ")
       return r === "'" || r === '"' ? t : -1;
   }
 }
-function SG(e, t) {
+function xG(e, t) {
   for (; t > 0; t--) {
     var r = e[t];
     if (r !== " ")
       return r === "=" ? t : -1;
   }
 }
-function LG(e) {
+function CG(e) {
   return e[0] === '"' && e[e.length - 1] === '"' || e[0] === "'" && e[e.length - 1] === "'";
 }
 function _h(e) {
-  return LG(e) ? e.substr(1, e.length - 2) : e;
+  return CG(e) ? e.substr(1, e.length - 2) : e;
 }
-Al.parseTag = gG;
-Al.parseAttr = EG;
-var xG = io.exports.FilterCSS, Sr = t1, gC = Al, CG = gC.parseTag, AG = gC.parseAttr, rs = cp;
+Al.parseTag = EG;
+Al.parseAttr = yG;
+var AG = io.exports.FilterCSS, Sr = t1, EC = Al, DG = EC.parseTag, OG = EC.parseAttr, rs = cp;
 function b5(e) {
   return e == null;
 }
-function DG(e) {
+function MG(e) {
   var t = rs.spaceIndex(e);
   if (t === -1)
     return {
@@ -15296,13 +15296,13 @@ function DG(e) {
     closing: r
   };
 }
-function OG(e) {
+function wG(e) {
   var t = {};
   for (var r in e)
     Object.prototype.hasOwnProperty.call(e, r) && (t[r] = e[r]);
   return t;
 }
-function MG(e) {
+function RG(e) {
   var t = {};
   for (var r in e)
     Object.prototype.hasOwnProperty.call(e, r) && (Array.isArray(e[r]) ? t[r.toLowerCase()] = e[r].map(function(n) {
@@ -15317,14 +15317,14 @@ function hh(e, t) {
   if (!!Object.prototype.hasOwnProperty.call(e, t) && !(e[t] === void 0 || e[t] === null))
     return e[t];
 }
-function vC(e) {
-  e = OG(e || {}), Object.prototype.hasOwnProperty.call(e, "stripIgnoreTag") && e.stripIgnoreTag && (Object.prototype.hasOwnProperty.call(e, "onIgnoreTag") && e.onIgnoreTag && console.error(
+function bC(e) {
+  e = wG(e || {}), Object.prototype.hasOwnProperty.call(e, "stripIgnoreTag") && e.stripIgnoreTag && (Object.prototype.hasOwnProperty.call(e, "onIgnoreTag") && e.onIgnoreTag && console.error(
     'Notes: cannot use these two options "stripIgnoreTag" and "onIgnoreTag" at the same time'
   ), e.onIgnoreTag = Sr.onIgnoreTagStripAll);
   var t = hh(e, "whiteList");
-  t === void 0 && (t = hh(e, "allowList")), t === void 0 ? e.whiteList = Sr.whiteList : e.whiteList = MG(t), this.attributeWrapSign = Object.prototype.hasOwnProperty.call(e, "singleQuotedAttributeValue") && e.singleQuotedAttributeValue === !0 ? "'" : Sr.attributeWrapSign, e.onTag = wi(e, "onTag", Sr.onTag), e.onTagAttr = wi(e, "onTagAttr", Sr.onTagAttr), e.onIgnoreTag = wi(e, "onIgnoreTag", Sr.onIgnoreTag), e.onIgnoreTagAttr = wi(e, "onIgnoreTagAttr", Sr.onIgnoreTagAttr), e.safeAttrValue = wi(e, "safeAttrValue", Sr.safeAttrValue), e.escapeHtml = wi(e, "escapeHtml", Sr.escapeHtml), this.options = e, Object.prototype.hasOwnProperty.call(e, "css") && e.css === !1 ? this.cssFilter = !1 : (e.css = Object.prototype.hasOwnProperty.call(e, "css") ? e.css : {}, this.cssFilter = new xG(e.css));
+  t === void 0 && (t = hh(e, "allowList")), t === void 0 ? e.whiteList = Sr.whiteList : e.whiteList = RG(t), this.attributeWrapSign = Object.prototype.hasOwnProperty.call(e, "singleQuotedAttributeValue") && e.singleQuotedAttributeValue === !0 ? "'" : Sr.attributeWrapSign, e.onTag = wi(e, "onTag", Sr.onTag), e.onTagAttr = wi(e, "onTagAttr", Sr.onTagAttr), e.onIgnoreTag = wi(e, "onIgnoreTag", Sr.onIgnoreTag), e.onIgnoreTagAttr = wi(e, "onIgnoreTagAttr", Sr.onIgnoreTagAttr), e.safeAttrValue = wi(e, "safeAttrValue", Sr.safeAttrValue), e.escapeHtml = wi(e, "escapeHtml", Sr.escapeHtml), this.options = e, Object.prototype.hasOwnProperty.call(e, "css") && e.css === !1 ? this.cssFilter = !1 : (e.css = Object.prototype.hasOwnProperty.call(e, "css") ? e.css : {}, this.cssFilter = new AG(e.css));
 }
-vC.prototype.process = function(e) {
+bC.prototype.process = function(e) {
   if (e = e || "", e = e.toString(), !e)
     return "";
   var t = this, r = t.options, n = r.whiteList, i = r.onTag, a = r.onIgnoreTag, o = r.onTagAttr, s = r.onIgnoreTagAttr, l = r.safeAttrValue, u = r.escapeHtml, c = t.attributeWrapSign, d = t.cssFilter;
@@ -15334,7 +15334,7 @@ vC.prototype.process = function(e) {
     r.stripIgnoreTagBody,
     a
   ), a = T.onIgnoreTag);
-  var f = CG(
+  var f = DG(
     e,
     function(Q, h, v, g, y) {
       var L = {
@@ -15348,7 +15348,7 @@ vC.prototype.process = function(e) {
       if (L.isWhite) {
         if (L.isClosing)
           return "</" + v + ">";
-        var C = DG(g), M = n[v], w = AG(C.html, function(H, V) {
+        var C = MG(g), M = n[v], w = OG(C.html, function(H, V) {
           var q = rs.indexOf(M, H) !== -1, B = o(v, H, V, q);
           return b5(B) ? q ? (V = l(v, H, V, d), V ? H + "=" + c + V + c : H) : (B = s(v, H, V, q), b5(B) ? void 0 : B) : B;
         });
@@ -15360,9 +15360,9 @@ vC.prototype.process = function(e) {
   );
   return T && (f = T.remove(f)), f;
 };
-var wG = vC;
+var NG = bC;
 (function(e, t) {
-  var r = t1, n = Al, i = wG;
+  var r = t1, n = Al, i = NG;
   function a(l, u) {
     var c = new i(u);
     return c.process(l);
@@ -15407,7 +15407,7 @@ var wG = vC;
   }
   s() && (self.filterXSS = e.exports);
 })(Bf, Bf.exports);
-var EC = { exports: {} };
+var yC = { exports: {} };
 (function(e, t) {
   (function(n, i) {
     e.exports = i();
@@ -15427,7 +15427,7 @@ var EC = { exports: {} };
       var n = {};
       r.d(n, {
         default: function() {
-          return lD;
+          return cD;
         }
       });
       class i extends Error {
@@ -25299,9 +25299,9 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
       typeof document < "u" && document.compatMode !== "CSS1Compat" && (typeof console < "u" && console.warn("Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype."), X6 = function() {
         throw new a("KaTeX doesn't work in quirks mode.");
       });
-      const aD = function(m, p) {
+      const sD = function(m, p) {
         return E8(m, p).toMarkup();
-      }, oD = function(m, p) {
+      }, lD = function(m, p) {
         const E = new L(p);
         return cn(m, E);
       }, gm = function(m, p, E) {
@@ -25318,13 +25318,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return gm(S, m, E);
         }
       };
-      var sD = {
+      var uD = {
         version: "0.17.0",
         render: X6,
-        renderToString: aD,
+        renderToString: sD,
         ParseError: a,
         SETTINGS_SCHEMA: h,
-        __parse: oD,
+        __parse: lD,
         __renderToDomTree: E8,
         __renderToHTMLTree: function(m, p) {
           const E = new L(p);
@@ -25347,12 +25347,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           PathNode: x1,
           LineNode: On
         }
-      }, lD = sD;
+      }, cD = uD;
       return n = n.default, n;
     }();
   });
-})(EC);
-const RG = "katex", NG = "0.17.0", IG = "Fast math typesetting for the web.", HG = "dist/katex.js", kG = "types/katex.d.ts", PG = {
+})(yC);
+const IG = "katex", HG = "0.17.0", kG = "Fast math typesetting for the web.", PG = "dist/katex.js", FG = "types/katex.d.ts", VG = {
   ".": {
     require: {
       types: "./types/katex.d.ts",
@@ -25384,20 +25384,20 @@ const RG = "katex", NG = "0.17.0", IG = "Fast math typesetting for the web.", HG
     import: "./dist/contrib/render-a11y-string.mjs"
   },
   "./*": "./*"
-}, FG = "https://katex.org", VG = {
+}, BG = "https://katex.org", UG = {
   type: "git",
   url: "https://github.com/KaTeX/KaTeX.git"
-}, BG = [
+}, GG = [
   "https://opencollective.com/katex",
   "https://github.com/sponsors/katex"
-], UG = [
+], zG = [
   "katex.ts",
   "cli.js",
   "src/",
   "contrib/",
   "dist/",
   "types/"
-], GG = "MIT", zG = "yarn@4.1.1", qG = {
+], qG = "MIT", $G = "yarn@4.1.1", jG = {
   "@babel/core": "^7.29.0",
   "@babel/plugin-proposal-class-properties": "^7.18.6",
   "@babel/plugin-transform-react-jsx": "^7.28.6",
@@ -25473,7 +25473,7 @@ const RG = "katex", NG = "0.17.0", IG = "Fast math typesetting for the web.", HG
   "webpack-cli": "^5.0.0",
   "webpack-dev-server": "^5.0.0",
   "webpack-remove-empty-scripts": "^1.0.4"
-}, $G = "cli.js", jG = {
+}, YG = "cli.js", WG = {
   test: "yarn test:lint && yarn test:ts && yarn test:jest",
   "test:lint": "yarn test:lint:js && yarn test:lint:css",
   "test:lint:js": "eslint .",
@@ -25499,13 +25499,13 @@ const RG = "katex", NG = "0.17.0", IG = "Fast math typesetting for the web.", HG
   "semantic-release": "semantic-release",
   dist: "yarn build && yarn dist:zip",
   "dist:zip": "rimraf katex/ katex.tar.gz katex.zip && cp -R dist katex && tar czf katex.tar.gz katex && zip -rq katex.zip katex && rimraf katex/"
-}, YG = {
+}, ZG = {
   commander: "^8.3.0"
-}, WG = {
+}, KG = {
   hooks: {
     "pre-commit": "yarn test:lint"
   }
-}, ZG = {
+}, XG = {
   collectCoverageFrom: [
     "src/**/*.{js,ts}",
     "contrib/**/*.{js,ts}",
@@ -25530,25 +25530,25 @@ const RG = "katex", NG = "0.17.0", IG = "Fast math typesetting for the web.", HG
   moduleNameMapper: {
     "^katex$": "<rootDir>/katex.ts"
   }
-}, KG = {
-  name: RG,
-  version: NG,
-  description: IG,
-  main: HG,
-  types: kG,
-  exports: PG,
-  homepage: FG,
-  repository: VG,
-  funding: BG,
-  files: UG,
-  license: GG,
-  packageManager: zG,
-  devDependencies: qG,
-  bin: $G,
-  scripts: jG,
-  dependencies: YG,
-  husky: WG,
-  jest: ZG
+}, JG = {
+  name: IG,
+  version: HG,
+  description: kG,
+  main: PG,
+  types: FG,
+  exports: VG,
+  homepage: BG,
+  repository: UG,
+  funding: GG,
+  files: zG,
+  license: qG,
+  packageManager: $G,
+  devDependencies: jG,
+  bin: YG,
+  scripts: WG,
+  dependencies: ZG,
+  husky: KG,
+  jest: XG
 };
 var H2 = {}, Dl = {}, y5 = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
@@ -25564,7 +25564,7 @@ var H2 = {}, Dl = {}, y5 = b && b.__values || function(e) {
 };
 Object.defineProperty(Dl, "__esModule", { value: !0 });
 Dl.AbstractDOMAdaptor = void 0;
-var XG = function() {
+var ez = function() {
   function e(t) {
     t === void 0 && (t = null), this.document = t;
   }
@@ -25649,8 +25649,8 @@ var XG = function() {
     return r ? r.replace(/  +/g, " ").replace(/^ /, "").replace(/ $/, "").split(/ /) : [];
   }, e;
 }();
-Dl.AbstractDOMAdaptor = XG;
-var bC = {}, S1 = {};
+Dl.AbstractDOMAdaptor = ez;
+var SC = {}, S1 = {};
 (function(e) {
   var t = b && b.__values || function(y) {
     var L = typeof Symbol == "function" && Symbol.iterator, x = L && y[L], C = 0;
@@ -25944,7 +25944,7 @@ var bC = {}, S1 = {};
     ].join(""), "gu"), s;
   }
   e.NodeMixin = i;
-})(bC);
+})(SC);
 var Ao = {}, K3 = {}, Uf = b && b.__assign || function() {
   return Uf = Object.assign || function(e) {
     for (var t, r = 1, n = arguments.length; r < n; r++) {
@@ -25954,7 +25954,7 @@ var Ao = {}, K3 = {}, Uf = b && b.__assign || function() {
     }
     return e;
   }, Uf.apply(this, arguments);
-}, JG = b && b.__read || function(e, t) {
+}, tz = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -25973,12 +25973,12 @@ var Ao = {}, K3 = {}, Uf = b && b.__assign || function() {
     }
   }
   return a;
-}, ez = b && b.__spreadArray || function(e, t, r) {
+}, rz = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
   return e.concat(a || Array.prototype.slice.call(t));
-}, tz = b && b.__values || function(e) {
+}, nz = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -25992,12 +25992,12 @@ var Ao = {}, K3 = {}, Uf = b && b.__assign || function() {
 };
 Object.defineProperty(K3, "__esModule", { value: !0 });
 K3.LiteElement = void 0;
-var rz = function() {
+var iz = function() {
   function e(t, r, n) {
     var i, a;
-    r === void 0 && (r = {}), n === void 0 && (n = []), this.kind = t, this.attributes = Uf({}, r), this.children = ez([], JG(n), !1);
+    r === void 0 && (r = {}), n === void 0 && (n = []), this.kind = t, this.attributes = Uf({}, r), this.children = rz([], tz(n), !1);
     try {
-      for (var o = tz(this.children), s = o.next(); !s.done; s = o.next()) {
+      for (var o = nz(this.children), s = o.next(); !s.done; s = o.next()) {
         var l = s.value;
         l.parent = this;
       }
@@ -26015,10 +26015,10 @@ var rz = function() {
   }
   return e;
 }();
-K3.LiteElement = rz;
+K3.LiteElement = iz;
 Object.defineProperty(Ao, "__esModule", { value: !0 });
 Ao.LiteDocument = void 0;
-var j8 = K3, nz = function() {
+var j8 = K3, az = function() {
   function e() {
     this.root = new j8.LiteElement("html", {}, [
       this.head = new j8.LiteElement("head"),
@@ -26033,8 +26033,8 @@ var j8 = K3, nz = function() {
     configurable: !0
   }), e;
 }();
-Ao.LiteDocument = nz;
-var U3 = {}, iz = b && b.__extends || function() {
+Ao.LiteDocument = az;
+var U3 = {}, oz = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -26055,7 +26055,7 @@ var U3 = {}, iz = b && b.__extends || function() {
 }();
 Object.defineProperty(U3, "__esModule", { value: !0 });
 U3.LiteComment = U3.LiteText = void 0;
-var yC = function() {
+var LC = function() {
   function e(t) {
     t === void 0 && (t = ""), this.value = t;
   }
@@ -26067,9 +26067,9 @@ var yC = function() {
     configurable: !0
   }), e;
 }();
-U3.LiteText = yC;
-var az = function(e) {
-  iz(t, e);
+U3.LiteText = LC;
+var sz = function(e) {
+  oz(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -26080,9 +26080,9 @@ var az = function(e) {
     enumerable: !1,
     configurable: !0
   }), t;
-}(yC);
-U3.LiteComment = az;
-var Ol = {}, Ml = {}, oz = b && b.__read || function(e, t) {
+}(LC);
+U3.LiteComment = sz;
+var Ol = {}, Ml = {}, lz = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -26101,7 +26101,7 @@ var Ol = {}, Ml = {}, oz = b && b.__read || function(e, t) {
     }
   }
   return a;
-}, sz = b && b.__spreadArray || function(e, t, r) {
+}, uz = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -26109,9 +26109,9 @@ var Ol = {}, Ml = {}, oz = b && b.__read || function(e, t) {
 };
 Object.defineProperty(Ml, "__esModule", { value: !0 });
 Ml.LiteList = void 0;
-var lz = function() {
+var cz = function() {
   function e(t) {
-    this.nodes = [], this.nodes = sz([], oz(t), !1);
+    this.nodes = [], this.nodes = uz([], lz(t), !1);
   }
   return e.prototype.append = function(t) {
     this.nodes.push(t);
@@ -26124,11 +26124,11 @@ var lz = function() {
     };
   }, e;
 }();
-Ml.LiteList = lz;
+Ml.LiteList = cz;
 var dp = {}, i4 = {}, U2 = {};
 Object.defineProperty(U2, "__esModule", { value: !0 });
 U2.retryAfter = U2.handleRetriesFor = void 0;
-function uz(e) {
+function dz(e) {
   return new Promise(function t(r, n) {
     try {
       r(e());
@@ -26143,12 +26143,12 @@ function uz(e) {
     }
   });
 }
-U2.handleRetriesFor = uz;
-function cz(e) {
+U2.handleRetriesFor = dz;
+function Tz(e) {
   var t = new Error("MathJax retry");
   throw t.retry = e, t;
 }
-U2.retryAfter = cz;
+U2.retryAfter = Tz;
 var wl = {}, Rl = {}, Nl = {};
 Object.defineProperty(Nl, "__esModule", { value: !0 });
 Nl.VERSION = void 0;
@@ -26156,7 +26156,7 @@ Nl.VERSION = "3.2.2";
 var Il = {}, Y2 = {};
 Object.defineProperty(Y2, "__esModule", { value: !0 });
 Y2.PrioritizedList = void 0;
-var dz = function() {
+var fz = function() {
   function e() {
     this.items = [], this.items = [];
   }
@@ -26182,8 +26182,8 @@ var dz = function() {
     r >= 0 && this.items.splice(r, 1);
   }, e.DEFAULTPRIORITY = 5, e;
 }();
-Y2.PrioritizedList = dz;
-var Tz = b && b.__extends || function() {
+Y2.PrioritizedList = fz;
+var Qz = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -26201,7 +26201,7 @@ var Tz = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), fz = b && b.__values || function(e) {
+}(), pz = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -26215,8 +26215,8 @@ var Tz = b && b.__extends || function() {
 };
 Object.defineProperty(Il, "__esModule", { value: !0 });
 Il.HandlerList = void 0;
-var Qz = Y2, pz = function(e) {
-  Tz(t, e);
+var mz = Y2, _z = function(e) {
+  Qz(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -26227,7 +26227,7 @@ var Qz = Y2, pz = function(e) {
   }, t.prototype.handlesDocument = function(r) {
     var n, i;
     try {
-      for (var a = fz(this), o = a.next(); !o.done; o = a.next()) {
+      for (var a = pz(this), o = a.next(); !o.done; o = a.next()) {
         var s = o.value, l = s.item;
         if (l.handlesDocument(r))
           return l;
@@ -26246,8 +26246,8 @@ var Qz = Y2, pz = function(e) {
   }, t.prototype.document = function(r, n) {
     return n === void 0 && (n = null), this.handlesDocument(r).create(r, n);
   }, t;
-}(Qz.PrioritizedList);
-Il.HandlerList = pz;
+}(mz.PrioritizedList);
+Il.HandlerList = _z;
 (function(e) {
   Object.defineProperty(e, "__esModule", { value: !0 }), e.mathjax = void 0;
   var t = Nl, r = Il, n = U2;
@@ -26265,7 +26265,7 @@ Il.HandlerList = pz;
 Object.defineProperty(wl, "__esModule", { value: !0 });
 wl.asyncLoad = void 0;
 var gh = Rl;
-function mz(e) {
+function hz(e) {
   return gh.mathjax.asyncLoad ? new Promise(function(t, r) {
     var n = gh.mathjax.asyncLoad(e);
     n instanceof Promise ? n.then(function(i) {
@@ -26275,7 +26275,7 @@ function mz(e) {
     }) : t(n);
   }) : Promise.reject("Can't load '".concat(e, "': No asyncLoad method specified"));
 }
-wl.asyncLoad = mz;
+wl.asyncLoad = hz;
 (function(e) {
   Object.defineProperty(e, "__esModule", { value: !0 }), e.numeric = e.translate = e.remove = e.add = e.entities = e.options = void 0;
   var t = U2, r = wl;
@@ -26949,13 +26949,13 @@ wl.asyncLoad = mz;
 })(dp);
 Object.defineProperty(Ol, "__esModule", { value: !0 });
 Ol.LiteWindow = void 0;
-var _z = K3, vh = Ao, Y8 = Ml, hz = dp, gz = function() {
+var gz = K3, vh = Ao, Y8 = Ml, vz = dp, Ez = function() {
   function e() {
-    this.DOMParser = hz.LiteParser, this.NodeList = Y8.LiteList, this.HTMLCollection = Y8.LiteList, this.HTMLElement = _z.LiteElement, this.DocumentFragment = Y8.LiteList, this.Document = vh.LiteDocument, this.document = new vh.LiteDocument();
+    this.DOMParser = vz.LiteParser, this.NodeList = Y8.LiteList, this.HTMLCollection = Y8.LiteList, this.HTMLElement = gz.LiteElement, this.DocumentFragment = Y8.LiteList, this.Document = vh.LiteDocument, this.document = new vh.LiteDocument();
   }
   return e;
 }();
-Ol.LiteWindow = gz;
+Ol.LiteWindow = Ez;
 var a4 = {}, Cr = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
@@ -26986,7 +26986,7 @@ var a4 = {}, Cr = b && b.__values || function(e) {
     }
   }
   return a;
-}, vz = b && b.__spreadArray || function(e, t, r) {
+}, bz = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -27019,7 +27019,7 @@ function L5(e) {
     }
   }
 }
-function Ez(e) {
+function yz(e) {
   var t, r, n = W2.connect[e].children, i = [];
   try {
     for (var a = Cr(n), o = a.next(); !o.done; o = a.next()) {
@@ -27042,7 +27042,7 @@ function Ez(e) {
   }
   i[3] === i[1] && (i.pop(), i[2] === i[0] && (i.pop(), i[1] === i[0] && i.pop())), this.styles[e] = i.join(" ");
 }
-function bz(e) {
+function Sz(e) {
   var t, r;
   try {
     for (var n = Cr(W2.connect[e].children), i = n.next(); !i.done; i = n.next()) {
@@ -27060,8 +27060,8 @@ function bz(e) {
     }
   }
 }
-function yz(e) {
-  var t, r, n = vz([], Tp(W2.connect[e].children), !1), i = this.styles[this.childName(e, n.shift())];
+function Lz(e) {
+  var t, r, n = bz([], Tp(W2.connect[e].children), !1), i = this.styles[this.childName(e, n.shift())];
   try {
     for (var a = Cr(n), o = a.next(); !o.done; o = a.next()) {
       var s = o.value;
@@ -27169,7 +27169,7 @@ var bh = {
     "inherit|initial|unset"
   ].join("|") + ")(?:/(?:normal|[d.+](?:%|[a-z]+)?))?$")
 };
-function Sz(e) {
+function xz(e) {
   var t, r, n, i, a = fp(this.styles[e]), o = {
     style: "",
     variant: [],
@@ -27214,9 +27214,9 @@ function Sz(e) {
         throw t.error;
     }
   }
-  Lz(e, o), delete this.styles[e];
+  Cz(e, o), delete this.styles[e];
 }
-function Lz(e, t) {
+function Cz(e, t) {
   var r, n;
   try {
     for (var i = Cr(W2.connect[e].children), a = i.next(); !a.done; a = i.next()) {
@@ -27238,7 +27238,7 @@ function Lz(e, t) {
     }
   }
 }
-function xz(e) {
+function Az(e) {
 }
 var W2 = function() {
   function e(t) {
@@ -27316,12 +27316,12 @@ var W2 = function() {
     padding: {
       children: e0,
       split: L5,
-      combine: Ez
+      combine: yz
     },
     border: {
       children: e0,
-      split: bz,
-      combine: yz
+      split: Sz,
+      combine: Lz
     },
     "border-top": {
       children: S5,
@@ -27360,13 +27360,13 @@ var W2 = function() {
     },
     font: {
       children: ["style", "variant", "weight", "stretch", "line-height", "size", "family"],
-      split: Sz,
-      combine: xz
+      split: xz,
+      combine: Az
     }
   }, e;
 }();
 a4.Styles = W2;
-var SC = b && b.__extends || function() {
+var xC = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -27404,7 +27404,7 @@ var SC = b && b.__extends || function() {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, Cz = b && b.__read || function(e, t) {
+}, Dz = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -27423,7 +27423,7 @@ var SC = b && b.__extends || function() {
     }
   }
   return a;
-}, Az = b && b.__spreadArray || function(e, t, r) {
+}, Oz = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -27431,11 +27431,11 @@ var SC = b && b.__extends || function() {
 };
 Object.defineProperty(H2, "__esModule", { value: !0 });
 H2.liteAdaptor = H2.LiteAdaptor = H2.LiteBase = void 0;
-var Dz = Dl, Oz = bC, Mz = Ao, Sh = K3, t0 = U3, wz = Ol, Rz = dp, Lh = a4, LC = function(e) {
-  SC(t, e);
+var Mz = Dl, wz = SC, Rz = Ao, Sh = K3, t0 = U3, Nz = Ol, Iz = dp, Lh = a4, CC = function(e) {
+  xC(t, e);
   function t() {
     var r = e.call(this) || this;
-    return r.parser = new Rz.LiteParser(), r.window = new wz.LiteWindow(), r;
+    return r.parser = new Iz.LiteParser(), r.window = new Nz.LiteWindow(), r;
   }
   return t.prototype.parse = function(r, n) {
     return this.parser.parseFromString(r, n, this);
@@ -27446,7 +27446,7 @@ var Dz = Dl, Oz = bC, Mz = Ao, Sh = K3, t0 = U3, wz = Ol, Rz = dp, Lh = a4, LC =
   }, t.prototype.comment = function(r) {
     return new t0.LiteComment(r);
   }, t.prototype.createDocument = function() {
-    return new Mz.LiteDocument();
+    return new Rz.LiteDocument();
   }, t.prototype.head = function(r) {
     return r.head;
   }, t.prototype.body = function(r) {
@@ -27563,7 +27563,7 @@ var Dz = Dl, Oz = bC, Mz = Ao, Sh = K3, t0 = U3, wz = Ol, Rz = dp, Lh = a4, LC =
   }, t.prototype.lastChild = function(r) {
     return r.children[r.children.length - 1];
   }, t.prototype.childNodes = function(r) {
-    return Az([], Cz(r.children), !1);
+    return Oz([], Dz(r.children), !1);
   }, t.prototype.childNode = function(r, n) {
     return r.children[n];
   }, t.prototype.kind = function(r) {
@@ -27649,21 +27649,21 @@ var Dz = Dl, Oz = bC, Mz = Ao, Sh = K3, t0 = U3, wz = Ol, Rz = dp, Lh = a4, LC =
   }, t.prototype.nodeBBox = function(r) {
     return { left: 0, right: 0, top: 0, bottom: 0 };
   }, t;
-}(Dz.AbstractDOMAdaptor);
-H2.LiteBase = LC;
-var xC = function(e) {
-  SC(t, e);
+}(Mz.AbstractDOMAdaptor);
+H2.LiteBase = CC;
+var AC = function(e) {
+  xC(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
   return t;
-}((0, Oz.NodeMixin)(LC));
-H2.LiteAdaptor = xC;
-function Nz(e) {
-  return e === void 0 && (e = null), new xC(null, e);
+}((0, wz.NodeMixin)(CC));
+H2.LiteAdaptor = AC;
+function Hz(e) {
+  return e === void 0 && (e = null), new AC(null, e);
 }
-H2.liteAdaptor = Nz;
-var Hl = {}, kl = {}, Pl = {}, Qp = {}, Do = {}, X3 = {}, Iz = b && b.__extends || function() {
+H2.liteAdaptor = Hz;
+var Hl = {}, kl = {}, Pl = {}, Qp = {}, Do = {}, X3 = {}, kz = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -27681,7 +27681,7 @@ var Hl = {}, kl = {}, Pl = {}, Qp = {}, Do = {}, X3 = {}, Iz = b && b.__extends 
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), Hz = b && b.__values || function(e) {
+}(), Pz = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -27719,8 +27719,8 @@ var Hl = {}, kl = {}, Pl = {}, Qp = {}, Do = {}, X3 = {}, Iz = b && b.__extends 
 };
 Object.defineProperty(X3, "__esModule", { value: !0 });
 X3.FunctionList = void 0;
-var kz = Y2, Pz = function(e) {
-  Iz(t, e);
+var Fz = Y2, Vz = function(e) {
+  kz(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -27728,7 +27728,7 @@ var kz = Y2, Pz = function(e) {
     for (var r, n, i = [], a = 0; a < arguments.length; a++)
       i[a] = arguments[a];
     try {
-      for (var o = Hz(this), s = o.next(); !s.done; s = o.next()) {
+      for (var o = Pz(this), s = o.next(); !s.done; s = o.next()) {
         var l = s.value, u = l.item.apply(l, Ch([], xh(i), !1));
         if (u === !1)
           return !1;
@@ -27767,11 +27767,11 @@ var kz = Y2, Pz = function(e) {
       })();
     });
   }, t;
-}(kz.PrioritizedList);
-X3.FunctionList = Pz;
+}(Fz.PrioritizedList);
+X3.FunctionList = Vz;
 Object.defineProperty(Do, "__esModule", { value: !0 });
 Do.AbstractInputJax = void 0;
-var Ah = S1, Dh = X3, Fz = function() {
+var Ah = S1, Dh = X3, Bz = function() {
   function e(t) {
     t === void 0 && (t = {}), this.adaptor = null, this.mmlFactory = null;
     var r = this.constructor;
@@ -27802,15 +27802,15 @@ var Ah = S1, Dh = X3, Fz = function() {
     return t.execute(a), a.data;
   }, e.NAME = "generic", e.OPTIONS = {}, e;
 }();
-Do.AbstractInputJax = Fz;
+Do.AbstractInputJax = Bz;
 var Oo = {};
 Object.defineProperty(Oo, "__esModule", { value: !0 });
 Oo.AbstractOutputJax = void 0;
-var Oh = S1, Vz = X3, Bz = function() {
+var Oh = S1, Uz = X3, Gz = function() {
   function e(t) {
     t === void 0 && (t = {}), this.adaptor = null;
     var r = this.constructor;
-    this.options = (0, Oh.userOptions)((0, Oh.defaultOptions)({}, r.OPTIONS), t), this.postFilters = new Vz.FunctionList();
+    this.options = (0, Oh.userOptions)((0, Oh.defaultOptions)({}, r.OPTIONS), t), this.postFilters = new Uz.FunctionList();
   }
   return Object.defineProperty(e.prototype, "name", {
     get: function() {
@@ -27832,8 +27832,8 @@ var Oh = S1, Vz = X3, Bz = function() {
     return t.execute(a), a.data;
   }, e.NAME = "generic", e.OPTIONS = {}, e;
 }();
-Oo.AbstractOutputJax = Bz;
-var Mo = {}, CC = {};
+Oo.AbstractOutputJax = Gz;
+var Mo = {}, DC = {};
 (function(e) {
   var t = b && b.__generator || function(s, l) {
     var u = { label: 0, sent: function() {
@@ -28086,8 +28086,8 @@ var Mo = {}, CC = {};
     }, s;
   }();
   e.LinkedList = o;
-})(CC);
-var Uz = b && b.__extends || function() {
+})(DC);
+var zz = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -28108,16 +28108,16 @@ var Uz = b && b.__extends || function() {
 }();
 Object.defineProperty(Mo, "__esModule", { value: !0 });
 Mo.AbstractMathList = void 0;
-var Gz = CC, zz = function(e) {
-  Uz(t, e);
+var qz = DC, $z = function(e) {
+  zz(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
   return t.prototype.isBefore = function(r, n) {
     return r.start.i < n.start.i || r.start.i === n.start.i && r.start.n < n.start.n;
   }, t;
-}(Gz.LinkedList);
-Mo.AbstractMathList = zz;
+}(qz.LinkedList);
+Mo.AbstractMathList = $z;
 var o4 = {};
 (function(e) {
   Object.defineProperty(e, "__esModule", { value: !0 }), e.newState = e.STATE = e.AbstractMathItem = e.protoItem = void 0;
@@ -28189,7 +28189,7 @@ var o4 = {};
   }
   e.newState = n;
 })(o4);
-var Fl = {}, Vl = {}, s4 = {}, qz = b && b.__values || function(e) {
+var Fl = {}, Vl = {}, s4 = {}, jz = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -28227,12 +28227,12 @@ var Fl = {}, Vl = {}, s4 = {}, qz = b && b.__values || function(e) {
 };
 Object.defineProperty(s4, "__esModule", { value: !0 });
 s4.AbstractFactory = void 0;
-var $z = function() {
+var Yz = function() {
   function e(t) {
     var r, n;
     t === void 0 && (t = null), this.defaultKind = "unknown", this.nodeMap = /* @__PURE__ */ new Map(), this.node = {}, t === null && (t = this.constructor.defaultNodes);
     try {
-      for (var i = qz(Object.keys(t)), a = i.next(); !a.done; a = i.next()) {
+      for (var i = jz(Object.keys(t)), a = i.next(); !a.done; a = i.next()) {
         var o = a.value;
         this.setNodeClass(o, t[o]);
       }
@@ -28269,8 +28269,8 @@ var $z = function() {
     return Array.from(this.nodeMap.keys());
   }, e.defaultNodes = {}, e;
 }();
-s4.AbstractFactory = $z;
-var jz = b && b.__extends || function() {
+s4.AbstractFactory = Yz;
+var Wz = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -28291,16 +28291,16 @@ var jz = b && b.__extends || function() {
 }();
 Object.defineProperty(Vl, "__esModule", { value: !0 });
 Vl.AbstractNodeFactory = void 0;
-var Yz = s4, Wz = function(e) {
-  jz(t, e);
+var Zz = s4, Kz = function(e) {
+  Wz(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
   return t.prototype.create = function(r, n, i) {
     return n === void 0 && (n = {}), i === void 0 && (i = []), this.node[r](n, i);
   }, t;
-}(Yz.AbstractFactory);
-Vl.AbstractNodeFactory = Wz;
+}(Zz.AbstractFactory);
+Vl.AbstractNodeFactory = Kz;
 var Bl = {}, Ke = {}, l4 = {};
 (function(e) {
   var t = b && b.__values || function(n) {
@@ -28380,7 +28380,7 @@ var Bl = {}, Ke = {}, l4 = {};
   }();
   e.Attributes = r;
 })(l4);
-var Va = {}, Zz = b && b.__extends || function() {
+var Va = {}, Xz = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -28421,7 +28421,7 @@ var Va = {}, Zz = b && b.__extends || function() {
 };
 Object.defineProperty(Va, "__esModule", { value: !0 });
 Va.AbstractEmptyNode = Va.AbstractNode = void 0;
-var AC = function() {
+var OC = function() {
   function e(t, r, n) {
     var i, a;
     r === void 0 && (r = {}), n === void 0 && (n = []), this.factory = t, this.parent = null, this.properties = {}, this.childNodes = [];
@@ -28552,9 +28552,9 @@ var AC = function() {
     return this.kind + "(" + this.childNodes.join(",") + ")";
   }, e;
 }();
-Va.AbstractNode = AC;
-var Kz = function(e) {
-  Zz(t, e);
+Va.AbstractNode = OC;
+var Jz = function(e) {
+  Xz(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -28570,8 +28570,8 @@ var Kz = function(e) {
   }, t.prototype.toString = function() {
     return this.kind;
   }, t;
-}(AC);
-Va.AbstractEmptyNode = Kz;
+}(OC);
+Va.AbstractEmptyNode = Jz;
 (function(e) {
   var t = b && b.__extends || function() {
     var v = function(g, y) {
@@ -29299,7 +29299,7 @@ Va.AbstractEmptyNode = Kz;
   }(f);
   e.XMLNode = h;
 })(Ke);
-var wo = {}, Xz = b && b.__extends || function() {
+var wo = {}, eq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -29329,8 +29329,8 @@ var wo = {}, Xz = b && b.__extends || function() {
 };
 Object.defineProperty(wo, "__esModule", { value: !0 });
 wo.MmlMath = void 0;
-var Rh = Ke, Jz = function(e) {
-  Xz(t, e);
+var Rh = Ke, tq = function(e) {
+  eq(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -29350,8 +29350,8 @@ var Rh = Ke, Jz = function(e) {
     this.attributes.get("mode") === "display" && this.attributes.setInherited("display", "block"), r = this.addInheritedAttributes(r, this.attributes.getAllAttributes()), n = !!this.attributes.get("displaystyle") || !this.attributes.get("displaystyle") && this.attributes.get("display") === "block", this.attributes.setInherited("displaystyle", n), i = this.attributes.get("scriptlevel") || this.constructor.defaults.scriptlevel, e.prototype.setChildInheritedAttributes.call(this, r, n, i, a);
   }, t.defaults = Es(Es({}, Rh.AbstractMmlLayoutNode.defaults), { mathvariant: "normal", mathsize: "normal", mathcolor: "", mathbackground: "transparent", dir: "ltr", scriptlevel: 0, displaystyle: !1, display: "inline", maxwidth: "", overflow: "linebreak", altimg: "", "altimg-width": "", "altimg-height": "", "altimg-valign": "", alttext: "", cdgroup: "", scriptsizemultiplier: 1 / Math.sqrt(2), scriptminsize: "8px", infixlinebreakstyle: "before", lineleading: "1ex", linebreakmultchar: "\u2062", indentshift: "auto", indentalign: "auto", indenttarget: "", indentalignfirst: "indentalign", indentshiftfirst: "indentshift", indentalignlast: "indentalign", indentshiftlast: "indentshift" }), t;
 }(Rh.AbstractMmlLayoutNode);
-wo.MmlMath = Jz;
-var Ro = {}, eq = b && b.__extends || function() {
+wo.MmlMath = tq;
+var Ro = {}, rq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -29381,8 +29381,8 @@ var Ro = {}, eq = b && b.__extends || function() {
 };
 Object.defineProperty(Ro, "__esModule", { value: !0 });
 Ro.MmlMi = void 0;
-var A5 = Ke, tq = function(e) {
-  eq(t, e);
+var A5 = Ke, nq = function(e) {
+  rq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = A5.TEXCLASS.ORD, r;
@@ -29403,8 +29403,8 @@ var A5 = Ke, tq = function(e) {
     return n.length > 1 && n.match(t.operatorName) && this.attributes.get("mathvariant") === "normal" && this.getProperty("autoOP") === void 0 && this.getProperty("texClass") === void 0 && (this.texClass = A5.TEXCLASS.OP, this.setProperty("autoOP", !0)), this;
   }, t.defaults = qf({}, A5.AbstractMmlTokenNode.defaults), t.operatorName = /^[a-z][a-z0-9]*$/i, t.singleCharacter = /^[\uD800-\uDBFF]?.[\u0300-\u036F\u1AB0-\u1ABE\u1DC0-\u1DFF\u20D0-\u20EF]*$/, t;
 }(A5.AbstractMmlTokenNode);
-Ro.MmlMi = tq;
-var No = {}, rq = b && b.__extends || function() {
+Ro.MmlMi = nq;
+var No = {}, iq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -29434,8 +29434,8 @@ var No = {}, rq = b && b.__extends || function() {
 };
 Object.defineProperty(No, "__esModule", { value: !0 });
 No.MmlMn = void 0;
-var W8 = Ke, nq = function(e) {
-  rq(t, e);
+var W8 = Ke, aq = function(e) {
+  iq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = W8.TEXCLASS.ORD, r;
@@ -29448,7 +29448,7 @@ var W8 = Ke, nq = function(e) {
     configurable: !0
   }), t.defaults = $f({}, W8.AbstractMmlTokenNode.defaults), t;
 }(W8.AbstractMmlTokenNode);
-No.MmlMn = nq;
+No.MmlMn = aq;
 var J3 = {}, pp = {};
 (function(e) {
   var t = b && b.__values || function(a) {
@@ -30739,7 +30739,7 @@ var J3 = {}, pp = {};
     }
   }, e.OPTABLE.infix["^"] = e.MO.WIDEREL, e.OPTABLE.infix._ = e.MO.WIDEREL, e.OPTABLE.infix["\u2ADC"] = e.MO.REL;
 })(pp);
-var e1 = {}, iq = b && b.__read || function(e, t) {
+var e1 = {}, oq = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -30758,7 +30758,7 @@ var e1 = {}, iq = b && b.__read || function(e, t) {
     }
   }
   return a;
-}, aq = b && b.__spreadArray || function(e, t, r) {
+}, sq = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -30766,33 +30766,33 @@ var e1 = {}, iq = b && b.__read || function(e, t) {
 };
 Object.defineProperty(e1, "__esModule", { value: !0 });
 e1.split = e1.isPercent = e1.unicodeString = e1.unicodeChars = e1.quotePattern = e1.sortLength = void 0;
-function oq(e, t) {
+function lq(e, t) {
   return e.length !== t.length ? t.length - e.length : e === t ? 0 : e < t ? -1 : 1;
 }
-e1.sortLength = oq;
-function sq(e) {
+e1.sortLength = lq;
+function uq(e) {
   return e.replace(/([\^$(){}+*?\-|\[\]\:\\])/g, "\\$1");
 }
-e1.quotePattern = sq;
-function lq(e) {
+e1.quotePattern = uq;
+function cq(e) {
   return Array.from(e).map(function(t) {
     return t.codePointAt(0);
   });
 }
-e1.unicodeChars = lq;
-function uq(e) {
-  return String.fromCodePoint.apply(String, aq([], iq(e), !1));
+e1.unicodeChars = cq;
+function dq(e) {
+  return String.fromCodePoint.apply(String, sq([], oq(e), !1));
 }
-e1.unicodeString = uq;
-function cq(e) {
+e1.unicodeString = dq;
+function Tq(e) {
   return !!e.match(/%\s*$/);
 }
-e1.isPercent = cq;
-function dq(e) {
+e1.isPercent = Tq;
+function fq(e) {
   return e.trim().split(/\s+/);
 }
-e1.split = dq;
-var Tq = b && b.__extends || function() {
+e1.split = fq;
+var Qq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -30838,7 +30838,7 @@ var Tq = b && b.__extends || function() {
     }
   }
   return a;
-}, fq = b && b.__values || function(e) {
+}, pq = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -30852,8 +30852,8 @@ var Tq = b && b.__extends || function() {
 };
 Object.defineProperty(J3, "__esModule", { value: !0 });
 J3.MmlMo = void 0;
-var kt = Ke, Z8 = pp, Ih = e1, Qq = function(e) {
-  Tq(t, e);
+var kt = Ke, Z8 = pp, Ih = e1, mq = function(e) {
+  Qq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r._texClass = null, r.lspace = 5 / 18, r.rspace = 5 / 18, r;
@@ -30945,7 +30945,7 @@ var kt = Ke, Z8 = pp, Ih = e1, Qq = function(e) {
     if (c) {
       this.getProperty("texClass") === void 0 && (this.texClass = c[2]);
       try {
-        for (var d = fq(Object.keys(c[3] || {})), T = d.next(); !T.done; T = d.next()) {
+        for (var d = pq(Object.keys(c[3] || {})), T = d.next(); !T.done; T = d.next()) {
           var f = T.value;
           this.attributes.setInherited(f, c[3][f]);
         }
@@ -31056,8 +31056,8 @@ var kt = Ke, Z8 = pp, Ih = e1, Qq = function(e) {
     "]$"
   ].join("")), t;
 }(kt.AbstractMmlTokenNode);
-J3.MmlMo = Qq;
-var Io = {}, pq = b && b.__extends || function() {
+J3.MmlMo = mq;
+var Io = {}, _q = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31087,8 +31087,8 @@ var Io = {}, pq = b && b.__extends || function() {
 };
 Object.defineProperty(Io, "__esModule", { value: !0 });
 Io.MmlMtext = void 0;
-var K8 = Ke, mq = function(e) {
-  pq(t, e);
+var K8 = Ke, hq = function(e) {
+  _q(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = K8.TEXCLASS.ORD, r;
@@ -31107,8 +31107,8 @@ var K8 = Ke, mq = function(e) {
     configurable: !0
   }), t.defaults = jf({}, K8.AbstractMmlTokenNode.defaults), t;
 }(K8.AbstractMmlTokenNode);
-Io.MmlMtext = mq;
-var Ho = {}, _q = b && b.__extends || function() {
+Io.MmlMtext = hq;
+var Ho = {}, gq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31138,8 +31138,8 @@ var Ho = {}, _q = b && b.__extends || function() {
 };
 Object.defineProperty(Ho, "__esModule", { value: !0 });
 Ho.MmlMspace = void 0;
-var X8 = Ke, hq = function(e) {
-  _q(t, e);
+var X8 = Ke, vq = function(e) {
+  gq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = X8.TEXCLASS.NONE, r;
@@ -31173,8 +31173,8 @@ var X8 = Ke, hq = function(e) {
     configurable: !0
   }), t.defaults = ys(ys({}, X8.AbstractMmlTokenNode.defaults), { width: "0em", height: "0ex", depth: "0ex", linebreak: "auto" }), t;
 }(X8.AbstractMmlTokenNode);
-Ho.MmlMspace = hq;
-var ko = {}, gq = b && b.__extends || function() {
+Ho.MmlMspace = vq;
+var ko = {}, Eq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31204,8 +31204,8 @@ var ko = {}, gq = b && b.__extends || function() {
 };
 Object.defineProperty(ko, "__esModule", { value: !0 });
 ko.MmlMs = void 0;
-var J8 = Ke, vq = function(e) {
-  gq(t, e);
+var J8 = Ke, bq = function(e) {
+  Eq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = J8.TEXCLASS.ORD, r;
@@ -31218,8 +31218,8 @@ var J8 = Ke, vq = function(e) {
     configurable: !0
   }), t.defaults = Ss(Ss({}, J8.AbstractMmlTokenNode.defaults), { lquote: '"', rquote: '"' }), t;
 }(J8.AbstractMmlTokenNode);
-ko.MmlMs = vq;
-var G3 = {}, DC = b && b.__extends || function() {
+ko.MmlMs = bq;
+var G3 = {}, MC = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31261,7 +31261,7 @@ var G3 = {}, DC = b && b.__extends || function() {
 Object.defineProperty(G3, "__esModule", { value: !0 });
 G3.MmlInferredMrow = G3.MmlMrow = void 0;
 var ec = Ke, Wf = function(e) {
-  DC(t, e);
+  MC(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r._core = null, r;
@@ -31415,8 +31415,8 @@ var ec = Ke, Wf = function(e) {
   }, t.defaults = Yf({}, ec.AbstractMmlNode.defaults), t;
 }(ec.AbstractMmlNode);
 G3.MmlMrow = Wf;
-var Eq = function(e) {
-  DC(t, e);
+var yq = function(e) {
+  MC(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -31442,8 +31442,8 @@ var Eq = function(e) {
     return "[" + this.childNodes.join(",") + "]";
   }, t.defaults = Wf.defaults, t;
 }(Wf);
-G3.MmlInferredMrow = Eq;
-var Po = {}, bq = b && b.__extends || function() {
+G3.MmlInferredMrow = yq;
+var Po = {}, Sq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31470,7 +31470,7 @@ var Po = {}, bq = b && b.__extends || function() {
     }
     return e;
   }, Ls.apply(this, arguments);
-}, yq = b && b.__values || function(e) {
+}, Lq = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -31484,8 +31484,8 @@ var Po = {}, bq = b && b.__extends || function() {
 };
 Object.defineProperty(Po, "__esModule", { value: !0 });
 Po.MmlMfrac = void 0;
-var Hh = Ke, Sq = function(e) {
-  bq(t, e);
+var Hh = Ke, xq = function(e) {
+  Sq(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -31511,7 +31511,7 @@ var Hh = Ke, Sq = function(e) {
     var n, i;
     this.getPrevClass(r);
     try {
-      for (var a = yq(this.childNodes), o = a.next(); !o.done; o = a.next()) {
+      for (var a = Lq(this.childNodes), o = a.next(); !o.done; o = a.next()) {
         var s = o.value;
         s.setTeXclass(null);
       }
@@ -31530,8 +31530,8 @@ var Hh = Ke, Sq = function(e) {
     (!n || i > 0) && i++, this.childNodes[0].setInheritedAttributes(r, !1, i, a), this.childNodes[1].setInheritedAttributes(r, !1, i, !0);
   }, t.defaults = Ls(Ls({}, Hh.AbstractMmlBaseNode.defaults), { linethickness: "medium", numalign: "center", denomalign: "center", bevelled: !1 }), t;
 }(Hh.AbstractMmlBaseNode);
-Po.MmlMfrac = Sq;
-var Fo = {}, Lq = b && b.__extends || function() {
+Po.MmlMfrac = xq;
+var Fo = {}, Cq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31561,8 +31561,8 @@ var Fo = {}, Lq = b && b.__extends || function() {
 };
 Object.defineProperty(Fo, "__esModule", { value: !0 });
 Fo.MmlMsqrt = void 0;
-var tc = Ke, xq = function(e) {
-  Lq(t, e);
+var tc = Ke, Aq = function(e) {
+  Cq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = tc.TEXCLASS.ORD, r;
@@ -31591,8 +31591,8 @@ var tc = Ke, xq = function(e) {
     this.childNodes[0].setInheritedAttributes(r, n, i, !0);
   }, t.defaults = Zf({}, tc.AbstractMmlNode.defaults), t;
 }(tc.AbstractMmlNode);
-Fo.MmlMsqrt = xq;
-var Vo = {}, Cq = b && b.__extends || function() {
+Fo.MmlMsqrt = Aq;
+var Vo = {}, Dq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31622,8 +31622,8 @@ var Vo = {}, Cq = b && b.__extends || function() {
 };
 Object.defineProperty(Vo, "__esModule", { value: !0 });
 Vo.MmlMroot = void 0;
-var rc = Ke, Aq = function(e) {
-  Cq(t, e);
+var rc = Ke, Oq = function(e) {
+  Dq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = rc.TEXCLASS.ORD, r;
@@ -31646,8 +31646,8 @@ var rc = Ke, Aq = function(e) {
     this.childNodes[0].setInheritedAttributes(r, n, i, !0), this.childNodes[1].setInheritedAttributes(r, !1, i + 2, a);
   }, t.defaults = Kf({}, rc.AbstractMmlNode.defaults), t;
 }(rc.AbstractMmlNode);
-Vo.MmlMroot = Aq;
-var Ul = {}, Dq = b && b.__extends || function() {
+Vo.MmlMroot = Oq;
+var Ul = {}, Mq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31677,8 +31677,8 @@ var Ul = {}, Dq = b && b.__extends || function() {
 };
 Object.defineProperty(Ul, "__esModule", { value: !0 });
 Ul.MmlMstyle = void 0;
-var kh = Ke, n0 = l4, Oq = function(e) {
-  Dq(t, e);
+var kh = Ke, n0 = l4, wq = function(e) {
+  Mq(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -31703,8 +31703,8 @@ var kh = Ke, n0 = l4, Oq = function(e) {
     l != null && (a = l), r = this.addInheritedAttributes(r, this.attributes.getAllAttributes()), this.childNodes[0].setInheritedAttributes(r, n, i, a);
   }, t.defaults = xs(xs({}, kh.AbstractMmlLayoutNode.defaults), { scriptlevel: n0.INHERIT, displaystyle: n0.INHERIT, scriptsizemultiplier: 1 / Math.sqrt(2), scriptminsize: "8px", mathbackground: n0.INHERIT, mathcolor: n0.INHERIT, dir: n0.INHERIT, infixlinebreakstyle: "before" }), t;
 }(kh.AbstractMmlLayoutNode);
-Ul.MmlMstyle = Oq;
-var Bo = {}, Mq = b && b.__extends || function() {
+Ul.MmlMstyle = wq;
+var Bo = {}, Rq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31734,8 +31734,8 @@ var Bo = {}, Mq = b && b.__extends || function() {
 };
 Object.defineProperty(Bo, "__esModule", { value: !0 });
 Bo.MmlMerror = void 0;
-var nc = Ke, wq = function(e) {
-  Mq(t, e);
+var nc = Ke, Nq = function(e) {
+  Rq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = nc.TEXCLASS.ORD, r;
@@ -31760,8 +31760,8 @@ var nc = Ke, wq = function(e) {
     configurable: !0
   }), t.defaults = Xf({}, nc.AbstractMmlNode.defaults), t;
 }(nc.AbstractMmlNode);
-Bo.MmlMerror = wq;
-var Uo = {}, Rq = b && b.__extends || function() {
+Bo.MmlMerror = Nq;
+var Uo = {}, Iq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31791,8 +31791,8 @@ var Uo = {}, Rq = b && b.__extends || function() {
 };
 Object.defineProperty(Uo, "__esModule", { value: !0 });
 Uo.MmlMpadded = void 0;
-var Ph = Ke, Nq = function(e) {
-  Rq(t, e);
+var Ph = Ke, Hq = function(e) {
+  Iq(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -31804,8 +31804,8 @@ var Ph = Ke, Nq = function(e) {
     configurable: !0
   }), t.defaults = Cs(Cs({}, Ph.AbstractMmlLayoutNode.defaults), { width: "", height: "", depth: "", lspace: 0, voffset: 0 }), t;
 }(Ph.AbstractMmlLayoutNode);
-Uo.MmlMpadded = Nq;
-var Go = {}, Iq = b && b.__extends || function() {
+Uo.MmlMpadded = Hq;
+var Go = {}, kq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31835,8 +31835,8 @@ var Go = {}, Iq = b && b.__extends || function() {
 };
 Object.defineProperty(Go, "__esModule", { value: !0 });
 Go.MmlMphantom = void 0;
-var ic = Ke, Hq = function(e) {
-  Iq(t, e);
+var ic = Ke, Pq = function(e) {
+  kq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = ic.TEXCLASS.ORD, r;
@@ -31849,8 +31849,8 @@ var ic = Ke, Hq = function(e) {
     configurable: !0
   }), t.defaults = Jf({}, ic.AbstractMmlLayoutNode.defaults), t;
 }(ic.AbstractMmlLayoutNode);
-Go.MmlMphantom = Hq;
-var zo = {}, kq = b && b.__extends || function() {
+Go.MmlMphantom = Pq;
+var zo = {}, Fq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31891,8 +31891,8 @@ var zo = {}, kq = b && b.__extends || function() {
 };
 Object.defineProperty(zo, "__esModule", { value: !0 });
 zo.MmlMfenced = void 0;
-var i0 = Ke, Pq = function(e) {
-  kq(t, e);
+var i0 = Ke, Vq = function(e) {
+  Fq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = i0.TEXCLASS.INNER, r.separators = [], r.open = null, r.close = null, r;
@@ -31956,8 +31956,8 @@ var i0 = Ke, Pq = function(e) {
     return o.texClass = i, o.parent = this, o;
   }, t.defaults = As(As({}, i0.AbstractMmlNode.defaults), { open: "(", close: ")", separators: "," }), t;
 }(i0.AbstractMmlNode);
-zo.MmlMfenced = Pq;
-var qo = {}, Fq = b && b.__extends || function() {
+zo.MmlMfenced = Vq;
+var qo = {}, Bq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -31987,8 +31987,8 @@ var qo = {}, Fq = b && b.__extends || function() {
 };
 Object.defineProperty(qo, "__esModule", { value: !0 });
 qo.MmlMenclose = void 0;
-var ac = Ke, Vq = function(e) {
-  Fq(t, e);
+var ac = Ke, Uq = function(e) {
+  Bq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = ac.TEXCLASS.ORD, r;
@@ -32015,8 +32015,8 @@ var ac = Ke, Vq = function(e) {
     return r = this.childNodes[0].setTeXclass(r), this.updateTeXclass(this.childNodes[0]), r;
   }, t.defaults = Ds(Ds({}, ac.AbstractMmlNode.defaults), { notation: "longdiv" }), t;
 }(ac.AbstractMmlNode);
-qo.MmlMenclose = Vq;
-var $o = {}, Bq = b && b.__extends || function() {
+qo.MmlMenclose = Uq;
+var $o = {}, Gq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -32046,8 +32046,8 @@ var $o = {}, Bq = b && b.__extends || function() {
 };
 Object.defineProperty($o, "__esModule", { value: !0 });
 $o.MmlMaction = void 0;
-var Vh = Ke, Uq = function(e) {
-  Bq(t, e);
+var Vh = Ke, zq = function(e) {
+  Gq(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -32100,7 +32100,7 @@ var Vh = Ke, Uq = function(e) {
     r > this.childNodes.length && (r = 1), this.attributes.set("selection", r);
   }, t.defaults = Os(Os({}, Vh.AbstractMmlNode.defaults), { actiontype: "toggle", selection: 1 }), t;
 }(Vh.AbstractMmlNode);
-$o.MmlMaction = Uq;
+$o.MmlMaction = zq;
 var vn = {}, mp = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
@@ -32172,7 +32172,7 @@ var Bh = Ke, oo = function(e) {
   }, t.defaults = Ba(Ba({}, Bh.AbstractMmlBaseNode.defaults), { subscriptshift: "", superscriptshift: "" }), t;
 }(Bh.AbstractMmlBaseNode);
 vn.MmlMsubsup = oo;
-var Gq = function(e) {
+var qq = function(e) {
   mp(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -32191,8 +32191,8 @@ var Gq = function(e) {
     configurable: !0
   }), t.defaults = Ba({}, oo.defaults), t;
 }(oo);
-vn.MmlMsub = Gq;
-var zq = function(e) {
+vn.MmlMsub = qq;
+var $q = function(e) {
   mp(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -32223,7 +32223,7 @@ var zq = function(e) {
     configurable: !0
   }), t.defaults = Ba({}, oo.defaults), t;
 }(oo);
-vn.MmlMsup = zq;
+vn.MmlMsup = $q;
 var Xn = {}, _p = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
@@ -32311,7 +32311,7 @@ var Uh = Ke, so = function(e) {
   }, t.defaults = Ua(Ua({}, Uh.AbstractMmlBaseNode.defaults), { accent: !1, accentunder: !1, align: "center" }), t.ACCENTS = ["", "accentunder", "accent"], t;
 }(Uh.AbstractMmlBaseNode);
 Xn.MmlMunderover = so;
-var qq = function(e) {
+var jq = function(e) {
   _p(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -32330,8 +32330,8 @@ var qq = function(e) {
     configurable: !0
   }), t.defaults = Ua({}, so.defaults), t;
 }(so);
-Xn.MmlMunder = qq;
-var $q = function(e) {
+Xn.MmlMunder = jq;
+var Yq = function(e) {
   _p(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -32362,7 +32362,7 @@ var $q = function(e) {
     configurable: !0
   }), t.defaults = Ua({}, so.defaults), t.ACCENTS = ["", "accent", "accentunder"], t;
 }(so);
-Xn.MmlMover = $q;
+Xn.MmlMover = Yq;
 var Jn = {}, hp = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
@@ -32393,7 +32393,7 @@ var Jn = {}, hp = b && b.__extends || function() {
 };
 Object.defineProperty(Jn, "__esModule", { value: !0 });
 Jn.MmlNone = Jn.MmlMprescripts = Jn.MmlMmultiscripts = void 0;
-var Ms = Ke, Gh = vn, jq = function(e) {
+var Ms = Ke, Gh = vn, Wq = function(e) {
   hp(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -32433,8 +32433,8 @@ var Ms = Ke, Gh = vn, jq = function(e) {
     this.childNodes.length % 2 === (n ? 1 : 0) && !i && this.mError("There must be an equal number of scripts of each type", r), e.prototype.verifyChildren.call(this, r);
   }, t.defaults = lo({}, Gh.MmlMsubsup.defaults), t;
 }(Gh.MmlMsubsup);
-Jn.MmlMmultiscripts = jq;
-var Yq = function(e) {
+Jn.MmlMmultiscripts = Wq;
+var Zq = function(e) {
   hp(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -32455,8 +32455,8 @@ var Yq = function(e) {
     e.prototype.verifyTree.call(this, r), this.parent && !this.parent.isKind("mmultiscripts") && this.mError(this.kind + " must be a child of mmultiscripts", r, !0);
   }, t.defaults = lo({}, Ms.AbstractMmlNode.defaults), t;
 }(Ms.AbstractMmlNode);
-Jn.MmlMprescripts = Yq;
-var Wq = function(e) {
+Jn.MmlMprescripts = Zq;
+var Kq = function(e) {
   hp(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -32477,8 +32477,8 @@ var Wq = function(e) {
     e.prototype.verifyTree.call(this, r), this.parent && !this.parent.isKind("mmultiscripts") && this.mError(this.kind + " must be a child of mmultiscripts", r, !0);
   }, t.defaults = lo({}, Ms.AbstractMmlNode.defaults), t;
 }(Ms.AbstractMmlNode);
-Jn.MmlNone = Wq;
-var jo = {}, Zq = b && b.__extends || function() {
+Jn.MmlNone = Kq;
+var jo = {}, Xq = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -32519,8 +32519,8 @@ var jo = {}, Zq = b && b.__extends || function() {
 };
 Object.defineProperty(jo, "__esModule", { value: !0 });
 jo.MmlMtable = void 0;
-var O5 = Ke, Kq = e1, Xq = function(e) {
-  Zq(t, e);
+var O5 = Ke, Jq = e1, e$ = function(e) {
+  Xq(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.properties = {
@@ -32578,7 +32578,7 @@ var O5 = Ke, Kq = e1, Xq = function(e) {
       columnalign: this.attributes.get("columnalign"),
       rowalign: "center"
     });
-    var f = this.attributes.getExplicit("data-cramped"), Q = (0, Kq.split)(this.attributes.get("rowalign"));
+    var f = this.attributes.getExplicit("data-cramped"), Q = (0, Jq.split)(this.attributes.get("rowalign"));
     try {
       for (var h = D5(this.childNodes), v = h.next(); !v.done; v = h.next()) {
         var T = v.value;
@@ -32630,8 +32630,8 @@ var O5 = Ke, Kq = e1, Xq = function(e) {
     return this;
   }, t.defaults = ws(ws({}, O5.AbstractMmlNode.defaults), { align: "axis", rowalign: "baseline", columnalign: "center", groupalign: "{left}", alignmentscope: !0, columnwidth: "auto", width: "auto", rowspacing: "1ex", columnspacing: ".8em", rowlines: "none", columnlines: "none", frame: "none", framespacing: "0.4em 0.5ex", equalrows: !1, equalcolumns: !1, displaystyle: !1, side: "right", minlabelspacing: "0.8em" }), t;
 }(O5.AbstractMmlNode);
-jo.MmlMtable = Xq;
-var z3 = {}, OC = b && b.__extends || function() {
+jo.MmlMtable = e$;
+var z3 = {}, wC = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -32672,8 +32672,8 @@ var z3 = {}, OC = b && b.__extends || function() {
 };
 Object.defineProperty(z3, "__esModule", { value: !0 });
 z3.MmlMlabeledtr = z3.MmlMtr = void 0;
-var zh = Ke, oc = l4, Jq = e1, MC = function(e) {
-  OC(t, e);
+var zh = Ke, oc = l4, t$ = e1, RC = function(e) {
+  wC(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -32706,7 +32706,7 @@ var zh = Ke, oc = l4, Jq = e1, MC = function(e) {
           throw o.error;
       }
     }
-    var f = (0, Jq.split)(this.attributes.get("columnalign"));
+    var f = (0, t$.split)(this.attributes.get("columnalign"));
     this.arity === 1 && f.unshift(this.parent.attributes.get("side")), r = this.addInheritedAttributes(r, {
       rowalign: this.attributes.get("rowalign"),
       columnalign: "center"
@@ -32772,9 +32772,9 @@ var zh = Ke, oc = l4, Jq = e1, MC = function(e) {
     return this;
   }, t.defaults = Rs(Rs({}, zh.AbstractMmlNode.defaults), { rowalign: oc.INHERIT, columnalign: oc.INHERIT, groupalign: oc.INHERIT }), t;
 }(zh.AbstractMmlNode);
-z3.MmlMtr = MC;
-var e$ = function(e) {
-  OC(t, e);
+z3.MmlMtr = RC;
+var r$ = function(e) {
+  wC(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -32791,9 +32791,9 @@ var e$ = function(e) {
     enumerable: !1,
     configurable: !0
   }), t;
-}(MC);
-z3.MmlMlabeledtr = e$;
-var Yo = {}, t$ = b && b.__extends || function() {
+}(RC);
+z3.MmlMlabeledtr = r$;
+var Yo = {}, n$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -32823,8 +32823,8 @@ var Yo = {}, t$ = b && b.__extends || function() {
 };
 Object.defineProperty(Yo, "__esModule", { value: !0 });
 Yo.MmlMtd = void 0;
-var qh = Ke, sc = l4, r$ = function(e) {
-  t$(t, e);
+var qh = Ke, sc = l4, i$ = function(e) {
+  n$(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -32856,8 +32856,8 @@ var qh = Ke, sc = l4, r$ = function(e) {
     return this.getPrevClass(r), this.childNodes[0].setTeXclass(null), this;
   }, t.defaults = Ns(Ns({}, qh.AbstractMmlBaseNode.defaults), { rowspan: 1, columnspan: 1, rowalign: sc.INHERIT, columnalign: sc.INHERIT, groupalign: sc.INHERIT }), t;
 }(qh.AbstractMmlBaseNode);
-Yo.MmlMtd = r$;
-var Gl = {}, n$ = b && b.__extends || function() {
+Yo.MmlMtd = i$;
+var Gl = {}, a$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -32887,8 +32887,8 @@ var Gl = {}, n$ = b && b.__extends || function() {
 };
 Object.defineProperty(Gl, "__esModule", { value: !0 });
 Gl.MmlMaligngroup = void 0;
-var $h = Ke, i$ = l4, a$ = function(e) {
-  n$(t, e);
+var $h = Ke, o$ = l4, s$ = function(e) {
+  a$(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -32906,10 +32906,10 @@ var $h = Ke, i$ = l4, a$ = function(e) {
     configurable: !0
   }), t.prototype.setChildInheritedAttributes = function(r, n, i, a) {
     r = this.addInheritedAttributes(r, this.attributes.getAllAttributes()), e.prototype.setChildInheritedAttributes.call(this, r, n, i, a);
-  }, t.defaults = Is(Is({}, $h.AbstractMmlLayoutNode.defaults), { groupalign: i$.INHERIT }), t;
+  }, t.defaults = Is(Is({}, $h.AbstractMmlLayoutNode.defaults), { groupalign: o$.INHERIT }), t;
 }($h.AbstractMmlLayoutNode);
-Gl.MmlMaligngroup = a$;
-var zl = {}, o$ = b && b.__extends || function() {
+Gl.MmlMaligngroup = s$;
+var zl = {}, l$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -32939,8 +32939,8 @@ var zl = {}, o$ = b && b.__extends || function() {
 };
 Object.defineProperty(zl, "__esModule", { value: !0 });
 zl.MmlMalignmark = void 0;
-var jh = Ke, s$ = function(e) {
-  o$(t, e);
+var jh = Ke, u$ = function(e) {
+  l$(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -32964,8 +32964,8 @@ var jh = Ke, s$ = function(e) {
     configurable: !0
   }), t.defaults = Hs(Hs({}, jh.AbstractMmlNode.defaults), { edge: "left" }), t;
 }(jh.AbstractMmlNode);
-zl.MmlMalignmark = s$;
-var Wo = {}, l$ = b && b.__extends || function() {
+zl.MmlMalignmark = u$;
+var Wo = {}, c$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -32995,8 +32995,8 @@ var Wo = {}, l$ = b && b.__extends || function() {
 };
 Object.defineProperty(Wo, "__esModule", { value: !0 });
 Wo.MmlMglyph = void 0;
-var lc = Ke, u$ = function(e) {
-  l$(t, e);
+var lc = Ke, d$ = function(e) {
+  c$(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.texclass = lc.TEXCLASS.ORD, r;
@@ -33012,7 +33012,7 @@ var lc = Ke, u$ = function(e) {
     i === "" && (a === "" || o === "") ? this.mError("mglyph must have either src or fontfamily and index attributes", r, !0) : e.prototype.verifyAttributes.call(this, r);
   }, t.defaults = ks(ks({}, lc.AbstractMmlTokenNode.defaults), { alt: "", src: "", index: "", width: "auto", height: "auto", valign: "0em" }), t;
 }(lc.AbstractMmlTokenNode);
-Wo.MmlMglyph = u$;
+Wo.MmlMglyph = d$;
 var e2 = {}, gp = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
@@ -33043,7 +33043,7 @@ var e2 = {}, gp = b && b.__extends || function() {
 };
 Object.defineProperty(e2, "__esModule", { value: !0 });
 e2.MmlAnnotation = e2.MmlAnnotationXML = e2.MmlSemantics = void 0;
-var Ps = Ke, c$ = function(e) {
+var Ps = Ke, T$ = function(e) {
   gp(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -33068,7 +33068,7 @@ var Ps = Ke, c$ = function(e) {
     configurable: !0
   }), t.defaults = q3(q3({}, Ps.AbstractMmlBaseNode.defaults), { definitionUrl: null, encoding: null }), t;
 }(Ps.AbstractMmlBaseNode);
-e2.MmlSemantics = c$;
+e2.MmlSemantics = T$;
 var eQ = function(e) {
   gp(t, e);
   function t() {
@@ -33084,7 +33084,7 @@ var eQ = function(e) {
   }, t.defaults = q3(q3({}, Ps.AbstractMmlNode.defaults), { definitionUrl: null, encoding: null, cd: "mathmlkeys", name: "", src: null }), t;
 }(Ps.AbstractMmlNode);
 e2.MmlAnnotationXML = eQ;
-var d$ = function(e) {
+var f$ = function(e) {
   gp(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
@@ -33100,8 +33100,8 @@ var d$ = function(e) {
     configurable: !0
   }), t.defaults = q3({}, eQ.defaults), t;
 }(eQ);
-e2.MmlAnnotation = d$;
-var Zo = {}, T$ = b && b.__extends || function() {
+e2.MmlAnnotation = f$;
+var Zo = {}, Q$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -33131,8 +33131,8 @@ var Zo = {}, T$ = b && b.__extends || function() {
 };
 Object.defineProperty(Zo, "__esModule", { value: !0 });
 Zo.TeXAtom = void 0;
-var uc = Ke, f$ = J3, wC = function(e) {
-  T$(t, e);
+var uc = Ke, p$ = J3, NC = function(e) {
+  Q$(t, e);
   function t(r, n, i) {
     var a = e.call(this, r, n, i) || this;
     return a.texclass = uc.TEXCLASS.ORD, a.setProperty("texClass", a.texClass), a;
@@ -33161,9 +33161,9 @@ var uc = Ke, f$ = J3, wC = function(e) {
     return r;
   }, t.defaults = tQ({}, uc.AbstractMmlBaseNode.defaults), t;
 }(uc.AbstractMmlBaseNode);
-Zo.TeXAtom = wC;
-wC.prototype.adjustTeXclass = f$.MmlMo.prototype.adjustTeXclass;
-var ql = {}, Q$ = b && b.__extends || function() {
+Zo.TeXAtom = NC;
+NC.prototype.adjustTeXclass = p$.MmlMo.prototype.adjustTeXclass;
+var ql = {}, m$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -33193,8 +33193,8 @@ var ql = {}, Q$ = b && b.__extends || function() {
 };
 Object.defineProperty(ql, "__esModule", { value: !0 });
 ql.MathChoice = void 0;
-var Yh = Ke, p$ = function(e) {
-  Q$(t, e);
+var Yh = Ke, _$ = function(e) {
+  m$(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -33221,13 +33221,13 @@ var Yh = Ke, p$ = function(e) {
     this.parent.replaceChild(s, this), s.setInheritedAttributes(r, n, i, a);
   }, t.defaults = rQ({}, Yh.AbstractMmlBaseNode.defaults), t;
 }(Yh.AbstractMmlBaseNode);
-ql.MathChoice = p$;
+ql.MathChoice = _$;
 var st;
 Object.defineProperty(Bl, "__esModule", { value: !0 });
 Bl.MML = void 0;
 var w5 = Ke, Wh = wo, Zh = Ro, Kh = No, Xh = J3, Jh = Io, eg = Ho, tg = ko, R5 = G3, rg = Po, ng = Fo, ig = Vo, ag = Ul, og = Bo, sg = Uo, lg = Go, ug = zo, cg = qo, dg = $o, Ni = vn, Ii = Xn, Hi = Jn, Tg = jo, N5 = z3, fg = Yo, Qg = Gl, pg = zl, mg = Wo, ki = e2, _g = Zo, hg = ql;
 Bl.MML = (st = {}, st[Wh.MmlMath.prototype.kind] = Wh.MmlMath, st[Zh.MmlMi.prototype.kind] = Zh.MmlMi, st[Kh.MmlMn.prototype.kind] = Kh.MmlMn, st[Xh.MmlMo.prototype.kind] = Xh.MmlMo, st[Jh.MmlMtext.prototype.kind] = Jh.MmlMtext, st[eg.MmlMspace.prototype.kind] = eg.MmlMspace, st[tg.MmlMs.prototype.kind] = tg.MmlMs, st[R5.MmlMrow.prototype.kind] = R5.MmlMrow, st[R5.MmlInferredMrow.prototype.kind] = R5.MmlInferredMrow, st[rg.MmlMfrac.prototype.kind] = rg.MmlMfrac, st[ng.MmlMsqrt.prototype.kind] = ng.MmlMsqrt, st[ig.MmlMroot.prototype.kind] = ig.MmlMroot, st[ag.MmlMstyle.prototype.kind] = ag.MmlMstyle, st[og.MmlMerror.prototype.kind] = og.MmlMerror, st[sg.MmlMpadded.prototype.kind] = sg.MmlMpadded, st[lg.MmlMphantom.prototype.kind] = lg.MmlMphantom, st[ug.MmlMfenced.prototype.kind] = ug.MmlMfenced, st[cg.MmlMenclose.prototype.kind] = cg.MmlMenclose, st[dg.MmlMaction.prototype.kind] = dg.MmlMaction, st[Ni.MmlMsub.prototype.kind] = Ni.MmlMsub, st[Ni.MmlMsup.prototype.kind] = Ni.MmlMsup, st[Ni.MmlMsubsup.prototype.kind] = Ni.MmlMsubsup, st[Ii.MmlMunder.prototype.kind] = Ii.MmlMunder, st[Ii.MmlMover.prototype.kind] = Ii.MmlMover, st[Ii.MmlMunderover.prototype.kind] = Ii.MmlMunderover, st[Hi.MmlMmultiscripts.prototype.kind] = Hi.MmlMmultiscripts, st[Hi.MmlMprescripts.prototype.kind] = Hi.MmlMprescripts, st[Hi.MmlNone.prototype.kind] = Hi.MmlNone, st[Tg.MmlMtable.prototype.kind] = Tg.MmlMtable, st[N5.MmlMlabeledtr.prototype.kind] = N5.MmlMlabeledtr, st[N5.MmlMtr.prototype.kind] = N5.MmlMtr, st[fg.MmlMtd.prototype.kind] = fg.MmlMtd, st[Qg.MmlMaligngroup.prototype.kind] = Qg.MmlMaligngroup, st[pg.MmlMalignmark.prototype.kind] = pg.MmlMalignmark, st[mg.MmlMglyph.prototype.kind] = mg.MmlMglyph, st[ki.MmlSemantics.prototype.kind] = ki.MmlSemantics, st[ki.MmlAnnotation.prototype.kind] = ki.MmlAnnotation, st[ki.MmlAnnotationXML.prototype.kind] = ki.MmlAnnotationXML, st[_g.TeXAtom.prototype.kind] = _g.TeXAtom, st[hg.MathChoice.prototype.kind] = hg.MathChoice, st[w5.TextNode.prototype.kind] = w5.TextNode, st[w5.XMLNode.prototype.kind] = w5.XMLNode, st);
-var m$ = b && b.__extends || function() {
+var h$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -33248,8 +33248,8 @@ var m$ = b && b.__extends || function() {
 }();
 Object.defineProperty(Fl, "__esModule", { value: !0 });
 Fl.MmlFactory = void 0;
-var _$ = Vl, h$ = Bl, g$ = function(e) {
-  m$(t, e);
+var g$ = Vl, v$ = Bl, E$ = function(e) {
+  h$(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -33259,10 +33259,10 @@ var _$ = Vl, h$ = Bl, g$ = function(e) {
     },
     enumerable: !1,
     configurable: !0
-  }), t.defaultNodes = h$.MML, t;
-}(_$.AbstractNodeFactory);
-Fl.MmlFactory = g$;
-var Ga = {}, v$ = b && b.__extends || function() {
+  }), t.defaultNodes = v$.MML, t;
+}(g$.AbstractNodeFactory);
+Fl.MmlFactory = E$;
+var Ga = {}, b$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -33280,7 +33280,7 @@ var Ga = {}, v$ = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), E$ = b && b.__values || function(e) {
+}(), y$ = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -33291,7 +33291,7 @@ var Ga = {}, v$ = b && b.__extends || function() {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, b$ = b && b.__read || function(e, t) {
+}, S$ = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -33310,7 +33310,7 @@ var Ga = {}, v$ = b && b.__extends || function() {
     }
   }
   return a;
-}, y$ = b && b.__spreadArray || function(e, t, r) {
+}, L$ = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -33318,7 +33318,7 @@ var Ga = {}, v$ = b && b.__extends || function() {
 };
 Object.defineProperty(Ga, "__esModule", { value: !0 });
 Ga.BitFieldClass = Ga.BitField = void 0;
-var RC = function() {
+var IC = function() {
   function e() {
     this.bits = 0;
   }
@@ -33326,7 +33326,7 @@ var RC = function() {
     for (var t, r, n = [], i = 0; i < arguments.length; i++)
       n[i] = arguments[i];
     try {
-      for (var a = E$(n), o = a.next(); !o.done; o = a.next()) {
+      for (var a = y$(n), o = a.next(); !o.done; o = a.next()) {
         var s = o.value;
         if (this.has(s))
           throw new Error("Bit already allocated for " + s);
@@ -33361,20 +33361,20 @@ var RC = function() {
     return r;
   }, e.MAXBIT = 1 << 31, e.next = 1, e.names = /* @__PURE__ */ new Map(), e;
 }();
-Ga.BitField = RC;
-function S$() {
+Ga.BitField = IC;
+function x$() {
   for (var e = [], t = 0; t < arguments.length; t++)
     e[t] = arguments[t];
   var r = function(n) {
-    v$(i, n);
+    b$(i, n);
     function i() {
       return n !== null && n.apply(this, arguments) || this;
     }
     return i;
-  }(RC);
-  return r.allocate.apply(r, y$([], b$(e), !1)), r;
+  }(IC);
+  return r.allocate.apply(r, L$([], S$(e), !1)), r;
 }
-Ga.BitFieldClass = S$;
+Ga.BitFieldClass = x$;
 (function(e) {
   var t = b && b.__extends || function() {
     var L = function(x, C) {
@@ -33867,7 +33867,7 @@ Ga.BitFieldClass = S$;
   }();
   e.AbstractMathDocument = y;
 })(Qp);
-var L$ = b && b.__extends || function() {
+var C$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -33888,15 +33888,15 @@ var L$ = b && b.__extends || function() {
 }();
 Object.defineProperty(Pl, "__esModule", { value: !0 });
 Pl.AbstractHandler = void 0;
-var x$ = Qp, C$ = function(e) {
-  L$(t, e);
+var A$ = Qp, D$ = function(e) {
+  C$(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
   return t;
-}(x$.AbstractMathDocument), A$ = function() {
+}(A$.AbstractMathDocument), O$ = function() {
   function e(t, r) {
-    r === void 0 && (r = 5), this.documentClass = C$, this.adaptor = t, this.priority = r;
+    r === void 0 && (r = 5), this.documentClass = D$, this.adaptor = t, this.priority = r;
   }
   return Object.defineProperty(e.prototype, "name", {
     get: function() {
@@ -33910,8 +33910,8 @@ var x$ = Qp, C$ = function(e) {
     return new this.documentClass(t, this.adaptor, r);
   }, e.NAME = "generic", e;
 }();
-Pl.AbstractHandler = A$;
-var $l = {}, jl = {}, D$ = b && b.__extends || function() {
+Pl.AbstractHandler = O$;
+var $l = {}, jl = {}, M$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -33932,8 +33932,8 @@ var $l = {}, jl = {}, D$ = b && b.__extends || function() {
 }();
 Object.defineProperty(jl, "__esModule", { value: !0 });
 jl.HTMLMathItem = void 0;
-var I5 = o4, O$ = function(e) {
-  D$(t, e);
+var I5 = o4, w$ = function(e) {
+  M$(t, e);
   function t(r, n, i, a, o) {
     return i === void 0 && (i = !0), a === void 0 && (a = { node: null, n: 0, delim: "" }), o === void 0 && (o = { node: null, n: 0, delim: "" }), e.call(this, r, n, i, a, o) || this;
   }
@@ -33978,8 +33978,8 @@ var I5 = o4, O$ = function(e) {
     }
   }, t;
 }(I5.AbstractMathItem);
-jl.HTMLMathItem = O$;
-var Yl = {}, M$ = b && b.__extends || function() {
+jl.HTMLMathItem = w$;
+var Yl = {}, R$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -34000,14 +34000,14 @@ var Yl = {}, M$ = b && b.__extends || function() {
 }();
 Object.defineProperty(Yl, "__esModule", { value: !0 });
 Yl.HTMLMathList = void 0;
-var w$ = Mo, R$ = function(e) {
-  M$(t, e);
+var N$ = Mo, I$ = function(e) {
+  R$(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
   return t;
-}(w$.AbstractMathList);
-Yl.HTMLMathList = R$;
+}(N$.AbstractMathList);
+Yl.HTMLMathList = I$;
 var Wl = {}, gg = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
@@ -34030,7 +34030,7 @@ var Wl = {}, gg = b && b.__read || function(e, t) {
 };
 Object.defineProperty(Wl, "__esModule", { value: !0 });
 Wl.HTMLDomStrings = void 0;
-var a0 = S1, N$ = function() {
+var a0 = S1, H$ = function() {
   function e(t) {
     t === void 0 && (t = null);
     var r = this.constructor;
@@ -34077,8 +34077,8 @@ var a0 = S1, N$ = function() {
     processHtmlClass: "mathjax_process"
   }, e;
 }();
-Wl.HTMLDomStrings = N$;
-var I$ = b && b.__extends || function() {
+Wl.HTMLDomStrings = H$;
+var k$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -34138,8 +34138,8 @@ var I$ = b && b.__extends || function() {
 };
 Object.defineProperty($l, "__esModule", { value: !0 });
 $l.HTMLDocument = void 0;
-var cc = Qp, dc = S1, H$ = jl, k$ = Yl, vg = Wl, Tc = o4, P$ = function(e) {
-  I$(t, e);
+var cc = Qp, dc = S1, P$ = jl, F$ = Yl, vg = Wl, Tc = o4, V$ = function(e) {
+  k$(t, e);
   function t(r, n, i) {
     var a = this, o = H5((0, dc.separateOptions)(i, vg.HTMLDomStrings.OPTIONS), 2), s = o[0], l = o[1];
     return a = e.call(this, r, n, s) || this, a.domStrings = a.options.DomStrings || new vg.HTMLDomStrings(l), a.domStrings.adaptor = n, a.styles = [], a;
@@ -34294,10 +34294,10 @@ var cc = Qp, dc = S1, H$ = jl, k$ = Yl, vg = Wl, Tc = o4, P$ = function(e) {
     this.styles.push(r);
   }, t.prototype.getStyles = function() {
     return this.styles;
-  }, t.KIND = "HTML", t.OPTIONS = Yi(Yi({}, cc.AbstractMathDocument.OPTIONS), { renderActions: (0, dc.expandable)(Yi(Yi({}, cc.AbstractMathDocument.OPTIONS.renderActions), { styles: [Tc.STATE.INSERTED + 1, "", "updateStyleSheet", !1] })), MathList: k$.HTMLMathList, MathItem: H$.HTMLMathItem, DomStrings: null }), t;
+  }, t.KIND = "HTML", t.OPTIONS = Yi(Yi({}, cc.AbstractMathDocument.OPTIONS), { renderActions: (0, dc.expandable)(Yi(Yi({}, cc.AbstractMathDocument.OPTIONS.renderActions), { styles: [Tc.STATE.INSERTED + 1, "", "updateStyleSheet", !1] })), MathList: F$.HTMLMathList, MathItem: P$.HTMLMathItem, DomStrings: null }), t;
 }(cc.AbstractMathDocument);
-$l.HTMLDocument = P$;
-var F$ = b && b.__extends || function() {
+$l.HTMLDocument = V$;
+var B$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -34318,11 +34318,11 @@ var F$ = b && b.__extends || function() {
 }();
 Object.defineProperty(kl, "__esModule", { value: !0 });
 kl.HTMLHandler = void 0;
-var V$ = Pl, B$ = $l, U$ = function(e) {
-  F$(t, e);
+var U$ = Pl, G$ = $l, z$ = function(e) {
+  B$(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
-    return r.documentClass = B$.HTMLDocument, r;
+    return r.documentClass = G$.HTMLDocument, r;
   }
   return t.prototype.handlesDocument = function(r) {
     var n = this.adaptor;
@@ -34342,28 +34342,28 @@ var V$ = Pl, B$ = $l, U$ = function(e) {
     }
     return e.prototype.create.call(this, r, n);
   }, t;
-}(V$.AbstractHandler);
-kl.HTMLHandler = U$;
+}(U$.AbstractHandler);
+kl.HTMLHandler = z$;
 Object.defineProperty(Hl, "__esModule", { value: !0 });
 Hl.RegisterHTMLHandler = void 0;
-var G$ = Rl, z$ = kl;
-function q$(e) {
-  var t = new z$.HTMLHandler(e);
-  return G$.mathjax.handlers.register(t), t;
+var q$ = Rl, $$ = kl;
+function j$(e) {
+  var t = new $$.HTMLHandler(e);
+  return q$.mathjax.handlers.register(t), t;
 }
-Hl.RegisterHTMLHandler = q$;
+Hl.RegisterHTMLHandler = j$;
 var Zl = {}, Kl = {}, Xl = {};
 Object.defineProperty(Xl, "__esModule", { value: !0 });
 Xl.AbstractFindMath = void 0;
-var Eg = S1, $$ = function() {
+var Eg = S1, Y$ = function() {
   function e(t) {
     var r = this.constructor;
     this.options = (0, Eg.userOptions)((0, Eg.defaultOptions)({}, r.OPTIONS), t);
   }
   return e.OPTIONS = {}, e;
 }();
-Xl.AbstractFindMath = $$;
-var j$ = b && b.__extends || function() {
+Xl.AbstractFindMath = Y$;
+var W$ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -34403,8 +34403,8 @@ var j$ = b && b.__extends || function() {
 };
 Object.defineProperty(Kl, "__esModule", { value: !0 });
 Kl.FindTeX = void 0;
-var Y$ = Xl, k5 = e1, fc = o4, W$ = function(e) {
-  j$(t, e);
+var Z$ = Xl, k5 = e1, fc = o4, K$ = function(e) {
+  W$(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
     return n.getPatterns(), n;
@@ -34461,8 +34461,8 @@ var Y$ = Xl, k5 = e1, fc = o4, W$ = function(e) {
     processEnvironments: !0,
     processRefs: !0
   }, t;
-}(Y$.AbstractFindMath);
-Kl.FindTeX = W$;
+}(Z$.AbstractFindMath);
+Kl.FindTeX = K$;
 var vp = {}, Bt = {}, Qc = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
@@ -34474,7 +34474,7 @@ var vp = {}, Bt = {}, Qc = b && b.__values || function(e) {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, Z$ = b && b.__read || function(e, t) {
+}, X$ = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -34493,14 +34493,14 @@ var vp = {}, Bt = {}, Qc = b && b.__values || function(e) {
     }
   }
   return a;
-}, K$ = b && b.__spreadArray || function(e, t, r) {
+}, J$ = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
   return e.concat(a || Array.prototype.slice.call(t));
 };
 Object.defineProperty(Bt, "__esModule", { value: !0 });
-var yg = Ke, X$ = J3, nQ;
+var yg = Ke, ej = J3, nQ;
 (function(e) {
   var t = /* @__PURE__ */ new Map([
     ["autoOP", !0],
@@ -34584,7 +34584,7 @@ var yg = Ke, X$ = J3, nQ;
   function d(w) {
     for (var H = [], V = 1; V < arguments.length; V++)
       H[V - 1] = arguments[V];
-    w.removeProperty.apply(w, K$([], Z$(H), !1));
+    w.removeProperty.apply(w, J$([], X$(H), !1));
   }
   e.removeProperties = d;
   function T(w, H) {
@@ -34636,7 +34636,7 @@ var yg = Ke, X$ = J3, nQ;
     var q = w, B = q.getForms();
     try {
       for (var $ = Qc(B), X = $.next(); !X.done; X = $.next()) {
-        var ae = X.value, oe = X$.MmlMo.OPTABLE[ae][q.getText()];
+        var ae = X.value, oe = ej.MmlMo.OPTABLE[ae][q.getText()];
         if (oe)
           return oe;
       }
@@ -34666,11 +34666,11 @@ var h3 = b && b.__values || function(e) {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, J$ = b && b.__importDefault || function(e) {
+}, tj = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(vp, "__esModule", { value: !0 });
-var Sg = Ke, w1 = J$(Bt), iQ;
+var Sg = Ke, w1 = tj(Bt), iQ;
 (function(e) {
   e.cleanStretchy = function(a) {
     var o, s, l = a.data;
@@ -34859,7 +34859,7 @@ var Sg = Ke, w1 = J$(Bt), iQ;
 vp.default = iQ;
 var P5 = {}, F5 = {}, Lt = {};
 Object.defineProperty(Lt, "__esModule", { value: !0 });
-var ej = function() {
+var rj = function() {
   function e(t, r) {
     for (var n = [], i = 2; i < arguments.length; i++)
       n[i - 2] = arguments[i];
@@ -34882,7 +34882,7 @@ var ej = function() {
     return n.join("");
   }, e.pattern = /%(\d+|\{\d+\}|\{[a-z]+:\%\d+(?:\|(?:%\{\d+\}|%.|[^\}])*)+\}|.)/g, e;
 }();
-Lt.default = ej;
+Lt.default = rj;
 var Lg;
 function Ut() {
   if (Lg)
@@ -35218,7 +35218,7 @@ function Ut() {
     }
   }(l || (l = {})), F5.default = l, F5;
 }
-var Jl = {}, tj = b && b.__values || function(e) {
+var Jl = {}, nj = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -35248,16 +35248,16 @@ var Jl = {}, tj = b && b.__values || function(e) {
     }
   }
   return a;
-}, rj = b && b.__spreadArray || function(e, t, r) {
+}, ij = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
   return e.concat(a || Array.prototype.slice.call(t));
-}, nj = b && b.__importDefault || function(e) {
+}, aj = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Jl, "__esModule", { value: !0 });
-var ij = nj(Bt), aj = function() {
+var oj = aj(Bt), sj = function() {
   function e(t, r, n) {
     this._factory = t, this._env = r, this.global = {}, this.stack = [], this.global = { isInner: n }, this.stack = [this._factory.create("start", this.global)], r && (this.stack[0].env = r), this.env = this.stack[0].env;
   }
@@ -35274,15 +35274,15 @@ var ij = nj(Bt), aj = function() {
     for (var t, r, n = [], i = 0; i < arguments.length; i++)
       n[i] = arguments[i];
     try {
-      for (var a = tj(n), o = a.next(); !o.done; o = a.next()) {
+      for (var a = nj(n), o = a.next(); !o.done; o = a.next()) {
         var s = o.value;
         if (!!s) {
-          var l = ij.default.isNode(s) ? this._factory.create("mml", s) : s;
+          var l = oj.default.isNode(s) ? this._factory.create("mml", s) : s;
           l.global = this.global;
           var u = xg(this.stack.length ? this.Top().checkItem(l) : [null, !0], 2), c = u[0], d = u[1];
           if (!!d) {
             if (c) {
-              this.Pop(), this.Push.apply(this, rj([], xg(c), !1));
+              this.Pop(), this.Push.apply(this, ij([], xg(c), !1));
               continue;
             }
             this.stack.push(l), l.env ? (l.copyEnv && Object.assign(l.env, this.env), this.env = l.env) : l.env = this.env;
@@ -35314,7 +35314,7 @@ var ij = nj(Bt), aj = function() {
 ]`;
   }, e;
 }();
-Jl.default = aj;
+Jl.default = sj;
 var Cg;
 function B1() {
   if (Cg)
@@ -35591,7 +35591,7 @@ function B1() {
   }();
   return P5.default = l, P5;
 }
-var e7 = {}, Ep = {}, $r = {}, oj = b && b.__extends || function() {
+var e7 = {}, Ep = {}, $r = {}, lj = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -35633,7 +35633,7 @@ var e7 = {}, Ep = {}, $r = {}, oj = b && b.__extends || function() {
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
   return e.concat(a || Array.prototype.slice.call(t));
-}, sj = b && b.__values || function(e) {
+}, uj = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -35644,12 +35644,12 @@ var e7 = {}, Ep = {}, $r = {}, oj = b && b.__extends || function() {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, lj = b && b.__importDefault || function(e) {
+}, cj = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty($r, "__esModule", { value: !0 });
 $r.BaseItem = $r.MmlStack = void 0;
-var Dg = lj(Lt), NC = function() {
+var Dg = cj(Lt), HC = function() {
   function e(t) {
     this._nodes = t;
   }
@@ -35697,9 +35697,9 @@ var Dg = lj(Lt), NC = function() {
     return (r = this.factory.configuration.nodeFactory).create.apply(r, Ag([t], aQ(n), !1));
   }, e;
 }();
-$r.MmlStack = NC;
-var uj = function(e) {
-  oj(t, e);
+$r.MmlStack = HC;
+var dj = function(e) {
+  lj(t, e);
   function t(r) {
     for (var n = [], i = 1; i < arguments.length; i++)
       n[i - 1] = arguments[i];
@@ -35765,7 +35765,7 @@ var uj = function(e) {
   }, t.prototype.clearEnv = function() {
     var r, n;
     try {
-      for (var i = sj(Object.keys(this.env)), a = i.next(); !a.done; a = i.next()) {
+      for (var i = uj(Object.keys(this.env)), a = i.next(); !a.done; a = i.next()) {
         var o = a.value;
         delete this.env[o];
       }
@@ -35794,9 +35794,9 @@ var uj = function(e) {
     right: ["MissingLeftExtraRight", "Missing \\left or extra \\right"],
     middle: ["ExtraMiddle", "Extra \\middle"]
   }, t;
-}(NC);
-$r.BaseItem = uj;
-var IC = b && b.__extends || function() {
+}(HC);
+$r.BaseItem = dj;
+var kC = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -35816,22 +35816,22 @@ var IC = b && b.__extends || function() {
   };
 }(), pc;
 Object.defineProperty(Ep, "__esModule", { value: !0 });
-var cj = $r, dj = s4, Og = function(e) {
-  IC(t, e);
+var Tj = $r, fj = s4, Og = function(e) {
+  kC(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
   return t;
-}(cj.BaseItem), Tj = function(e) {
-  IC(t, e);
+}(Tj.BaseItem), Qj = function(e) {
+  kC(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.defaultKind = "dummy", r.configuration = null, r;
   }
   return t.DefaultStackItems = (pc = {}, pc[Og.prototype.kind] = Og, pc), t;
-}(dj.AbstractFactory);
-Ep.default = Tj;
-var u4 = {}, fj = b && b.__read || function(e, t) {
+}(fj.AbstractFactory);
+Ep.default = Qj;
+var u4 = {}, pj = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -35850,17 +35850,17 @@ var u4 = {}, fj = b && b.__read || function(e, t) {
     }
   }
   return a;
-}, Qj = b && b.__spreadArray || function(e, t, r) {
+}, mj = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
   return e.concat(a || Array.prototype.slice.call(t));
-}, pj = b && b.__importDefault || function(e) {
+}, _j = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(u4, "__esModule", { value: !0 });
 u4.NodeFactory = void 0;
-var mj = pj(Bt), _j = function() {
+var hj = _j(Bt), gj = function() {
   function e() {
     this.mmlFactory = null, this.factory = {
       node: e.createNode,
@@ -35872,7 +35872,7 @@ var mj = pj(Bt), _j = function() {
   return e.createNode = function(t, r, n, i, a) {
     n === void 0 && (n = []), i === void 0 && (i = {});
     var o = t.mmlFactory.create(r);
-    return o.setChildren(n), a && o.appendChild(a), mj.default.setProperties(o, i), o;
+    return o.setChildren(n), a && o.appendChild(a), hj.default.setProperties(o, i), o;
   }, e.createToken = function(t, r, n, i) {
     n === void 0 && (n = {}), i === void 0 && (i = "");
     var a = t.create("text", i);
@@ -35892,14 +35892,14 @@ var mj = pj(Bt), _j = function() {
   }, e.prototype.create = function(t) {
     for (var r = [], n = 1; n < arguments.length; n++)
       r[n - 1] = arguments[n];
-    var i = this.factory[t] || this.factory.node, a = i.apply(void 0, Qj([this, r[0]], fj(r.slice(1)), !1));
+    var i = this.factory[t] || this.factory.node, a = i.apply(void 0, mj([this, r[0]], pj(r.slice(1)), !1));
     return t === "node" && this.configuration.addNode(r[0], a), a;
   }, e.prototype.get = function(t) {
     return this.factory[t];
   }, e;
 }();
-u4.NodeFactory = _j;
-var hj = b && b.__read || function(e, t) {
+u4.NodeFactory = gj;
+var vj = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -35918,7 +35918,7 @@ var hj = b && b.__read || function(e, t) {
     }
   }
   return a;
-}, gj = b && b.__spreadArray || function(e, t, r) {
+}, Ej = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -35934,13 +35934,13 @@ var hj = b && b.__read || function(e, t) {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, HC = b && b.__importDefault || function(e) {
+}, PC = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(e7, "__esModule", { value: !0 });
-var vj = HC(Ep), Ej = u4, wg = HC(Bt), Rg = S1, bj = function() {
+var bj = PC(Ep), yj = u4, wg = PC(Bt), Rg = S1, Sj = function() {
   function e(t, r) {
-    r === void 0 && (r = []), this.options = {}, this.packageData = /* @__PURE__ */ new Map(), this.parsers = [], this.root = null, this.nodeLists = {}, this.error = !1, this.handlers = t.handlers, this.nodeFactory = new Ej.NodeFactory(), this.nodeFactory.configuration = this, this.nodeFactory.setCreators(t.nodes), this.itemFactory = new vj.default(t.items), this.itemFactory.configuration = this, Rg.defaultOptions.apply(void 0, gj([this.options], hj(r), !1)), (0, Rg.defaultOptions)(this.options, t.options);
+    r === void 0 && (r = []), this.options = {}, this.packageData = /* @__PURE__ */ new Map(), this.parsers = [], this.root = null, this.nodeLists = {}, this.error = !1, this.handlers = t.handlers, this.nodeFactory = new yj.NodeFactory(), this.nodeFactory.configuration = this, this.nodeFactory.setCreators(t.nodes), this.itemFactory = new bj.default(t.items), this.itemFactory.configuration = this, Rg.defaultOptions.apply(void 0, Ej([this.options], vj(r), !1)), (0, Rg.defaultOptions)(this.options, t.options);
   }
   return e.prototype.pushParser = function(t) {
     this.parsers.unshift(t);
@@ -36001,7 +36001,7 @@ var vj = HC(Ep), Ej = u4, wg = HC(Bt), Rg = S1, bj = function() {
     return !!t;
   }, e;
 }();
-e7.default = bj;
+e7.default = Sj;
 var a2 = {};
 (function(e) {
   var t = b && b.__extends || function() {
@@ -36616,7 +36616,7 @@ var Et = {}, Ko = {};
 var k2 = {}, Xe = {}, jr = {};
 Object.defineProperty(jr, "__esModule", { value: !0 });
 jr.Macro = jr.Symbol = void 0;
-var yj = function() {
+var Lj = function() {
   function e(t, r, n) {
     this._symbol = t, this._char = r, this._attributes = n;
   }
@@ -36640,8 +36640,8 @@ var yj = function() {
     configurable: !0
   }), e;
 }();
-jr.Symbol = yj;
-var Sj = function() {
+jr.Symbol = Lj;
+var xj = function() {
   function e(t, r, n) {
     n === void 0 && (n = []), this._symbol = t, this._func = r, this._args = n;
   }
@@ -36665,7 +36665,7 @@ var Sj = function() {
     configurable: !0
   }), e;
 }();
-jr.Macro = Sj;
+jr.Macro = xj;
 var ei = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
@@ -36703,7 +36703,7 @@ var ei = b && b.__extends || function() {
     }
   }
   return a;
-}, kC = b && b.__values || function(e) {
+}, FC = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -36714,7 +36714,7 @@ var ei = b && b.__extends || function() {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, PC = b && b.__spreadArray || function(e, t, r) {
+}, VC = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -36722,14 +36722,14 @@ var ei = b && b.__extends || function() {
 };
 Object.defineProperty(Xe, "__esModule", { value: !0 });
 Xe.EnvironmentMap = Xe.CommandMap = Xe.MacroMap = Xe.DelimiterMap = Xe.CharacterMap = Xe.AbstractParseMap = Xe.RegExpMap = Xe.AbstractSymbolMap = Xe.parseResult = void 0;
-var FC = jr, Lj = Ko;
+var BC = jr, Cj = Ko;
 function Xo(e) {
   return e === void 0 ? !0 : e;
 }
 Xe.parseResult = Xo;
 var bp = function() {
   function e(t, r) {
-    this._name = t, this._parser = r, Lj.MapHandler.register(this);
+    this._name = t, this._parser = r, Cj.MapHandler.register(this);
   }
   return Object.defineProperty(e.prototype, "name", {
     get: function() {
@@ -36754,7 +36754,7 @@ var bp = function() {
   }), e;
 }();
 Xe.AbstractSymbolMap = bp;
-var xj = function(e) {
+var Aj = function(e) {
   ei(t, e);
   function t(r, n, i) {
     var a = e.call(this, r, n) || this;
@@ -36766,7 +36766,7 @@ var xj = function(e) {
     return this.contains(r) ? r : null;
   }, t;
 }(bp);
-Xe.RegExpMap = xj;
+Xe.RegExpMap = Aj;
 var yp = function(e) {
   ei(t, e);
   function t() {
@@ -36784,13 +36784,13 @@ var yp = function(e) {
   }, t;
 }(bp);
 Xe.AbstractParseMap = yp;
-var VC = function(e) {
+var UC = function(e) {
   ei(t, e);
   function t(r, n, i) {
     var a, o, s = e.call(this, r, n) || this;
     try {
-      for (var l = kC(Object.keys(i)), u = l.next(); !u.done; u = l.next()) {
-        var c = u.value, d = i[c], T = t2(typeof d == "string" ? [d, null] : d, 2), f = T[0], Q = T[1], h = new FC.Symbol(c, f, Q);
+      for (var l = FC(Object.keys(i)), u = l.next(); !u.done; u = l.next()) {
+        var c = u.value, d = i[c], T = t2(typeof d == "string" ? [d, null] : d, 2), f = T[0], Q = T[1], h = new BC.Symbol(c, f, Q);
         s.add(c, h);
       }
     } catch (v) {
@@ -36807,8 +36807,8 @@ var VC = function(e) {
   }
   return t;
 }(yp);
-Xe.CharacterMap = VC;
-var Cj = function(e) {
+Xe.CharacterMap = UC;
+var Dj = function(e) {
   ei(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -36817,15 +36817,15 @@ var Cj = function(e) {
     var n = t2(r, 2), i = n[0], a = n[1];
     return e.prototype.parse.call(this, [i, "\\" + a]);
   }, t;
-}(VC);
-Xe.DelimiterMap = Cj;
+}(UC);
+Xe.DelimiterMap = Dj;
 var Sp = function(e) {
   ei(t, e);
   function t(r, n, i) {
     var a, o, s = e.call(this, r, null) || this;
     try {
-      for (var l = kC(Object.keys(n)), u = l.next(); !u.done; u = l.next()) {
-        var c = u.value, d = n[c], T = t2(typeof d == "string" ? [d] : d), f = T[0], Q = T.slice(1), h = new FC.Macro(c, i[f], Q);
+      for (var l = FC(Object.keys(n)), u = l.next(); !u.done; u = l.next()) {
+        var c = u.value, d = n[c], T = t2(typeof d == "string" ? [d] : d), f = T[0], Q = T.slice(1), h = new BC.Macro(c, i[f], Q);
         s.add(c, h);
       }
     } catch (v) {
@@ -36845,11 +36845,11 @@ var Sp = function(e) {
     return n ? n.func : null;
   }, t.prototype.parse = function(r) {
     var n = t2(r, 2), i = n[0], a = n[1], o = this.lookup(a), s = this.parserFor(a);
-    return !o || !s ? null : Xo(s.apply(void 0, PC([i, o.symbol], t2(o.args), !1)));
+    return !o || !s ? null : Xo(s.apply(void 0, VC([i, o.symbol], t2(o.args), !1)));
   }, t;
 }(yp);
 Xe.MacroMap = Sp;
-var Aj = function(e) {
+var Oj = function(e) {
   ei(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -36860,12 +36860,12 @@ var Aj = function(e) {
       return null;
     var l = i.currentCS;
     i.currentCS = "\\" + a;
-    var u = s.apply(void 0, PC([i, "\\" + o.symbol], t2(o.args), !1));
+    var u = s.apply(void 0, VC([i, "\\" + o.symbol], t2(o.args), !1));
     return i.currentCS = l, Xo(u);
   }, t;
 }(Sp);
-Xe.CommandMap = Aj;
-var Dj = function(e) {
+Xe.CommandMap = Oj;
+var Mj = function(e) {
   ei(t, e);
   function t(r, n, i, a) {
     var o = e.call(this, r, i, a) || this;
@@ -36876,7 +36876,7 @@ var Dj = function(e) {
     return !o || !s ? null : Xo(this.parser(i, o.symbol, s, o.args));
   }, t;
 }(Sp);
-Xe.EnvironmentMap = Dj;
+Xe.EnvironmentMap = Mj;
 var Ze = {}, a1 = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
@@ -36924,7 +36924,7 @@ var Ze = {}, a1 = b && b.__extends || function() {
 };
 Object.defineProperty(Ze, "__esModule", { value: !0 });
 Ze.EquationItem = Ze.EqnArrayItem = Ze.ArrayItem = Ze.DotsItem = Ze.NonscriptItem = Ze.NotItem = Ze.FnItem = Ze.MmlItem = Ze.CellItem = Ze.PositionItem = Ze.StyleItem = Ze.EndItem = Ze.BeginItem = Ze.RightItem = Ze.Middle = Ze.LeftItem = Ze.OverItem = Ze.SubsupItem = Ze.PrimeItem = Ze.CloseItem = Ze.OpenItem = Ze.StopItem = Ze.StartItem = void 0;
-var Oj = Ko, Mj = i4, za = Ke, G2 = Lp(Lt), O2 = Lp(Ut()), yt = Lp(Bt), St = $r, wj = function(e) {
+var wj = Ko, Rj = i4, za = Ke, G2 = Lp(Lt), O2 = Lp(Ut()), yt = Lp(Bt), St = $r, Nj = function(e) {
   a1(t, e);
   function t(r, n) {
     var i = e.call(this, r) || this;
@@ -36950,8 +36950,8 @@ var Oj = Ko, Mj = i4, za = Ke, G2 = Lp(Lt), O2 = Lp(Ut()), yt = Lp(Bt), St = $r,
     return e.prototype.checkItem.call(this, r);
   }, t;
 }(St.BaseItem);
-Ze.StartItem = wj;
-var Rj = function(e) {
+Ze.StartItem = Nj;
+var Ij = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -36970,8 +36970,8 @@ var Rj = function(e) {
     configurable: !0
   }), t;
 }(St.BaseItem);
-Ze.StopItem = Rj;
-var Nj = function(e) {
+Ze.StopItem = Ij;
+var Hj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37001,8 +37001,8 @@ var Nj = function(e) {
     ]
   }), t;
 }(St.BaseItem);
-Ze.OpenItem = Nj;
-var Ij = function(e) {
+Ze.OpenItem = Hj;
+var kj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37021,8 +37021,8 @@ var Ij = function(e) {
     configurable: !0
   }), t;
 }(St.BaseItem);
-Ze.CloseItem = Ij;
-var Hj = function(e) {
+Ze.CloseItem = kj;
+var Pj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37042,8 +37042,8 @@ var Hj = function(e) {
     return yt.default.setChild(i, i.sup, a), [[i, r], !0];
   }, t;
 }(St.BaseItem);
-Ze.PrimeItem = Hj;
-var kj = function(e) {
+Ze.PrimeItem = Pj;
+var Fj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37091,8 +37091,8 @@ var kj = function(e) {
     ]
   }), t;
 }(St.BaseItem);
-Ze.SubsupItem = kj;
-var Pj = function(e) {
+Ze.SubsupItem = Fj;
+var Vj = function(e) {
   a1(t, e);
   function t(r) {
     var n = e.call(this, r) || this;
@@ -37122,8 +37122,8 @@ var Pj = function(e) {
     return "over[" + this.getProperty("num") + " / " + this.nodes.join("; ") + "]";
   }, t;
 }(St.BaseItem);
-Ze.OverItem = Pj;
-var Fj = function(e) {
+Ze.OverItem = Vj;
+var Bj = function(e) {
   a1(t, e);
   function t(r, n) {
     var i = e.call(this, r) || this;
@@ -37156,8 +37156,8 @@ var Fj = function(e) {
     ]
   }), t;
 }(St.BaseItem);
-Ze.LeftItem = Fj;
-var Vj = function(e) {
+Ze.LeftItem = Bj;
+var Uj = function(e) {
   a1(t, e);
   function t(r, n, i) {
     var a = e.call(this, r) || this;
@@ -37177,8 +37177,8 @@ var Vj = function(e) {
     configurable: !0
   }), t;
 }(St.BaseItem);
-Ze.Middle = Vj;
-var Bj = function(e) {
+Ze.Middle = Uj;
+var Gj = function(e) {
   a1(t, e);
   function t(r, n, i) {
     var a = e.call(this, r) || this;
@@ -37198,8 +37198,8 @@ var Bj = function(e) {
     configurable: !0
   }), t;
 }(St.BaseItem);
-Ze.RightItem = Bj;
-var Uj = function(e) {
+Ze.RightItem = Gj;
+var zj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37227,8 +37227,8 @@ var Uj = function(e) {
     return e.prototype.checkItem.call(this, r);
   }, t;
 }(St.BaseItem);
-Ze.BeginItem = Uj;
-var Gj = function(e) {
+Ze.BeginItem = zj;
+var qj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37247,8 +37247,8 @@ var Gj = function(e) {
     configurable: !0
   }), t;
 }(St.BaseItem);
-Ze.EndItem = Gj;
-var zj = function(e) {
+Ze.EndItem = qj;
+var $j = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37266,8 +37266,8 @@ var zj = function(e) {
     return [[this.factory.create("mml", n), r], !0];
   }, t;
 }(St.BaseItem);
-Ze.StyleItem = zj;
-var qj = function(e) {
+Ze.StyleItem = $j;
+var jj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37301,8 +37301,8 @@ var qj = function(e) {
     return e.prototype.checkItem.call(this, r);
   }, t;
 }(St.BaseItem);
-Ze.PositionItem = qj;
-var $j = function(e) {
+Ze.PositionItem = jj;
+var Yj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37321,8 +37321,8 @@ var $j = function(e) {
     configurable: !0
   }), t;
 }(St.BaseItem);
-Ze.CellItem = $j;
-var jj = function(e) {
+Ze.CellItem = Yj;
+var Wj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37341,8 +37341,8 @@ var jj = function(e) {
     configurable: !0
   }), t;
 }(St.BaseItem);
-Ze.MmlItem = jj;
-var Yj = function(e) {
+Ze.MmlItem = Wj;
+var Zj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37369,18 +37369,18 @@ var Yj = function(e) {
         if (a != null && [0, 0, 1, 1, 0, 1, 1, 0, 0, 0][a[2]])
           return [[n, r], !0];
       }
-      var o = this.create("token", "mo", { texClass: za.TEXCLASS.NONE }, Mj.entities.ApplyFunction);
+      var o = this.create("token", "mo", { texClass: za.TEXCLASS.NONE }, Rj.entities.ApplyFunction);
       return [[n, o, r], !0];
     }
     return e.prototype.checkItem.apply(this, arguments);
   }, t;
 }(St.BaseItem);
-Ze.FnItem = Yj;
-var Wj = function(e) {
+Ze.FnItem = Zj;
+var Kj = function(e) {
   a1(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
-    return r.remap = Oj.MapHandler.getMap("not_remap"), r;
+    return r.remap = wj.MapHandler.getMap("not_remap"), r;
   }
   return Object.defineProperty(t.prototype, "kind", {
     get: function() {
@@ -37399,8 +37399,8 @@ var Wj = function(e) {
     return n = this.create("node", "TeXAtom", [s], { texClass: za.TEXCLASS.REL }), [[n, r], !0];
   }, t;
 }(St.BaseItem);
-Ze.NotItem = Wj;
-var Zj = function(e) {
+Ze.NotItem = Kj;
+var Xj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37425,8 +37425,8 @@ var Zj = function(e) {
     return [[r], !0];
   }, t;
 }(St.BaseItem);
-Ze.NonscriptItem = Zj;
-var Kj = function(e) {
+Ze.NonscriptItem = Xj;
+var Jj = function(e) {
   a1(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
@@ -37448,8 +37448,8 @@ var Kj = function(e) {
     return [[n, r], !0];
   }, t;
 }(St.BaseItem);
-Ze.DotsItem = Kj;
-var BC = function(e) {
+Ze.DotsItem = Jj;
+var GC = function(e) {
   a1(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
@@ -37525,8 +37525,8 @@ var BC = function(e) {
     }
   }, t;
 }(St.BaseItem);
-Ze.ArrayItem = BC;
-var Xj = function(e) {
+Ze.ArrayItem = GC;
+var eY = function(e) {
   a1(t, e);
   function t(r) {
     for (var n = [], i = 1; i < arguments.length; i++)
@@ -37562,9 +37562,9 @@ var Xj = function(e) {
       }
     }
   }, t;
-}(BC);
-Ze.EqnArrayItem = Xj;
-var Jj = function(e) {
+}(GC);
+Ze.EqnArrayItem = eY;
+var tY = function(e) {
   a1(t, e);
   function t(r) {
     for (var n = [], i = 1; i < arguments.length; i++)
@@ -37594,7 +37594,7 @@ var Jj = function(e) {
     return e.prototype.checkItem.call(this, r);
   }, t;
 }(St.BaseItem);
-Ze.EquationItem = Jj;
+Ze.EquationItem = tY;
 var N1 = {};
 (function(e) {
   Object.defineProperty(e, "__esModule", { value: !0 }), e.TexConstant = void 0, function(t) {
@@ -37786,7 +37786,7 @@ var qa = b && b.__assign || function() {
     }
     return e;
   }, qa.apply(this, arguments);
-}, eY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+}, rY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -37794,18 +37794,18 @@ var qa = b && b.__assign || function() {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), tY = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), nY = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), rY = b && b.__importStar || function(e) {
+}), iY = b && b.__importStar || function(e) {
   if (e && e.__esModule)
     return e;
   var t = {};
   if (e != null)
     for (var r in e)
-      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && eY(t, e, r);
-  return tY(t, e), t;
+      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && rY(t, e, r);
+  return nY(t, e), t;
 }, xp = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
@@ -37829,7 +37829,7 @@ var qa = b && b.__assign || function() {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(rr, "__esModule", { value: !0 });
-var Cp = rY(Ze), Re = t7(Bt), y1 = t7(Lt), r7 = t7(B1()), Ap = N1, T1 = t7(Ut()), c4 = Ke, UC = a2, GC = Cn, sQ = i4, nY = S1, ze = {}, iY = 1.2 / 0.85, aY = {
+var Cp = iY(Ze), Re = t7(Bt), y1 = t7(Lt), r7 = t7(B1()), Ap = N1, T1 = t7(Ut()), c4 = Ke, zC = a2, qC = Cn, sQ = i4, aY = S1, ze = {}, oY = 1.2 / 0.85, sY = {
   fontfamily: 1,
   fontsize: 1,
   fontweight: 1,
@@ -37912,10 +37912,10 @@ ze.SetStyle = function(e, t, r, n, i) {
   e.stack.env.style = r, e.stack.env.level = i, e.Push(e.itemFactory.create("style").setProperty("styles", { displaystyle: n, scriptlevel: i }));
 };
 ze.SetSize = function(e, t, r) {
-  e.stack.env.size = r, e.Push(e.itemFactory.create("style").setProperty("styles", { mathsize: (0, GC.em)(r) }));
+  e.stack.env.size = r, e.Push(e.itemFactory.create("style").setProperty("styles", { mathsize: (0, qC.em)(r) }));
 };
 ze.Spacer = function(e, t, r) {
-  var n = e.create("node", "mspace", [], { width: (0, GC.em)(r) }), i = e.create("node", "mstyle", [n], { scriptlevel: 0 });
+  var n = e.create("node", "mspace", [], { width: (0, qC.em)(r) }), i = e.create("node", "mstyle", [n], { scriptlevel: 0 });
   e.Push(i);
 };
 ze.LeftRight = function(e, t) {
@@ -37956,9 +37956,9 @@ ze.Sqrt = function(e, t) {
   var r = e.GetBrackets(t), n = e.GetArgument(t);
   n === "\\frac" && (n += "{" + e.GetArgument(n) + "}{" + e.GetArgument(n) + "}");
   var i = new r7.default(n, e.stack.env, e.configuration).mml();
-  r ? i = e.create("node", "mroot", [i, zC(e, r)]) : i = e.create("node", "msqrt", [i]), e.Push(i);
+  r ? i = e.create("node", "mroot", [i, $C(e, r)]) : i = e.create("node", "msqrt", [i]), e.Push(i);
 };
-function zC(e, t) {
+function $C(e, t) {
   var r = e.stack.env, n = r.inRoot;
   r.inRoot = !0;
   var i = new r7.default(t, r, e.configuration), a = i.mml(), o = i.stack.global;
@@ -37969,7 +37969,7 @@ function zC(e, t) {
   return r.inRoot = n, a;
 }
 ze.Root = function(e, t) {
-  var r = e.GetUpTo(t, "\\of"), n = e.ParseArg(t), i = e.create("node", "mroot", [n, zC(e, r)]);
+  var r = e.GetUpTo(t, "\\of"), n = e.ParseArg(t), i = e.create("node", "mroot", [n, $C(e, r)]);
   e.Push(i);
 };
 ze.MoveRoot = function(e, t, r) {
@@ -38037,7 +38037,7 @@ ze.MmlToken = function(e, t) {
     var l = n.match(/^([a-z]+)\s*=\s*('[^']*'|"[^"]*"|[^ ,]*)\s*,?\s*/i);
     if (!l)
       throw new y1.default("InvalidMathMLAttr", "Invalid MathML attribute: %1", n);
-    if (!s.attributes.hasDefault(l[1]) && !aY[l[1]])
+    if (!s.attributes.hasDefault(l[1]) && !sY[l[1]])
       throw new y1.default("UnknownAttrForElement", "%1 is not a recognized attribute for %2", l[1], r);
     var u = T1.default.MmlFilterAttribute(e, l[1], l[2].replace(/^(['"])(.*)\1$/, "$2"));
     u && (u.toLowerCase() === "true" ? u = !0 : u.toLowerCase() === "false" && (u = !1), a[l[1]] = u, o.push(l[1])), n = n.substr(l[0].length);
@@ -38116,7 +38116,7 @@ ze.rule = function(e, t) {
   r && (a = e.create("node", "mpadded", [a], { voffset: r }), r.match(/^\-/) ? (Re.default.setAttribute(a, "height", r), Re.default.setAttribute(a, "depth", "+" + r.substr(1))) : Re.default.setAttribute(a, "height", "+" + r)), e.Push(a);
 };
 ze.MakeBig = function(e, t, r, n) {
-  n *= iY;
+  n *= oY;
   var i = String(n).replace(/(\.\d\d\d).+/, "$1") + "em", a = e.GetDelimiter(t, !0), o = e.create("token", "mo", {
     minsize: i,
     maxsize: i,
@@ -38143,7 +38143,7 @@ ze.FrameBox = function(e, t) {
   var r = e.GetBrackets(t), n = e.GetBrackets(t) || "c", i = T1.default.internalMath(e, e.GetArgument(t));
   r && (i = [e.create("node", "mpadded", i, {
     width: r,
-    "data-align": (0, nY.lookup)(n, { l: "left", r: "right" }, "center")
+    "data-align": (0, aY.lookup)(n, { l: "left", r: "right" }, "center")
   })]);
   var a = e.create("node", "TeXAtom", [e.create("node", "menclose", i, { notation: "box" })], { texClass: c4.TEXCLASS.ORD });
   e.Push(a);
@@ -38287,12 +38287,12 @@ ze.HandleLabel = function(e, t) {
       throw new y1.default("MultipleCommand", "Multiple %1", e.currentCS);
     if (e.tags.label = r, (e.tags.allLabels[r] || e.tags.labels[r]) && !e.options.ignoreDuplicateLabels)
       throw new y1.default("MultipleLabel", "Label '%1' multiply defined", r);
-    e.tags.labels[r] = new UC.Label();
+    e.tags.labels[r] = new zC.Label();
   }
 };
 ze.HandleRef = function(e, t, r) {
   var n = e.GetArgument(t), i = e.tags.allLabels[n] || e.tags.labels[n];
-  i || (e.tags.refUpdate || (e.tags.redo = !0), i = new UC.Label());
+  i || (e.tags.refUpdate || (e.tags.redo = !0), i = new zC.Label());
   var a = i.tag;
   r && (a = e.tags.formatTag(a));
   var o = e.create("node", "mrow", T1.default.internalMath(e, a), {
@@ -38319,7 +38319,7 @@ ze.MathChoice = function(e, t) {
   e.Push(e.create("node", "MathChoice", [r, n, i, a]));
 };
 rr.default = ze;
-var Zr = {}, oY = b && b.__read || function(e, t) {
+var Zr = {}, lY = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -38338,16 +38338,16 @@ var Zr = {}, oY = b && b.__read || function(e, t) {
     }
   }
   return a;
-}, sY = b && b.__spreadArray || function(e, t, r) {
+}, uY = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
   return e.concat(a || Array.prototype.slice.call(t));
-}, qC = b && b.__importDefault || function(e) {
+}, jC = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Zr, "__esModule", { value: !0 });
-var lY = qC(Bt), mc = N1, Ng = qC(Ut()), lQ;
+var cY = jC(Bt), mc = N1, Ng = jC(Ut()), lQ;
 (function(e) {
   function t(u, c) {
     var d = Ng.default.getFontDef(u), T = u.stack.env;
@@ -38375,7 +38375,7 @@ var lY = qC(Bt), mc = N1, Ng = qC(Ut()), lQ;
     var d = c.attributes || {};
     d.stretchy = !1;
     var T = u.create("token", "mo", d, c.char);
-    lY.default.setProperty(T, "fixStretchy", !0), u.configuration.addNode("fixStretchy", T), u.Push(T);
+    cY.default.setProperty(T, "fixStretchy", !0), u.configuration.addNode("fixStretchy", T), u.Push(T);
   }
   e.mathchar0mo = a;
   function o(u, c) {
@@ -38394,12 +38394,12 @@ var lY = qC(Bt), mc = N1, Ng = qC(Ut()), lQ;
   e.delimiter = s;
   function l(u, c, d, T) {
     var f = T[0], Q = u.itemFactory.create("begin").setProperties({ name: c, end: f });
-    Q = d.apply(void 0, sY([u, Q], oY(T.slice(1)), !1)), u.Push(Q);
+    Q = d.apply(void 0, uY([u, Q], lY(T.slice(1)), !1)), u.Push(Q);
   }
   e.environment = l;
 })(lQ || (lQ = {}));
 Zr.default = lQ;
-var uY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+var dY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -38407,21 +38407,21 @@ var uY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), cY = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), TY = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), dY = b && b.__importStar || function(e) {
+}), fY = b && b.__importStar || function(e) {
   if (e && e.__esModule)
     return e;
   var t = {};
   if (e != null)
     for (var r in e)
-      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && uY(t, e, r);
-  return cY(t, e), t;
+      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && dY(t, e, r);
+  return TY(t, e), t;
 }, Dp = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
-}, Kr = dY(Xe), xe = N1, Op = Dp(rr), Z2 = Dp(Zr), TY = Dp(Ut()), et = Ke, K1 = Cn;
+}, Kr = fY(Xe), xe = N1, Op = Dp(rr), Z2 = Dp(Zr), QY = Dp(Ut()), et = Ke, K1 = Cn;
 new Kr.RegExpMap("letter", Z2.default.variable, /[a-z]/i);
 new Kr.RegExpMap("digit", Z2.default.digit, /[0-9.,]/);
 new Kr.RegExpMap("command", Z2.default.controlSequence, /^\\/);
@@ -39051,7 +39051,7 @@ new Kr.EnvironmentMap("environment", Z2.default.environment, {
     !0,
     !0,
     "rcl",
-    TY.default.cols(0, K1.MATHSPACE.thickmathspace),
+    QY.default.cols(0, K1.MATHSPACE.thickmathspace),
     ".5em"
   ]
 }, Op.default);
@@ -39102,7 +39102,7 @@ new Kr.CharacterMap("not_remap", null, {
   "\u22B5": "\u22ED",
   "\u2203": "\u2204"
 });
-var fY = b && b.__extends || function() {
+var pY = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -39120,7 +39120,7 @@ var fY = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), QY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+}(), mY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -39128,19 +39128,19 @@ var fY = b && b.__extends || function() {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), pY = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), _Y = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), mY = b && b.__importStar || function(e) {
+}), hY = b && b.__importStar || function(e) {
   if (e && e.__esModule)
     return e;
   var t = {};
   if (e != null)
     for (var r in e)
-      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && QY(t, e, r);
-  return pY(t, e), t;
-}, _Y = b && b.__values || function(e) {
+      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && mY(t, e, r);
+  return _Y(t, e), t;
+}, gY = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -39151,32 +39151,32 @@ var fY = b && b.__extends || function() {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, $C = b && b.__importDefault || function(e) {
+}, YC = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 }, Zt;
 Object.defineProperty(k2, "__esModule", { value: !0 });
 k2.BaseConfiguration = k2.BaseTags = k2.Other = void 0;
-var hY = Et, gY = Ko, jC = $C(Lt), vY = $C(Bt), EY = Xe, at = mY(Ze), bY = a2, yY = pp;
-new EY.CharacterMap("remap", null, {
+var vY = Et, EY = Ko, WC = YC(Lt), bY = YC(Bt), yY = Xe, at = hY(Ze), SY = a2, LY = pp;
+new yY.CharacterMap("remap", null, {
   "-": "\u2212",
   "*": "\u2217",
   "`": "\u2018"
 });
-function YC(e, t) {
-  var r = e.stack.env.font, n = r ? { mathvariant: e.stack.env.font } : {}, i = gY.MapHandler.getMap("remap").lookup(t), a = (0, yY.getRange)(t), o = a ? a[3] : "mo", s = e.create("token", o, n, i ? i.char : t);
-  a[4] && s.attributes.set("mathvariant", a[4]), o === "mo" && (vY.default.setProperty(s, "fixStretchy", !0), e.configuration.addNode("fixStretchy", s)), e.Push(s);
+function ZC(e, t) {
+  var r = e.stack.env.font, n = r ? { mathvariant: e.stack.env.font } : {}, i = EY.MapHandler.getMap("remap").lookup(t), a = (0, LY.getRange)(t), o = a ? a[3] : "mo", s = e.create("token", o, n, i ? i.char : t);
+  a[4] && s.attributes.set("mathvariant", a[4]), o === "mo" && (bY.default.setProperty(s, "fixStretchy", !0), e.configuration.addNode("fixStretchy", s)), e.Push(s);
 }
-k2.Other = YC;
-function SY(e, t) {
-  throw new jC.default("UndefinedControlSequence", "Undefined control sequence %1", "\\" + t);
+k2.Other = ZC;
+function xY(e, t) {
+  throw new WC.default("UndefinedControlSequence", "Undefined control sequence %1", "\\" + t);
 }
-function LY(e, t) {
-  throw new jC.default("UnknownEnv", "Unknown environment '%1'", t);
+function CY(e, t) {
+  throw new WC.default("UnknownEnv", "Unknown environment '%1'", t);
 }
-function xY(e) {
+function AY(e) {
   var t, r, n = e.data;
   try {
-    for (var i = _Y(n.getList("nonscript")), a = i.next(); !a.done; a = i.next()) {
+    for (var i = gY(n.getList("nonscript")), a = i.next(); !a.done; a = i.next()) {
       var o = a.value;
       if (o.attributes.get("scriptlevel") > 0) {
         var s = o.parent;
@@ -39198,15 +39198,15 @@ function xY(e) {
     }
   }
 }
-var WC = function(e) {
-  fY(t, e);
+var KC = function(e) {
+  pY(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
   return t;
-}(bY.AbstractTags);
-k2.BaseTags = WC;
-k2.BaseConfiguration = hY.Configuration.create("base", {
+}(SY.AbstractTags);
+k2.BaseTags = KC;
+k2.BaseConfiguration = vY.Configuration.create("base", {
   handler: {
     character: ["command", "special", "letter", "digit"],
     delimiter: ["delimiter"],
@@ -39214,9 +39214,9 @@ k2.BaseConfiguration = hY.Configuration.create("base", {
     environment: ["environment"]
   },
   fallback: {
-    character: YC,
-    macro: SY,
-    environment: LY
+    character: ZC,
+    macro: xY,
+    environment: CY
   },
   items: (Zt = {}, Zt[at.StartItem.prototype.kind] = at.StartItem, Zt[at.StopItem.prototype.kind] = at.StopItem, Zt[at.OpenItem.prototype.kind] = at.OpenItem, Zt[at.CloseItem.prototype.kind] = at.CloseItem, Zt[at.PrimeItem.prototype.kind] = at.PrimeItem, Zt[at.SubsupItem.prototype.kind] = at.SubsupItem, Zt[at.OverItem.prototype.kind] = at.OverItem, Zt[at.LeftItem.prototype.kind] = at.LeftItem, Zt[at.Middle.prototype.kind] = at.Middle, Zt[at.RightItem.prototype.kind] = at.RightItem, Zt[at.BeginItem.prototype.kind] = at.BeginItem, Zt[at.EndItem.prototype.kind] = at.EndItem, Zt[at.StyleItem.prototype.kind] = at.StyleItem, Zt[at.PositionItem.prototype.kind] = at.PositionItem, Zt[at.CellItem.prototype.kind] = at.CellItem, Zt[at.MmlItem.prototype.kind] = at.MmlItem, Zt[at.FnItem.prototype.kind] = at.FnItem, Zt[at.NotItem.prototype.kind] = at.NotItem, Zt[at.NonscriptItem.prototype.kind] = at.NonscriptItem, Zt[at.DotsItem.prototype.kind] = at.DotsItem, Zt[at.ArrayItem.prototype.kind] = at.ArrayItem, Zt[at.EqnArrayItem.prototype.kind] = at.EqnArrayItem, Zt[at.EquationItem.prototype.kind] = at.EquationItem, Zt),
   options: {
@@ -39224,11 +39224,11 @@ k2.BaseConfiguration = hY.Configuration.create("base", {
     baseURL: typeof document > "u" || document.getElementsByTagName("base").length === 0 ? "" : String(document.location).replace(/#.*$/, "")
   },
   tags: {
-    base: WC
+    base: KC
   },
-  postprocessors: [[xY, -4]]
+  postprocessors: [[AY, -4]]
 });
-var CY = b && b.__extends || function() {
+var DY = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -39255,7 +39255,7 @@ var CY = b && b.__extends || function() {
     }
     return e;
   }, Vs.apply(this, arguments);
-}, AY = b && b.__read || function(e, t) {
+}, OY = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -39279,17 +39279,17 @@ var CY = b && b.__extends || function() {
 };
 Object.defineProperty(Zl, "__esModule", { value: !0 });
 Zl.TeX = void 0;
-var Ig = Do, Hg = S1, kg = Kl, Pi = Jo(vp), Pg = Jo(Bt), DY = Jo(B1()), OY = Jo(Lt), MY = Jo(e7), V5 = a2, wY = Et, RY = function(e) {
-  CY(t, e);
+var Ig = Do, Hg = S1, kg = Kl, Pi = Jo(vp), Pg = Jo(Bt), MY = Jo(B1()), wY = Jo(Lt), RY = Jo(e7), V5 = a2, NY = Et, IY = function(e) {
+  DY(t, e);
   function t(r) {
     r === void 0 && (r = {});
-    var n = this, i = AY((0, Hg.separateOptions)(r, t.OPTIONS, kg.FindTeX.OPTIONS), 3), a = i[0], o = i[1], s = i[2];
+    var n = this, i = OY((0, Hg.separateOptions)(r, t.OPTIONS, kg.FindTeX.OPTIONS), 3), a = i[0], o = i[1], s = i[2];
     n = e.call(this, o) || this, n.findTeX = n.options.FindTeX || new kg.FindTeX(s);
-    var l = n.options.packages, u = n.configuration = t.configure(l), c = n._parseOptions = new MY.default(u, [n.options, V5.TagsFactory.OPTIONS]);
+    var l = n.options.packages, u = n.configuration = t.configure(l), c = n._parseOptions = new RY.default(u, [n.options, V5.TagsFactory.OPTIONS]);
     return (0, Hg.userOptions)(c.options, a), u.config(n), t.tags(c, u), n.postFilters.add(Pi.default.cleanSubSup, -6), n.postFilters.add(Pi.default.setInherited, -5), n.postFilters.add(Pi.default.moveLimits, -4), n.postFilters.add(Pi.default.cleanStretchy, -3), n.postFilters.add(Pi.default.cleanAttributes, -2), n.postFilters.add(Pi.default.combineRelations, -1), n;
   }
   return t.configure = function(r) {
-    var n = new wY.ParserConfiguration(r, ["tex"]);
+    var n = new NY.ParserConfiguration(r, ["tex"]);
     return n.init(), n;
   }, t.tags = function(r, n) {
     V5.TagsFactory.addTags(n.tags), V5.TagsFactory.setDefault(r.options.tags), r.tags = V5.TagsFactory.getDefault(), r.tags.configuration = r;
@@ -39311,10 +39311,10 @@ var Ig = Do, Hg = S1, kg = Kl, Pi = Jo(vp), Pg = Jo(Bt), DY = Jo(B1()), OY = Jo(
     this.parseOptions.tags.startEquation(r);
     var o;
     try {
-      var s = new DY.default(this.latex, { display: i, isInner: !1 }, this.parseOptions);
+      var s = new MY.default(this.latex, { display: i, isInner: !1 }, this.parseOptions);
       a = s.mml(), o = s.stack.global;
     } catch (l) {
-      if (!(l instanceof OY.default))
+      if (!(l instanceof wY.default))
         throw l;
       this.parseOptions.error = !0, a = this.options.formatError(this, l);
     }
@@ -39328,8 +39328,8 @@ var Ig = Do, Hg = S1, kg = Kl, Pi = Jo(vp), Pg = Jo(Bt), DY = Jo(B1()), OY = Jo(
     return r.formatError(n);
   } }), t;
 }(Ig.AbstractInputJax);
-Zl.TeX = RY;
-var n7 = {}, NY = {};
+Zl.TeX = IY;
+var n7 = {}, HY = {};
 (function(e) {
   var t = b && b.__importDefault || function(o) {
     return o && o.__esModule ? o : { default: o };
@@ -39348,8 +39348,8 @@ var n7 = {}, NY = {};
     mathtip: "Mathtip",
     texttip: ["Macro", "\\mathtip{#1}{\\text{#2}}", 2]
   }, e.ActionMethods), e.ActionConfiguration = r.Configuration.create("action", { handler: { macro: ["action-macros"] } });
-})(NY);
-var $a = {}, $3 = {}, ZC = b && b.__extends || function() {
+})(HY);
+var $a = {}, $3 = {}, XC = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -39381,8 +39381,8 @@ var $a = {}, $3 = {}, ZC = b && b.__extends || function() {
 };
 Object.defineProperty($3, "__esModule", { value: !0 });
 $3.FlalignItem = $3.MultlineItem = void 0;
-var KC = Ze, IY = Mp(Ut()), yr = Mp(Bt), XC = Mp(Lt), _c = N1, HY = function(e) {
-  ZC(t, e);
+var JC = Ze, kY = Mp(Ut()), yr = Mp(Bt), eA = Mp(Lt), _c = N1, PY = function(e) {
+  XC(t, e);
   function t(r) {
     for (var n = [], i = 1; i < arguments.length; i++)
       n[i - 1] = arguments[i];
@@ -39396,12 +39396,12 @@ var KC = Ze, IY = Mp(Ut()), yr = Mp(Bt), XC = Mp(Lt), _c = N1, HY = function(e) 
     enumerable: !1,
     configurable: !0
   }), t.prototype.EndEntry = function() {
-    this.table.length && IY.default.fixInitialMO(this.factory.configuration, this.nodes);
+    this.table.length && kY.default.fixInitialMO(this.factory.configuration, this.nodes);
     var r = this.getProperty("shove"), n = this.create("node", "mtd", this.nodes, r ? { columnalign: r } : {});
     this.setProperty("shove", null), this.row.push(n), this.Clear();
   }, t.prototype.EndRow = function() {
     if (this.row.length !== 1)
-      throw new XC.default("MultlineRowsOneCol", "The rows within the %1 environment must have exactly one column", "multline");
+      throw new eA.default("MultlineRowsOneCol", "The rows within the %1 environment must have exactly one column", "multline");
     var r = this.create("node", "mtr", this.row);
     this.table.push(r), this.row = [];
   }, t.prototype.EndTable = function() {
@@ -39417,10 +39417,10 @@ var KC = Ze, IY = Mp(Ut()), yr = Mp(Bt), XC = Mp(Lt), _c = N1, HY = function(e) 
     }
     this.factory.configuration.tags.end();
   }, t;
-}(KC.ArrayItem);
-$3.MultlineItem = HY;
-var kY = function(e) {
-  ZC(t, e);
+}(JC.ArrayItem);
+$3.MultlineItem = PY;
+var FY = function(e) {
+  XC(t, e);
   function t(r, n, i, a, o) {
     var s = e.call(this, r) || this;
     return s.name = n, s.numbered = i, s.padded = a, s.center = o, s.factory.configuration.tags.start(n, i, i), s;
@@ -39435,7 +39435,7 @@ var kY = function(e) {
     e.prototype.EndEntry.call(this);
     var r = this.getProperty("xalignat");
     if (!!r && this.row.length > r)
-      throw new XC.default("XalignOverflow", "Extra %1 in row of %2", "&", this.name);
+      throw new eA.default("XalignOverflow", "Extra %1 in row of %2", "&", this.name);
   }, t.prototype.EndRow = function() {
     for (var r, n = this.row, i = this.getProperty("xalignat"); n.length < i; )
       n.push(this.create("node", "mtd"));
@@ -39453,8 +39453,8 @@ var kY = function(e) {
       delete r.width, delete this.global.indentalign;
     }
   }, t;
-}(KC.EqnArrayItem);
-$3.FlalignItem = kY;
+}(JC.EqnArrayItem);
+$3.FlalignItem = FY;
 var d4 = {};
 (function(e) {
   var t = b && b.__assign || function() {
@@ -39633,7 +39633,7 @@ var d4 = {};
     h.tags.tag(y, g);
   }, e.AmsMethods.HandleNoTag = d.default.HandleNoTag, e.AmsMethods.HandleRef = d.default.HandleRef, e.AmsMethods.Macro = d.default.Macro, e.AmsMethods.Accent = d.default.Accent, e.AmsMethods.Tilde = d.default.Tilde, e.AmsMethods.Array = d.default.Array, e.AmsMethods.Spacer = d.default.Spacer, e.AmsMethods.NamedOp = d.default.NamedOp, e.AmsMethods.EqnArray = d.default.EqnArray, e.AmsMethods.Equation = d.default.Equation;
 })(d4);
-var PY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+var VY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -39641,21 +39641,21 @@ var PY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), FY = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), BY = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), VY = b && b.__importStar || function(e) {
+}), UY = b && b.__importStar || function(e) {
   if (e && e.__esModule)
     return e;
   var t = {};
   if (e != null)
     for (var r in e)
-      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && PY(t, e, r);
-  return FY(t, e), t;
-}, JC = b && b.__importDefault || function(e) {
+      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && VY(t, e, r);
+  return BY(t, e), t;
+}, tA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
-}, i7 = d4, o2 = VY(Xe), V1 = N1, T4 = JC(Zr), g3 = JC(Ut()), F0 = Ke, cQ = Cn;
+}, i7 = d4, o2 = UY(Xe), V1 = N1, T4 = tA(Zr), g3 = tA(Ut()), F0 = Ke, cQ = Cn;
 new o2.CharacterMap("AMSmath-mathchar0mo", T4.default.mathchar0mo, {
   iiiint: ["\u2A0C", { texClass: F0.TEXCLASS.OP }]
 });
@@ -40005,7 +40005,7 @@ new o2.CommandMap("AMSsymbols-macros", {
   implies: ["Macro", "\\;\\Longrightarrow\\;"],
   impliedby: ["Macro", "\\;\\Longleftarrow\\;"]
 }, i7.AmsMethods);
-var BY = b && b.__extends || function() {
+var GY = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -40026,21 +40026,21 @@ var BY = b && b.__extends || function() {
 }(), B5;
 Object.defineProperty($a, "__esModule", { value: !0 });
 $a.AmsConfiguration = $a.AmsTags = void 0;
-var eA = Et, U5 = $3, UY = a2, Fg = d4, GY = Xe, tA = function(e) {
-  BY(t, e);
+var rA = Et, U5 = $3, zY = a2, Fg = d4, qY = Xe, nA = function(e) {
+  GY(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
   return t;
-}(UY.AbstractTags);
-$a.AmsTags = tA;
-var zY = function(e) {
-  new GY.CommandMap(Fg.NEW_OPS, {}, {}), e.append(eA.Configuration.local({
+}(zY.AbstractTags);
+$a.AmsTags = nA;
+var $Y = function(e) {
+  new qY.CommandMap(Fg.NEW_OPS, {}, {}), e.append(rA.Configuration.local({
     handler: { macro: [Fg.NEW_OPS] },
     priority: -1
   }));
 };
-$a.AmsConfiguration = eA.Configuration.create("ams", {
+$a.AmsConfiguration = rA.Configuration.create("ams", {
   handler: {
     character: ["AMSmath-operatorLetter"],
     delimiter: ["AMSsymbols-delimiter", "AMSmath-delimiter"],
@@ -40056,8 +40056,8 @@ $a.AmsConfiguration = eA.Configuration.create("ams", {
     environment: ["AMSmath-environment"]
   },
   items: (B5 = {}, B5[U5.MultlineItem.prototype.kind] = U5.MultlineItem, B5[U5.FlalignItem.prototype.kind] = U5.FlalignItem, B5),
-  tags: { ams: tA },
-  init: zY,
+  tags: { ams: nA },
+  init: $Y,
   config: function(e, t) {
     t.parseOptions.options.multlineWidth && (t.parseOptions.options.ams.multlineWidth = t.parseOptions.options.multlineWidth), delete t.parseOptions.options.multlineWidth;
   },
@@ -40069,11 +40069,11 @@ $a.AmsConfiguration = eA.Configuration.create("ams", {
     }
   }
 });
-var wp = {}, Rp = {}, rA = b && b.__importDefault || function(e) {
+var wp = {}, Rp = {}, iA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Rp, "__esModule", { value: !0 });
-var G5 = rA(B1()), qY = k2, $Y = Ke, Fi = rA(Bt), Yn = {};
+var G5 = iA(B1()), jY = k2, YY = Ke, Fi = iA(Bt), Yn = {};
 Yn.CD = function(e, t) {
   e.Push(t);
   var r = e.itemFactory.create("array"), n = e.configuration.options.amscd;
@@ -40092,7 +40092,7 @@ Yn.arrow = function(e, t) {
   if (r.match(/[><VA.|=]/))
     e.i++;
   else
-    return (0, qY.Other)(e, t);
+    return (0, jY.Other)(e, t);
   var n = e.stack.Top();
   (!n.isKind("array") || n.Size()) && (Yn.cell(e, t), n = e.stack.Top());
   for (var i = n, a = i.table.length % 2 === 1, o = (i.row.length + (a ? 0 : 1)) % 2; o; )
@@ -40131,7 +40131,7 @@ Yn.arrow = function(e, t) {
         }
       } else {
         var g = e.create("token", "mo", u, c);
-        s = g, (d || T) && (s = e.create("node", "mrow"), d && Fi.default.appendChildren(s, [new G5.default("\\scriptstyle\\llap{" + d + "}", e.stack.env, e.configuration).mml()]), g.texClass = $Y.TEXCLASS.ORD, Fi.default.appendChildren(s, [g]), T && Fi.default.appendChildren(s, [new G5.default("\\scriptstyle\\rlap{" + T + "}", e.stack.env, e.configuration).mml()]));
+        s = g, (d || T) && (s = e.create("node", "mrow"), d && Fi.default.appendChildren(s, [new G5.default("\\scriptstyle\\llap{" + d + "}", e.stack.env, e.configuration).mml()]), g.texClass = YY.TEXCLASS.ORD, Fi.default.appendChildren(s, [g]), T && Fi.default.appendChildren(s, [new G5.default("\\scriptstyle\\rlap{" + T + "}", e.stack.env, e.configuration).mml()]));
       }
     }
   s && e.Push(s), Yn.cell(e, t);
@@ -40147,7 +40147,7 @@ Yn.minCDarrowheight = function(e, t) {
   e.stack.env.CD_minh = e.GetDimen(t);
 };
 Rp.default = Yn;
-var jY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+var WY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -40155,22 +40155,22 @@ var jY = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), YY = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), ZY = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), WY = b && b.__importStar || function(e) {
+}), KY = b && b.__importStar || function(e) {
   if (e && e.__esModule)
     return e;
   var t = {};
   if (e != null)
     for (var r in e)
-      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && jY(t, e, r);
-  return YY(t, e), t;
-}, nA = b && b.__importDefault || function(e) {
+      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && WY(t, e, r);
+  return ZY(t, e), t;
+}, aA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
-}, Np = WY(Xe), ZY = nA(Zr), Ip = nA(Rp);
-new Np.EnvironmentMap("amscd_environment", ZY.default.environment, { CD: "CD" }, Ip.default);
+}, Np = KY(Xe), XY = aA(Zr), Ip = aA(Rp);
+new Np.EnvironmentMap("amscd_environment", XY.default.environment, { CD: "CD" }, Ip.default);
 new Np.CommandMap("amscd_macros", {
   minCDarrowwidth: "minCDarrowwidth",
   minCDarrowheight: "minCDarrowheight"
@@ -40178,8 +40178,8 @@ new Np.CommandMap("amscd_macros", {
 new Np.MacroMap("amscd_special", { "@": "arrow" }, Ip.default);
 Object.defineProperty(wp, "__esModule", { value: !0 });
 wp.AmsCdConfiguration = void 0;
-var KY = Et;
-wp.AmsCdConfiguration = KY.Configuration.create("amscd", {
+var JY = Et;
+wp.AmsCdConfiguration = JY.Configuration.create("amscd", {
   handler: {
     character: ["amscd_special"],
     macro: ["amscd_macros"],
@@ -40195,7 +40195,7 @@ wp.AmsCdConfiguration = KY.Configuration.create("amscd", {
     }
   }
 });
-var XY = {};
+var eW = {};
 (function(e) {
   var t = b && b.__importDefault || function(s) {
     return s && s.__esModule ? s : { default: s };
@@ -40234,8 +40234,8 @@ var XY = {};
     return s;
   };
   new n.CommandMap("bbox", { bbox: "BBox" }, e.BboxMethods), e.BboxConfiguration = r.Configuration.create("bbox", { handler: { macro: ["bbox"] } });
-})(XY);
-var JY = {};
+})(eW);
+var tW = {};
 (function(e) {
   var t = b && b.__values || function(d) {
     var T = typeof Symbol == "function" && Symbol.iterator, f = T && d[T], Q = 0;
@@ -40290,8 +40290,8 @@ var JY = {};
     nodes: { token: u },
     postprocessors: [c]
   });
-})(JY);
-var Hp = {}, a7 = {}, eW = b && b.__extends || function() {
+})(tW);
+var Hp = {}, a7 = {}, rW = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -40309,13 +40309,13 @@ var Hp = {}, a7 = {}, eW = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), tW = b && b.__importDefault || function(e) {
+}(), nW = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(a7, "__esModule", { value: !0 });
 a7.BraketItem = void 0;
-var Vg = $r, hc = Ke, rW = tW(Ut()), nW = function(e) {
-  eW(t, e);
+var Vg = $r, hc = Ke, iW = nW(Ut()), aW = function(e) {
+  rW(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -40336,24 +40336,24 @@ var Vg = $r, hc = Ke, rW = tW(Ut()), nW = function(e) {
   }, t.prototype.toMml = function() {
     var r = e.prototype.toMml.call(this), n = this.getProperty("open"), i = this.getProperty("close");
     if (this.getProperty("stretchy"))
-      return rW.default.fenced(this.factory.configuration, n, r, i);
+      return iW.default.fenced(this.factory.configuration, n, r, i);
     var a = { fence: !0, stretchy: !1, symmetric: !0, texClass: hc.TEXCLASS.OPEN }, o = this.create("token", "mo", a, n);
     a.texClass = hc.TEXCLASS.CLOSE;
     var s = this.create("token", "mo", a, i), l = this.create("node", "mrow", [o, r, s], { open: n, close: i, texClass: hc.TEXCLASS.INNER });
     return l;
   }, t;
 }(Vg.BaseItem);
-a7.BraketItem = nW;
-var kp = {}, iA = b && b.__importDefault || function(e) {
+a7.BraketItem = aW;
+var kp = {}, oA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(kp, "__esModule", { value: !0 });
-var iW = iA(rr), gc = Ke, aW = iA(Lt), o7 = {};
-o7.Macro = iW.default.Macro;
+var oW = oA(rr), gc = Ke, sW = oA(Lt), o7 = {};
+o7.Macro = oW.default.Macro;
 o7.Braket = function(e, t, r, n, i, a) {
   var o = e.GetNext();
   if (o === "")
-    throw new aW.default("MissingArgFor", "Missing argument for %1", e.currentCS);
+    throw new sW.default("MissingArgFor", "Missing argument for %1", e.currentCS);
   var s = !0;
   o === "{" && (e.i++, s = !1), e.Push(e.itemFactory.create("braket").setProperties({
     barmax: a,
@@ -40382,10 +40382,10 @@ o7.Bar = function(e, t) {
   e.Push(s), n.setProperty("barcount", n.getProperty("barcount") + 1), s = e.create("token", "mo", { stretchy: !0, braketbar: !0 }, r), e.Push(s), s = e.create("node", "TeXAtom", [], { texClass: gc.TEXCLASS.OPEN }), e.Push(s);
 };
 kp.default = o7;
-var oW = b && b.__importDefault || function(e) {
+var lW = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
-}, aA = Xe, oA = oW(kp);
-new aA.CommandMap("Braket-macros", {
+}, sA = Xe, lA = lW(kp);
+new sA.CommandMap("Braket-macros", {
   bra: ["Macro", "{\\langle {#1} \\vert}", 1],
   ket: ["Macro", "{\\vert {#1} \\rangle}", 1],
   braket: ["Braket", "\u27E8", "\u27E9", !1, 1 / 0],
@@ -40397,15 +40397,15 @@ new aA.CommandMap("Braket-macros", {
   ketbra: ["Macro", "{\\vert {#1} \\rangle\\langle {#2} \\vert}", 2],
   Ketbra: ["Macro", "{\\left\\vert {#1} \\right\\rangle\\left\\langle {#2} \\right\\vert}", 2],
   "|": "Bar"
-}, oA.default);
-new aA.MacroMap("Braket-characters", {
+}, lA.default);
+new sA.MacroMap("Braket-characters", {
   "|": "Bar"
-}, oA.default);
+}, lA.default);
 var vc;
 Object.defineProperty(Hp, "__esModule", { value: !0 });
 Hp.BraketConfiguration = void 0;
-var sW = Et, Bg = a7;
-Hp.BraketConfiguration = sW.Configuration.create("braket", {
+var uW = Et, Bg = a7;
+Hp.BraketConfiguration = uW.Configuration.create("braket", {
   handler: {
     character: ["Braket-characters"],
     macro: ["Braket-macros"]
@@ -40636,7 +40636,7 @@ var Pp = {}, s7 = {}, l7 = {};
   };
   e.clearDocument = ct;
 })(l7);
-var lW = b && b.__extends || function() {
+var cW = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -40654,7 +40654,7 @@ var lW = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), uW = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+}(), dW = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -40662,28 +40662,28 @@ var lW = b && b.__extends || function() {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), cW = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), TW = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), dW = b && b.__importStar || function(e) {
+}), fW = b && b.__importStar || function(e) {
   if (e && e.__esModule)
     return e;
   var t = {};
   if (e != null)
     for (var r in e)
-      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && uW(t, e, r);
-  return cW(t, e), t;
-}, sA = b && b.__importDefault || function(e) {
+      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && dW(t, e, r);
+  return TW(t, e), t;
+}, uA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(s7, "__esModule", { value: !0 });
 s7.ProofTreeItem = void 0;
-var TW = sA(Lt), Ug = $r, fW = sA(Jl), QW = dW(l7), pW = function(e) {
-  lW(t, e);
+var QW = uA(Lt), Ug = $r, pW = uA(Jl), mW = fW(l7), _W = function(e) {
+  cW(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
-    return r.leftLabel = null, r.rigthLabel = null, r.innerStack = new fW.default(r.factory, {}, !0), r;
+    return r.leftLabel = null, r.rigthLabel = null, r.innerStack = new pW.default(r.factory, {}, !0), r;
   }
   return Object.defineProperty(t.prototype, "kind", {
     get: function() {
@@ -40694,10 +40694,10 @@ var TW = sA(Lt), Ug = $r, fW = sA(Jl), QW = dW(l7), pW = function(e) {
   }), t.prototype.checkItem = function(r) {
     if (r.isKind("end") && r.getName() === "prooftree") {
       var n = this.toMml();
-      return QW.setProperty(n, "proof", !0), [[this.factory.create("mml", n), r], !0];
+      return mW.setProperty(n, "proof", !0), [[this.factory.create("mml", n), r], !0];
     }
     if (r.isKind("stop"))
-      throw new TW.default("EnvMissingEnd", "Missing \\end{%1}", this.getName());
+      throw new QW.default("EnvMissingEnd", "Missing \\end{%1}", this.getName());
     return this.innerStack.Push(r), Ug.BaseItem.fail;
   }, t.prototype.toMml = function() {
     var r = e.prototype.toMml.call(this), n = this.innerStack.Top();
@@ -40708,8 +40708,8 @@ var TW = sA(Lt), Ug = $r, fW = sA(Jl), QW = dW(l7), pW = function(e) {
     return this.create("node", "mrow", [i, r], {});
   }, t;
 }(Ug.BaseItem);
-s7.ProofTreeItem = pW;
-var Fp = {}, mW = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+s7.ProofTreeItem = _W;
+var Fp = {}, hW = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -40717,19 +40717,19 @@ var Fp = {}, mW = b && b.__createBinding || (Object.create ? function(e, t, r, n
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), _W = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), gW = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), hW = b && b.__importStar || function(e) {
+}), vW = b && b.__importStar || function(e) {
   if (e && e.__esModule)
     return e;
   var t = {};
   if (e != null)
     for (var r in e)
-      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && mW(t, e, r);
-  return _W(t, e), t;
-}, lA = b && b.__read || function(e, t) {
+      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && hW(t, e, r);
+  return gW(t, e), t;
+}, cA = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -40757,7 +40757,7 @@ var Fp = {}, mW = b && b.__createBinding || (Object.create ? function(e, t, r, n
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Fp, "__esModule", { value: !0 });
-var Yr = Vp(Lt), Ec = Vp(B1()), dQ = Vp(Ut()), Wn = hW(l7), An = {};
+var Yr = Vp(Lt), Ec = Vp(B1()), dQ = Vp(Ut()), Wn = vW(l7), An = {};
 An.Prooftree = function(e, t) {
   e.Push(t);
   var r = e.itemFactory.create("proofTree").setProperties({
@@ -40772,15 +40772,15 @@ An.Axiom = function(e, t) {
   var r = e.stack.Top();
   if (r.kind !== "proofTree")
     throw new Yr.default("IllegalProofCommand", "Proof commands only allowed in prooftree environment.");
-  var n = uA(e, e.GetArgument(t));
+  var n = dA(e, e.GetArgument(t));
   Wn.setProperty(n, "axiom", !0), r.Push(n);
 };
-var uA = function(e, t) {
+var dA = function(e, t) {
   var r = dQ.default.internalMath(e, dQ.default.trimSpaces(t), 0);
   if (!r[0].childNodes[0].childNodes.length)
     return e.create("node", "mrow", []);
   var n = e.create("node", "mspace", [], { width: ".5ex" }), i = e.create("node", "mspace", [], { width: ".5ex" });
-  return e.create("node", "mrow", Gg(Gg([n], lA(r), !1), [i], !1));
+  return e.create("node", "mrow", Gg(Gg([n], cA(r), !1), [i], !1));
 };
 An.Inference = function(e, t, r) {
   var n = e.stack.Top();
@@ -40792,12 +40792,12 @@ An.Inference = function(e, t, r) {
   do
     o.length && o.unshift(e.create("node", "mtd", [], {})), o.unshift(e.create("node", "mtd", [n.Pop()], { rowalign: i ? "top" : "bottom" })), r--;
   while (r > 0);
-  var s = e.create("node", "mtr", o, {}), l = e.create("node", "mtable", [s], { framespacing: "0 0" }), u = uA(e, e.GetArgument(t)), c = n.getProperty("currentLine");
+  var s = e.create("node", "mtr", o, {}), l = e.create("node", "mtable", [s], { framespacing: "0 0" }), u = dA(e, e.GetArgument(t)), c = n.getProperty("currentLine");
   c !== n.getProperty("line") && n.setProperty("currentLine", n.getProperty("line"));
-  var d = cA(e, l, [u], n.getProperty("left"), n.getProperty("right"), c, i);
+  var d = TA(e, l, [u], n.getProperty("left"), n.getProperty("right"), c, i);
   n.setProperty("left", null), n.setProperty("right", null), Wn.setProperty(d, "inference", a), e.configuration.addNode("inference", d), n.Push(d);
 };
-function cA(e, t, r, n, i, a, o) {
+function TA(e, t, r, n, i, a, o) {
   var s = e.create("node", "mtr", [e.create("node", "mtd", [t], {})], {}), l = e.create("node", "mtr", [e.create("node", "mtd", r, {})], {}), u = e.create("node", "mtable", o ? [l, s] : [s, l], { align: "top 2", rowlines: a, framespacing: "0 0" });
   Wn.setProperty(u, "inferenceRule", o ? "up" : "down");
   var c, d;
@@ -40836,10 +40836,10 @@ An.AxiomF = function(e, t) {
   var r = e.stack.Top();
   if (r.kind !== "proofTree")
     throw new Yr.default("IllegalProofCommand", "Proof commands only allowed in prooftree environment.");
-  var n = dA(e, t);
+  var n = fA(e, t);
   Wn.setProperty(n, "axiom", !0), r.Push(n);
 };
-function dA(e, t) {
+function fA(e, t) {
   var r = e.GetNext();
   if (r !== "$")
     throw new Yr.default("IllegalUseOfCommand", "Use of %1 does not match it's definition.", t);
@@ -40847,7 +40847,7 @@ function dA(e, t) {
   var n = e.GetUpTo(t, "$");
   if (n.indexOf("\\fCenter") === -1)
     throw new Yr.default("IllegalUseOfCommand", "Missing \\fCenter in %1.", t);
-  var i = lA(n.split("\\fCenter"), 2), a = i[0], o = i[1], s = new Ec.default(a, e.stack.env, e.configuration).mml(), l = new Ec.default(o, e.stack.env, e.configuration).mml(), u = new Ec.default("\\fCenter", e.stack.env, e.configuration).mml(), c = e.create("node", "mtd", [s], {}), d = e.create("node", "mtd", [u], {}), T = e.create("node", "mtd", [l], {}), f = e.create("node", "mtr", [c, d, T], {}), Q = e.create("node", "mtable", [f], { columnspacing: ".5ex", columnalign: "center 2" });
+  var i = cA(n.split("\\fCenter"), 2), a = i[0], o = i[1], s = new Ec.default(a, e.stack.env, e.configuration).mml(), l = new Ec.default(o, e.stack.env, e.configuration).mml(), u = new Ec.default("\\fCenter", e.stack.env, e.configuration).mml(), c = e.create("node", "mtd", [s], {}), d = e.create("node", "mtd", [u], {}), T = e.create("node", "mtd", [l], {}), f = e.create("node", "mtr", [c, d, T], {}), Q = e.create("node", "mtable", [f], { columnspacing: ".5ex", columnalign: "center 2" });
   return Wn.setProperty(Q, "sequent", !0), e.configuration.addNode("sequent", f), Q;
 }
 An.FCenter = function(e, t) {
@@ -40862,16 +40862,16 @@ An.InferenceF = function(e, t, r) {
   do
     o.length && o.unshift(e.create("node", "mtd", [], {})), o.unshift(e.create("node", "mtd", [n.Pop()], { rowalign: i ? "top" : "bottom" })), r--;
   while (r > 0);
-  var s = e.create("node", "mtr", o, {}), l = e.create("node", "mtable", [s], { framespacing: "0 0" }), u = dA(e, t), c = n.getProperty("currentLine");
+  var s = e.create("node", "mtr", o, {}), l = e.create("node", "mtable", [s], { framespacing: "0 0" }), u = fA(e, t), c = n.getProperty("currentLine");
   c !== n.getProperty("line") && n.setProperty("currentLine", n.getProperty("line"));
-  var d = cA(e, l, [u], n.getProperty("left"), n.getProperty("right"), c, i);
+  var d = TA(e, l, [u], n.getProperty("left"), n.getProperty("right"), c, i);
   n.setProperty("left", null), n.setProperty("right", null), Wn.setProperty(d, "inference", a), e.configuration.addNode("inference", d), n.Push(d);
 };
 Fp.default = An;
-var TA = b && b.__importDefault || function(e) {
+var QA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
-}, fA = TA(Fp), gW = TA(Zr), QA = Xe;
-new QA.CommandMap("Bussproofs-macros", {
+}, pA = QA(Fp), EW = QA(Zr), mA = Xe;
+new mA.CommandMap("Bussproofs-macros", {
   AxiomC: "Axiom",
   UnaryInfC: ["Inference", 1],
   BinaryInfC: ["Inference", 2],
@@ -40905,15 +40905,15 @@ new QA.CommandMap("Bussproofs-macros", {
   TrinaryInf: ["InferenceF", 3],
   QuaternaryInf: ["InferenceF", 4],
   QuinaryInf: ["InferenceF", 5]
-}, fA.default);
-new QA.EnvironmentMap("Bussproofs-environments", gW.default.environment, {
+}, pA.default);
+new mA.EnvironmentMap("Bussproofs-environments", EW.default.environment, {
   prooftree: ["Prooftree", null, !1]
-}, fA.default);
+}, pA.default);
 var bc;
 Object.defineProperty(Pp, "__esModule", { value: !0 });
 Pp.BussproofsConfiguration = void 0;
-var vW = Et, zg = s7, z5 = l7;
-Pp.BussproofsConfiguration = vW.Configuration.create("bussproofs", {
+var bW = Et, zg = s7, z5 = l7;
+Pp.BussproofsConfiguration = bW.Configuration.create("bussproofs", {
   handler: {
     macro: ["Bussproofs-macros"],
     environment: ["Bussproofs-environments"]
@@ -40928,7 +40928,7 @@ Pp.BussproofsConfiguration = vW.Configuration.create("bussproofs", {
     [z5.balanceRules, 1]
   ]
 });
-var EW = {}, pA = {};
+var yW = {}, _A = {};
 (function(e) {
   var t = b && b.__importDefault || function(a) {
     return a && a.__esModule ? a : { default: a };
@@ -40947,13 +40947,13 @@ var EW = {}, pA = {};
     var s = a.GetArgument(o).replace(/,/g, " "), l = a.GetBrackets(o, ""), u = a.ParseArg(o), c = i.default.keyvalOptions(l, e.ENCLOSE_OPTIONS);
     c.notation = s, a.Push(a.create("node", "menclose", [u], c));
   }, new n.CommandMap("enclose", { enclose: "Enclose" }, e.EncloseMethods), e.EncloseConfiguration = r.Configuration.create("enclose", { handler: { macro: ["enclose"] } });
-})(pA);
+})(_A);
 (function(e) {
   var t = b && b.__importDefault || function(s) {
     return s && s.__esModule ? s : { default: s };
   };
   Object.defineProperty(e, "__esModule", { value: !0 }), e.CancelConfiguration = e.CancelMethods = void 0;
-  var r = Et, n = N1, i = Xe, a = t(Ut()), o = pA;
+  var r = Et, n = N1, i = Xe, a = t(Ut()), o = _A;
   e.CancelMethods = {}, e.CancelMethods.Cancel = function(s, l, u) {
     var c = s.GetBrackets(l, ""), d = s.ParseArg(l), T = a.default.keyvalOptions(c, o.ENCLOSE_OPTIONS);
     T.notation = u, s.Push(s.create("node", "menclose", [d], T));
@@ -40970,8 +40970,8 @@ var EW = {}, pA = {};
     xcancel: ["Cancel", n.TexConstant.Notation.UPDIAGONALSTRIKE + " " + n.TexConstant.Notation.DOWNDIAGONALSTRIKE],
     cancelto: "CancelTo"
   }, e.CancelMethods), e.CancelConfiguration = r.Configuration.create("cancel", { handler: { macro: ["cancel"] } });
-})(EW);
-var bW = {}, Bp = {};
+})(yW);
+var SW = {}, Bp = {};
 (function(e) {
   var t = b && b.__read || function(s, l) {
     var u = typeof Symbol == "function" && s[Symbol.iterator];
@@ -41226,8 +41226,8 @@ var bW = {}, Bp = {};
     items: (n = {}, n[T.prototype.kind] = T, n),
     tags: { cases: f }
   });
-})(bW);
-var uo = {}, yW = b && b.__values || function(e) {
+})(SW);
+var uo = {}, LW = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -41243,8 +41243,8 @@ var uo = {}, yW = b && b.__values || function(e) {
 };
 Object.defineProperty(uo, "__esModule", { value: !0 });
 uo.CenternotConfiguration = uo.filterCenterOver = void 0;
-var SW = Et, qg = Up(B1()), $g = Up(Bt), LW = Xe, xW = Up(rr);
-new LW.CommandMap("centernot", {
+var xW = Et, qg = Up(B1()), $g = Up(Bt), CW = Xe, AW = Up(rr);
+new CW.CommandMap("centernot", {
   centerOver: "CenterOver",
   centernot: ["Macro", "\\centerOver{#1}{{\u29F8}}", 1]
 }, {
@@ -41258,12 +41258,12 @@ new LW.CommandMap("centernot", {
     ]);
     e.configuration.addNode("centerOver", i), e.Push(a);
   },
-  Macro: xW.default.Macro
+  Macro: AW.default.Macro
 });
-function mA(e) {
+function hA(e) {
   var t, r, n = e.data;
   try {
-    for (var i = yW(n.getList("centerOver")), a = i.next(); !a.done; a = i.next()) {
+    for (var i = LW(n.getList("centerOver")), a = i.next(); !a.done; a = i.next()) {
       var o = a.value, s = $g.default.getTexClass(o.childNodes[0].childNodes[0]);
       s !== null && $g.default.setProperties(o.parent.parent.parent.parent.parent.parent, { texClass: s });
     }
@@ -41278,12 +41278,12 @@ function mA(e) {
     }
   }
 }
-uo.filterCenterOver = mA;
-uo.CenternotConfiguration = SW.Configuration.create("centernot", {
+uo.filterCenterOver = hA;
+uo.CenternotConfiguration = xW.Configuration.create("centernot", {
   handler: { macro: ["centernot"] },
-  postprocessors: [mA]
+  postprocessors: [hA]
 });
-var Gp = {}, _A = {};
+var Gp = {}, gA = {};
 (function(e) {
   var t = b && b.__importDefault || function(a) {
     return a && a.__esModule ? a : { default: a };
@@ -41324,7 +41324,7 @@ var Gp = {}, _A = {};
     });
     r.default.setProperties(T, i(c.padding)), a.Push(T);
   };
-})(_A);
+})(gA);
 var u7 = {}, c7 = {};
 Object.defineProperty(c7, "__esModule", { value: !0 });
 c7.COLORS = void 0;
@@ -41398,7 +41398,7 @@ c7.COLORS = /* @__PURE__ */ new Map([
   ["YellowGreen", "#98CC70"],
   ["YellowOrange", "#FAA21A"]
 ]);
-var hA = b && b.__values || function(e) {
+var vA = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -41409,12 +41409,12 @@ var hA = b && b.__values || function(e) {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, CW = b && b.__importDefault || function(e) {
+}, DW = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(u7, "__esModule", { value: !0 });
 u7.ColorModel = void 0;
-var r2 = CW(Lt), jg = c7, co = /* @__PURE__ */ new Map(), AW = function() {
+var r2 = DW(Lt), jg = c7, co = /* @__PURE__ */ new Map(), OW = function() {
   function e() {
     this.userColors = /* @__PURE__ */ new Map();
   }
@@ -41435,13 +41435,13 @@ var r2 = CW(Lt), jg = c7, co = /* @__PURE__ */ new Map(), AW = function() {
     this.userColors.set(r, i);
   }, e;
 }();
-u7.ColorModel = AW;
+u7.ColorModel = OW;
 co.set("rgb", function(e) {
   var t, r, n = e.trim().split(/\s*,\s*/), i = "#";
   if (n.length !== 3)
     throw new r2.default("ModelArg1", "Color values for the %1 model require 3 numbers", "rgb");
   try {
-    for (var a = hA(n), o = a.next(); !o.done; o = a.next()) {
+    for (var a = vA(n), o = a.next(); !o.done; o = a.next()) {
       var s = o.value;
       if (!s.match(/^(\d+(\.\d*)?|\.\d+)$/))
         throw new r2.default("InvalidDecimalNumber", "Invalid decimal number");
@@ -41468,7 +41468,7 @@ co.set("RGB", function(e) {
   if (n.length !== 3)
     throw new r2.default("ModelArg1", "Color values for the %1 model require 3 numbers", "RGB");
   try {
-    for (var a = hA(n), o = a.next(); !o.done; o = a.next()) {
+    for (var a = vA(n), o = a.next(); !o.done; o = a.next()) {
       var s = o.value;
       if (!s.match(/^\d+$/))
         throw new r2.default("InvalidNumber", "Invalid number");
@@ -41501,18 +41501,18 @@ co.set("gray", function(e) {
 });
 Object.defineProperty(Gp, "__esModule", { value: !0 });
 Gp.ColorConfiguration = void 0;
-var DW = Xe, OW = Et, MW = _A, wW = u7;
-new DW.CommandMap("color", {
+var MW = Xe, wW = Et, RW = gA, NW = u7;
+new MW.CommandMap("color", {
   color: "Color",
   textcolor: "TextColor",
   definecolor: "DefineColor",
   colorbox: "ColorBox",
   fcolorbox: "FColorBox"
-}, MW.ColorMethods);
-var RW = function(e, t) {
-  t.parseOptions.packageData.set("color", { model: new wW.ColorModel() });
+}, RW.ColorMethods);
+var IW = function(e, t) {
+  t.parseOptions.packageData.set("color", { model: new NW.ColorModel() });
 };
-Gp.ColorConfiguration = OW.Configuration.create("color", {
+Gp.ColorConfiguration = wW.Configuration.create("color", {
   handler: {
     macro: ["color"]
   },
@@ -41522,9 +41522,9 @@ Gp.ColorConfiguration = OW.Configuration.create("color", {
       borderWidth: "2px"
     }
   },
-  config: RW
+  config: IW
 });
-var NW = {};
+var HW = {};
 (function(e) {
   Object.defineProperty(e, "__esModule", { value: !0 }), e.ColorConfiguration = e.ColorV2Methods = void 0;
   var t = Xe, r = Et;
@@ -41538,8 +41538,8 @@ var NW = {};
       n.Push(l);
     }
   }, new t.CommandMap("colorv2", { color: "Color" }, e.ColorV2Methods), e.ColorConfiguration = r.Configuration.create("colorv2", { handler: { macro: ["colorv2"] } });
-})(NW);
-var To = {}, IW = b && b.__extends || function() {
+})(HW);
+var To = {}, kW = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -41557,13 +41557,13 @@ var To = {}, IW = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), HW = b && b.__importDefault || function(e) {
+}(), PW = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(To, "__esModule", { value: !0 });
 To.ColortblConfiguration = To.ColorArrayItem = void 0;
-var kW = Ze, gA = Et, PW = Xe, yc = HW(Lt), zp = function(e) {
-  IW(t, e);
+var FW = Ze, EA = Et, VW = Xe, yc = PW(Lt), zp = function(e) {
+  kW(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.color = {
@@ -41582,9 +41582,9 @@ var kW = Ze, gA = Et, PW = Xe, yc = HW(Lt), zp = function(e) {
     var r = e.prototype.createMml.call(this), n = r.isKind("mrow") ? r.childNodes[1] : r;
     return n.isKind("menclose") && (n = n.childNodes[0].childNodes[0]), this.hasColor && n.attributes.get("frame") === "none" && n.attributes.set("frame", ""), r;
   }, t;
-}(kW.ArrayItem);
+}(FW.ArrayItem);
 To.ColorArrayItem = zp;
-new PW.CommandMap("colortbl", {
+new VW.CommandMap("colortbl", {
   cellcolor: ["TableColor", "cell"],
   rowcolor: ["TableColor", "row"],
   columncolor: ["TableColor", "col"]
@@ -41601,20 +41601,20 @@ new PW.CommandMap("colortbl", {
       throw new yc.default("RowColorNotFirst", "%1 must be at the beginning of a row", t);
   }
 });
-var FW = function(e, t) {
-  t.parseOptions.packageData.has("color") || gA.ConfigurationHandler.get("color").config(e, t);
+var BW = function(e, t) {
+  t.parseOptions.packageData.has("color") || EA.ConfigurationHandler.get("color").config(e, t);
 };
-To.ColortblConfiguration = gA.Configuration.create("colortbl", {
+To.ColortblConfiguration = EA.Configuration.create("colortbl", {
   handler: { macro: ["colortbl"] },
   items: { array: zp },
   priority: 10,
-  config: [FW, 10]
+  config: [BW, 10]
 });
-var qp = {}, e6 = {}, f4 = {}, vA = b && b.__importDefault || function(e) {
+var qp = {}, e6 = {}, f4 = {}, bA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(f4, "__esModule", { value: !0 });
-var Sc = vA(Ut()), v3 = vA(Lt), q5 = jr, TQ;
+var Sc = bA(Ut()), v3 = bA(Lt), q5 = jr, TQ;
 (function(e) {
   function t(T, f) {
     var Q = [T, f.char];
@@ -41710,7 +41710,7 @@ var Sc = vA(Ut()), v3 = vA(Lt), q5 = jr, TQ;
   e.addEnvironment = d, e.NEW_DELIMITER = "new-Delimiter", e.NEW_COMMAND = "new-Command", e.NEW_ENVIRONMENT = "new-Environment";
 })(TQ || (TQ = {}));
 f4.default = TQ;
-var VW = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+var UW = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -41718,23 +41718,23 @@ var VW = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), BW = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), GW = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), UW = b && b.__importStar || function(e) {
+}), zW = b && b.__importStar || function(e) {
   if (e && e.__esModule)
     return e;
   var t = {};
   if (e != null)
     for (var r in e)
-      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && VW(t, e, r);
-  return BW(t, e), t;
+      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && UW(t, e, r);
+  return GW(t, e), t;
 }, d7 = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(e6, "__esModule", { value: !0 });
-var GW = d7(Lt), zW = UW(Xe), qW = d7(rr), w3 = d7(Ut()), v1 = d7(f4), dr = {};
+var qW = d7(Lt), $W = zW(Xe), jW = d7(rr), w3 = d7(Ut()), v1 = d7(f4), dr = {};
 dr.NewCommand = function(e, t) {
   var r = v1.default.GetCsNameArgument(e, t), n = v1.default.GetArgCount(e, t), i = e.GetBrackets(t), a = e.GetArgument(t);
   v1.default.addMacro(e, r, dr.Macro, [a, n, i]);
@@ -41761,7 +41761,7 @@ dr.Let = function(e, t) {
     var o = i.get("macro").applicable(t);
     if (!o)
       return;
-    if (o instanceof zW.MacroMap) {
+    if (o instanceof $W.MacroMap) {
       var s = o.lookup(t);
       v1.default.addMacro(e, r, s.func, s.args, s.symbol);
       return;
@@ -41791,7 +41791,7 @@ dr.MacroWithTemplate = function(e, t, r, n) {
   if (o) {
     var s = [];
     if (e.GetNext(), i[0] && !v1.default.MatchParam(e, i[0]))
-      throw new GW.default("MismatchUseDef", "Use of %1 doesn't match its definition", t);
+      throw new qW.default("MismatchUseDef", "Use of %1 doesn't match its definition", t);
     for (var l = 0; l < o; l++)
       s.push(v1.default.GetParameter(e, t, i[l + 1]));
     r = w3.default.substituteArgs(e, s, r);
@@ -41816,9 +41816,9 @@ dr.BeginEnv = function(e, t, r, n, i, a) {
   }
   return e.string = w3.default.addArgs(e, r, e.string.slice(e.i)), e.i = 0, e.itemFactory.create("beginEnv").setProperty("name", t.getName());
 };
-dr.Macro = qW.default.Macro;
+dr.Macro = jW.default.Macro;
 e6.default = dr;
-var t6 = {}, $W = b && b.__extends || function() {
+var t6 = {}, YW = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -41836,13 +41836,13 @@ var t6 = {}, $W = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), jW = b && b.__importDefault || function(e) {
+}(), WW = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(t6, "__esModule", { value: !0 });
 t6.BeginEnvItem = void 0;
-var Yg = jW(Lt), YW = $r, WW = function(e) {
-  $W(t, e);
+var Yg = WW(Lt), ZW = $r, KW = function(e) {
+  YW(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -41868,9 +41868,9 @@ var Yg = jW(Lt), YW = $r, WW = function(e) {
       throw new Yg.default("EnvMissingEnd", "Missing \\end{%1}", this.getName());
     return e.prototype.checkItem.call(this, r);
   }, t;
-}(YW.BaseItem);
-t6.BeginEnvItem = WW;
-var EA = b && b.__values || function(e) {
+}(ZW.BaseItem);
+t6.BeginEnvItem = KW;
+var yA = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -41881,14 +41881,14 @@ var EA = b && b.__values || function(e) {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, bA = b && b.__importDefault || function(e) {
+}, SA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 }, Lc;
 Object.defineProperty(qp, "__esModule", { value: !0 });
 qp.ConfigMacrosConfiguration = void 0;
-var yA = Et, Wg = S1, Zg = Xe, ZW = bA(Zr), fQ = jr, QQ = bA(e6), Kg = t6, pQ = "configmacros-map", mQ = "configmacros-env-map";
-function KW(e) {
-  new Zg.CommandMap(pQ, {}, {}), new Zg.EnvironmentMap(mQ, ZW.default.environment, {}, {}), e.append(yA.Configuration.local({
+var LA = Et, Wg = S1, Zg = Xe, XW = SA(Zr), fQ = jr, QQ = SA(e6), Kg = t6, pQ = "configmacros-map", mQ = "configmacros-env-map";
+function JW(e) {
+  new Zg.CommandMap(pQ, {}, {}), new Zg.EnvironmentMap(mQ, XW.default.environment, {}, {}), e.append(LA.Configuration.local({
     handler: {
       macro: [pQ],
       environment: [mQ]
@@ -41896,13 +41896,13 @@ function KW(e) {
     priority: 3
   }));
 }
-function XW(e, t) {
-  JW(t), eZ(t);
+function eZ(e, t) {
+  tZ(t), rZ(t);
 }
-function JW(e) {
+function tZ(e) {
   var t, r, n = e.parseOptions.handlers.retrieve(pQ), i = e.parseOptions.options.macros;
   try {
-    for (var a = EA(Object.keys(i)), o = a.next(); !o.done; o = a.next()) {
+    for (var a = yA(Object.keys(i)), o = a.next(); !o.done; o = a.next()) {
       var s = o.value, l = typeof i[s] == "string" ? [i[s]] : i[s], u = Array.isArray(l[2]) ? new fQ.Macro(s, QQ.default.MacroWithTemplate, l.slice(0, 2).concat(l[2])) : new fQ.Macro(s, QQ.default.Macro, l);
       n.add(s, u);
     }
@@ -41917,10 +41917,10 @@ function JW(e) {
     }
   }
 }
-function eZ(e) {
+function rZ(e) {
   var t, r, n = e.parseOptions.handlers.retrieve(mQ), i = e.parseOptions.options.environments;
   try {
-    for (var a = EA(Object.keys(i)), o = a.next(); !o.done; o = a.next()) {
+    for (var a = yA(Object.keys(i)), o = a.next(); !o.done; o = a.next()) {
       var s = o.value;
       n.add(s, new fQ.Macro(s, QQ.default.BeginEnv, [!0].concat(i[s])));
     }
@@ -41935,16 +41935,16 @@ function eZ(e) {
     }
   }
 }
-qp.ConfigMacrosConfiguration = yA.Configuration.create("configmacros", {
-  init: KW,
-  config: XW,
+qp.ConfigMacrosConfiguration = LA.Configuration.create("configmacros", {
+  init: JW,
+  config: eZ,
   items: (Lc = {}, Lc[Kg.BeginEnvItem.prototype.kind] = Kg.BeginEnvItem, Lc),
   options: {
     macros: (0, Wg.expandable)({}),
     environments: (0, Wg.expandable)({})
   }
 });
-var tZ = {};
+var nZ = {};
 (function(e) {
   var t = b && b.__extends || function() {
     var T = function(f, Q) {
@@ -42069,19 +42069,19 @@ var tZ = {};
     },
     items: (i = {}, i[d.prototype.kind] = d, i)
   });
-})(tZ);
-var rZ = {}, T7 = {}, nZ = b && b.__importDefault || function(e) {
+})(nZ);
+var iZ = {}, T7 = {}, aZ = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
-}, iZ = nZ(e6), aZ = Xe;
-new aZ.CommandMap("Newcommand-macros", {
+}, oZ = aZ(e6), sZ = Xe;
+new sZ.CommandMap("Newcommand-macros", {
   newcommand: "NewCommand",
   renewcommand: "NewCommand",
   newenvironment: "NewEnvironment",
   renewenvironment: "NewEnvironment",
   def: "MacroDef",
   let: "Let"
-}, iZ.default);
-var oZ = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+}, oZ.default);
+var lZ = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -42089,25 +42089,25 @@ var oZ = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), sZ = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), uZ = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), lZ = b && b.__importStar || function(e) {
+}), cZ = b && b.__importStar || function(e) {
   if (e && e.__esModule)
     return e;
   var t = {};
   if (e != null)
     for (var r in e)
-      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && oZ(t, e, r);
-  return sZ(t, e), t;
-}, SA = b && b.__importDefault || function(e) {
+      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && lZ(t, e, r);
+  return uZ(t, e), t;
+}, xA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 }, xc;
 Object.defineProperty(T7, "__esModule", { value: !0 });
 T7.NewcommandConfiguration = void 0;
-var LA = Et, Xg = t6, E3 = SA(f4), Jg = SA(Zr), Cc = lZ(Xe), uZ = function(e) {
-  new Cc.DelimiterMap(E3.default.NEW_DELIMITER, Jg.default.delimiter, {}), new Cc.CommandMap(E3.default.NEW_COMMAND, {}, {}), new Cc.EnvironmentMap(E3.default.NEW_ENVIRONMENT, Jg.default.environment, {}, {}), e.append(LA.Configuration.local({
+var CA = Et, Xg = t6, E3 = xA(f4), Jg = xA(Zr), Cc = cZ(Xe), dZ = function(e) {
+  new Cc.DelimiterMap(E3.default.NEW_DELIMITER, Jg.default.delimiter, {}), new Cc.CommandMap(E3.default.NEW_COMMAND, {}, {}), new Cc.EnvironmentMap(E3.default.NEW_ENVIRONMENT, Jg.default.environment, {}, {}), e.append(CA.Configuration.local({
     handler: {
       character: [],
       delimiter: [E3.default.NEW_DELIMITER],
@@ -42120,13 +42120,13 @@ var LA = Et, Xg = t6, E3 = SA(f4), Jg = SA(Zr), Cc = lZ(Xe), uZ = function(e) {
     priority: -1
   }));
 };
-T7.NewcommandConfiguration = LA.Configuration.create("newcommand", {
+T7.NewcommandConfiguration = CA.Configuration.create("newcommand", {
   handler: {
     macro: ["Newcommand-macros"]
   },
   items: (xc = {}, xc[Xg.BeginEnvItem.prototype.kind] = Xg.BeginEnvItem, xc),
   options: { maxMacros: 1e3 },
-  init: uZ
+  init: dZ
 });
 (function(e) {
   var t = b && b.__importDefault || function(u) {
@@ -42160,32 +42160,32 @@ T7.NewcommandConfiguration = LA.Configuration.create("newcommand", {
     handler: { macro: ["extpfeil"] },
     init: l
   });
-})(rZ);
+})(iZ);
 var $p = {};
 Object.defineProperty($p, "__esModule", { value: !0 });
 $p.GensymbConfiguration = void 0;
-var cZ = Et, dZ = N1, TZ = Xe;
-function fZ(e, t) {
+var TZ = Et, fZ = N1, QZ = Xe;
+function pZ(e, t) {
   var r = t.attributes || {};
-  r.mathvariant = dZ.TexConstant.Variant.NORMAL, r.class = "MathML-Unit";
+  r.mathvariant = fZ.TexConstant.Variant.NORMAL, r.class = "MathML-Unit";
   var n = e.create("token", "mi", r, t.char);
   e.Push(n);
 }
-new TZ.CharacterMap("gensymb-symbols", fZ, {
+new QZ.CharacterMap("gensymb-symbols", pZ, {
   ohm: "\u2126",
   degree: "\xB0",
   celsius: "\u2103",
   perthousand: "\u2030",
   micro: "\xB5"
 });
-$p.GensymbConfiguration = cZ.Configuration.create("gensymb", {
+$p.GensymbConfiguration = TZ.Configuration.create("gensymb", {
   handler: { macro: ["gensymb-symbols"] }
 });
-var jp = {}, Yp = {}, QZ = b && b.__importDefault || function(e) {
+var jp = {}, Yp = {}, mZ = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Yp, "__esModule", { value: !0 });
-var hn = QZ(Bt), r6 = {};
+var hn = mZ(Bt), r6 = {};
 r6.Href = function(e, t) {
   var r = e.GetArgument(t), n = f7(e, t);
   hn.default.setAttribute(n, "href", r), e.Push(n);
@@ -42213,21 +42213,21 @@ var f7 = function(e, t) {
   return hn.default.copyChildren(r, i), hn.default.copyAttributes(r, i), i;
 };
 Yp.default = r6;
-var pZ = b && b.__importDefault || function(e) {
+var _Z = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(jp, "__esModule", { value: !0 });
 jp.HtmlConfiguration = void 0;
-var mZ = Et, _Z = Xe, hZ = pZ(Yp);
-new _Z.CommandMap("html_macros", {
+var hZ = Et, gZ = Xe, vZ = _Z(Yp);
+new gZ.CommandMap("html_macros", {
   href: "Href",
   class: "Class",
   style: "Style",
   cssId: "Id"
-}, hZ.default);
-jp.HtmlConfiguration = mZ.Configuration.create("html", { handler: { macro: ["html_macros"] } });
+}, vZ.default);
+jp.HtmlConfiguration = hZ.Configuration.create("html", { handler: { macro: ["html_macros"] } });
 var Ac = {}, Dc = {}, Oc = {}, o0 = {}, ev;
-function xA() {
+function AA() {
   if (ev)
     return o0;
   ev = 1;
@@ -42254,7 +42254,7 @@ function xA() {
     return c && c.__esModule ? c : { default: c };
   };
   Object.defineProperty(o0, "__esModule", { value: !0 }), o0.MathtoolsUtil = void 0;
-  var r = Ze, n = t(Ut()), i = t(B1()), a = t(Lt), o = jr, s = S1, l = CA(), u = AA();
+  var r = Ze, n = t(Ut()), i = t(B1()), a = t(Lt), o = jr, s = S1, l = DA(), u = OA();
   return o0.MathtoolsUtil = {
     setDisplayLevel: function(c, d) {
       if (!!d) {
@@ -42305,7 +42305,7 @@ function xA() {
   }, o0;
 }
 var tv;
-function CA() {
+function DA() {
   return tv || (tv = 1, function(e) {
     var t = b && b.__assign || function() {
       return t = Object.assign || function(g) {
@@ -42350,7 +42350,7 @@ function CA() {
       return g && g.__esModule ? g : { default: g };
     };
     Object.defineProperty(e, "__esModule", { value: !0 }), e.MathtoolsMethods = void 0;
-    var a = i(Ut()), o = d4, s = i(rr), l = i(B1()), u = i(Lt), c = i(Bt), d = Ke, T = Cn, f = S1, Q = i(f4), h = i(e6), v = xA();
+    var a = i(Ut()), o = d4, s = i(rr), l = i(B1()), u = i(Lt), c = i(Bt), d = Ke, T = Cn, f = S1, Q = i(f4), h = i(e6), v = AA();
     e.MathtoolsMethods = {
       MtMatrix: function(g, y, L, x) {
         var C = g.GetBrackets("\\begin{".concat(y.getName(), "}"), "c");
@@ -42647,7 +42647,7 @@ function CA() {
   }(Oc)), Oc;
 }
 var rv;
-function gZ() {
+function EZ() {
   if (rv)
     return Dc;
   rv = 1;
@@ -42655,7 +42655,7 @@ function gZ() {
     return a && a.__esModule ? a : { default: a };
   };
   Object.defineProperty(Dc, "__esModule", { value: !0 });
-  var t = e(Zr), r = Xe, n = N1, i = CA();
+  var t = e(Zr), r = Xe, n = N1, i = DA();
   return new r.CommandMap("mathtools-macros", {
     shoveleft: ["HandleShove", n.TexConstant.Align.LEFT],
     shoveright: ["HandleShove", n.TexConstant.Align.RIGHT],
@@ -42775,7 +42775,7 @@ function gZ() {
     ":": ["CenterColon", !0]
   }, i.MathtoolsMethods), Dc;
 }
-var Q7 = {}, vZ = b && b.__extends || function() {
+var Q7 = {}, bZ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -42793,7 +42793,7 @@ var Q7 = {}, vZ = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), EZ = b && b.__values || function(e) {
+}(), yZ = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -42804,7 +42804,7 @@ var Q7 = {}, vZ = b && b.__extends || function() {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, bZ = b && b.__read || function(e, t) {
+}, SZ = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -42823,26 +42823,26 @@ var Q7 = {}, vZ = b && b.__extends || function() {
     }
   }
   return a;
-}, yZ = b && b.__importDefault || function(e) {
+}, LZ = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Q7, "__esModule", { value: !0 });
 Q7.MathtoolsTagFormat = void 0;
-var SZ = yZ(Lt), Mc = a2, nv = 0;
-function LZ(e, t) {
+var xZ = LZ(Lt), Mc = a2, nv = 0;
+function CZ(e, t) {
   var r = t.parseOptions.options.tags;
   r !== "base" && e.tags.hasOwnProperty(r) && Mc.TagsFactory.add(r, e.tags[r]);
   var n = Mc.TagsFactory.create(t.parseOptions.options.tags).constructor, i = function(o) {
-    vZ(s, o);
+    bZ(s, o);
     function s() {
       var l, u, c = o.call(this) || this;
       c.mtFormats = /* @__PURE__ */ new Map(), c.mtCurrent = null;
       var d = t.parseOptions.options.mathtools.tagforms;
       try {
-        for (var T = EZ(Object.keys(d)), f = T.next(); !f.done; f = T.next()) {
+        for (var T = yZ(Object.keys(d)), f = T.next(); !f.done; f = T.next()) {
           var Q = f.value;
           if (!Array.isArray(d[Q]) || d[Q].length !== 3)
-            throw new SZ.default("InvalidTagFormDef", 'The tag form definition for "%1" should be an array fo three strings', Q);
+            throw new xZ.default("InvalidTagFormDef", 'The tag form definition for "%1" should be an array fo three strings', Q);
           c.mtFormats.set(Q, d[Q]);
         }
       } catch (h) {
@@ -42859,7 +42859,7 @@ function LZ(e, t) {
     }
     return s.prototype.formatTag = function(l) {
       if (this.mtCurrent) {
-        var u = bZ(this.mtCurrent, 3), c = u[0], d = u[1], T = u[2];
+        var u = SZ(this.mtCurrent, 3), c = u[0], d = u[1], T = u[2];
         return T ? "".concat(c).concat(T, "{").concat(l, "}").concat(d) : "".concat(c).concat(l).concat(d);
       }
       return o.prototype.formatTag.call(this, l);
@@ -42869,8 +42869,8 @@ function LZ(e, t) {
   var a = "MathtoolsTags-" + nv;
   Mc.TagsFactory.add(a, i), t.parseOptions.options.tags = a;
 }
-Q7.MathtoolsTagFormat = LZ;
-var p7 = {}, xZ = b && b.__extends || function() {
+Q7.MathtoolsTagFormat = CZ;
+var p7 = {}, AZ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -42888,13 +42888,13 @@ var p7 = {}, xZ = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), CZ = b && b.__importDefault || function(e) {
+}(), DZ = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(p7, "__esModule", { value: !0 });
 p7.MultlinedItem = void 0;
-var AZ = $3, Vi = CZ(Bt), iv = N1, DZ = function(e) {
-  xZ(t, e);
+var OZ = $3, Vi = DZ(Bt), iv = N1, MZ = function(e) {
+  AZ(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
@@ -42918,10 +42918,10 @@ var AZ = $3, Vi = CZ(Bt), iv = N1, DZ = function(e) {
     }
     e.prototype.EndTable.call(this);
   }, t;
-}(AZ.MultlineItem);
-p7.MultlinedItem = DZ;
+}(OZ.MultlineItem);
+p7.MultlinedItem = MZ;
 var av;
-function AA() {
+function OA() {
   return av || (av = 1, function(e) {
     var t = b && b.__values || function(Q) {
       var h = typeof Symbol == "function" && Symbol.iterator, v = h && Q[h], g = 0;
@@ -42939,8 +42939,8 @@ function AA() {
     }, n;
     Object.defineProperty(e, "__esModule", { value: !0 }), e.MathtoolsConfiguration = e.fixPrescripts = e.PAIREDDELIMS = void 0;
     var i = Et, a = Xe, o = r(Bt), s = S1;
-    gZ();
-    var l = xA(), u = Q7, c = p7;
+    EZ();
+    var l = AA(), u = Q7, c = p7;
     e.PAIREDDELIMS = "mathtools-paired-delims";
     function d(Q) {
       new a.CommandMap(e.PAIREDDELIMS, {}, {}), Q.append(i.Configuration.local({ handler: { macro: [e.PAIREDDELIMS] }, priority: -5 }));
@@ -43086,14 +43086,14 @@ var Wp = {}, m7 = {};
  */
 Object.defineProperty(m7, "__esModule", { value: !0 });
 m7.mhchemParser = void 0;
-var OZ = function() {
+var wZ = function() {
   function e() {
   }
   return e.toTex = function(t, r) {
     return Vt.go(Ee.go(t, r), r !== "tex");
   }, e;
 }();
-m7.mhchemParser = OZ;
+m7.mhchemParser = wZ;
 function Z1(e) {
   var t, r, n = {};
   for (t in e)
@@ -44578,24 +44578,24 @@ var Ee = {
         throw ["MhchemBugT", "mhchem bug T. Please report."];
     }
   }
-}, DA = b && b.__importDefault || function(e) {
+}, MA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Wp, "__esModule", { value: !0 });
 Wp.MhchemConfiguration = void 0;
-var MZ = Et, wZ = Xe, RZ = DA(Lt), NZ = DA(rr), IZ = d4, HZ = m7, _7 = {};
-_7.Macro = NZ.default.Macro;
-_7.xArrow = IZ.AmsMethods.xArrow;
+var RZ = Et, NZ = Xe, IZ = MA(Lt), HZ = MA(rr), kZ = d4, PZ = m7, _7 = {};
+_7.Macro = HZ.default.Macro;
+_7.xArrow = kZ.AmsMethods.xArrow;
 _7.Machine = function(e, t, r) {
   var n = e.GetArgument(t), i;
   try {
-    i = HZ.mhchemParser.toTex(n, r);
+    i = PZ.mhchemParser.toTex(n, r);
   } catch (a) {
-    throw new RZ.default(a[0], a[1]);
+    throw new IZ.default(a[0], a[1]);
   }
   e.string = i + e.string.substr(e.i), e.i = 0;
 };
-new wZ.CommandMap("mhchem", {
+new NZ.CommandMap("mhchem", {
   ce: ["Machine", "ce"],
   pu: ["Machine", "pu"],
   longrightleftharpoons: [
@@ -44623,17 +44623,17 @@ new wZ.CommandMap("mhchem", {
   xRightleftharpoons: ["xArrow", 8652, 5, 7],
   xLeftrightharpoons: ["xArrow", 8652, 5, 7]
 }, _7);
-Wp.MhchemConfiguration = MZ.Configuration.create("mhchem", { handler: { macro: ["mhchem"] } });
+Wp.MhchemConfiguration = RZ.Configuration.create("mhchem", { handler: { macro: ["mhchem"] } });
 var Zp = {};
 Object.defineProperty(Zp, "__esModule", { value: !0 });
 Zp.NoErrorsConfiguration = void 0;
-var kZ = Et;
-function PZ(e, t, r, n) {
+var FZ = Et;
+function VZ(e, t, r, n) {
   var i = e.create("token", "mtext", {}, n.replace(/\n/g, " ")), a = e.create("node", "merror", [i], { "data-mjx-error": t, title: t });
   return a;
 }
-Zp.NoErrorsConfiguration = kZ.Configuration.create("noerrors", { nodes: { error: PZ } });
-var Kp = {}, FZ = b && b.__values || function(e) {
+Zp.NoErrorsConfiguration = FZ.Configuration.create("noerrors", { nodes: { error: VZ } });
+var Kp = {}, BZ = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -44647,11 +44647,11 @@ var Kp = {}, FZ = b && b.__values || function(e) {
 };
 Object.defineProperty(Kp, "__esModule", { value: !0 });
 Kp.NoUndefinedConfiguration = void 0;
-var VZ = Et;
-function BZ(e, t) {
+var UZ = Et;
+function GZ(e, t) {
   var r, n, i = e.create("text", "\\" + t), a = e.options.noundefined || {}, o = {};
   try {
-    for (var s = FZ(["color", "background", "size"]), l = s.next(); !l.done; l = s.next()) {
+    for (var s = BZ(["color", "background", "size"]), l = s.next(); !l.done; l = s.next()) {
       var u = l.value;
       a[u] && (o["math" + u] = a[u]);
     }
@@ -44667,8 +44667,8 @@ function BZ(e, t) {
   }
   e.Push(e.create("node", "mtext", [], o, i));
 }
-Kp.NoUndefinedConfiguration = VZ.Configuration.create("noundefined", {
-  fallback: { macro: BZ },
+Kp.NoUndefinedConfiguration = UZ.Configuration.create("noundefined", {
+  fallback: { macro: GZ },
   options: {
     noundefined: {
       color: "red",
@@ -44678,7 +44678,7 @@ Kp.NoUndefinedConfiguration = VZ.Configuration.create("noundefined", {
   },
   priority: 3
 });
-var Xp = {}, h7 = {}, UZ = b && b.__extends || function() {
+var Xp = {}, h7 = {}, zZ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -44701,8 +44701,8 @@ var Xp = {}, h7 = {}, UZ = b && b.__extends || function() {
 };
 Object.defineProperty(h7, "__esModule", { value: !0 });
 h7.AutoOpen = void 0;
-var ov = $r, GZ = Jp(Ut()), zZ = Jp(Bt), qZ = Jp(B1()), $Z = function(e) {
-  UZ(t, e);
+var ov = $r, qZ = Jp(Ut()), $Z = Jp(Bt), jZ = Jp(B1()), YZ = function(e) {
+  zZ(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.openCount = 0, r;
@@ -44725,9 +44725,9 @@ var ov = $r, GZ = Jp(Ut()), zZ = Jp(Bt), qZ = Jp(B1()), $Z = function(e) {
       var i = e.prototype.toMml.call(this), a = r.create("node", "mpadded", [i], { height: 0, depth: 0 });
       this.Clear(), this.Push(r.create("node", "TeXAtom", [a]));
     }
-    n && this.Push(new qZ.default(n, r.stack.env, r.configuration).mml());
-    var o = GZ.default.fenced(this.factory.configuration, this.getProperty("open"), e.prototype.toMml.call(this), this.getProperty("close"), this.getProperty("big"));
-    return zZ.default.removeProperties(o, "open", "close", "texClass"), o;
+    n && this.Push(new jZ.default(n, r.stack.env, r.configuration).mml());
+    var o = qZ.default.fenced(this.factory.configuration, this.getProperty("open"), e.prototype.toMml.call(this), this.getProperty("close"), this.getProperty("big"));
+    return $Z.default.removeProperties(o, "open", "close", "texClass"), o;
   }, t.prototype.checkItem = function(r) {
     if (r.isKind("mml") && r.Size() === 1) {
       var n = r.toMml();
@@ -44739,8 +44739,8 @@ var ov = $r, GZ = Jp(Ut()), zZ = Jp(Bt), qZ = Jp(B1()), $Z = function(e) {
     stop: ["ExtraOrMissingDelims", "Extra open or missing close delimiter"]
   }), t;
 }(ov.BaseItem);
-h7.AutoOpen = $Z;
-var em = {}, jZ = b && b.__read || function(e, t) {
+h7.AutoOpen = YZ;
+var em = {}, WZ = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -44763,24 +44763,24 @@ var em = {}, jZ = b && b.__read || function(e, t) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(em, "__esModule", { value: !0 });
-var tm = n6(rr), A1 = n6(B1()), ja = n6(Lt), rm = Ke, G0 = n6(Ut()), _Q = n6(Bt), YZ = u4, It = {}, OA = {
+var tm = n6(rr), A1 = n6(B1()), ja = n6(Lt), rm = Ke, G0 = n6(Ut()), _Q = n6(Bt), ZZ = u4, It = {}, wA = {
   "(": ")",
   "[": "]",
   "{": "}",
   "|": "|"
-}, MA = /^(b|B)i(g{1,2})$/;
+}, RA = /^(b|B)i(g{1,2})$/;
 It.Quantity = function(e, t, r, n, i, a, o) {
   r === void 0 && (r = "("), n === void 0 && (n = ")"), i === void 0 && (i = !1), a === void 0 && (a = ""), o === void 0 && (o = "");
   var s = i ? e.GetStar() : !1, l = e.GetNext(), u = e.i, c = null;
   if (l === "\\") {
-    if (e.i++, c = e.GetCS(), !c.match(MA)) {
+    if (e.i++, c = e.GetCS(), !c.match(RA)) {
       var d = e.create("node", "mrow");
       e.Push(G0.default.fenced(e.configuration, r, d, n)), e.i = u;
       return;
     }
     l = e.GetNext();
   }
-  var T = OA[l];
+  var T = wA[l];
   if (i && l !== "{")
     throw new ja.default("MissingArgFor", "Missing argument for %1", e.currentCS);
   if (!T) {
@@ -44821,7 +44821,7 @@ It.Commutator = function(e, t, r, n) {
   r === void 0 && (r = "["), n === void 0 && (n = "]");
   var i = e.GetStar(), a = e.GetNext(), o = null;
   if (a === "\\") {
-    if (e.i++, o = e.GetCS(), !o.match(MA))
+    if (e.i++, o = e.GetCS(), !o.match(RA))
       throw new ja.default("MissingArgFor", "Missing argument for %1", e.currentCS);
     a = e.GetNext();
   }
@@ -44830,17 +44830,17 @@ It.Commutator = function(e, t, r, n) {
   var s = e.GetArgument(t), l = e.GetArgument(t), u = s + "," + l;
   u = i ? r + " " + u + " " + n : o ? "\\" + o + "l" + r + " " + u + " \\" + o + "r" + n : "\\left" + r + " " + u + " \\right" + n, e.Push(new A1.default(u, e.stack.env, e.configuration).mml());
 };
-var WZ = [65, 90], ZZ = [97, 122], KZ = [913, 937], XZ = [945, 969], JZ = [48, 57];
+var KZ = [65, 90], XZ = [97, 122], JZ = [913, 937], eK = [945, 969], tK = [48, 57];
 function s0(e, t) {
   return e >= t[0] && e <= t[1];
 }
-function eK(e, t, r, n) {
-  var i = e.configuration.parser, a = YZ.NodeFactory.createToken(e, t, r, n), o = n.codePointAt(0);
-  return n.length === 1 && !i.stack.env.font && i.stack.env.vectorFont && (s0(o, WZ) || s0(o, ZZ) || s0(o, KZ) || s0(o, JZ) || s0(o, XZ) && i.stack.env.vectorStar || _Q.default.getAttribute(a, "accent")) && _Q.default.setAttribute(a, "mathvariant", i.stack.env.vectorFont), a;
+function rK(e, t, r, n) {
+  var i = e.configuration.parser, a = ZZ.NodeFactory.createToken(e, t, r, n), o = n.codePointAt(0);
+  return n.length === 1 && !i.stack.env.font && i.stack.env.vectorFont && (s0(o, KZ) || s0(o, XZ) || s0(o, JZ) || s0(o, tK) || s0(o, eK) && i.stack.env.vectorStar || _Q.default.getAttribute(a, "accent")) && _Q.default.setAttribute(a, "mathvariant", i.stack.env.vectorFont), a;
 }
 It.VectorBold = function(e, t) {
   var r = e.GetStar(), n = e.GetArgument(t), i = e.configuration.nodeFactory.get("token"), a = e.stack.env.font;
-  delete e.stack.env.font, e.configuration.nodeFactory.set("token", eK), e.stack.env.vectorFont = r ? "bold-italic" : "bold", e.stack.env.vectorStar = r;
+  delete e.stack.env.font, e.configuration.nodeFactory.set("token", rK), e.stack.env.vectorFont = r ? "bold-italic" : "bold", e.stack.env.vectorStar = r;
   var o = new A1.default(n, e.stack.env, e.configuration).mml();
   a && (e.stack.env.font = a), delete e.stack.env.vectorFont, delete e.stack.env.vectorStar, e.configuration.nodeFactory.set("token", i), e.Push(o);
 };
@@ -44854,10 +44854,10 @@ It.StarMacro = function(e, t, r) {
   var l = n.join(a ? "*" : "");
   l = G0.default.substituteArgs(e, o, l), e.string = G0.default.addArgs(e, l, e.string.slice(e.i)), e.i = 0, G0.default.checkMaxMacros(e);
 };
-var wA = function(e, t, r, n, i) {
+var NA = function(e, t, r, n, i) {
   var a = new A1.default(n, e.stack.env, e.configuration).mml();
   e.Push(e.itemFactory.create(t, a));
-  var o = e.GetNext(), s = OA[o];
+  var o = e.GetNext(), s = wA[o];
   if (!!s) {
     var l = "", u = "", c = "", d = i.indexOf(o) !== -1;
     if (o === "{") {
@@ -44872,12 +44872,12 @@ var wA = function(e, t, r, n, i) {
 It.OperatorApplication = function(e, t, r) {
   for (var n = [], i = 3; i < arguments.length; i++)
     n[i - 3] = arguments[i];
-  wA(e, "fn", t, r, n);
+  NA(e, "fn", t, r, n);
 };
 It.VectorOperator = function(e, t, r) {
   for (var n = [], i = 3; i < arguments.length; i++)
     n[i - 3] = arguments[i];
-  wA(e, "mml", t, r, n);
+  NA(e, "mml", t, r, n);
 };
 It.Expression = function(e, t, r, n) {
   r === void 0 && (r = !0), n === void 0 && (n = ""), n = n || t.slice(1);
@@ -44946,18 +44946,18 @@ It.KetBra = function(e, t) {
   var a = "";
   i == null ? a = r ? "\\vert{".concat(n, "}\\rangle\\!\\langle{").concat(n, "}\\vert") : "\\left\\vert{".concat(n, "}\\middle\\rangle\\!\\middle\\langle{").concat(n, "}\\right\\vert") : a = r ? "\\vert{".concat(n, "}\\rangle\\!\\langle{").concat(i, "}\\vert") : "\\left\\vert{".concat(n, "}\\middle\\rangle\\!\\middle\\langle{").concat(i, "}\\right\\vert"), e.Push(new A1.default(a, e.stack.env, e.configuration).mml());
 };
-function RA(e, t, r) {
-  var n = jZ(e, 3), i = n[0], a = n[1], o = n[2];
+function IA(e, t, r) {
+  var n = WZ(e, 3), i = n[0], a = n[1], o = n[2];
   return t && r ? "\\left\\langle{".concat(i, "}\\middle\\vert{").concat(a, "}\\middle\\vert{").concat(o, "}\\right\\rangle") : t ? "\\langle{".concat(i, "}\\vert{").concat(a, "}\\vert{").concat(o, "}\\rangle") : "\\left\\langle{".concat(i, "}\\right\\vert{").concat(a, "}\\left\\vert{").concat(o, "}\\right\\rangle");
 }
 It.Expectation = function(e, t) {
   var r = e.GetStar(), n = r && e.GetStar(), i = e.GetArgument(t), a = null;
   e.GetNext() === "{" && (a = e.GetArgument(t, !0));
-  var o = i && a ? RA([a, i, a], r, n) : r ? "\\langle {".concat(i, "} \\rangle") : "\\left\\langle {".concat(i, "} \\right\\rangle");
+  var o = i && a ? IA([a, i, a], r, n) : r ? "\\langle {".concat(i, "} \\rangle") : "\\left\\langle {".concat(i, "} \\right\\rangle");
   e.Push(new A1.default(o, e.stack.env, e.configuration).mml());
 };
 It.MatrixElement = function(e, t) {
-  var r = e.GetStar(), n = r && e.GetStar(), i = e.GetArgument(t), a = e.GetArgument(t), o = e.GetArgument(t), s = RA([i, a, o], r, n);
+  var r = e.GetStar(), n = r && e.GetStar(), i = e.GetArgument(t), a = e.GetArgument(t), o = e.GetArgument(t), s = IA([i, a, o], r, n);
   e.Push(new A1.default(s, e.stack.env, e.configuration).mml());
 };
 It.MatrixQuantity = function(e, t, r) {
@@ -45066,10 +45066,10 @@ It.DiagonalMatrix = function(e, t, r) {
       }
       s = e.i, a.push(o);
     }
-    e.string = tK(a, r) + e.string.slice(i), e.i = 0;
+    e.string = nK(a, r) + e.string.slice(i), e.i = 0;
   }
 };
-function tK(e, t) {
+function nK(e, t) {
   for (var r = e.length, n = [], i = 0; i < r; i++)
     n.push(Array(t ? r - i : i + 1).join("&") + "\\mqty{" + e[i] + "}");
   return n.join("\\\\ ");
@@ -45090,9 +45090,9 @@ It.Macro = tm.default.Macro;
 It.NamedFn = tm.default.NamedFn;
 It.Array = tm.default.Array;
 em.default = It;
-var NA = b && b.__importDefault || function(e) {
+var HA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
-}, Xr = Xe, s2 = NA(em), Xi = N1, nm = NA(Zr), rK = Ke;
+}, Xr = Xe, s2 = HA(em), Xi = N1, nm = HA(Zr), iK = Ke;
 new Xr.CommandMap("Physics-automatic-bracing-macros", {
   quantity: "Quantity",
   qty: "Quantity",
@@ -45312,15 +45312,15 @@ new Xr.EnvironmentMap("Physics-aux-envs", nm.default.environment, {
   smallmatrix: ["Array", null, null, null, "c", "0.333em", ".2em", "S", 1]
 }, s2.default);
 new Xr.MacroMap("Physics-characters", {
-  "|": ["AutoClose", rK.TEXCLASS.ORD],
+  "|": ["AutoClose", iK.TEXCLASS.ORD],
   ")": "AutoClose",
   "]": "AutoClose"
 }, s2.default);
 var wc;
 Object.defineProperty(Xp, "__esModule", { value: !0 });
 Xp.PhysicsConfiguration = void 0;
-var nK = Et, sv = h7;
-Xp.PhysicsConfiguration = nK.Configuration.create("physics", {
+var aK = Et, sv = h7;
+Xp.PhysicsConfiguration = aK.Configuration.create("physics", {
   handler: {
     macro: [
       "Physics-automatic-bracing-macros",
@@ -45344,7 +45344,7 @@ Xp.PhysicsConfiguration = nK.Configuration.create("physics", {
     }
   }
 });
-var iK = {};
+var oK = {};
 (function(e) {
   var t = b && b.__values || function(T) {
     var f = typeof Symbol == "function" && Symbol.iterator, Q = f && T[f], h = 0;
@@ -45442,8 +45442,8 @@ var iK = {};
       }
     }
   });
-})(iK);
-var fo = {}, aK = b && b.__extends || function() {
+})(oK);
+var fo = {}, sK = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -45464,12 +45464,12 @@ var fo = {}, aK = b && b.__extends || function() {
 }();
 Object.defineProperty(fo, "__esModule", { value: !0 });
 fo.TagFormatConfiguration = fo.tagformatConfig = void 0;
-var oK = Et, Rc = a2, lv = 0;
-function IA(e, t) {
+var lK = Et, Rc = a2, lv = 0;
+function kA(e, t) {
   var r = t.parseOptions.options.tags;
   r !== "base" && e.tags.hasOwnProperty(r) && Rc.TagsFactory.add(r, e.tags[r]);
   var n = Rc.TagsFactory.create(t.parseOptions.options.tags).constructor, i = function(o) {
-    aK(s, o);
+    sK(s, o);
     function s() {
       return o !== null && o.apply(this, arguments) || this;
     }
@@ -45487,9 +45487,9 @@ function IA(e, t) {
   var a = "configTags-" + lv;
   Rc.TagsFactory.add(a, i), t.parseOptions.options.tags = a;
 }
-fo.tagformatConfig = IA;
-fo.TagFormatConfiguration = oK.Configuration.create("tagformat", {
-  config: [IA, 10],
+fo.tagformatConfig = kA;
+fo.TagFormatConfiguration = lK.Configuration.create("tagformat", {
+  config: [kA, 10],
   options: {
     tagformat: {
       number: function(e) {
@@ -45507,12 +45507,12 @@ fo.TagFormatConfiguration = oK.Configuration.create("tagformat", {
     }
   }
 });
-var im = {}, Q4 = {}, HA = b && b.__importDefault || function(e) {
+var im = {}, Q4 = {}, PA = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 };
 Object.defineProperty(Q4, "__esModule", { value: !0 });
 Q4.TextMacrosMethods = void 0;
-var sK = HA(B1()), lK = U2, Bi = HA(rr);
+var uK = PA(B1()), cK = U2, Bi = PA(rr);
 Q4.TextMacrosMethods = {
   Comment: function(e, t) {
     for (; e.i < e.string.length && e.string.charAt(e.i) !== `
@@ -45529,7 +45529,7 @@ Q4.TextMacrosMethods = {
           o === ")" && (i = "\\(");
         case "$":
           if (a === 0 && t === i) {
-            var s = e.texParser.configuration, l = new sK.default(e.string.substr(r, n - r), e.stack.env, s).mml();
+            var s = e.texParser.configuration, l = new uK.default(e.string.substr(r, n - r), e.stack.env, s).mml();
             e.PushMath(l);
             return;
           }
@@ -45596,7 +45596,7 @@ Q4.TextMacrosMethods = {
     if (!i || r && i._func === r.Autoload) {
       if (n.parse("macro", [n, t]), !i)
         return;
-      (0, lK.retryAfter)(Promise.resolve());
+      (0, cK.retryAfter)(Promise.resolve());
     }
     n.parse("macro", [e, t]);
   },
@@ -45607,7 +45607,7 @@ Q4.TextMacrosMethods = {
   Rule: Bi.default.Rule,
   HandleRef: Bi.default.HandleRef
 };
-var i6 = {}, uK = b && b.__extends || function() {
+var i6 = {}, dK = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -45636,7 +45636,7 @@ var i6 = {}, uK = b && b.__extends || function() {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, cK = b && b.__read || function(e, t) {
+}, TK = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -45655,7 +45655,7 @@ var i6 = {}, uK = b && b.__extends || function() {
     }
   }
   return a;
-}, dK = b && b.__spreadArray || function(e, t, r) {
+}, fK = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -45665,8 +45665,8 @@ var i6 = {}, uK = b && b.__extends || function() {
 };
 Object.defineProperty(i6, "__esModule", { value: !0 });
 i6.TextParser = void 0;
-var TK = g7(B1()), cv = g7(Lt), fK = g7(Ut()), QK = Ke, dv = g7(Bt), Tv = Ze, pK = function(e) {
-  uK(t, e);
+var QK = g7(B1()), cv = g7(Lt), pK = g7(Ut()), mK = Ke, dv = g7(Bt), Tv = Ze, _K = function(e) {
+  dK(t, e);
   function t(r, n, i, a) {
     var o = e.call(this, r, n, i) || this;
     return o.level = a, o;
@@ -45689,7 +45689,7 @@ var TK = g7(B1()), cv = g7(Lt), fK = g7(Ut()), QK = Ke, dv = g7(Bt), Tv = Ze, pK
     this.text = "", this.nodes = [], this.envStack = [], e.prototype.Parse.call(this);
   }, t.prototype.saveText = function() {
     if (this.text) {
-      var r = this.stack.env.mathvariant, n = fK.default.internalText(this, this.text, r ? { mathvariant: r } : {});
+      var r = this.stack.env.mathvariant, n = pK.default.internalText(this, this.text, r ? { mathvariant: r } : {});
       this.text = "", this.Push(n);
     }
   }, t.prototype.Push = function(r) {
@@ -45699,7 +45699,7 @@ var TK = g7(B1()), cv = g7(Lt), fK = g7(Ut()), QK = Ke, dv = g7(Bt), Tv = Ze, pK
       this.stack.env.mathcolor = this.stack.env.color;
       return;
     }
-    r instanceof QK.AbstractMmlNode && (this.addAttributes(r), this.nodes.push(r));
+    r instanceof mK.AbstractMmlNode && (this.addAttributes(r), this.nodes.push(r));
   }, t.prototype.PushMath = function(r) {
     var n, i, a = this.stack.env;
     r.isKind("TeXAtom") || (r = this.create("node", "TeXAtom", [r]));
@@ -45745,14 +45745,14 @@ var TK = g7(B1()), cv = g7(Lt), fK = g7(Ut()), QK = Ke, dv = g7(Bt), Tv = Ze, pK
   }, t.prototype.Error = function(r, n) {
     for (var i = [], a = 2; a < arguments.length; a++)
       i[a - 2] = arguments[a];
-    throw new (cv.default.bind.apply(cv.default, dK([void 0, r, n], cK(i), !1)))();
+    throw new (cv.default.bind.apply(cv.default, fK([void 0, r, n], TK(i), !1)))();
   }, t;
-}(TK.default);
-i6.TextParser = pK;
-var mK = b && b.__importDefault || function(e) {
+}(QK.default);
+i6.TextParser = _K;
+var hK = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
-}, _K = Xe, br = N1, hK = Q4, gK = mK(Ut()), vK = i6;
-new _K.CommandMap("textcomp-macros", {
+}, gK = Xe, br = N1, vK = Q4, EK = hK(Ut()), bK = i6;
+new gK.CommandMap("textcomp-macros", {
   textasciicircum: ["Insert", "^"],
   textasciitilde: ["Insert", "~"],
   textasteriskcentered: ["Insert", "*"],
@@ -45872,24 +45872,24 @@ new _K.CommandMap("textcomp-macros", {
   textnineoldstyle: ["Insert", "9", br.TexConstant.Variant.OLDSTYLE]
 }, {
   Insert: function(e, t, r, n) {
-    if (e instanceof vK.TextParser) {
+    if (e instanceof bK.TextParser) {
       if (!n) {
-        hK.TextMacrosMethods.Insert(e, t, r);
+        vK.TextMacrosMethods.Insert(e, t, r);
         return;
       }
       e.saveText();
     }
-    e.Push(gK.default.internalText(e, r, n ? { mathvariant: n } : {}));
+    e.Push(EK.default.internalText(e, r, n ? { mathvariant: n } : {}));
   }
 });
 Object.defineProperty(im, "__esModule", { value: !0 });
 im.TextcompConfiguration = void 0;
-var EK = Et;
-im.TextcompConfiguration = EK.Configuration.create("textcomp", {
+var yK = Et;
+im.TextcompConfiguration = yK.Configuration.create("textcomp", {
   handler: { macro: ["textcomp-macros"] }
 });
-var Qo = {}, kA = Xe, Tn = N1, PA = Q4, b3 = Cn;
-new kA.MacroMap("text-special", {
+var Qo = {}, FA = Xe, Tn = N1, VA = Q4, b3 = Cn;
+new FA.MacroMap("text-special", {
   $: "Math",
   "%": "Comment",
   "^": "MathModeOnly",
@@ -45906,8 +45906,8 @@ new kA.MacroMap("text-special", {
   "}": "CloseBrace",
   "`": "OpenQuote",
   "'": "CloseQuote"
-}, PA.TextMacrosMethods);
-new kA.CommandMap("text-macros", {
+}, VA.TextMacrosMethods);
+new FA.CommandMap("text-macros", {
   "(": "Math",
   $: "SelfQuote",
   _: "SelfQuote",
@@ -45992,13 +45992,13 @@ new kA.CommandMap("text-macros", {
   unicode: "CheckAutoload",
   ref: ["HandleRef", !1],
   eqref: ["HandleRef", !0]
-}, PA.TextMacrosMethods);
-var bK = b && b.__importDefault || function(e) {
+}, VA.TextMacrosMethods);
+var SK = b && b.__importDefault || function(e) {
   return e && e.__esModule ? e : { default: e };
 }, Ui;
 Object.defineProperty(Qo, "__esModule", { value: !0 });
 Qo.TextMacrosConfiguration = Qo.TextBaseConfiguration = void 0;
-var hQ = Et, yK = bK(e7), fv = a2, S2 = Ze, Qv = i6, SK = Q4;
+var hQ = Et, LK = SK(e7), fv = a2, S2 = Ze, Qv = i6, xK = Q4;
 Qo.TextBaseConfiguration = hQ.Configuration.create("text-base", {
   parser: "text",
   handler: {
@@ -46011,12 +46011,12 @@ Qo.TextBaseConfiguration = hQ.Configuration.create("text-base", {
     },
     macro: function(e, t) {
       var r = e.texParser, n = r.lookup("macro", t);
-      n && n._func !== SK.TextMacrosMethods.Macro && e.Error("MathMacro", "%1 is only supported in math mode", "\\" + t), r.parse("macro", [e, t]);
+      n && n._func !== xK.TextMacrosMethods.Macro && e.Error("MathMacro", "%1 is only supported in math mode", "\\" + t), r.parse("macro", [e, t]);
     }
   },
   items: (Ui = {}, Ui[S2.StartItem.prototype.kind] = S2.StartItem, Ui[S2.StopItem.prototype.kind] = S2.StopItem, Ui[S2.MmlItem.prototype.kind] = S2.MmlItem, Ui[S2.StyleItem.prototype.kind] = S2.StyleItem, Ui)
 });
-function LK(e, t, r, n) {
+function CK(e, t, r, n) {
   var i = e.configuration.packageData.get("textmacros");
   return e instanceof Qv.TextParser || (i.texParser = e), [new Qv.TextParser(t, n ? { mathvariant: n } : {}, i.parseOptions, r).mml()];
 }
@@ -46024,8 +46024,8 @@ Qo.TextMacrosConfiguration = hQ.Configuration.create("textmacros", {
   config: function(e, t) {
     var r = new hQ.ParserConfiguration(t.parseOptions.options.textmacros.packages, ["tex", "text"]);
     r.init();
-    var n = new yK.default(r, []);
-    n.options = t.parseOptions.options, r.config(t), fv.TagsFactory.addTags(r.tags), n.tags = fv.TagsFactory.getDefault(), n.tags.configuration = n, n.packageData = t.parseOptions.packageData, n.packageData.set("textmacros", { parseOptions: n, jax: t, texParser: null }), n.options.internalMath = LK;
+    var n = new LK.default(r, []);
+    n.options = t.parseOptions.options, r.config(t), fv.TagsFactory.addTags(r.tags), n.tags = fv.TagsFactory.getDefault(), n.tags.configuration = n, n.packageData = t.parseOptions.packageData, n.packageData.set("textmacros", { parseOptions: n, jax: t, texParser: null }), n.options.internalMath = CK;
   },
   preprocessors: [function(e) {
     var t = e.data.packageData.get("textmacros");
@@ -46040,14 +46040,14 @@ Qo.TextMacrosConfiguration = hQ.Configuration.create("textmacros", {
 var am = {};
 Object.defineProperty(am, "__esModule", { value: !0 });
 am.UpgreekConfiguration = void 0;
-var xK = Et, CK = Xe, AK = N1;
-function DK(e, t) {
+var AK = Et, DK = Xe, OK = N1;
+function MK(e, t) {
   var r = t.attributes || {};
-  r.mathvariant = AK.TexConstant.Variant.NORMAL;
+  r.mathvariant = OK.TexConstant.Variant.NORMAL;
   var n = e.create("token", "mi", r, t.char);
   e.Push(n);
 }
-new CK.CharacterMap("upgreek", DK, {
+new DK.CharacterMap("upgreek", MK, {
   upalpha: "\u03B1",
   upbeta: "\u03B2",
   upgamma: "\u03B3",
@@ -46090,10 +46090,10 @@ new CK.CharacterMap("upgreek", DK, {
   Uppsi: "\u03A8",
   Upomega: "\u03A9"
 });
-am.UpgreekConfiguration = xK.Configuration.create("upgreek", {
+am.UpgreekConfiguration = AK.Configuration.create("upgreek", {
   handler: { macro: ["upgreek"] }
 });
-var OK = {};
+var wK = {};
 (function(e) {
   var t = b && b.__importDefault || function(u) {
     return u && u.__esModule ? u : { default: u };
@@ -46115,8 +46115,8 @@ var OK = {};
     var y = u.create("token", "mtext", g, (0, s.numeric)(Q));
     o.default.setProperty(y, "unicode", !0), u.Push(y);
   }, new i.CommandMap("unicode", { unicode: "Unicode" }, e.UnicodeMethods), e.UnicodeConfiguration = r.Configuration.create("unicode", { handler: { macro: ["unicode"] } });
-})(OK);
-var MK = {};
+})(wK);
+var RK = {};
 (function(e) {
   var t = b && b.__importDefault || function(o) {
     return o && o.__esModule ? o : { default: o };
@@ -46134,10 +46134,10 @@ var MK = {};
     var c = o.string.slice(u, o.i).replace(/ /g, "\xA0");
     o.i++, o.Push(o.create("token", "mtext", { mathvariant: n.TexConstant.Variant.MONOSPACE }, c));
   }, new i.CommandMap("verb", { verb: "Verb" }, e.VerbMethods), e.VerbConfiguration = r.Configuration.create("verb", { handler: { macro: ["verb"] } });
-})(MK);
+})(RK);
 Object.defineProperty(n7, "__esModule", { value: !0 });
 n7.AllPackages = void 0;
-AA();
+OA();
 typeof MathJax < "u" && MathJax.loader && MathJax.loader.preLoad("[tex]/action", "[tex]/ams", "[tex]/amscd", "[tex]/bbox", "[tex]/boldsymbol", "[tex]/braket", "[tex]/bussproofs", "[tex]/cancel", "[tex]/cases", "[tex]/centernot", "[tex]/color", "[tex]/colorv2", "[tex]/colortbl", "[tex]/empheq", "[tex]/enclose", "[tex]/extpfeil", "[tex]/gensymb", "[tex]/html", "[tex]/mathtools", "[tex]/mhchem", "[tex]/newcommand", "[tex]/noerrors", "[tex]/noundefined", "[tex]/physics", "[tex]/upgreek", "[tex]/unicode", "[tex]/verb", "[tex]/configmacros", "[tex]/tagformat", "[tex]/textcomp", "[tex]/textmacros", "[tex]/setoptions");
 n7.AllPackages = [
   "base",
@@ -46185,7 +46185,7 @@ var Nc = {}, v7 = {}, E7 = {}, $5 = b && b.__values || function(e) {
 };
 Object.defineProperty(E7, "__esModule", { value: !0 });
 E7.CssStyles = void 0;
-var wK = function() {
+var NK = function() {
   function e(t) {
     t === void 0 && (t = null), this.styles = {}, this.addStyles(t);
   }
@@ -46278,8 +46278,8 @@ var wK = function() {
 `);
   }, e;
 }();
-E7.CssStyles = wK;
-var RK = b && b.__extends || function() {
+E7.CssStyles = NK;
+var IK = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -46339,12 +46339,12 @@ var RK = b && b.__extends || function() {
 };
 Object.defineProperty(v7, "__esModule", { value: !0 });
 v7.CommonOutputJax = void 0;
-var pv = Oo, Hc = o4, NK = S1, IK = Cn, HK = a4, kK = E7, PK = function(e) {
-  RK(t, e);
+var pv = Oo, Hc = o4, HK = S1, kK = Cn, PK = a4, FK = E7, VK = function(e) {
+  IK(t, e);
   function t(r, n, i) {
     r === void 0 && (r = null), n === void 0 && (n = null), i === void 0 && (i = null);
-    var a = this, o = Ic((0, NK.separateOptions)(r, i.OPTIONS), 2), s = o[0], l = o[1];
-    return a = e.call(this, s) || this, a.factory = a.options.wrapperFactory || new n(), a.factory.jax = a, a.cssStyles = a.options.cssStyles || new kK.CssStyles(), a.font = a.options.font || new i(l), a.unknownCache = /* @__PURE__ */ new Map(), a;
+    var a = this, o = Ic((0, HK.separateOptions)(r, i.OPTIONS), 2), s = o[0], l = o[1];
+    return a = e.call(this, s) || this, a.factory = a.options.wrapperFactory || new n(), a.factory.jax = a, a.cssStyles = a.options.cssStyles || new FK.CssStyles(), a.font = a.options.font || new i(l), a.unknownCache = /* @__PURE__ */ new Map(), a;
   }
   return t.prototype.typeset = function(r, n) {
     this.setDocument(n);
@@ -46355,7 +46355,7 @@ var pv = Oo, Hc = o4, NK = S1, IK = Cn, HK = a4, kK = E7, PK = function(e) {
     return this.html("mjx-container", { class: "MathJax", jax: r });
   }, t.prototype.setScale = function(r) {
     var n = this.math.metrics.scale * this.options.scale;
-    n !== 1 && this.adaptor.setStyle(r, "fontSize", (0, IK.percent)(n));
+    n !== 1 && this.adaptor.setStyle(r, "fontSize", (0, kK.percent)(n));
   }, t.prototype.toDOM = function(r, n, i) {
     i === void 0 && (i = null), this.setDocument(i), this.math = r, this.pxPerEm = r.metrics.ex / this.font.params.x_height, r.root.setTeXclass(null), this.setScale(n), this.nodeMap = /* @__PURE__ */ new Map(), this.container = n, this.processMath(r.root, n), this.nodeMap = null, this.executeFilters(this.postFilters, r, i, n);
   }, t.prototype.getBBox = function(r, n) {
@@ -46591,15 +46591,15 @@ var pv = Oo, Hc = o4, NK = S1, IK = Cn, HK = a4, kK = E7, PK = function(e) {
     var i = Ic(r, 3), a = i[0], o = i[1], s = i[2];
     return n["font-family"] = this.font.getFamily(a), o && (n["font-style"] = "italic"), s && (n["font-weight"] = "bold"), n;
   }, t.prototype.getFontData = function(r) {
-    return r || (r = new HK.Styles()), [
+    return r || (r = new PK.Styles()), [
       this.font.getFamily(r.get("font-family")),
       r.get("font-style") === "italic",
       r.get("font-weight") === "bold"
     ];
   }, t.NAME = "Common", t.OPTIONS = Bs(Bs({}, pv.AbstractOutputJax.OPTIONS), { scale: 1, minScale: 0.5, mtextInheritFont: !1, merrorInheritFont: !1, mtextFont: "", merrorFont: "serif", mathmlSpacing: !1, skipAttributes: {}, exFactor: 0.5, displayAlign: "center", displayIndent: "0", wrapperFactory: null, font: null, cssStyles: null }), t.commonStyles = {}, t;
 }(pv.AbstractOutputJax);
-v7.CommonOutputJax = PK;
-var l0 = {}, b7 = {}, y7 = {}, FK = b && b.__extends || function() {
+v7.CommonOutputJax = VK;
+var l0 = {}, b7 = {}, y7 = {}, BK = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -46617,7 +46617,7 @@ var l0 = {}, b7 = {}, y7 = {}, FK = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), VK = b && b.__read || function(e, t) {
+}(), UK = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -46636,7 +46636,7 @@ var l0 = {}, b7 = {}, y7 = {}, FK = b && b.__extends || function() {
     }
   }
   return a;
-}, BK = b && b.__spreadArray || function(e, t, r) {
+}, GK = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -46644,19 +46644,19 @@ var l0 = {}, b7 = {}, y7 = {}, FK = b && b.__extends || function() {
 };
 Object.defineProperty(y7, "__esModule", { value: !0 });
 y7.AbstractWrapperFactory = void 0;
-var UK = s4, GK = function(e) {
-  FK(t, e);
+var zK = s4, qK = function(e) {
+  BK(t, e);
   function t() {
     return e !== null && e.apply(this, arguments) || this;
   }
   return t.prototype.wrap = function(r) {
     for (var n = [], i = 1; i < arguments.length; i++)
       n[i - 1] = arguments[i];
-    return this.create.apply(this, BK([r.kind, r], VK(n), !1));
+    return this.create.apply(this, GK([r.kind, r], UK(n), !1));
   }, t;
-}(UK.AbstractFactory);
-y7.AbstractWrapperFactory = GK;
-var zK = b && b.__extends || function() {
+}(zK.AbstractFactory);
+y7.AbstractWrapperFactory = qK;
+var $K = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -46677,8 +46677,8 @@ var zK = b && b.__extends || function() {
 }();
 Object.defineProperty(b7, "__esModule", { value: !0 });
 b7.CommonWrapperFactory = void 0;
-var qK = y7, $K = function(e) {
-  zK(t, e);
+var jK = y7, YK = function(e) {
+  $K(t, e);
   function t() {
     var r = e !== null && e.apply(this, arguments) || this;
     return r.jax = null, r;
@@ -46690,12 +46690,12 @@ var qK = y7, $K = function(e) {
     enumerable: !1,
     configurable: !0
   }), t.defaultNodes = {}, t;
-}(qK.AbstractWrapperFactory);
-b7.CommonWrapperFactory = $K;
+}(jK.AbstractWrapperFactory);
+b7.CommonWrapperFactory = YK;
 var u0 = {}, c0 = {}, Jr = {};
 Object.defineProperty(Jr, "__esModule", { value: !0 });
 Jr.BBox = void 0;
-var x2 = Cn, jK = function() {
+var x2 = Cn, WK = function() {
   function e(t) {
     t === void 0 && (t = { w: 0, h: -x2.BIGDIMEN, d: -x2.BIGDIMEN }), this.w = t.w || 0, this.h = "h" in t ? t.h : -x2.BIGDIMEN, this.d = "d" in t ? t.d : -x2.BIGDIMEN, this.L = this.R = this.ic = this.sk = this.dx = 0, this.scale = this.rscale = 1, this.pwidth = "";
   }
@@ -46729,11 +46729,11 @@ var x2 = Cn, jK = function() {
     ["paddingLeft", "w", 0]
   ], e;
 }();
-Jr.BBox = jK;
+Jr.BBox = WK;
 var S7 = {}, L7 = {};
 Object.defineProperty(L7, "__esModule", { value: !0 });
 L7.AbstractWrapper = void 0;
-var YK = function() {
+var ZK = function() {
   function e(t, r) {
     this.factory = t, this.node = r;
   }
@@ -46747,7 +46747,7 @@ var YK = function() {
     return this.factory.wrap(t);
   }, e;
 }();
-L7.AbstractWrapper = YK;
+L7.AbstractWrapper = ZK;
 var J1 = {}, Us = b && b.__assign || function() {
   return Us = Object.assign || function(e) {
     for (var t, r = 1, n = arguments.length; r < n; r++) {
@@ -46799,7 +46799,7 @@ var _v = S1;
 J1.V = 1;
 J1.H = 2;
 J1.NOSTRETCH = { dir: 0 };
-var WK = function() {
+var KK = function() {
   function e(t) {
     var r, n, i, a;
     t === void 0 && (t = null), this.variant = {}, this.delimiters = {}, this.cssFontMap = {}, this.remapChars = {}, this.skewIcFactor = 0.75;
@@ -47116,8 +47116,8 @@ var WK = function() {
     extra_ic: 0.033
   }, e.defaultDelimiters = {}, e.defaultChars = {}, e.defaultSizeVariants = [], e.defaultStretchVariants = [], e;
 }();
-J1.FontData = WK;
-var ZK = b && b.__extends || function() {
+J1.FontData = KK;
+var XK = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -47135,7 +47135,7 @@ var ZK = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), KK = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+}(), JK = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -47143,18 +47143,18 @@ var ZK = b && b.__extends || function() {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), XK = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), eX = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), JK = b && b.__importStar || function(e) {
+}), tX = b && b.__importStar || function(e) {
   if (e && e.__esModule)
     return e;
   var t = {};
   if (e != null)
     for (var r in e)
-      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && KK(t, e, r);
-  return XK(t, e), t;
+      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && JK(t, e, r);
+  return eX(t, e), t;
 }, j5 = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
@@ -47185,7 +47185,7 @@ var ZK = b && b.__extends || function() {
     }
   }
   return a;
-}, eX = b && b.__spreadArray || function(e, t, r) {
+}, rX = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -47193,12 +47193,12 @@ var ZK = b && b.__extends || function() {
 };
 Object.defineProperty(S7, "__esModule", { value: !0 });
 S7.CommonWrapper = void 0;
-var tX = L7, gv = Ke, rX = e1, d0 = JK(Cn), vv = a4, T0 = Jr, Ev = J1, bv = 2 / 18;
+var nX = L7, gv = Ke, iX = e1, d0 = tX(Cn), vv = a4, T0 = Jr, Ev = J1, bv = 2 / 18;
 function yv(e, t) {
   return e ? t < bv ? 0 : bv : t;
 }
-var nX = function(e) {
-  ZK(t, e);
+var aX = function(e) {
+  XK(t, e);
   function t(r, n, i) {
     i === void 0 && (i = null);
     var a = e.call(this, r, n) || this;
@@ -47401,7 +47401,7 @@ var nX = function(e) {
     }
     return this.stretch.dir !== 0;
   }, t.prototype.getAlignShift = function() {
-    var r, n = (r = this.node.attributes).getList.apply(r, eX([], hv(gv.indentAttributes), !1)), i = n.indentalign, a = n.indentshift, o = n.indentalignfirst, s = n.indentshiftfirst;
+    var r, n = (r = this.node.attributes).getList.apply(r, rX([], hv(gv.indentAttributes), !1)), i = n.indentalign, a = n.indentshift, o = n.indentalignfirst, s = n.indentshiftfirst;
     o !== "indentalign" && (i = o), i === "auto" && (i = this.jax.options.displayAlign), s !== "indentshift" && (a = s), a === "auto" && (a = this.jax.options.displayIndent, i === "right" && !a.match(/^\s*0[a-z]*\s*$/) && (a = ("-" + a.trim()).replace(/^--/, "")));
     var l = this.length2em(a, this.metrics.containerWidth);
     return [i, l];
@@ -47423,7 +47423,7 @@ var nX = function(e) {
     return n === void 0 && (n = 1), i === void 0 && (i = null), i === null && (i = this.bbox.scale), d0.length2em(r, n, i, this.jax.pxPerEm);
   }, t.prototype.unicodeChars = function(r, n) {
     n === void 0 && (n = this.variant);
-    var i = (0, rX.unicodeChars)(r), a = this.font.getVariant(n);
+    var i = (0, iX.unicodeChars)(r), a = this.font.getVariant(n);
     if (a && a.chars) {
       var o = a.chars;
       i = i.map(function(s) {
@@ -47494,8 +47494,8 @@ var nX = function(e) {
       "sans-serif-bold-italic": "bold-sans-serif"
     }
   }, t;
-}(tX.AbstractWrapper);
-S7.CommonWrapper = nX;
+}(nX.AbstractWrapper);
+S7.CommonWrapper = aX;
 var Sv;
 function Xt() {
   if (Sv)
@@ -47551,7 +47551,7 @@ function Xt() {
     return T;
   };
   Object.defineProperty(c0, "__esModule", { value: !0 }), c0.SVGWrapper = void 0;
-  var n = Jr, i = S7, a = YA(), o = function(s) {
+  var n = Jr, i = S7, a = ZA(), o = function(s) {
     e(l, s);
     function l() {
       var u = s !== null && s.apply(this, arguments) || this;
@@ -47814,7 +47814,7 @@ function Xt() {
   }(i.CommonWrapper);
   return c0.SVGWrapper = o, c0;
 }
-var f0 = {}, x7 = {}, iX = b && b.__extends || function() {
+var f0 = {}, x7 = {}, oX = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -47835,9 +47835,9 @@ var f0 = {}, x7 = {}, iX = b && b.__extends || function() {
 }();
 Object.defineProperty(x7, "__esModule", { value: !0 });
 x7.CommonMathMixin = void 0;
-function aX(e) {
+function sX(e) {
   return function(t) {
-    iX(r, t);
+    oX(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -47846,9 +47846,9 @@ function aX(e) {
     }, r;
   }(e);
 }
-x7.CommonMathMixin = aX;
+x7.CommonMathMixin = sX;
 var Lv;
-function oX() {
+function lX() {
   if (Lv)
     return f0;
   Lv = 1;
@@ -47964,7 +47964,7 @@ function oX() {
   }((0, i.CommonMathMixin)(n.SVGWrapper));
   return f0.SVGmath = s, f0;
 }
-var y3 = {}, j3 = {}, FA = b && b.__extends || function() {
+var y3 = {}, j3 = {}, BA = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -47982,7 +47982,7 @@ var y3 = {}, j3 = {}, FA = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), sX = b && b.__read || function(e, t) {
+}(), uX = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -48001,7 +48001,7 @@ var y3 = {}, j3 = {}, FA = b && b.__extends || function() {
     }
   }
   return a;
-}, lX = b && b.__spreadArray || function(e, t, r) {
+}, cX = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -48020,20 +48020,20 @@ var y3 = {}, j3 = {}, FA = b && b.__extends || function() {
 };
 Object.defineProperty(j3, "__esModule", { value: !0 });
 j3.CommonInferredMrowMixin = j3.CommonMrowMixin = void 0;
-var uX = Jr;
-function cX(e) {
+var dX = Jr;
+function TX(e) {
   return function(t) {
-    FA(r, t);
+    BA(r, t);
     function r() {
       for (var n, i, a = [], o = 0; o < arguments.length; o++)
         a[o] = arguments[o];
-      var s = t.apply(this, lX([], sX(a), !1)) || this;
+      var s = t.apply(this, cX([], uX(a), !1)) || this;
       s.stretchChildren();
       try {
         for (var l = Y5(s.childNodes), u = l.next(); !u.done; u = l.next()) {
           var c = u.value;
           if (c.bbox.pwidth) {
-            s.bbox.pwidth = uX.BBox.fullWidth;
+            s.bbox.pwidth = dX.BBox.fullWidth;
             break;
           }
         }
@@ -48112,10 +48112,10 @@ function cX(e) {
     }, r;
   }(e);
 }
-j3.CommonMrowMixin = cX;
-function dX(e) {
+j3.CommonMrowMixin = TX;
+function fX(e) {
   return function(t) {
-    FA(r, t);
+    BA(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -48124,9 +48124,9 @@ function dX(e) {
     }, r;
   }(e);
 }
-j3.CommonInferredMrowMixin = dX;
+j3.CommonInferredMrowMixin = fX;
 var xv;
-function TX() {
+function QX() {
   if (xv)
     return y3;
   xv = 1;
@@ -48170,7 +48170,7 @@ function TX() {
   }((0, n.CommonInferredMrowMixin)(a));
   return y3.SVGinferredMrow = o, y3;
 }
-var Q0 = {}, C7 = {}, fX = b && b.__extends || function() {
+var Q0 = {}, C7 = {}, pX = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -48191,9 +48191,9 @@ var Q0 = {}, C7 = {}, fX = b && b.__extends || function() {
 }();
 Object.defineProperty(C7, "__esModule", { value: !0 });
 C7.CommonMiMixin = void 0;
-function QX(e) {
+function mX(e) {
   return function(t) {
-    fX(r, t);
+    pX(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -48202,9 +48202,9 @@ function QX(e) {
     }, r;
   }(e);
 }
-C7.CommonMiMixin = QX;
+C7.CommonMiMixin = mX;
 var Cv;
-function pX() {
+function _X() {
   if (Cv)
     return Q0;
   Cv = 1;
@@ -48237,7 +48237,7 @@ function pX() {
   }((0, r.CommonMiMixin)(t.SVGWrapper));
   return Q0.SVGmi = i, Q0;
 }
-var p0 = {}, Ya = {}, mX = b && b.__extends || function() {
+var p0 = {}, Ya = {}, hX = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -48283,12 +48283,12 @@ var p0 = {}, Ya = {}, mX = b && b.__extends || function() {
     }
   }
   return a;
-}, _X = b && b.__spreadArray || function(e, t, r) {
+}, gX = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
   return e.concat(a || Array.prototype.slice.call(t));
-}, hX = b && b.__values || function(e) {
+}, vX = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -48302,15 +48302,15 @@ var p0 = {}, Ya = {}, mX = b && b.__extends || function() {
 }, W5;
 Object.defineProperty(Ya, "__esModule", { value: !0 });
 Ya.CommonMoMixin = Ya.DirectionVH = void 0;
-var Av = Jr, gX = e1, vX = J1;
+var Av = Jr, EX = e1, bX = J1;
 Ya.DirectionVH = (W5 = {}, W5[1] = "v", W5[2] = "h", W5);
-function EX(e) {
+function yX(e) {
   return function(t) {
-    mX(r, t);
+    hX(r, t);
     function r() {
       for (var n = [], i = 0; i < arguments.length; i++)
         n[i] = arguments[i];
-      var a = t.apply(this, _X([], C2(n), !1)) || this;
+      var a = t.apply(this, gX([], C2(n), !1)) || this;
       return a.size = null, a.isAccent = a.node.isAccent, a;
     }
     return r.prototype.computeBBox = function(n, i) {
@@ -48347,7 +48347,7 @@ function EX(e) {
       if (Array.from(a).length !== 1)
         return !1;
       var o = this.font.getDelimiter(a.codePointAt(0));
-      return this.stretch = o && o.dir === n ? o : vX.NOSTRETCH, this.stretch.dir !== 0;
+      return this.stretch = o && o.dir === n ? o : bX.NOSTRETCH, this.stretch.dir !== 0;
     }, r.prototype.getStretchedVariant = function(n, i) {
       var a, o;
       if (i === void 0 && (i = !1), this.stretch.dir !== 0) {
@@ -48356,7 +48356,7 @@ function EX(e) {
         var d = this.font.params.delimiterfactor / 1e3, T = this.font.params.delimitershortfall, f = l || i ? s : c ? Math.min(s / d, s + T) : Math.max(s * d, s - T), Q = this.stretch, h = Q.c || this.getText().codePointAt(0), v = 0;
         if (Q.sizes)
           try {
-            for (var g = hX(Q.sizes), y = g.next(); !y.done; y = g.next()) {
+            for (var g = vX(Q.sizes), y = g.next(); !y.done; y = g.next()) {
               var L = y.value;
               if (L >= f) {
                 c && v && v--, this.variant = this.font.getSizeVariant(h, v), this.size = v, Q.schar && Q.schar[v] && (this.stretch = Gs(Gs({}, this.stretch), { c: Q.schar[v] }));
@@ -48412,7 +48412,7 @@ function EX(e) {
     }, r.prototype.remapChars = function(n) {
       var i = this.node.getProperty("primes");
       if (i)
-        return (0, gX.unicodeChars)(i);
+        return (0, EX.unicodeChars)(i);
       if (n.length === 1) {
         var a = this.node.coreParent().parent, o = this.isAccent && !a.isKind("mrow"), s = o ? "accent" : "mo", l = this.font.getRemappedChar(s, n[0]);
         l && (n = this.unicodeChars(l, this.variant));
@@ -48421,9 +48421,9 @@ function EX(e) {
     }, r;
   }(e);
 }
-Ya.CommonMoMixin = EX;
+Ya.CommonMoMixin = yX;
 var Dv;
-function bX() {
+function SX() {
   if (Dv)
     return p0;
   Dv = 1;
@@ -48603,7 +48603,7 @@ function bX() {
   }((0, i.CommonMoMixin)(n.SVGWrapper));
   return p0.SVGmo = l, p0;
 }
-var m0 = {}, A7 = {}, yX = b && b.__extends || function() {
+var m0 = {}, A7 = {}, LX = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -48624,9 +48624,9 @@ var m0 = {}, A7 = {}, yX = b && b.__extends || function() {
 }();
 Object.defineProperty(A7, "__esModule", { value: !0 });
 A7.CommonMnMixin = void 0;
-function SX(e) {
+function xX(e) {
   return function(t) {
-    yX(r, t);
+    LX(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -48642,9 +48642,9 @@ function SX(e) {
     }, r;
   }(e);
 }
-A7.CommonMnMixin = SX;
+A7.CommonMnMixin = xX;
 var Ov;
-function LX() {
+function CX() {
   if (Ov)
     return m0;
   Ov = 1;
@@ -48677,7 +48677,7 @@ function LX() {
   }((0, r.CommonMnMixin)(t.SVGWrapper));
   return m0.SVGmn = i, m0;
 }
-var _0 = {}, D7 = {}, xX = b && b.__extends || function() {
+var _0 = {}, D7 = {}, AX = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -48695,7 +48695,7 @@ var _0 = {}, D7 = {}, xX = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), CX = b && b.__read || function(e, t) {
+}(), DX = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -48714,7 +48714,7 @@ var _0 = {}, D7 = {}, xX = b && b.__extends || function() {
     }
   }
   return a;
-}, AX = b && b.__spreadArray || function(e, t, r) {
+}, OX = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -48722,13 +48722,13 @@ var _0 = {}, D7 = {}, xX = b && b.__extends || function() {
 };
 Object.defineProperty(D7, "__esModule", { value: !0 });
 D7.CommonMsMixin = void 0;
-function DX(e) {
+function MX(e) {
   return function(t) {
-    xX(r, t);
+    AX(r, t);
     function r() {
       for (var n = [], i = 0; i < arguments.length; i++)
         n[i] = arguments[i];
-      var a = t.apply(this, AX([], CX(n), !1)) || this, o = a.node.attributes, s = o.getList("lquote", "rquote");
+      var a = t.apply(this, OX([], DX(n), !1)) || this, o = a.node.attributes, s = o.getList("lquote", "rquote");
       return a.variant !== "monospace" && (!o.isSet("lquote") && s.lquote === '"' && (s.lquote = "\u201C"), !o.isSet("rquote") && s.rquote === '"' && (s.rquote = "\u201D")), a.childNodes.unshift(a.createText(s.lquote)), a.childNodes.push(a.createText(s.rquote)), a;
     }
     return r.prototype.createText = function(n) {
@@ -48737,9 +48737,9 @@ function DX(e) {
     }, r;
   }(e);
 }
-D7.CommonMsMixin = DX;
+D7.CommonMsMixin = MX;
 var Mv;
-function OX() {
+function wX() {
   if (Mv)
     return _0;
   Mv = 1;
@@ -48772,7 +48772,7 @@ function OX() {
   }((0, r.CommonMsMixin)(t.SVGWrapper));
   return _0.SVGms = i, _0;
 }
-var h0 = {}, O7 = {}, MX = b && b.__extends || function() {
+var h0 = {}, O7 = {}, RX = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -48793,10 +48793,10 @@ var h0 = {}, O7 = {}, MX = b && b.__extends || function() {
 }();
 Object.defineProperty(O7, "__esModule", { value: !0 });
 O7.CommonMtextMixin = void 0;
-function wX(e) {
+function NX(e) {
   var t;
   return t = function(r) {
-    MX(n, r);
+    RX(n, r);
     function n() {
       return r !== null && r.apply(this, arguments) || this;
     }
@@ -48816,9 +48816,9 @@ function wX(e) {
     "bold-italic": ["", !0, !0]
   }, t;
 }
-O7.CommonMtextMixin = wX;
+O7.CommonMtextMixin = NX;
 var wv;
-function RX() {
+function IX() {
   if (wv)
     return h0;
   wv = 1;
@@ -48852,7 +48852,7 @@ function RX() {
   return h0.SVGmtext = i, h0;
 }
 var g0 = {}, Rv;
-function NX() {
+function HX() {
   if (Rv)
     return g0;
   Rv = 1;
@@ -48904,7 +48904,7 @@ function NX() {
   }(t.SVGWrapper);
   return g0.SVGmerror = n, g0;
 }
-var v0 = {}, M7 = {}, IX = b && b.__extends || function() {
+var v0 = {}, M7 = {}, kX = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -48925,9 +48925,9 @@ var v0 = {}, M7 = {}, IX = b && b.__extends || function() {
 }();
 Object.defineProperty(M7, "__esModule", { value: !0 });
 M7.CommonMspaceMixin = void 0;
-function HX(e) {
+function PX(e) {
   return function(t) {
-    IX(r, t);
+    kX(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -48938,9 +48938,9 @@ function HX(e) {
     }, r;
   }(e);
 }
-M7.CommonMspaceMixin = HX;
+M7.CommonMspaceMixin = PX;
 var Nv;
-function kX() {
+function FX() {
   if (Nv)
     return v0;
   Nv = 1;
@@ -48973,7 +48973,7 @@ function kX() {
   }((0, r.CommonMspaceMixin)(t.SVGWrapper));
   return v0.SVGmspace = i, v0;
 }
-var E0 = {}, w7 = {}, PX = b && b.__extends || function() {
+var E0 = {}, w7 = {}, VX = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -48991,7 +48991,7 @@ var E0 = {}, w7 = {}, PX = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), FX = b && b.__read || function(e, t) {
+}(), BX = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -49013,9 +49013,9 @@ var E0 = {}, w7 = {}, PX = b && b.__extends || function() {
 };
 Object.defineProperty(w7, "__esModule", { value: !0 });
 w7.CommonMpaddedMixin = void 0;
-function VX(e) {
+function UX(e) {
   return function(t) {
-    PX(r, t);
+    VX(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -49030,7 +49030,7 @@ function VX(e) {
       return n.match(/^[-+]/) && a && (u += l), o != null && (u = Math.max(o, u)), u;
     }, r.prototype.computeBBox = function(n, i) {
       i === void 0 && (i = !1);
-      var a = FX(this.getDimens(), 6), o = a[0], s = a[1], l = a[2], u = a[3], c = a[4], d = a[5];
+      var a = BX(this.getDimens(), 6), o = a[0], s = a[1], l = a[2], u = a[3], c = a[4], d = a[5];
       n.w = l + d, n.h = o + u, n.d = s + c, this.setChildPWidths(i, n.w);
     }, r.prototype.getWrapWidth = function(n) {
       return this.getBBox().w;
@@ -49039,9 +49039,9 @@ function VX(e) {
     }, r;
   }(e);
 }
-w7.CommonMpaddedMixin = VX;
+w7.CommonMpaddedMixin = UX;
 var Iv;
-function BX() {
+function GX() {
   if (Iv)
     return E0;
   Iv = 1;
@@ -49097,7 +49097,7 @@ function BX() {
   return E0.SVGmpadded = a, E0;
 }
 var b0 = {}, Hv;
-function UX() {
+function zX() {
   if (Hv)
     return b0;
   Hv = 1;
@@ -49132,7 +49132,7 @@ function UX() {
   }(t.SVGWrapper);
   return b0.SVGmphantom = n, b0;
 }
-var y0 = {}, R7 = {}, GX = b && b.__extends || function() {
+var y0 = {}, R7 = {}, qX = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -49169,7 +49169,7 @@ var y0 = {}, R7 = {}, GX = b && b.__extends || function() {
     }
   }
   return a;
-}, zX = b && b.__spreadArray || function(e, t, r) {
+}, $X = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -49177,13 +49177,13 @@ var y0 = {}, R7 = {}, GX = b && b.__extends || function() {
 };
 Object.defineProperty(R7, "__esModule", { value: !0 });
 R7.CommonMfracMixin = void 0;
-function qX(e) {
+function jX(e) {
   return function(t) {
-    GX(r, t);
+    qX(r, t);
     function r() {
       for (var n = [], i = 0; i < arguments.length; i++)
         n[i] = arguments[i];
-      var a = t.apply(this, zX([], kv(n), !1)) || this;
+      var a = t.apply(this, $X([], kv(n), !1)) || this;
       if (a.bevel = null, a.pad = a.node.getProperty("withDelims") ? 0 : a.font.params.nulldelimiterspace, a.node.attributes.get("bevelled")) {
         var o = a.getBevelData(a.isDisplay()).H, s = a.bevel = a.createMo("/");
         s.node.attributes.set("symmetric", !0), s.canStretch(1), s.getStretchedVariant([o], !0);
@@ -49239,9 +49239,9 @@ function qX(e) {
     }, r;
   }(e);
 }
-R7.CommonMfracMixin = qX;
+R7.CommonMfracMixin = jX;
 var Pv;
-function $X() {
+function YX() {
   if (Pv)
     return y0;
   Pv = 1;
@@ -49316,7 +49316,7 @@ function $X() {
   }((0, n.CommonMfracMixin)(r.SVGWrapper));
   return y0.SVGmfrac = a, y0;
 }
-var S0 = {}, N7 = {}, jX = b && b.__extends || function() {
+var S0 = {}, N7 = {}, WX = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -49353,7 +49353,7 @@ var S0 = {}, N7 = {}, jX = b && b.__extends || function() {
     }
   }
   return a;
-}, YX = b && b.__spreadArray || function(e, t, r) {
+}, ZX = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -49361,14 +49361,14 @@ var S0 = {}, N7 = {}, jX = b && b.__extends || function() {
 };
 Object.defineProperty(N7, "__esModule", { value: !0 });
 N7.CommonMsqrtMixin = void 0;
-var WX = Jr;
-function ZX(e) {
+var KX = Jr;
+function XX(e) {
   return function(t) {
-    jX(r, t);
+    WX(r, t);
     function r() {
       for (var n = [], i = 0; i < arguments.length; i++)
         n[i] = arguments[i];
-      var a = t.apply(this, YX([], Fv(n), !1)) || this, o = a.createMo("\u221A");
+      var a = t.apply(this, ZX([], Fv(n), !1)) || this, o = a.createMo("\u221A");
       o.canStretch(1);
       var s = a.childNodes[a.base].getOuterBBox(), l = s.h, u = s.d, c = a.font.params.rule_thickness, d = a.node.attributes.get("displaystyle") ? a.font.params.x_height : c;
       return a.surdH = l + u + 2 * c + d / 4, o.getStretchedVariant([a.surdH - u, u], !0), a;
@@ -49396,7 +49396,7 @@ function ZX(e) {
       return this.childNodes.push(i), i;
     }, r.prototype.computeBBox = function(n, i) {
       i === void 0 && (i = !1);
-      var a = this.childNodes[this.surd].getBBox(), o = new WX.BBox(this.childNodes[this.base].getOuterBBox()), s = this.getPQ(a)[1], l = this.font.params.rule_thickness, u = o.h + s + l, c = Fv(this.getRootDimens(a, u), 1), d = c[0];
+      var a = this.childNodes[this.surd].getBBox(), o = new KX.BBox(this.childNodes[this.base].getOuterBBox()), s = this.getPQ(a)[1], l = this.font.params.rule_thickness, u = o.h + s + l, c = Fv(this.getRootDimens(a, u), 1), d = c[0];
       n.h = u + l, this.combineRootBBox(n, a, u), n.combine(a, d, u - a.h), n.combine(o, d + a.w, 0), n.clean(), this.setChildPWidths(i);
     }, r.prototype.combineRootBBox = function(n, i, a) {
     }, r.prototype.getPQ = function(n) {
@@ -49407,9 +49407,9 @@ function ZX(e) {
     }, r;
   }(e);
 }
-N7.CommonMsqrtMixin = ZX;
+N7.CommonMsqrtMixin = XX;
 var Vv;
-function VA() {
+function UA() {
   if (Vv)
     return S0;
   Vv = 1;
@@ -49452,7 +49452,7 @@ function VA() {
   }((0, r.CommonMsqrtMixin)(t.SVGWrapper));
   return S0.SVGmsqrt = i, S0;
 }
-var L0 = {}, I7 = {}, KX = b && b.__extends || function() {
+var L0 = {}, I7 = {}, JX = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -49473,9 +49473,9 @@ var L0 = {}, I7 = {}, KX = b && b.__extends || function() {
 }();
 Object.defineProperty(I7, "__esModule", { value: !0 });
 I7.CommonMrootMixin = void 0;
-function XX(e) {
+function eJ(e) {
   return function(t) {
-    KX(r, t);
+    JX(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -49503,9 +49503,9 @@ function XX(e) {
     }, r;
   }(e);
 }
-I7.CommonMrootMixin = XX;
+I7.CommonMrootMixin = eJ;
 var Bv;
-function JX() {
+function tJ() {
   if (Bv)
     return L0;
   Bv = 1;
@@ -49548,7 +49548,7 @@ function JX() {
     return d;
   };
   Object.defineProperty(L0, "__esModule", { value: !0 }), L0.SVGmroot = void 0;
-  var r = VA(), n = I7, i = Vo, a = function(o) {
+  var r = UA(), n = I7, i = Vo, a = function(o) {
     e(s, o);
     function s() {
       return o !== null && o.apply(this, arguments) || this;
@@ -49561,7 +49561,7 @@ function JX() {
   }((0, n.CommonMrootMixin)(r.SVGmsqrt));
   return L0.SVGmroot = a, L0;
 }
-var x0 = {}, H7 = {}, eJ = b && b.__extends || function() {
+var x0 = {}, H7 = {}, rJ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -49579,7 +49579,7 @@ var x0 = {}, H7 = {}, eJ = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), tJ = b && b.__read || function(e, t) {
+}(), nJ = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -49598,12 +49598,12 @@ var x0 = {}, H7 = {}, eJ = b && b.__extends || function() {
     }
   }
   return a;
-}, rJ = b && b.__spreadArray || function(e, t, r) {
+}, iJ = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
   return e.concat(a || Array.prototype.slice.call(t));
-}, nJ = b && b.__values || function(e) {
+}, aJ = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -49617,13 +49617,13 @@ var x0 = {}, H7 = {}, eJ = b && b.__extends || function() {
 };
 Object.defineProperty(H7, "__esModule", { value: !0 });
 H7.CommonMfencedMixin = void 0;
-function iJ(e) {
+function oJ(e) {
   return function(t) {
-    eJ(r, t);
+    rJ(r, t);
     function r() {
       for (var n = [], i = 0; i < arguments.length; i++)
         n[i] = arguments[i];
-      var a = t.apply(this, rJ([], tJ(n), !1)) || this;
+      var a = t.apply(this, iJ([], nJ(n), !1)) || this;
       return a.mrow = null, a.createMrow(), a.addMrowChildren(), a;
     }
     return r.prototype.createMrow = function() {
@@ -49634,7 +49634,7 @@ function iJ(e) {
       this.addMo(a.open), this.childNodes.length && o.childNodes.push(this.childNodes[0]);
       var s = 0;
       try {
-        for (var l = nJ(this.childNodes.slice(1)), u = l.next(); !u.done; u = l.next()) {
+        for (var l = aJ(this.childNodes.slice(1)), u = l.next(); !u.done; u = l.next()) {
           var c = u.value;
           this.addMo(a.separators[s++]), o.childNodes.push(c);
         }
@@ -49659,9 +49659,9 @@ function iJ(e) {
     }, r;
   }(e);
 }
-H7.CommonMfencedMixin = iJ;
+H7.CommonMfencedMixin = oJ;
 var Uv;
-function aJ() {
+function sJ() {
   if (Uv)
     return x0;
   Uv = 1;
@@ -49725,7 +49725,7 @@ function aJ() {
   }((0, n.CommonMfencedMixin)(r.SVGWrapper));
   return x0.SVGmfenced = a, x0;
 }
-var zn = {}, C0 = {}, k7 = {}, oJ = b && b.__extends || function() {
+var zn = {}, C0 = {}, k7 = {}, lJ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -49781,11 +49781,11 @@ var zn = {}, C0 = {}, k7 = {}, oJ = b && b.__extends || function() {
 };
 Object.defineProperty(k7, "__esModule", { value: !0 });
 k7.CommonScriptbaseMixin = void 0;
-var sJ = Ke;
-function lJ(e) {
+var uJ = Ke;
+function cJ(e) {
   var t;
   return t = function(r) {
-    oJ(n, r);
+    lJ(n, r);
     function n() {
       for (var i = [], a = 0; a < arguments.length; a++)
         i[a] = arguments[a];
@@ -49807,7 +49807,7 @@ function lJ(e) {
       enumerable: !1,
       configurable: !0
     }), n.prototype.getBaseCore = function() {
-      for (var i = this.getSemanticBase() || this.childNodes[0]; i && (i.childNodes.length === 1 && (i.node.isKind("mrow") || i.node.isKind("TeXAtom") && i.node.texClass !== sJ.TEXCLASS.VCENTER || i.node.isKind("mstyle") || i.node.isKind("mpadded") || i.node.isKind("mphantom") || i.node.isKind("semantics")) || i.node.isKind("munderover") && i.isMathAccent); )
+      for (var i = this.getSemanticBase() || this.childNodes[0]; i && (i.childNodes.length === 1 && (i.node.isKind("mrow") || i.node.isKind("TeXAtom") && i.node.texClass !== uJ.TEXCLASS.VCENTER || i.node.isKind("mstyle") || i.node.isKind("mpadded") || i.node.isKind("mphantom") || i.node.isKind("semantics")) || i.node.isKind("munderover") && i.isMathAccent); )
         this.setBaseAccentsFor(i), i = i.childNodes[0];
       return i || (this.baseHasAccentOver = this.baseHasAccentUnder = !1), i || this.childNodes[0];
     }, n.prototype.setBaseAccentsFor = function(i) {
@@ -49995,9 +49995,9 @@ function lJ(e) {
     }, n;
   }(e), t.useIC = !0, t;
 }
-k7.CommonScriptbaseMixin = lJ;
+k7.CommonScriptbaseMixin = cJ;
 var zv;
-function uJ() {
+function dJ() {
   if (zv)
     return C0;
   zv = 1;
@@ -50092,7 +50092,7 @@ var En = {}, om = b && b.__extends || function() {
 };
 Object.defineProperty(En, "__esModule", { value: !0 });
 En.CommonMsubsupMixin = En.CommonMsupMixin = En.CommonMsubMixin = void 0;
-function cJ(e) {
+function TJ(e) {
   var t;
   return t = function(r) {
     om(n, r);
@@ -50110,8 +50110,8 @@ function cJ(e) {
     }, n;
   }(e), t.useIC = !1, t;
 }
-En.CommonMsubMixin = cJ;
-function dJ(e) {
+En.CommonMsubMixin = TJ;
+function fJ(e) {
   return function(t) {
     om(r, t);
     function r() {
@@ -50129,8 +50129,8 @@ function dJ(e) {
     }, r;
   }(e);
 }
-En.CommonMsupMixin = dJ;
-function TJ(e) {
+En.CommonMsupMixin = fJ;
+function QJ(e) {
   var t;
   return t = function(r) {
     om(n, r);
@@ -50171,7 +50171,7 @@ function TJ(e) {
     }, n;
   }(e), t.useIC = !1, t;
 }
-En.CommonMsubsupMixin = TJ;
+En.CommonMsubsupMixin = QJ;
 var qv;
 function sm() {
   if (qv)
@@ -50216,7 +50216,7 @@ function sm() {
     return h;
   };
   Object.defineProperty(zn, "__esModule", { value: !0 }), zn.SVGmsubsup = zn.SVGmsup = zn.SVGmsub = void 0;
-  var r = uJ(), n = En, i = En, a = En, o = vn, s = function(c) {
+  var r = dJ(), n = En, i = En, a = En, o = vn, s = function(c) {
     e(d, c);
     function d() {
       return c !== null && c.apply(this, arguments) || this;
@@ -50289,7 +50289,7 @@ var qn = {}, bn = {}, lm = b && b.__extends || function() {
 };
 Object.defineProperty(bn, "__esModule", { value: !0 });
 bn.CommonMunderoverMixin = bn.CommonMoverMixin = bn.CommonMunderMixin = void 0;
-function fJ(e) {
+function pJ(e) {
   return function(t) {
     lm(r, t);
     function r() {
@@ -50315,8 +50315,8 @@ function fJ(e) {
     }, r;
   }(e);
 }
-bn.CommonMunderMixin = fJ;
-function QJ(e) {
+bn.CommonMunderMixin = pJ;
+function mJ(e) {
   return function(t) {
     lm(r, t);
     function r() {
@@ -50344,8 +50344,8 @@ function QJ(e) {
     }, r;
   }(e);
 }
-bn.CommonMoverMixin = QJ;
-function pJ(e) {
+bn.CommonMoverMixin = mJ;
+function _J(e) {
   return function(t) {
     lm(r, t);
     function r() {
@@ -50393,9 +50393,9 @@ function pJ(e) {
     }, r;
   }(e);
 }
-bn.CommonMunderoverMixin = pJ;
+bn.CommonMunderoverMixin = _J;
 var $v;
-function mJ() {
+function hJ() {
   if ($v)
     return qn;
   $v = 1;
@@ -50490,7 +50490,7 @@ function mJ() {
   }((0, a.CommonMunderoverMixin)(r.SVGmsubsup));
   return qn.SVGmunderover = u, qn;
 }
-var S3 = {}, BA = {};
+var S3 = {}, GA = {};
 (function(e) {
   var t = b && b.__extends || function() {
     var s = function(l, u) {
@@ -50631,9 +50631,9 @@ var S3 = {}, BA = {};
     }(s);
   }
   e.CommonMmultiscriptsMixin = o;
-})(BA);
+})(GA);
 var jv;
-function _J() {
+function gJ() {
   if (jv)
     return S3;
   jv = 1;
@@ -50676,7 +50676,7 @@ function _J() {
     return f;
   };
   Object.defineProperty(S3, "__esModule", { value: !0 }), S3.SVGmmultiscripts = S3.AlignX = void 0;
-  var r = sm(), n = BA, i = Jn, a = e1;
+  var r = sm(), n = GA, i = Jn, a = e1;
   function o(l) {
     return {
       left: function(u, c) {
@@ -50718,19 +50718,19 @@ function _J() {
 var A0 = {}, P7 = {}, Za = {};
 Object.defineProperty(Za, "__esModule", { value: !0 });
 Za.max = Za.sum = void 0;
-function hJ(e) {
+function vJ(e) {
   return e.reduce(function(t, r) {
     return t + r;
   }, 0);
 }
-Za.sum = hJ;
-function gJ(e) {
+Za.sum = vJ;
+function EJ(e) {
   return e.reduce(function(t, r) {
     return Math.max(t, r);
   }, 0);
 }
-Za.max = gJ;
-var vJ = b && b.__extends || function() {
+Za.max = EJ;
+var bJ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -50767,7 +50767,7 @@ var vJ = b && b.__extends || function() {
     }
   }
   return a;
-}, EJ = b && b.__spreadArray || function(e, t, r) {
+}, yJ = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -50786,14 +50786,14 @@ var vJ = b && b.__extends || function() {
 };
 Object.defineProperty(P7, "__esModule", { value: !0 });
 P7.CommonMtableMixin = void 0;
-var bJ = Jr, $n = e1, jn = Za;
-function yJ(e) {
+var SJ = Jr, $n = e1, jn = Za;
+function LJ(e) {
   return function(t) {
-    vJ(r, t);
+    bJ(r, t);
     function r() {
       for (var n = [], i = 0; i < arguments.length; i++)
         n[i] = arguments[i];
-      var a = t.apply(this, EJ([], fn(n), !1)) || this;
+      var a = t.apply(this, yJ([], fn(n), !1)) || this;
       a.numCols = 0, a.numRows = 0, a.data = null, a.pwidthCells = [], a.pWidth = 0, a.numCols = (0, jn.max)(a.tableRows.map(function(s) {
         return s.numCells;
       })), a.numRows = a.childNodes.length, a.hasLabels = a.childNodes.reduce(function(s, l) {
@@ -50818,7 +50818,7 @@ function yJ(e) {
       this.container = i, this.containerI = n.node.childPosition();
     }, r.prototype.getPercentageWidth = function() {
       if (this.hasLabels)
-        this.bbox.pwidth = bJ.BBox.fullWidth;
+        this.bbox.pwidth = SJ.BBox.fullWidth;
       else {
         var n = this.node.attributes.get("width");
         (0, $n.isPercent)(n) && (this.bbox.pwidth = n);
@@ -51107,9 +51107,9 @@ function yJ(e) {
     }, r;
   }(e);
 }
-P7.CommonMtableMixin = yJ;
+P7.CommonMtableMixin = LJ;
 var Yv;
-function SJ() {
+function xJ() {
   if (Yv)
     return A0;
   Yv = 1;
@@ -51297,7 +51297,7 @@ function SJ() {
   }((0, i.CommonMtableMixin)(n.SVGWrapper));
   return A0.SVGmtable = s, A0;
 }
-var L3 = {}, Y3 = {}, UA = b && b.__extends || function() {
+var L3 = {}, Y3 = {}, zA = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -51329,9 +51329,9 @@ var L3 = {}, Y3 = {}, UA = b && b.__extends || function() {
 };
 Object.defineProperty(Y3, "__esModule", { value: !0 });
 Y3.CommonMlabeledtrMixin = Y3.CommonMtrMixin = void 0;
-function LJ(e) {
+function CJ(e) {
   return function(t) {
-    UA(r, t);
+    zA(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -51427,10 +51427,10 @@ function LJ(e) {
     }, r;
   }(e);
 }
-Y3.CommonMtrMixin = LJ;
-function xJ(e) {
+Y3.CommonMtrMixin = CJ;
+function AJ(e) {
   return function(t) {
-    UA(r, t);
+    zA(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -51461,9 +51461,9 @@ function xJ(e) {
     }, r;
   }(e);
 }
-Y3.CommonMlabeledtrMixin = xJ;
+Y3.CommonMlabeledtrMixin = AJ;
 var Wv;
-function CJ() {
+function DJ() {
   if (Wv)
     return L3;
   Wv = 1;
@@ -51557,7 +51557,7 @@ function CJ() {
   }((0, a.CommonMlabeledtrMixin)(s));
   return L3.SVGmlabeledtr = l, L3;
 }
-var D0 = {}, F7 = {}, AJ = b && b.__extends || function() {
+var D0 = {}, F7 = {}, OJ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -51578,9 +51578,9 @@ var D0 = {}, F7 = {}, AJ = b && b.__extends || function() {
 }();
 Object.defineProperty(F7, "__esModule", { value: !0 });
 F7.CommonMtdMixin = void 0;
-function DJ(e) {
+function MJ(e) {
   return function(t) {
-    AJ(r, t);
+    OJ(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -51600,9 +51600,9 @@ function DJ(e) {
     }, r;
   }(e);
 }
-F7.CommonMtdMixin = DJ;
+F7.CommonMtdMixin = MJ;
 var Zv;
-function OJ() {
+function wJ() {
   if (Zv)
     return D0;
   Zv = 1;
@@ -51727,7 +51727,7 @@ var O0 = {}, gQ = {};
   e.CommonMactionMixin = a;
 })(gQ);
 var Kv;
-function MJ() {
+function RJ() {
   if (Kv)
     return O0;
   Kv = 1;
@@ -52019,7 +52019,7 @@ var M0 = {}, V7 = {}, zs = {};
   };
   e.CommonArrow = u;
 })(zs);
-var wJ = b && b.__extends || function() {
+var NJ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -52037,7 +52037,7 @@ var wJ = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), RJ = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
+}(), IJ = b && b.__createBinding || (Object.create ? function(e, t, r, n) {
   n === void 0 && (n = r);
   var i = Object.getOwnPropertyDescriptor(t, r);
   (!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) && (i = { enumerable: !0, get: function() {
@@ -52045,18 +52045,18 @@ var wJ = b && b.__extends || function() {
   } }), Object.defineProperty(e, n, i);
 } : function(e, t, r, n) {
   n === void 0 && (n = r), e[n] = t[r];
-}), NJ = b && b.__setModuleDefault || (Object.create ? function(e, t) {
+}), HJ = b && b.__setModuleDefault || (Object.create ? function(e, t) {
   Object.defineProperty(e, "default", { enumerable: !0, value: t });
 } : function(e, t) {
   e.default = t;
-}), IJ = b && b.__importStar || function(e) {
+}), kJ = b && b.__importStar || function(e) {
   if (e && e.__esModule)
     return e;
   var t = {};
   if (e != null)
     for (var r in e)
-      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && RJ(t, e, r);
-  return NJ(t, e), t;
+      r !== "default" && Object.prototype.hasOwnProperty.call(e, r) && IJ(t, e, r);
+  return HJ(t, e), t;
 }, x3 = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
@@ -52076,7 +52076,7 @@ var wJ = b && b.__extends || function() {
     }
   }
   return a;
-}, HJ = b && b.__spreadArray || function(e, t, r) {
+}, PJ = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -52095,14 +52095,14 @@ var wJ = b && b.__extends || function() {
 };
 Object.defineProperty(V7, "__esModule", { value: !0 });
 V7.CommonMencloseMixin = void 0;
-var Qn = IJ(zs), Xv = e1;
-function kJ(e) {
+var Qn = kJ(zs), Xv = e1;
+function FJ(e) {
   return function(t) {
-    wJ(r, t);
+    NJ(r, t);
     function r() {
       for (var n = [], i = 0; i < arguments.length; i++)
         n[i] = arguments[i];
-      var a = t.apply(this, HJ([], x3(n), !1)) || this;
+      var a = t.apply(this, PJ([], x3(n), !1)) || this;
       return a.notations = {}, a.renderChild = null, a.msqrt = null, a.padding = Qn.PADDING, a.thickness = Qn.THICKNESS, a.arrowhead = { x: Qn.ARROWX, y: Qn.ARROWY, dx: Qn.ARROWDX }, a.TRBL = [0, 0, 0, 0], a.getParameters(), a.getNotations(), a.removeRedundantNotations(), a.initializeNotations(), a.TRBL = a.getBBoxExtenders(), a;
     }
     return r.prototype.getParameters = function() {
@@ -52256,8 +52256,8 @@ function kJ(e) {
     }, r;
   }(e);
 }
-V7.CommonMencloseMixin = kJ;
-var GA = {};
+V7.CommonMencloseMixin = FJ;
+var qA = {};
 (function(e) {
   var t = b && b.__createBinding || (Object.create ? function(Q, h, v, g) {
     g === void 0 && (g = v);
@@ -52364,9 +52364,9 @@ var GA = {};
     })(Q);
   };
   e.Arrow = f;
-})(GA);
+})(qA);
 var Jv;
-function PJ() {
+function VJ() {
   if (Jv)
     return M0;
   Jv = 1;
@@ -52440,7 +52440,7 @@ function PJ() {
     return v;
   };
   Object.defineProperty(M0, "__esModule", { value: !0 }), M0.SVGmenclose = void 0;
-  var o = Xt(), s = V7, l = n(GA), u = qo, c = function(d) {
+  var o = Xt(), s = V7, l = n(qA), u = qo, c = function(d) {
     e(T, d);
     function T() {
       return d !== null && d.apply(this, arguments) || this;
@@ -52622,7 +52622,7 @@ function PJ() {
   }((0, s.CommonMencloseMixin)(o.SVGWrapper));
   return M0.SVGmenclose = c, M0;
 }
-var Br = {}, B7 = {}, FJ = b && b.__extends || function() {
+var Br = {}, B7 = {}, BJ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -52643,9 +52643,9 @@ var Br = {}, B7 = {}, FJ = b && b.__extends || function() {
 }();
 Object.defineProperty(B7, "__esModule", { value: !0 });
 B7.CommonSemanticsMixin = void 0;
-function VJ(e) {
+function UJ(e) {
   return function(t) {
-    FJ(r, t);
+    BJ(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -52657,9 +52657,9 @@ function VJ(e) {
     }, r;
   }(e);
 }
-B7.CommonSemanticsMixin = VJ;
+B7.CommonSemanticsMixin = UJ;
 var eE;
-function BJ() {
+function GJ() {
   if (eE)
     return Br;
   eE = 1;
@@ -52744,7 +52744,7 @@ function BJ() {
   }(t.SVGWrapper);
   return Br.SVGxml = l, Br;
 }
-var w0 = {}, U7 = {}, UJ = b && b.__extends || function() {
+var w0 = {}, U7 = {}, zJ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -52762,7 +52762,7 @@ var w0 = {}, U7 = {}, UJ = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), GJ = b && b.__read || function(e, t) {
+}(), qJ = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -52781,7 +52781,7 @@ var w0 = {}, U7 = {}, UJ = b && b.__extends || function() {
     }
   }
   return a;
-}, zJ = b && b.__spreadArray || function(e, t, r) {
+}, $J = b && b.__spreadArray || function(e, t, r) {
   if (r || arguments.length === 2)
     for (var n = 0, i = t.length, a; n < i; n++)
       (a || !(n in t)) && (a || (a = Array.prototype.slice.call(t, 0, n)), a[n] = t[n]);
@@ -52789,13 +52789,13 @@ var w0 = {}, U7 = {}, UJ = b && b.__extends || function() {
 };
 Object.defineProperty(U7, "__esModule", { value: !0 });
 U7.CommonMglyphMixin = void 0;
-function qJ(e) {
+function jJ(e) {
   return function(t) {
-    UJ(r, t);
+    zJ(r, t);
     function r() {
       for (var n = [], i = 0; i < arguments.length; i++)
         n[i] = arguments[i];
-      var a = t.apply(this, zJ([], GJ(n), !1)) || this;
+      var a = t.apply(this, $J([], qJ(n), !1)) || this;
       return a.getParameters(), a;
     }
     return r.prototype.getParameters = function() {
@@ -52811,9 +52811,9 @@ function qJ(e) {
     }, r;
   }(e);
 }
-U7.CommonMglyphMixin = qJ;
+U7.CommonMglyphMixin = jJ;
 var tE;
-function $J() {
+function YJ() {
   if (tE)
     return w0;
   tE = 1;
@@ -52861,7 +52861,7 @@ function $J() {
   }((0, r.CommonMglyphMixin)(t.SVGWrapper));
   return w0.SVGmglyph = i, w0;
 }
-var R0 = {}, G7 = {}, jJ = b && b.__extends || function() {
+var R0 = {}, G7 = {}, WJ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -52882,24 +52882,24 @@ var R0 = {}, G7 = {}, jJ = b && b.__extends || function() {
 }();
 Object.defineProperty(G7, "__esModule", { value: !0 });
 G7.CommonTeXAtomMixin = void 0;
-var YJ = Ke;
-function WJ(e) {
+var ZJ = Ke;
+function KJ(e) {
   return function(t) {
-    jJ(r, t);
+    WJ(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
     return r.prototype.computeBBox = function(n, i) {
-      if (i === void 0 && (i = !1), t.prototype.computeBBox.call(this, n, i), this.childNodes[0] && this.childNodes[0].bbox.ic && (n.ic = this.childNodes[0].bbox.ic), this.node.texClass === YJ.TEXCLASS.VCENTER) {
+      if (i === void 0 && (i = !1), t.prototype.computeBBox.call(this, n, i), this.childNodes[0] && this.childNodes[0].bbox.ic && (n.ic = this.childNodes[0].bbox.ic), this.node.texClass === ZJ.TEXCLASS.VCENTER) {
         var a = n.h, o = n.d, s = this.font.params.axis_height, l = (a + o) / 2 + s - a;
         n.h += l, n.d -= l;
       }
     }, r;
   }(e);
 }
-G7.CommonTeXAtomMixin = WJ;
+G7.CommonTeXAtomMixin = KJ;
 var rE;
-function ZJ() {
+function XJ() {
   if (rE)
     return R0;
   rE = 1;
@@ -52937,7 +52937,7 @@ function ZJ() {
   }((0, r.CommonTeXAtomMixin)(t.SVGWrapper));
   return R0.SVGTeXAtom = a, R0;
 }
-var N0 = {}, z7 = {}, KJ = b && b.__extends || function() {
+var N0 = {}, z7 = {}, JJ = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -52955,7 +52955,7 @@ var N0 = {}, z7 = {}, KJ = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), XJ = b && b.__values || function(e) {
+}(), eee = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -52966,7 +52966,7 @@ var N0 = {}, z7 = {}, KJ = b && b.__extends || function() {
       }
     };
   throw new TypeError(t ? "Object is not iterable." : "Symbol.iterator is not defined.");
-}, JJ = b && b.__read || function(e, t) {
+}, tee = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -52988,9 +52988,9 @@ var N0 = {}, z7 = {}, KJ = b && b.__extends || function() {
 };
 Object.defineProperty(z7, "__esModule", { value: !0 });
 z7.CommonTextNodeMixin = void 0;
-function eee(e) {
+function ree(e) {
   return function(t) {
-    KJ(r, t);
+    JJ(r, t);
     function r() {
       return t !== null && t.apply(this, arguments) || this;
     }
@@ -53003,8 +53003,8 @@ function eee(e) {
         var Q = this.remappedText(l, s);
         n.empty();
         try {
-          for (var h = XJ(Q), v = h.next(); !v.done; v = h.next()) {
-            var g = v.value, y = JJ(this.getVariantChar(s, g), 4), T = y[0], f = y[1], d = y[2], L = y[3];
+          for (var h = eee(Q), v = h.next(); !v.done; v = h.next()) {
+            var g = v.value, y = tee(this.getVariantChar(s, g), 4), T = y[0], f = y[1], d = y[2], L = y[3];
             if (L.unknown) {
               var x = this.jax.measureText(String.fromCodePoint(g), s);
               d = x.w, T = x.h, f = x.d;
@@ -53033,9 +53033,9 @@ function eee(e) {
     }, r;
   }(e);
 }
-z7.CommonTextNodeMixin = eee;
+z7.CommonTextNodeMixin = ree;
 var nE;
-function tee() {
+function nee() {
   if (nE)
     return N0;
   nE = 1;
@@ -53109,17 +53109,17 @@ function tee() {
   return N0.SVGTextNode = a, N0;
 }
 var iE;
-function ree() {
+function iee() {
   if (iE)
     return u0;
   iE = 1;
   var e;
   Object.defineProperty(u0, "__esModule", { value: !0 }), u0.SVGWrappers = void 0;
-  var t = Xt(), r = oX(), n = TX(), i = pX(), a = bX(), o = LX(), s = OX(), l = RX(), u = NX(), c = kX(), d = BX(), T = UX(), f = $X(), Q = VA(), h = JX(), v = aJ(), g = sm(), y = mJ(), L = _J(), x = SJ(), C = CJ(), M = OJ(), w = MJ(), H = PJ(), V = BJ(), q = $J(), B = ZJ(), $ = tee();
+  var t = Xt(), r = lX(), n = QX(), i = _X(), a = SX(), o = CX(), s = wX(), l = IX(), u = HX(), c = FX(), d = GX(), T = zX(), f = YX(), Q = UA(), h = tJ(), v = sJ(), g = sm(), y = hJ(), L = gJ(), x = xJ(), C = DJ(), M = wJ(), w = RJ(), H = VJ(), V = GJ(), q = YJ(), B = XJ(), $ = nee();
   return u0.SVGWrappers = (e = {}, e[r.SVGmath.kind] = r.SVGmath, e[n.SVGmrow.kind] = n.SVGmrow, e[n.SVGinferredMrow.kind] = n.SVGinferredMrow, e[i.SVGmi.kind] = i.SVGmi, e[a.SVGmo.kind] = a.SVGmo, e[o.SVGmn.kind] = o.SVGmn, e[s.SVGms.kind] = s.SVGms, e[l.SVGmtext.kind] = l.SVGmtext, e[u.SVGmerror.kind] = u.SVGmerror, e[c.SVGmspace.kind] = c.SVGmspace, e[d.SVGmpadded.kind] = d.SVGmpadded, e[T.SVGmphantom.kind] = T.SVGmphantom, e[f.SVGmfrac.kind] = f.SVGmfrac, e[Q.SVGmsqrt.kind] = Q.SVGmsqrt, e[h.SVGmroot.kind] = h.SVGmroot, e[v.SVGmfenced.kind] = v.SVGmfenced, e[g.SVGmsub.kind] = g.SVGmsub, e[g.SVGmsup.kind] = g.SVGmsup, e[g.SVGmsubsup.kind] = g.SVGmsubsup, e[y.SVGmunder.kind] = y.SVGmunder, e[y.SVGmover.kind] = y.SVGmover, e[y.SVGmunderover.kind] = y.SVGmunderover, e[L.SVGmmultiscripts.kind] = L.SVGmmultiscripts, e[x.SVGmtable.kind] = x.SVGmtable, e[C.SVGmtr.kind] = C.SVGmtr, e[C.SVGmlabeledtr.kind] = C.SVGmlabeledtr, e[M.SVGmtd.kind] = M.SVGmtd, e[w.SVGmaction.kind] = w.SVGmaction, e[H.SVGmenclose.kind] = H.SVGmenclose, e[V.SVGsemantics.kind] = V.SVGsemantics, e[V.SVGannotation.kind] = V.SVGannotation, e[V.SVGannotationXML.kind] = V.SVGannotationXML, e[V.SVGxml.kind] = V.SVGxml, e[q.SVGmglyph.kind] = q.SVGmglyph, e[B.SVGTeXAtom.kind] = B.SVGTeXAtom, e[$.SVGTextNode.kind] = $.SVGTextNode, e[t.SVGWrapper.kind] = t.SVGWrapper, e), u0;
 }
 var aE;
-function nee() {
+function aee() {
   if (aE)
     return l0;
   aE = 1;
@@ -53143,7 +53143,7 @@ function nee() {
     };
   }();
   Object.defineProperty(l0, "__esModule", { value: !0 }), l0.SVGWrapperFactory = void 0;
-  var t = b7, r = ree(), n = function(i) {
+  var t = b7, r = iee(), n = function(i) {
     e(a, i);
     function a() {
       var o = i !== null && i.apply(this, arguments) || this;
@@ -53254,7 +53254,7 @@ var q7 = {}, o1 = {};
   }
   e.AddPaths = l;
 })(o1);
-var $7 = {}, iee = b && b.__extends || function() {
+var $7 = {}, oee = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -53281,7 +53281,7 @@ var $7 = {}, iee = b && b.__extends || function() {
     }
     return e;
   }, qs.apply(this, arguments);
-}, aee = b && b.__read || function(e, t) {
+}, see = b && b.__read || function(e, t) {
   var r = typeof Symbol == "function" && e[Symbol.iterator];
   if (!r)
     return e;
@@ -53308,17 +53308,17 @@ var $7 = {}, iee = b && b.__extends || function() {
 };
 Object.defineProperty($7, "__esModule", { value: !0 });
 $7.CommonTeXFontMixin = void 0;
-function oee(e) {
+function lee(e) {
   var t;
   return t = function(r) {
-    iee(n, r);
+    oee(n, r);
     function n() {
       return r !== null && r.apply(this, arguments) || this;
     }
     return n.prototype.getDelimiterData = function(i) {
       return this.getChar("-smallop", i) || this.getChar("-size4", i);
     }, n;
-  }(e), t.NAME = "TeX", t.defaultVariants = oE(oE([], aee(e.defaultVariants), !1), [
+  }(e), t.NAME = "TeX", t.defaultVariants = oE(oE([], see(e.defaultVariants), !1), [
     ["-smallop", "normal"],
     ["-largeop", "normal"],
     ["-size3", "normal"],
@@ -53331,7 +53331,7 @@ function oee(e) {
     ["-tex-variant", "normal"]
   ], !1), t.defaultCssFonts = qs(qs({}, e.defaultCssFonts), { "-smallop": ["serif", !1, !1], "-largeop": ["serif", !1, !1], "-size3": ["serif", !1, !1], "-size4": ["serif", !1, !1], "-tex-calligraphic": ["cursive", !0, !1], "-tex-bold-calligraphic": ["cursive", !0, !0], "-tex-oldstyle": ["serif", !1, !1], "-tex-bold-oldstyle": ["serif", !1, !0], "-tex-mathit": ["serif", !0, !1] }), t.defaultSizeVariants = ["normal", "-smallop", "-largeop", "-size3", "-size4", "-tex-variant"], t.defaultStretchVariants = ["-size4"], t;
 }
-$7.CommonTeXFontMixin = oee;
+$7.CommonTeXFontMixin = lee;
 var j7 = {}, Y7 = {};
 Object.defineProperty(Y7, "__esModule", { value: !0 });
 Y7.boldItalic = void 0;
@@ -53345,8 +53345,8 @@ Y7.boldItalic = {
 };
 Object.defineProperty(j7, "__esModule", { value: !0 });
 j7.boldItalic = void 0;
-var see = o1, lee = Y7;
-j7.boldItalic = (0, see.AddPaths)(lee.boldItalic, {
+var uee = o1, cee = Y7;
+j7.boldItalic = (0, uee.AddPaths)(cee.boldItalic, {
   47: "189 -210Q179 -210 170 -203T160 -179Q160 -171 162 -166Q164 -163 420 266T679 698Q686 711 704 711Q714 711 723 704T733 681Q733 672 730 667Q723 654 469 228T211 -201Q202 -210 189 -210",
   305: "24 296Q24 305 34 328T63 380T115 430T187 452Q205 452 223 448T262 435T295 406T308 360Q308 345 287 290T240 170T207 87Q202 67 202 57Q202 42 215 42Q235 42 257 64Q288 92 302 140Q307 156 310 159T330 162H336H347Q367 162 367 148Q367 140 357 117T329 65T276 14T201 -8Q158 -8 121 15T83 84Q83 104 133 229T184 358Q189 376 189 388Q189 402 177 402Q156 402 134 380Q103 352 89 304Q84 288 81 285T61 282H55H44Q24 282 24 296",
   567: "297 360T297 373T294 392T288 400T278 401H276Q237 398 200 363Q181 343 170 325T156 299T149 287T129 282H123H116Q102 282 97 284T92 298Q93 303 98 315T118 349T151 390T201 427T267 451H279Q357 451 388 422T420 354V339L370 138Q321 -60 317 -69Q287 -157 163 -194Q133 -201 99 -201Q39 -201 14 -178T-12 -125Q-12 -94 11 -69T68 -43Q93 -43 108 -57T123 -95Q123 -121 100 -151H104Q131 -151 155 -125T193 -60Q195 -54 244 141T294 345Q297 360 297 373",
@@ -53616,8 +53616,8 @@ Z7.bold = {
 };
 Object.defineProperty(W7, "__esModule", { value: !0 });
 W7.bold = void 0;
-var uee = o1, cee = Z7;
-W7.bold = (0, uee.AddPaths)(cee.bold, {
+var dee = o1, Tee = Z7;
+W7.bold = (0, dee.AddPaths)(Tee.bold, {
   33: "89 629Q89 663 116 684T171 705Q215 705 237 681T260 634Q260 619 233 434T204 244Q201 237 175 237Q150 237 146 244Q144 248 117 433T89 629ZM90 86Q90 125 116 148T177 171Q211 169 235 146T259 86Q259 48 235 25T175 1Q138 1 114 24T90 86",
   34: "38 572T38 608T61 669T121 694Q167 694 196 657T225 559Q225 520 214 482T186 418T151 370T119 339T99 329T82 340T70 360Q70 365 74 369T92 385T122 414Q142 441 154 471T170 518L172 535L166 532Q160 530 148 527T122 523Q85 523 62 547ZM305 572T305 608T328 669T388 694Q434 694 463 657T492 559Q492 520 481 482T453 418T418 370T386 339T366 329T349 340T337 360Q337 365 341 369T359 385T389 414Q409 441 421 471T436 518L439 535L433 532Q427 530 415 527T389 523Q352 523 329 547",
   35: "64 362Q64 380 87 393H363L366 404Q379 443 390 480T409 542T424 590T435 628T443 655T451 674T458 686T467 692T478 694Q490 694 499 686T509 662Q505 643 427 395Q427 393 523 393H620L623 404Q630 426 652 498T691 624T711 681Q718 694 735 694Q748 694 757 685T766 662Q762 643 684 395Q684 393 777 393H871Q872 392 875 390T881 386T887 381T891 374T893 363Q893 345 871 333L767 332H664L660 319Q660 318 638 245T614 171Q614 169 742 169H871L877 165Q883 161 885 159T890 151T893 138Q893 120 871 109L732 108H594L590 95Q587 84 546 -46Q508 -175 505 -178Q498 -193 478 -193Q462 -193 455 -183T448 -164Q448 -156 530 106Q530 108 434 108H337L333 95Q330 84 289 -46Q251 -175 248 -178Q240 -193 222 -193Q206 -193 199 -183T191 -164Q191 -154 273 106Q273 108 180 108L87 109Q64 117 64 139Q64 156 87 169H293L321 262Q326 277 331 294T340 321L343 330Q343 332 215 332L87 333Q64 343 64 362ZM600 330Q600 332 504 332H407L403 319Q403 318 381 245T357 171Q357 169 453 169H550L578 262Q583 277 588 294T597 321L600 330",
@@ -53875,7 +53875,7 @@ W7.bold = (0, uee.AddPaths)(cee.bold, {
   8930: "\u2291\u0338",
   8931: "\u2292\u0338"
 });
-var zA = {}, K7 = {};
+var $A = {}, K7 = {};
 Object.defineProperty(K7, "__esModule", { value: !0 });
 K7.doubleStruck = void 0;
 K7.doubleStruck = {};
@@ -53885,7 +53885,7 @@ K7.doubleStruck = {};
   Object.defineProperty(e, "doubleStruck", { enumerable: !0, get: function() {
     return t.doubleStruck;
   } });
-})(zA);
+})($A);
 var X7 = {}, J7 = {};
 Object.defineProperty(J7, "__esModule", { value: !0 });
 J7.frakturBold = void 0;
@@ -53932,8 +53932,8 @@ J7.frakturBold = {
 };
 Object.defineProperty(X7, "__esModule", { value: !0 });
 X7.frakturBold = void 0;
-var dee = o1, Tee = J7;
-X7.frakturBold = (0, dee.AddPaths)(Tee.frakturBold, {
+var fee = o1, Qee = J7;
+X7.frakturBold = (0, fee.AddPaths)(Qee.frakturBold, {
   33: "121 621Q121 657 132 673T177 689Q223 689 223 644V635Q223 604 222 595Q221 590 210 490T187 292T175 190V186L166 185L156 184Q156 185 139 393T121 621ZM107 47Q107 70 127 87T174 104Q201 104 221 89T241 48Q241 24 222 6T174 -12Q147 -12 127 6T107 47",
   34: "53 695Q74 695 90 679V622L65 433L52 432H39L27 516Q10 626 10 655Q10 680 26 688Q33 693 39 693Q49 695 53 695ZM151 668Q151 691 191 691Q217 691 224 685T231 661V652Q230 634 219 531L207 433L195 432Q183 432 183 433L168 541Q151 664 151 668",
   38: "290 -14Q186 -14 115 41T44 185Q44 222 54 249T88 300T131 336T189 371Q216 387 216 388Q185 459 185 510Q185 563 206 601T263 659T334 687T405 696Q476 696 503 668T531 603Q531 565 513 536T450 476Q423 459 370 432L334 413L354 384Q474 212 560 139L563 137Q611 185 611 250Q611 295 577 329Q549 356 496 357Q439 357 433 354Q432 354 432 379V403L437 402Q443 402 479 401T557 400Q653 400 735 403T831 407H836Q833 352 833 351L821 352Q809 352 792 352T756 352T720 353T696 354Q680 354 680 353L681 346Q682 339 683 327T685 306Q685 283 681 260T669 218T653 182T635 152T619 129T606 114L602 109Q604 107 618 99T659 81T707 71Q742 71 767 99T804 155L815 183Q815 184 821 183T833 180T839 177Q837 169 834 156T816 110T782 52T727 5T648 -16Q569 -16 499 35H498Q496 35 466 23T387 -1T290 -14ZM418 592Q418 617 398 639T352 661T302 642T278 574Q278 545 288 514T306 465T319 444Q342 456 353 463T382 488T409 529T418 584V592ZM159 239Q159 158 222 98T364 38Q386 38 447 57L469 63L434 98Q349 185 286 275Q258 316 238 345Q233 353 232 353Q159 316 159 239",
@@ -54021,8 +54021,8 @@ tu.fraktur = {
 };
 Object.defineProperty(eu, "__esModule", { value: !0 });
 eu.fraktur = void 0;
-var fee = o1, Qee = tu;
-eu.fraktur = (0, fee.AddPaths)(Qee.fraktur, {
+var pee = o1, mee = tu;
+eu.fraktur = (0, pee.AddPaths)(mee.fraktur, {
   33: "102 582T102 620T112 673T152 689Q190 689 190 638Q190 605 167 373L148 187L133 184Q102 582 102 620ZM91 24T91 48T107 88T148 104Q171 104 187 87T204 48Q204 22 188 5T149 -12Q124 -12 108 6",
   34: "33 436Q8 603 8 648Q8 663 9 671T19 687T43 695Q63 695 74 681Q76 678 76 650V623L66 532Q57 443 55 436V432H33V436ZM128 666Q128 691 162 691T196 668Q196 634 186 531Q176 441 176 432H166Q155 432 155 434L142 545Q135 603 130 647Q128 664 128 666",
   38: "181 520Q181 604 231 650T328 697L330 698Q333 698 335 698Q336 698 340 698T346 697Q390 697 418 670T446 604Q446 554 414 511Q384 467 300 417L283 406Q281 405 296 374T347 286T425 182Q466 135 469 135Q470 135 473 140T480 152T486 165Q509 210 509 263Q509 282 507 292Q498 317 488 332T465 352T443 359T418 361Q388 361 357 358L346 356L347 374Q347 394 348 396V399H355Q366 396 535 396Q663 396 689 398L703 399Q703 398 702 375T700 351L688 353Q655 356 601 357Q553 357 553 355Q562 332 562 294Q562 280 561 267T555 241T548 218T539 195T529 175T518 156T508 141T497 126L489 115L496 107Q549 54 596 54Q623 54 644 67T677 101T697 140T708 174L710 187Q710 188 710 188L711 190Q714 190 723 187T733 183Q733 179 732 172T726 145T714 107T694 66T665 27T623 0T569 -11Q500 -11 443 41L434 49L425 42Q348 -9 275 -9Q251 -9 233 -6Q187 -1 152 18T98 60T67 111T52 159T49 195Q49 231 60 261T96 315T141 354T197 390L208 397Q181 459 181 520ZM374 577Q374 607 356 629T311 651Q289 651 271 636Q242 614 242 559Q242 533 249 502T262 453T270 435T279 440T298 453T314 464Q374 503 374 577ZM127 217Q127 145 173 89T291 32Q318 32 347 42T393 63T409 75Q384 100 325 184T227 351Q223 366 220 366Q215 366 178 338Q127 298 127 217",
@@ -54131,8 +54131,8 @@ nu.italic = {
 };
 Object.defineProperty(ru, "__esModule", { value: !0 });
 ru.italic = void 0;
-var pee = o1, mee = nu;
-ru.italic = (0, pee.AddPaths)(mee.italic, {
+var _ee = o1, hee = nu;
+ru.italic = (0, _ee.AddPaths)(hee.italic, {
   33: "330 716Q351 716 365 703T380 670V659L304 433Q230 207 227 204Q225 198 205 198Q184 198 184 207T220 439T260 669Q270 694 297 708Q300 709 304 710T311 713T316 714Q324 716 330 716ZM107 51Q110 83 133 102T179 121Q207 121 219 105T231 72Q231 45 209 23T156 0Q138 0 123 11T107 51",
   34: "214 620Q214 647 236 670T289 694Q312 694 326 677T341 633V624Q341 588 327 550T294 482T253 428T216 392T196 379Q191 379 184 388T176 401Q176 404 195 421T243 472T287 547Q299 576 299 582L295 580Q291 578 282 576T264 573Q241 573 228 585T214 620ZM411 620Q411 647 433 670T486 694Q509 694 523 677T538 633V624Q538 588 524 550T491 482T450 428T413 392T393 379Q388 379 381 388T373 401Q373 404 392 421T440 472T484 547Q496 576 496 582L492 580Q488 578 479 576T461 573Q438 573 425 585T411 620",
   35: "281 327H228Q186 327 175 330T164 347Q164 359 176 365Q179 367 292 367H404L563 688Q569 694 578 694T593 686T597 670Q597 667 531 535L448 367H614L773 688Q779 694 787 694Q796 694 802 688T808 674V672L807 670Q807 667 732 517L658 368L736 367H814Q828 357 828 347Q828 336 812 327H637L599 250Q561 174 561 173H662H724Q760 173 769 170T779 153T770 136T729 132Q721 132 696 132T651 133H540L380 -188Q374 -194 366 -194Q357 -194 351 -188T345 -174L346 -172V-170Q346 -167 412 -35L495 133H330L170 -188Q164 -194 156 -194Q147 -194 141 -188T135 -174L136 -172V-170Q136 -167 211 -17L285 133H207L130 134Q115 140 115 153Q115 164 131 173H306L344 250Q382 326 382 327H281ZM592 327H427L389 250Q351 174 351 173H516L554 250Q592 326 592 327",
@@ -54251,8 +54251,8 @@ au.largeop = {
 };
 Object.defineProperty(iu, "__esModule", { value: !0 });
 iu.largeop = void 0;
-var _ee = o1, hee = au;
-iu.largeop = (0, _ee.AddPaths)(hee.largeop, {
+var gee = o1, vee = au;
+iu.largeop = (0, gee.AddPaths)(vee.largeop, {
   40: "180 96T180 250T205 541T266 770T353 944T444 1069T527 1150H555Q561 1144 561 1141Q561 1137 545 1120T504 1072T447 995T386 878T330 721T288 513T272 251Q272 133 280 56Q293 -87 326 -209T399 -405T475 -531T536 -609T561 -640Q561 -643 555 -649H527Q483 -612 443 -568T353 -443T266 -270T205 -41",
   41: "35 1138Q35 1150 51 1150H56H69Q113 1113 153 1069T243 944T330 771T391 541T416 250T391 -40T330 -270T243 -443T152 -568T69 -649H56Q43 -649 39 -647T35 -637Q65 -607 110 -548Q283 -316 316 56Q324 133 324 251Q324 368 316 445Q278 877 48 1123Q36 1137 35 1138",
   47: "78 -649Q56 -646 56 -625Q56 -614 382 261T712 1140Q716 1150 732 1150Q754 1147 754 1126Q754 1116 428 240T98 -639Q94 -649 78 -649",
@@ -54390,8 +54390,8 @@ su.monospace = {
 };
 Object.defineProperty(ou, "__esModule", { value: !0 });
 ou.monospace = void 0;
-var gee = o1, vee = su;
-ou.monospace = (0, gee.AddPaths)(vee.monospace, {
+var Eee = o1, bee = su;
+ou.monospace = (0, Eee.AddPaths)(bee.monospace, {
   32: "",
   33: "206 565Q206 590 222 606T265 622Q287 621 303 606T319 565T314 392L308 216Q299 194 273 194H262Q247 194 241 195T228 200T217 216L211 392Q206 539 206 565ZM206 56Q206 83 223 99T265 115Q288 113 304 99T320 58Q320 33 303 17T262 0Q237 0 222 17T206 56",
   34: "122 575Q122 593 137 608T173 623Q196 623 210 608T225 575Q225 562 218 464Q212 373 211 361T201 341Q193 333 173 333Q154 333 146 341Q138 348 137 360T129 464Q122 561 122 575ZM299 575Q299 593 314 608T350 623Q373 623 387 608T402 575Q402 562 395 464Q389 373 388 361T378 341Q370 333 350 333Q331 333 323 341Q315 348 314 360T306 464Q299 561 299 575",
@@ -55777,8 +55777,8 @@ uu.normal = {
 };
 Object.defineProperty(lu, "__esModule", { value: !0 });
 lu.normal = void 0;
-var Eee = o1, bee = uu;
-lu.normal = (0, Eee.AddPaths)(bee.normal, {
+var yee = o1, See = uu;
+lu.normal = (0, yee.AddPaths)(See.normal, {
   32: "",
   33: "78 661Q78 682 96 699T138 716T180 700T199 661Q199 654 179 432T158 206Q156 198 139 198Q121 198 119 206Q118 209 98 431T78 661ZM79 61Q79 89 97 105T141 121Q164 119 181 104T198 61Q198 31 181 16T139 1Q114 1 97 16T79 61",
   34: "34 634Q34 659 50 676T93 694Q121 694 144 668T168 579Q168 525 146 476T101 403T73 379Q69 379 60 388T50 401Q50 404 62 417T88 448T116 500T131 572Q131 584 130 584T125 581T112 576T94 573Q69 573 52 590T34 634ZM238 634Q238 659 254 676T297 694Q325 694 348 668T372 579Q372 525 350 476T305 403T277 379Q273 379 264 388T254 401Q254 404 266 417T292 448T320 500T335 572Q335 584 334 584T329 581T316 576T298 573Q273 573 256 590T238 634",
@@ -57088,8 +57088,8 @@ du.sansSerifBoldItalic = {
 };
 Object.defineProperty(cu, "__esModule", { value: !0 });
 cu.sansSerifBoldItalic = void 0;
-var yee = o1, See = du;
-cu.sansSerifBoldItalic = (0, yee.AddPaths)(See.sansSerifBoldItalic, {
+var Lee = o1, xee = du;
+cu.sansSerifBoldItalic = (0, Lee.AddPaths)(xee.sansSerifBoldItalic, {
   305: "54 431Q63 458 102 458H127H149Q192 458 199 433Q201 427 201 229T199 25Q190 0 149 0H125L81 1Q61 7 54 28V431",
   567: "-38 -84Q-36 -84 -14 -95T33 -106H38Q70 -103 78 -86Q83 -78 83 -49T84 180Q84 427 86 433Q93 458 136 458H158H180Q201 458 209 456T225 443Q230 436 231 418Q232 397 232 313V183V124V40Q232 -55 228 -87T203 -147Q166 -205 78 -205Q31 -205 -20 -189T-71 -159Q-71 -156 -59 -123Q-50 -96 -47 -91T-38 -84"
 }, {});
@@ -57148,8 +57148,8 @@ fu.sansSerifBold = {
 };
 Object.defineProperty(Tu, "__esModule", { value: !0 });
 Tu.sansSerifBold = void 0;
-var Lee = o1, xee = fu;
-Tu.sansSerifBold = (0, Lee.AddPaths)(xee.sansSerifBold, {
+var Cee = o1, Aee = fu;
+Tu.sansSerifBold = (0, Cee.AddPaths)(Aee.sansSerifBold, {
   33: "111 669Q111 680 111 682T113 689T121 693T137 694H184H249Q255 686 256 681Q244 220 239 213Q236 208 229 208T183 207T137 207T127 213T118 431T111 669ZM110 71V95Q110 137 136 144Q140 146 183 146H200Q246 146 254 121Q256 115 256 73V51Q256 9 230 2Q225 0 181 0L138 1Q121 7 113 21L111 28L110 71",
   34: "38 687Q42 693 45 693Q46 694 111 694H176Q179 690 183 687V556L144 501Q139 494 134 486T126 474T120 465T114 457T110 451T106 447T102 445T98 443T94 443T89 442H73H62Q37 442 37 453Q37 458 55 501T74 546Q74 548 59 548L44 549L38 555V687ZM275 687Q279 693 282 693Q283 694 348 694H413Q416 690 420 687V556L381 501Q376 494 371 486T363 474T357 465T351 457T347 451T343 447T339 445T335 443T331 443T326 442H310H299Q274 442 274 453Q274 458 292 501T311 546Q311 548 296 548L281 549L275 555V687",
   35: "61 365Q61 370 62 375T65 383T69 390T74 395T80 399T85 403T90 406L94 407H344L381 536Q418 668 426 680Q431 687 445 692Q451 694 457 694Q477 694 488 682T500 651Q500 645 466 528T431 409Q431 407 504 407H577L609 521Q651 668 656 675Q669 693 691 693Q710 693 721 680T733 651Q733 645 699 528T664 409Q664 407 743 407H823L827 405Q831 403 834 402T841 397T848 389T853 379T855 365Q855 337 823 324L731 323H639L619 253Q599 181 598 180V177H823L827 175Q831 173 834 172T841 167T848 159T853 149T855 135Q855 107 823 94L698 93H573L540 -21Q498 -168 493 -175Q480 -193 458 -193Q439 -193 428 -180T416 -151Q416 -144 450 -27T485 91Q485 93 412 93H340L307 -21Q265 -168 260 -175Q247 -193 225 -193Q206 -193 195 -180T183 -151Q183 -144 217 -27T252 91Q252 93 173 93L94 94Q61 105 61 135Q61 140 62 145T65 153T69 160T74 165T80 169T85 173T90 176L94 177H185L277 178L297 248L318 320V323H206L94 324Q61 335 61 365ZM551 320V323H479Q406 323 405 322Q404 319 385 249T365 178T438 177L510 178L530 248L551 320",
@@ -57288,8 +57288,8 @@ pu.sansSerifItalic = {
 };
 Object.defineProperty(Qu, "__esModule", { value: !0 });
 Qu.sansSerifItalic = void 0;
-var Cee = o1, Aee = pu;
-Qu.sansSerifItalic = (0, Cee.AddPaths)(Aee.sansSerifItalic, {
+var Dee = o1, Oee = pu;
+Qu.sansSerifItalic = (0, Dee.AddPaths)(Oee.sansSerifItalic, {
   33: "160 187L257 694H306Q355 694 355 693L238 186H199Q160 186 160 187ZM110 2Q111 3 120 49T131 96Q131 98 180 98T229 96L219 50Q209 3 208 2V0H110V2",
   34: "171 647L180 694H229Q278 694 278 693L276 686Q275 680 273 668T268 644L258 597L182 471H157Q133 471 133 472L189 595Q189 596 174 596H160V598Q160 601 171 647ZM365 647L374 694H423Q472 694 472 693L470 686Q469 680 467 668T462 644L452 597L376 471H351Q327 471 327 472L383 595Q383 596 368 596H354V598Q354 601 365 647",
   35: "793 170Q809 162 809 149Q809 145 807 141T802 135T796 132L793 130H547L472 -27Q397 -184 394 -187Q389 -194 379 -194Q367 -194 362 -183Q359 -179 359 -173Q360 -168 431 -20L503 129Q503 130 410 130H317L242 -27Q167 -184 164 -187Q159 -194 149 -194Q137 -194 132 -183Q129 -179 129 -173Q130 -168 201 -19L273 130H187L100 131Q87 141 87 150Q87 162 102 170H294L331 248Q339 265 349 286T365 318L370 328Q370 330 258 330Q145 330 142 332Q129 338 129 351Q129 362 140 368Q146 370 267 370L391 371L467 527Q542 684 544 686Q544 688 549 691T560 694H562Q565 693 567 692T571 690T575 686T578 681T579 672Q577 665 507 520T436 373L435 370H528L621 371L692 518Q767 675 769 677Q775 694 789 694Q798 694 804 688T809 672Q806 664 737 519L665 371L751 370Q835 370 841 368Q851 362 851 350Q851 337 841 334T799 330H765H741H645L606 250L568 170H793ZM600 328Q600 330 508 330H415Q412 326 338 171Q338 170 431 170H524L561 248Q569 265 579 286T595 318L600 328",
@@ -57452,8 +57452,8 @@ _u.sansSerif = {
 };
 Object.defineProperty(mu, "__esModule", { value: !0 });
 mu.sansSerif = void 0;
-var Dee = o1, Oee = _u;
-mu.sansSerif = (0, Dee.AddPaths)(Oee.sansSerif, {
+var Mee = o1, wee = _u;
+mu.sansSerif = (0, Mee.AddPaths)(wee.sansSerif, {
   33: "120 187Q120 225 115 440T110 693Q110 694 159 694T208 693Q208 655 203 440T198 187Q198 186 159 186T120 187ZM110 0V98H208V0H110",
   34: "33 596V694H131V597L82 471H32L47 532Q62 593 63 594Q63 596 48 596H33ZM227 596V694H325V597L276 471H226L241 532Q256 593 257 594Q257 596 242 596H227",
   35: "56 350Q56 363 70 370H192Q314 370 314 371L356 526Q396 676 401 685Q406 694 416 694Q423 694 429 689T436 677Q436 673 396 523T355 371Q355 370 449 370Q544 370 544 371L586 526Q628 682 630 685Q636 694 646 694Q653 694 659 689T665 678Q665 670 645 593T605 444L585 371Q585 370 673 370H762Q777 362 777 350Q777 337 767 334T723 330H668H573L567 305Q560 282 545 226L530 171L646 170H721Q756 170 766 167T777 150Q777 138 762 130H640Q518 130 518 129L476 -26Q434 -182 432 -185Q426 -194 416 -194Q409 -194 403 -189T397 -178Q397 -170 417 -93T457 56L477 129Q477 130 383 130Q288 130 288 129L246 -26Q204 -182 202 -185Q196 -194 186 -194Q179 -194 173 -189T167 -178Q167 -170 187 -94T227 56L247 129Q247 130 159 130H70Q56 137 56 150Q56 165 72 170H259L265 195Q273 222 287 275L302 330H186L70 331Q63 334 58 339Q56 343 56 350ZM489 170L532 330H343L337 305Q330 282 315 226L300 171L394 170H489",
@@ -57527,7 +57527,7 @@ mu.sansSerif = (0, Dee.AddPaths)(Oee.sansSerif, {
   8260: "423 750Q432 750 438 744T444 730Q444 725 271 248T92 -240Q85 -250 75 -250Q68 -250 62 -245T56 -231Q56 -221 230 257T407 740Q411 750 423 750",
   8710: "203 348L362 694H470L629 348Q789 2 790 1Q790 0 416 0T42 1Q43 2 203 348ZM630 98Q630 100 584 198T481 422T407 603L405 610L403 600Q388 544 191 122L180 99L405 98H630"
 }, {});
-var qA = {}, hu = {};
+var jA = {}, hu = {};
 Object.defineProperty(hu, "__esModule", { value: !0 });
 hu.scriptBold = void 0;
 hu.scriptBold = {};
@@ -57537,8 +57537,8 @@ hu.scriptBold = {};
   Object.defineProperty(e, "scriptBold", { enumerable: !0, get: function() {
     return t.scriptBold;
   } });
-})(qA);
-var $A = {}, gu = {};
+})(jA);
+var YA = {}, gu = {};
 Object.defineProperty(gu, "__esModule", { value: !0 });
 gu.script = void 0;
 gu.script = {};
@@ -57548,7 +57548,7 @@ gu.script = {};
   Object.defineProperty(e, "script", { enumerable: !0, get: function() {
     return t.script;
   } });
-})($A);
+})(YA);
 var vu = {}, Eu = {};
 Object.defineProperty(Eu, "__esModule", { value: !0 });
 Eu.smallop = void 0;
@@ -57606,8 +57606,8 @@ Eu.smallop = {
 };
 Object.defineProperty(vu, "__esModule", { value: !0 });
 vu.smallop = void 0;
-var Mee = o1, wee = Eu;
-vu.smallop = (0, Mee.AddPaths)(wee.smallop, {
+var Ree = o1, Nee = Eu;
+vu.smallop = (0, Ree.AddPaths)(Nee.smallop, {
   40: "152 251Q152 646 388 850H416Q422 844 422 841Q422 837 403 816T357 753T302 649T255 482T236 250Q236 124 255 19T301 -147T356 -251T403 -315T422 -340Q422 -343 416 -349H388Q359 -325 332 -296T271 -213T212 -97T170 56T152 251",
   41: "305 251Q305 -145 69 -349H56Q43 -349 39 -347T35 -338Q37 -333 60 -307T108 -239T160 -136T204 27T221 250T204 473T160 636T108 740T60 807T35 839Q35 850 50 850H56H69Q197 743 256 566Q305 425 305 251",
   47: "481 838Q489 850 500 850Q508 850 515 844T522 827Q521 824 311 248T96 -337Q90 -349 77 -349Q68 -349 62 -343T55 -326Q56 -323 266 253T481 838",
@@ -57695,8 +57695,8 @@ yu.texCalligraphicBold = {
 };
 Object.defineProperty(bu, "__esModule", { value: !0 });
 bu.texCalligraphicBold = void 0;
-var Ree = o1, Nee = yu;
-bu.texCalligraphicBold = (0, Ree.AddPaths)(Nee.texCalligraphicBold, {
+var Iee = o1, Hee = yu;
+bu.texCalligraphicBold = (0, Iee.AddPaths)(Hee.texCalligraphicBold, {
   65: "761 751Q784 751 784 728V711Q784 570 795 417T820 191Q844 76 865 76Q868 76 902 93T962 112H973Q989 104 989 94Q989 92 987 86Q978 47 846 -11Q812 -25 779 -26Q722 -26 708 9Q688 47 669 161H524L379 162L359 136Q286 43 234 -3T142 -49T71 -19T39 55Q39 92 60 131T103 174Q113 174 117 167T124 149T136 128T166 110Q183 105 190 105Q230 105 341 246Q401 322 453 397T531 514T582 601T611 651H640V663Q640 692 676 718T745 750Q747 750 752 750T761 751ZM658 266Q653 312 649 377T644 489T641 541V556L557 415Q500 325 448 253Q467 261 524 261H568H658V266",
   66: "441 83Q571 83 571 195Q571 246 538 279T466 322T386 333Q378 333 357 330T329 327Q307 327 307 345Q307 354 313 365T347 396T419 430Q546 472 581 498Q594 508 594 535Q594 574 567 589T508 604Q469 604 442 583Q390 546 342 457T265 256Q237 148 186 60Q167 29 144 13Q105 -15 68 -17H65Q40 -17 40 1Q40 7 53 29T87 100T124 210Q162 373 190 575Q188 575 174 567T138 550T98 542Q75 542 75 560Q75 588 123 618Q135 625 203 659T281 696Q299 703 316 703Q339 703 339 685Q339 656 328 583L333 588Q338 592 346 599T367 615T394 634T428 654T467 674T511 690T559 701T611 705Q651 704 681 689Q739 659 739 598Q739 507 595 427L584 421Q585 420 595 416T610 410T626 402T644 392T660 380T677 365T691 347T703 325T710 299T715 268Q717 193 665 130Q622 73 531 28T348 -17Q275 -17 225 10Q206 19 200 24T193 36Q193 57 231 86T311 119H322Q386 83 441 83",
   67: "243 -20Q135 -20 78 48T20 218Q20 280 39 344T98 470T193 580T324 661T488 702H490Q491 702 493 702T498 703T507 703T518 702H526Q599 702 599 631Q599 597 577 550T541 486Q523 463 490 447T431 430Q423 430 419 433Q409 437 409 450Q410 456 432 499T454 567Q454 586 446 594T415 603Q316 603 254 532Q216 487 190 421T164 284Q164 228 181 186T226 122T282 90T340 80Q377 80 405 96T449 131T492 167T553 187H555Q580 187 580 168Q580 153 551 123T476 60T367 4T243 -20",
@@ -57759,8 +57759,8 @@ Lu.texCalligraphic = {
 };
 Object.defineProperty(Su, "__esModule", { value: !0 });
 Su.texCalligraphic = void 0;
-var Iee = o1, Hee = Lu;
-Su.texCalligraphic = (0, Iee.AddPaths)(Hee.texCalligraphic, {
+var kee = o1, Pee = Lu;
+Su.texCalligraphic = (0, kee.AddPaths)(Pee.texCalligraphic, {
   65: "576 668Q576 688 606 708T660 728Q676 728 675 712V571Q675 409 688 252Q696 122 720 57Q722 53 723 50T728 46T732 43T737 41T743 39L754 45Q788 61 803 61Q819 61 819 47Q818 43 814 35Q799 15 755 -7T675 -30Q659 -30 648 -25T630 -8T621 11T614 34Q603 77 599 106T594 146T591 160V163H460L329 164L316 145Q241 35 196 -7T119 -50T59 -24T30 43Q30 75 46 100T74 125Q81 125 83 120T88 104T96 84Q118 57 151 57Q189 57 277 182Q432 400 542 625L559 659H567Q574 659 575 660T576 668ZM584 249Q579 333 577 386T575 473T574 520V581L563 560Q497 426 412 290L372 228L370 224H371L383 228L393 232H586L584 249",
   66: "304 342Q292 342 292 353Q292 372 323 391Q331 396 417 428T533 487Q563 512 563 555V562Q563 575 557 589T530 618T475 636Q429 636 396 613T330 539Q263 446 210 238Q196 183 173 120Q135 31 121 16Q108 1 85 -10T47 -22T32 -10Q32 -5 44 18T77 93T112 206Q135 296 154 395T182 550T191 615Q191 616 190 616Q188 616 179 611T157 601T131 594Q113 594 113 605Q113 623 144 644Q154 650 205 676T267 703Q277 705 279 705Q295 705 295 693Q295 686 288 635T278 575Q278 572 287 582Q336 635 402 669T540 704Q603 704 633 673T664 599Q664 559 638 523T580 462Q553 440 504 413L491 407L504 402Q566 381 596 338T627 244Q627 172 575 110T444 13T284 -22Q208 -22 158 28Q144 42 146 50Q150 67 178 85T230 103Q236 103 246 95T267 75T302 56T357 47Q436 47 486 93Q526 136 526 198V210Q526 228 518 249T491 292T436 330T350 345Q335 345 321 344T304 342",
   67: "201 -25Q167 -25 136 -14T75 23T29 94T12 202Q12 290 50 394T161 574Q227 642 303 673T433 704Q435 705 457 705Q533 701 533 640Q533 606 507 548T464 474Q431 444 396 444Q381 444 381 453Q381 459 388 473T407 513T428 563Q433 580 433 594Q433 636 381 636Q314 636 260 594T175 489T128 363T112 247Q112 157 153 101T273 44Q347 44 398 121Q413 144 437 157T481 171Q496 171 496 160Q496 150 476 123Q426 56 350 16T201 -25",
@@ -57847,8 +57847,8 @@ Cu.texMathit = {
 };
 Object.defineProperty(xu, "__esModule", { value: !0 });
 xu.texMathit = void 0;
-var kee = o1, Pee = Cu;
-xu.texMathit = (0, kee.AddPaths)(Pee.texMathit, {
+var Fee = o1, Vee = Cu;
+xu.texMathit = (0, Fee.AddPaths)(Vee.texMathit, {
   65: "85 46Q112 48 132 56T161 73T176 92T185 104Q185 106 353 407T524 709Q527 716 551 716Q568 716 572 712Q573 711 574 710Q576 708 594 384Q613 54 617 52H618Q626 46 672 46H689Q696 41 696 36Q696 13 683 0H670Q639 2 557 2Q526 2 500 2T459 2T441 1Q425 1 425 10Q425 12 427 24Q428 27 429 31T430 36T432 40T434 43T437 45T443 46T450 46Q514 46 514 69Q514 74 511 136L506 209H292L260 152Q222 84 222 74Q222 48 264 46Q280 46 280 35Q280 33 278 21Q275 7 272 4T259 0Q256 0 232 1T159 2Q135 2 109 1T78 0Q58 0 58 10Q58 14 61 26T66 40Q68 46 85 46ZM504 260Q503 263 496 407T486 553L466 520Q446 486 402 406L318 256Q318 255 411 255H504V260",
   66: "57 11Q57 38 69 45L74 46Q78 46 85 46T99 46Q134 47 145 50T162 62Q164 66 233 344T303 626Q303 627 302 629V631Q296 637 241 637H223Q217 642 217 645T219 664Q223 677 229 683H411L593 682L605 680Q616 678 628 675T660 662T694 639T720 601T732 547Q732 519 726 503Q710 452 662 414T556 360L545 357L556 355Q604 346 641 312T678 221Q678 155 622 92T482 8Q459 2 439 2T256 0H154H105Q74 0 66 2T57 11ZM629 549Q628 550 629 557T627 576T619 600T601 622T570 636Q564 637 490 637Q472 637 454 637T424 636T411 636Q399 635 395 622T364 500Q333 377 332 376Q332 374 408 374L485 375L495 377Q547 390 588 437T629 549ZM504 336Q500 337 410 337Q323 337 322 336Q322 334 305 263T270 122T252 51Q252 47 337 46Q346 46 361 46T384 45Q425 45 455 55T515 95Q574 156 574 235Q574 276 555 304T504 336",
   67: "395 -21Q279 -21 215 56T150 244Q150 402 265 543Q339 630 421 667T562 704Q596 704 604 703Q627 698 647 689T679 669T699 649T711 633T716 627L753 665Q790 704 792 704Q793 705 798 705Q812 705 812 698Q812 694 780 561Q744 422 744 421Q742 416 739 415T721 413H705Q699 419 699 426Q701 432 701 444Q705 464 705 493Q705 524 700 551T681 604T643 644T583 659Q480 659 387 570Q321 502 287 397T252 213Q252 123 297 74Q347 24 421 24Q500 24 564 89T653 240Q656 253 659 255T677 257Q700 257 700 248Q700 242 694 222Q681 183 656 143T593 65T504 3T395 -21",
@@ -57945,8 +57945,8 @@ Du.texOldstyleBold = {
 };
 Object.defineProperty(Au, "__esModule", { value: !0 });
 Au.texOldstyleBold = void 0;
-var Fee = o1, Vee = Du;
-Au.texOldstyleBold = (0, Fee.AddPaths)(Vee.texOldstyleBold, {
+var Bee = o1, Uee = Du;
+Au.texOldstyleBold = (0, Bee.AddPaths)(Uee.texOldstyleBold, {
   48: "259 460H279Q352 460 403 444T491 378Q528 320 528 219Q528 100 475 45Q417 -17 287 -17Q152 -17 99 44T46 219Q46 246 47 265T57 318T82 376T131 422T210 454Q234 460 259 460ZM389 229V271Q389 351 371 380T280 409Q232 409 208 385Q194 371 190 345T185 229V210Q185 108 194 83Q208 35 287 35Q317 35 336 42Q372 55 380 85T389 204V229",
   49: "119 417Q191 417 240 428T310 450T338 461Q353 461 357 452T361 400Q361 389 361 342T360 254V62H420H456Q483 62 488 58T494 35V29Q494 13 491 7T473 0Q468 0 424 1T295 2T167 1T117 0Q114 0 111 0T107 1Q96 8 96 27V35Q96 54 102 58T140 62H170H229V213Q229 363 228 363Q220 360 196 358T150 356L130 355H93Q84 360 82 365T80 386Q80 404 81 407T95 417H119",
   50: "214 399Q202 399 191 398T175 395T170 392L171 390Q172 389 174 386T178 379T181 369T182 355Q182 328 165 312T123 296Q99 296 82 312T64 356Q64 397 105 428T253 460Q301 460 337 456T411 441T476 403T514 338Q516 328 516 310V304Q516 257 470 227Q456 217 427 205T376 184L354 176Q350 174 325 162T277 139L254 128Q414 129 428 130H439Q450 148 453 166T460 188T486 193H493Q515 193 517 178Q517 171 502 94T484 11Q481 3 472 2T410 0H269Q65 0 62 2Q55 5 53 10T51 32Q51 54 56 58Q60 62 173 131Q296 207 318 224Q368 264 368 308Q368 342 342 363T283 392T214 399",
@@ -58027,8 +58027,8 @@ Mu.texOldstyle = {
 };
 Object.defineProperty(Ou, "__esModule", { value: !0 });
 Ou.texOldstyle = void 0;
-var Bee = o1, Uee = Mu;
-Ou.texOldstyle = (0, Bee.AddPaths)(Uee.texOldstyle, {
+var Gee = o1, zee = Mu;
+Ou.texOldstyle = (0, Gee.AddPaths)(zee.texOldstyle, {
   48: "39 213Q39 274 53 319T89 389T139 429T192 448T242 452Q347 452 400 400Q460 335 460 213Q460 -22 250 -22Q39 -22 39 213ZM364 242Q364 279 363 301T355 348T338 385T306 406T254 415Q250 415 245 415T238 416Q217 416 190 404T150 368Q136 339 136 221Q136 114 146 78T200 23Q219 16 250 16Q280 16 299 23Q341 41 352 77T364 221V242",
   49: "116 410Q176 412 215 423T269 443T288 453H291Q293 453 301 447V254Q301 62 303 60Q307 52 322 49T394 46Q418 46 422 43T426 23Q426 8 424 4T411 0Q407 0 369 1T258 2T148 1T106 0Q96 0 94 4T91 23Q91 40 95 43T123 46Q180 46 195 49T215 61Q216 63 216 220V376Q192 367 119 364H93L86 371V403L92 410H116",
   50: "55 334Q55 386 105 419T236 453Q333 453 390 413T448 307Q448 278 437 256T406 218T365 193T318 172T277 151L248 134Q219 118 191 102T163 84T267 83L382 85H391Q399 99 406 126Q410 143 413 145T429 148Q440 148 442 147T449 139Q449 137 435 73T420 7Q420 6 414 0H233Q94 0 71 0T46 5Q46 5 46 6Q44 8 44 24Q44 39 46 41Q47 44 98 78T212 155T294 212Q347 257 347 304Q347 354 306 380T203 407Q150 407 120 377Q118 375 123 373Q146 362 146 332Q146 315 133 302T101 288Q85 288 70 298T55 334",
@@ -58097,8 +58097,8 @@ Ru.texSize3 = {
 };
 Object.defineProperty(wu, "__esModule", { value: !0 });
 wu.texSize3 = void 0;
-var Gee = o1, zee = Ru;
-wu.texSize3 = (0, Gee.AddPaths)(zee.texSize3, {
+var qee = o1, $ee = Ru;
+wu.texSize3 = (0, qee.AddPaths)($ee.texSize3, {
   40: "701 -940Q701 -943 695 -949H664Q662 -947 636 -922T591 -879T537 -818T475 -737T412 -636T350 -511T295 -362T250 -186T221 17T209 251Q209 962 573 1361Q596 1386 616 1405T649 1437T664 1450H695Q701 1444 701 1441Q701 1436 681 1415T629 1356T557 1261T476 1118T400 927T340 675T308 359Q306 321 306 250Q306 -139 400 -430T690 -924Q701 -936 701 -940",
   41: "34 1438Q34 1446 37 1448T50 1450H56H71Q73 1448 99 1423T144 1380T198 1319T260 1238T323 1137T385 1013T440 864T485 688T514 485T526 251Q526 134 519 53Q472 -519 162 -860Q139 -885 119 -904T86 -936T71 -949H56Q43 -949 39 -947T34 -937Q88 -883 140 -813Q428 -430 428 251Q428 453 402 628T338 922T245 1146T145 1309T46 1425Q44 1427 42 1429T39 1433T36 1436L34 1438",
   47: "81 -949Q71 -949 63 -941T55 -921Q55 -917 56 -915Q59 -906 498 264T939 1438Q945 1450 960 1450Q972 1450 980 1441T988 1421Q982 1403 839 1020L398 -155Q107 -934 103 -938Q96 -949 81 -949",
@@ -58184,8 +58184,8 @@ Iu.texSize4 = {
 };
 Object.defineProperty(Nu, "__esModule", { value: !0 });
 Nu.texSize4 = void 0;
-var qee = o1, $ee = Iu;
-Nu.texSize4 = (0, qee.AddPaths)($ee.texSize4, {
+var jee = o1, Yee = Iu;
+Nu.texSize4 = (0, jee.AddPaths)(Yee.texSize4, {
   40: "758 -1237T758 -1240T752 -1249H736Q718 -1249 717 -1248Q711 -1245 672 -1199Q237 -706 237 251T672 1700Q697 1730 716 1749Q718 1750 735 1750H752Q758 1744 758 1741Q758 1737 740 1713T689 1644T619 1537T540 1380T463 1176Q348 802 348 251Q348 -242 441 -599T744 -1218Q758 -1237 758 -1240",
   41: "33 1741Q33 1750 51 1750H60H65Q73 1750 81 1743T119 1700Q554 1207 554 251Q554 -707 119 -1199Q76 -1250 66 -1250Q65 -1250 62 -1250T56 -1249Q55 -1249 53 -1249T49 -1250Q33 -1250 33 -1239Q33 -1236 50 -1214T98 -1150T163 -1052T238 -910T311 -727Q443 -335 443 251Q443 402 436 532T405 831T339 1142T224 1438T50 1716Q33 1737 33 1741",
   47: "1166 1738Q1176 1750 1189 1750T1211 1742T1221 1721Q1221 1720 1221 1718T1220 1715Q1219 1708 666 238T111 -1237Q102 -1249 86 -1249Q74 -1249 65 -1240T56 -1220Q56 -1219 56 -1217T57 -1214Q58 -1207 611 263T1166 1738",
@@ -58286,8 +58286,8 @@ ku.texVariant = {
 };
 Object.defineProperty(Hu, "__esModule", { value: !0 });
 Hu.texVariant = void 0;
-var jee = o1, Yee = ku;
-Hu.texVariant = (0, jee.AddPaths)(Yee.texVariant, {
+var Wee = o1, Zee = ku;
+Hu.texVariant = (0, Wee.AddPaths)(Zee.texVariant, {
   710: "1 561Q-3 563 -6 577T-12 604L-14 618Q-14 625 -7 628T23 635Q31 636 36 637Q63 641 621 745Q1148 845 1165 845Q1167 845 1752 739L2338 630Q2346 630 2346 618Q2340 565 2332 561Q2329 561 1749 654Q1617 675 1466 699T1241 736T1167 748Q1165 748 1093 737T867 700T583 654Q3 561 1 561",
   732: "804 788Q717 788 606 772T397 732T213 685T75 645T18 628Q11 628 11 632Q8 637 4 668T2 704Q2 713 36 732Q55 739 242 795Q622 898 826 898Q893 898 947 895Q1009 887 1056 872T1187 819Q1286 776 1356 758T1527 739Q1614 739 1725 755T1934 795T2118 842T2256 882T2313 899Q2320 899 2320 895Q2323 890 2327 860T2329 824Q2329 818 2296 795Q2273 787 2089 732Q1810 657 1598 632Q1562 629 1492 629Q1389 629 1320 644T1144 708Q1048 751 977 769T804 788",
   770: "-2332 561Q-2336 563 -2340 577T-2346 604L-2347 618Q-2347 625 -2340 628T-2310 635Q-2302 636 -2297 637Q-2270 641 -1712 745Q-1185 845 -1168 845Q-1166 845 -581 739L5 630Q13 630 13 618Q7 565 -1 561Q-4 561 -584 654Q-716 675 -867 699T-1092 736T-1166 748Q-1168 748 -1240 737T-1466 700T-1750 654Q-2330 561 -2332 561",
@@ -58327,7 +58327,7 @@ Hu.texVariant = (0, jee.AddPaths)(Yee.texVariant, {
   10955: "82 -14T82 -7T95 15H431L529 170H435Q341 170 333 175Q149 218 98 368Q84 406 84 461Q84 515 98 555Q126 633 193 686T346 750Q347 750 373 750T440 751T520 752H680Q693 739 693 732Q693 727 680 712H526Q364 712 353 710Q268 700 207 646T126 512Q123 496 123 461T126 410Q141 350 180 304T280 232Q312 217 344 214T464 210H555L589 261Q613 301 620 311T635 321Q644 321 650 315T657 301Q657 296 651 286T630 252T604 212Q604 210 642 210H680Q693 197 693 190Q693 186 692 184T686 177T680 170H578L526 92L478 17L580 15H682Q693 4 693 -4T680 -25H451L353 -179L518 -181H682Q694 -193 694 -201Q694 -211 682 -219L504 -221H326L293 -272Q257 -332 246 -332Q238 -332 232 -326T225 -313Q225 -310 226 -308Q226 -305 251 -265T278 -223Q278 -221 186 -221H95Q93 -218 89 -214T84 -208T82 -201T95 -181H306L404 -25H249L93 -23L86 -19Q82 -14 82 -7",
   10956: "82 732Q82 739 95 752H251Q415 752 426 750Q539 736 615 657Q667 599 689 517Q692 496 692 461T689 406Q668 325 615 266Q522 170 382 170H355L326 95Q319 80 311 59T298 28T293 17Q293 15 486 15H680Q693 0 693 -6T680 -25H275L213 -179L449 -181H682Q693 -192 693 -199T680 -221H198L178 -270Q153 -333 139 -333Q132 -333 126 -327T119 -314T135 -266T153 -223Q153 -221 124 -221H95Q82 -207 82 -201T95 -181H171L233 -25H162L93 -23L86 -19Q82 -14 82 -7T95 15H251L313 170H202L93 172L86 177Q82 182 82 190Q82 199 93 210H211L329 212L349 261Q366 301 372 311T386 321Q392 321 399 315T407 302Q407 295 390 254T373 210Q374 209 377 209Q412 209 444 217Q512 231 564 273T638 377Q651 414 651 461Q651 509 638 548Q613 613 555 656T422 710Q411 712 249 712H95Q82 727 82 732"
 }, {});
-var jA = {};
+var WA = {};
 (function(e) {
   Object.defineProperty(e, "__esModule", { value: !0 }), e.delimiters = e.VSIZES = e.HDW3 = e.HDW2 = e.HDW1 = void 0;
   var t = J1;
@@ -58470,8 +58470,8 @@ var jA = {};
     65079: L,
     65080: x
   };
-})(jA);
-var Wee = b && b.__extends || function() {
+})(WA);
+var Kee = b && b.__extends || function() {
   var e = function(t, r) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(n, i) {
       n.__proto__ = i;
@@ -58489,7 +58489,7 @@ var Wee = b && b.__extends || function() {
     }
     t.prototype = r === null ? Object.create(r) : (n.prototype = r.prototype, new n());
   };
-}(), Zee = b && b.__values || function(e) {
+}(), Xee = b && b.__values || function(e) {
   var t = typeof Symbol == "function" && Symbol.iterator, r = t && e[t], n = 0;
   if (r)
     return r.call(e);
@@ -58503,14 +58503,14 @@ var Wee = b && b.__extends || function() {
 };
 Object.defineProperty(q7, "__esModule", { value: !0 });
 q7.TeXFont = void 0;
-var Kee = o1, Xee = $7, Jee = j7, ete = W7, tte = zA, rte = X7, nte = eu, ite = ru, ate = iu, ote = ou, ste = lu, lte = cu, ute = Tu, cte = Qu, dte = mu, Tte = qA, fte = $A, Qte = vu, pte = bu, mte = Su, _te = xu, hte = Au, gte = Ou, vte = wu, Ete = Nu, bte = Hu, yte = jA, Ste = function(e) {
-  Wee(t, e);
+var Jee = o1, ete = $7, tte = j7, rte = W7, nte = $A, ite = X7, ate = eu, ote = ru, ste = iu, lte = ou, ute = lu, cte = cu, dte = Tu, Tte = Qu, fte = mu, Qte = jA, pte = YA, mte = vu, _te = bu, hte = Su, gte = xu, vte = Au, Ete = Ou, bte = wu, yte = Nu, Ste = Hu, Lte = WA, xte = function(e) {
+  Kee(t, e);
   function t(r) {
     var n, i;
     r === void 0 && (r = null);
     var a = e.call(this, r) || this, o = a.constructor;
     try {
-      for (var s = Zee(Object.keys(o.variantCacheIds)), l = s.next(); !l.done; l = s.next()) {
+      for (var s = Xee(Object.keys(o.variantCacheIds)), l = s.next(); !l.done; l = s.next()) {
         var u = l.value;
         a.variant[u].cacheID = "TEX-" + o.variantCacheIds[u];
       }
@@ -58526,31 +58526,31 @@ var Kee = o1, Xee = $7, Jee = j7, ete = W7, tte = zA, rte = X7, nte = eu, ite = 
     }
     return a;
   }
-  return t.defaultDelimiters = yte.delimiters, t.defaultChars = {
-    normal: ste.normal,
-    bold: ete.bold,
-    italic: ite.italic,
-    "bold-italic": Jee.boldItalic,
-    "double-struck": tte.doubleStruck,
-    fraktur: nte.fraktur,
-    "bold-fraktur": rte.frakturBold,
-    script: fte.script,
-    "bold-script": Tte.scriptBold,
-    "sans-serif": dte.sansSerif,
-    "bold-sans-serif": ute.sansSerifBold,
-    "sans-serif-italic": cte.sansSerifItalic,
-    "sans-serif-bold-italic": lte.sansSerifBoldItalic,
-    monospace: ote.monospace,
-    "-smallop": Qte.smallop,
-    "-largeop": ate.largeop,
-    "-size3": vte.texSize3,
-    "-size4": Ete.texSize4,
-    "-tex-calligraphic": mte.texCalligraphic,
-    "-tex-bold-calligraphic": pte.texCalligraphicBold,
-    "-tex-mathit": _te.texMathit,
-    "-tex-oldstyle": gte.texOldstyle,
-    "-tex-bold-oldstyle": hte.texOldstyleBold,
-    "-tex-variant": bte.texVariant
+  return t.defaultDelimiters = Lte.delimiters, t.defaultChars = {
+    normal: ute.normal,
+    bold: rte.bold,
+    italic: ote.italic,
+    "bold-italic": tte.boldItalic,
+    "double-struck": nte.doubleStruck,
+    fraktur: ate.fraktur,
+    "bold-fraktur": ite.frakturBold,
+    script: pte.script,
+    "bold-script": Qte.scriptBold,
+    "sans-serif": fte.sansSerif,
+    "bold-sans-serif": dte.sansSerifBold,
+    "sans-serif-italic": Tte.sansSerifItalic,
+    "sans-serif-bold-italic": cte.sansSerifBoldItalic,
+    monospace: lte.monospace,
+    "-smallop": mte.smallop,
+    "-largeop": ste.largeop,
+    "-size3": bte.texSize3,
+    "-size4": yte.texSize4,
+    "-tex-calligraphic": hte.texCalligraphic,
+    "-tex-bold-calligraphic": _te.texCalligraphicBold,
+    "-tex-mathit": gte.texMathit,
+    "-tex-oldstyle": Ete.texOldstyle,
+    "-tex-bold-oldstyle": vte.texOldstyleBold,
+    "-tex-variant": Ste.texVariant
   }, t.variantCacheIds = {
     normal: "N",
     bold: "B",
@@ -58577,12 +58577,12 @@ var Kee = o1, Xee = $7, Jee = j7, ete = W7, tte = zA, rte = X7, nte = eu, ite = 
     "-tex-bold-oldstyle": "BOS",
     "-tex-variant": "V"
   }, t;
-}((0, Xee.CommonTeXFontMixin)(Kee.SVGFontData));
-q7.TeXFont = Ste;
+}((0, ete.CommonTeXFontMixin)(Jee.SVGFontData));
+q7.TeXFont = xte;
 var Pu = {};
 Object.defineProperty(Pu, "__esModule", { value: !0 });
 Pu.FontCache = void 0;
-var Lte = function() {
+var Cte = function() {
   function e(t) {
     this.cache = /* @__PURE__ */ new Map(), this.defs = null, this.localID = "", this.nextID = 0, this.jax = t;
   }
@@ -58599,9 +58599,9 @@ var Lte = function() {
     return this.defs;
   }, e;
 }();
-Pu.FontCache = Lte;
+Pu.FontCache = Cte;
 var sE;
-function YA() {
+function ZA() {
   return sE || (sE = 1, function(e) {
     var t = b && b.__extends || function() {
       var d = function(T, f) {
@@ -58651,7 +58651,7 @@ function YA() {
       return v;
     };
     Object.defineProperty(e, "__esModule", { value: !0 }), e.SVG = e.XLINKNS = e.SVGNS = void 0;
-    var i = v7, a = nee(), o = q7, s = Pu, l = e1, u = Cn;
+    var i = v7, a = aee(), o = q7, s = Pu, l = e1, u = Cn;
     e.SVGNS = "http://www.w3.org/2000/svg", e.XLINKNS = "http://www.w3.org/1999/xlink";
     var c = function(d) {
       t(T, d);
@@ -58768,7 +58768,7 @@ function YA() {
   }(Nc)), Nc;
 }
 var Bc, lE;
-function xte() {
+function Ate() {
   if (lE)
     return Bc;
   lE = 1;
@@ -58875,7 +58875,7 @@ function xte() {
   return Bc = e, Bc;
 }
 var Uc, uE;
-function Cte() {
+function Dte() {
   if (uE)
     return Uc;
   uE = 1;
@@ -58936,7 +58936,7 @@ function Cte() {
   return Uc = e, Uc;
 }
 var Gc, cE;
-function Ate() {
+function Ote() {
   if (cE)
     return Gc;
   cE = 1;
@@ -59012,7 +59012,7 @@ function Ate() {
   return Gc = e, Gc;
 }
 var zc, dE;
-function Dte() {
+function Mte() {
   if (dE)
     return zc;
   dE = 1;
@@ -59153,7 +59153,7 @@ function Dte() {
   return zc = e, zc;
 }
 var qc, TE;
-function Ote() {
+function wte() {
   if (TE)
     return qc;
   TE = 1;
@@ -59339,7 +59339,7 @@ function Ote() {
   return qc = e, qc;
 }
 var $c, fE;
-function Mte() {
+function Rte() {
   if (fE)
     return $c;
   fE = 1;
@@ -59490,7 +59490,7 @@ function Mte() {
   return $c = e, $c;
 }
 var jc, QE;
-function wte() {
+function Nte() {
   if (QE)
     return jc;
   QE = 1;
@@ -59582,7 +59582,7 @@ function wte() {
   return jc = e, jc;
 }
 var Yc, pE;
-function Rte() {
+function Ite() {
   if (pE)
     return Yc;
   pE = 1;
@@ -59700,7 +59700,7 @@ function Rte() {
   return Yc = e, Yc;
 }
 var Wc, mE;
-function Nte() {
+function Hte() {
   if (mE)
     return Wc;
   mE = 1;
@@ -60117,7 +60117,7 @@ function Nte() {
   return Wc = e, Wc;
 }
 var Zc, _E;
-function Ite() {
+function kte() {
   if (_E)
     return Zc;
   _E = 1;
@@ -61003,7 +61003,7 @@ function Ite() {
   return Zc = t, Zc;
 }
 var Kc, hE;
-function Hte() {
+function Pte() {
   if (hE)
     return Kc;
   hE = 1;
@@ -61085,7 +61085,7 @@ function Hte() {
   return Kc = e, Kc;
 }
 var Xc, gE;
-function kte() {
+function Fte() {
   if (gE)
     return Xc;
   gE = 1;
@@ -61295,7 +61295,7 @@ function kte() {
   return Xc = e, Xc;
 }
 var Jc, vE;
-function Pte() {
+function Vte() {
   if (vE)
     return Jc;
   vE = 1;
@@ -61503,7 +61503,7 @@ function Pte() {
   return Jc = e, Jc;
 }
 var e9, EE;
-function Fte() {
+function Bte() {
   if (EE)
     return e9;
   EE = 1;
@@ -61721,7 +61721,7 @@ function Fte() {
   return e9 = e, e9;
 }
 var t9, bE;
-function Vte() {
+function Ute() {
   if (bE)
     return t9;
   bE = 1;
@@ -61783,7 +61783,7 @@ function Vte() {
   return t9 = e, t9;
 }
 var r9, yE;
-function Bte() {
+function Gte() {
   if (yE)
     return r9;
   yE = 1;
@@ -61928,7 +61928,7 @@ function Bte() {
   return r9 = e, r9;
 }
 var n9, SE;
-function Ute() {
+function zte() {
   if (SE)
     return n9;
   SE = 1;
@@ -61981,7 +61981,7 @@ function Ute() {
   return n9 = e, n9;
 }
 var i9, LE;
-function Gte() {
+function qte() {
   if (LE)
     return i9;
   LE = 1;
@@ -62043,7 +62043,7 @@ function Gte() {
   return i9 = e, i9;
 }
 var a9, xE;
-function zte() {
+function $te() {
   if (xE)
     return a9;
   xE = 1;
@@ -62217,7 +62217,7 @@ function zte() {
   return a9 = e, a9;
 }
 var o9, CE;
-function qte() {
+function jte() {
   if (CE)
     return o9;
   CE = 1;
@@ -62590,7 +62590,7 @@ function qte() {
   return o9 = e, o9;
 }
 var s9, AE;
-function $te() {
+function Yte() {
   if (AE)
     return s9;
   AE = 1;
@@ -62814,7 +62814,7 @@ function $te() {
   return s9 = e, s9;
 }
 var l9, DE;
-function jte() {
+function Wte() {
   if (DE)
     return l9;
   DE = 1;
@@ -62847,7 +62847,7 @@ function jte() {
   return l9 = e, l9;
 }
 var u9, OE;
-function Yte() {
+function Zte() {
   if (OE)
     return u9;
   OE = 1;
@@ -62896,7 +62896,7 @@ function Yte() {
   return u9 = e, u9;
 }
 var c9, ME;
-function Wte() {
+function Kte() {
   if (ME)
     return c9;
   ME = 1;
@@ -63163,7 +63163,7 @@ function Wte() {
   return c9 = e, c9;
 }
 var d9, wE;
-function Zte() {
+function Xte() {
   if (wE)
     return d9;
   wE = 1;
@@ -63304,7 +63304,7 @@ function Zte() {
   return d9 = e, d9;
 }
 var T9, RE;
-function Kte() {
+function Jte() {
   if (RE)
     return T9;
   RE = 1;
@@ -63396,7 +63396,7 @@ function Kte() {
   return T9 = e, T9;
 }
 var f9, NE;
-function Xte() {
+function e1e() {
   if (NE)
     return f9;
   NE = 1;
@@ -63519,7 +63519,7 @@ function Xte() {
   return f9 = e, f9;
 }
 var Q9, IE;
-function Jte() {
+function t1e() {
   if (IE)
     return Q9;
   IE = 1;
@@ -63581,7 +63581,7 @@ function Jte() {
   return Q9 = e, Q9;
 }
 var p9, HE;
-function e1e() {
+function r1e() {
   if (HE)
     return p9;
   HE = 1;
@@ -63706,7 +63706,7 @@ function e1e() {
   return p9 = e, p9;
 }
 var m9, kE;
-function t1e() {
+function n1e() {
   if (kE)
     return m9;
   kE = 1;
@@ -63728,7 +63728,7 @@ function t1e() {
   return m9 = e, m9;
 }
 var _9, PE;
-function r1e() {
+function i1e() {
   if (PE)
     return _9;
   PE = 1;
@@ -63754,7 +63754,7 @@ function r1e() {
   return _9 = e, _9;
 }
 var h9, FE;
-function n1e() {
+function a1e() {
   if (FE)
     return h9;
   FE = 1;
@@ -64071,7 +64071,7 @@ function n1e() {
   return h9 = o, h9;
 }
 var g9, VE;
-function i1e() {
+function o1e() {
   if (VE)
     return g9;
   VE = 1;
@@ -64512,7 +64512,7 @@ function i1e() {
   return g9 = e, g9;
 }
 var v9, BE;
-function a1e() {
+function s1e() {
   if (BE)
     return v9;
   BE = 1;
@@ -64596,7 +64596,7 @@ function a1e() {
   return v9 = e, v9;
 }
 var E9, UE;
-function o1e() {
+function l1e() {
   if (UE)
     return E9;
   UE = 1;
@@ -65104,7 +65104,7 @@ function o1e() {
   return E9 = e, E9;
 }
 var b9, GE;
-function s1e() {
+function u1e() {
   if (GE)
     return b9;
   GE = 1;
@@ -65189,7 +65189,7 @@ function s1e() {
   return b9 = e, b9;
 }
 var y9, zE;
-function l1e() {
+function c1e() {
   if (zE)
     return y9;
   zE = 1;
@@ -65473,7 +65473,7 @@ function l1e() {
   return y9 = e, y9;
 }
 var S9, qE;
-function u1e() {
+function d1e() {
   if (qE)
     return S9;
   qE = 1;
@@ -65853,7 +65853,7 @@ function u1e() {
   return S9 = e, S9;
 }
 var L9, $E;
-function c1e() {
+function T1e() {
   if ($E)
     return L9;
   $E = 1;
@@ -65904,7 +65904,7 @@ function c1e() {
   return L9 = e, L9;
 }
 var x9, jE;
-function d1e() {
+function f1e() {
   if (jE)
     return x9;
   jE = 1;
@@ -66797,7 +66797,7 @@ function d1e() {
   return x9 = l, x9;
 }
 var C9, YE;
-function T1e() {
+function Q1e() {
   if (YE)
     return C9;
   YE = 1;
@@ -66890,7 +66890,7 @@ function T1e() {
   return C9 = e, C9;
 }
 var A9, WE;
-function f1e() {
+function p1e() {
   if (WE)
     return A9;
   WE = 1;
@@ -67097,7 +67097,7 @@ function f1e() {
   return A9 = e, A9;
 }
 var D9, ZE;
-function Q1e() {
+function m1e() {
   if (ZE)
     return D9;
   ZE = 1;
@@ -67345,7 +67345,7 @@ function Q1e() {
   return D9 = e, D9;
 }
 var O9, KE;
-function p1e() {
+function _1e() {
   if (KE)
     return O9;
   KE = 1;
@@ -67581,7 +67581,7 @@ function p1e() {
   return O9 = e, O9;
 }
 var M9, XE;
-function m1e() {
+function h1e() {
   if (XE)
     return M9;
   XE = 1;
@@ -67639,7 +67639,7 @@ function m1e() {
   return M9 = e, M9;
 }
 var w9, JE;
-function _1e() {
+function g1e() {
   if (JE)
     return w9;
   JE = 1;
@@ -67690,7 +67690,7 @@ function _1e() {
   return w9 = e, w9;
 }
 var R9, eb;
-function h1e() {
+function v1e() {
   if (eb)
     return R9;
   eb = 1;
@@ -67762,7 +67762,7 @@ function h1e() {
   return R9 = e, R9;
 }
 var N9, tb;
-function g1e() {
+function E1e() {
   if (tb)
     return N9;
   tb = 1;
@@ -67800,7 +67800,7 @@ function g1e() {
   return N9 = e, N9;
 }
 var I9, rb;
-function v1e() {
+function b1e() {
   if (rb)
     return I9;
   rb = 1;
@@ -67960,7 +67960,7 @@ function v1e() {
   return I9 = e, I9;
 }
 var H9, nb;
-function E1e() {
+function y1e() {
   if (nb)
     return H9;
   nb = 1;
@@ -68018,7 +68018,7 @@ function E1e() {
   return H9 = e, H9;
 }
 var k9, ib;
-function b1e() {
+function S1e() {
   if (ib)
     return k9;
   ib = 1;
@@ -68146,7 +68146,7 @@ function b1e() {
   return k9 = e, k9;
 }
 var P9, ab;
-function y1e() {
+function L1e() {
   if (ab)
     return P9;
   ab = 1;
@@ -68188,7 +68188,7 @@ function y1e() {
   return P9 = e, P9;
 }
 var F9, ob;
-function S1e() {
+function x1e() {
   if (ob)
     return F9;
   ob = 1;
@@ -68231,7 +68231,7 @@ function S1e() {
   return F9 = e, F9;
 }
 var V9, sb;
-function L1e() {
+function C1e() {
   if (sb)
     return V9;
   sb = 1;
@@ -68479,7 +68479,7 @@ function L1e() {
   return V9 = e, V9;
 }
 var B9, lb;
-function x1e() {
+function A1e() {
   if (lb)
     return B9;
   lb = 1;
@@ -68603,7 +68603,7 @@ function x1e() {
   return B9 = e, B9;
 }
 var U9, ub;
-function C1e() {
+function D1e() {
   if (ub)
     return U9;
   ub = 1;
@@ -68980,7 +68980,7 @@ function C1e() {
   return U9 = e, U9;
 }
 var G9, cb;
-function A1e() {
+function O1e() {
   if (cb)
     return G9;
   cb = 1;
@@ -69003,7 +69003,7 @@ function A1e() {
   return G9 = e, G9;
 }
 var z9, db;
-function D1e() {
+function M1e() {
   if (db)
     return z9;
   db = 1;
@@ -69051,7 +69051,7 @@ function D1e() {
   return z9 = e, z9;
 }
 var q9, Tb;
-function O1e() {
+function w1e() {
   if (Tb)
     return q9;
   Tb = 1;
@@ -69252,7 +69252,7 @@ function O1e() {
   return q9 = e, q9;
 }
 var $9, fb;
-function M1e() {
+function R1e() {
   if (fb)
     return $9;
   fb = 1;
@@ -69824,7 +69824,7 @@ function M1e() {
   return $9 = e, $9;
 }
 var j9, Qb;
-function w1e() {
+function N1e() {
   if (Qb)
     return j9;
   Qb = 1;
@@ -69862,7 +69862,7 @@ function w1e() {
   return j9 = e, j9;
 }
 var Y9, pb;
-function R1e() {
+function I1e() {
   if (pb)
     return Y9;
   pb = 1;
@@ -69931,7 +69931,7 @@ function R1e() {
   return Y9 = e, Y9;
 }
 var W9, mb;
-function N1e() {
+function H1e() {
   if (mb)
     return W9;
   mb = 1;
@@ -70483,7 +70483,7 @@ function N1e() {
   return W9 = e, W9;
 }
 var Z9, _b;
-function I1e() {
+function k1e() {
   if (_b)
     return Z9;
   _b = 1;
@@ -70943,7 +70943,7 @@ function I1e() {
   return Z9 = o, Z9;
 }
 var K9, hb;
-function H1e() {
+function P1e() {
   if (hb)
     return K9;
   hb = 1;
@@ -71084,7 +71084,7 @@ function H1e() {
   return K9 = e, K9;
 }
 var X9, gb;
-function k1e() {
+function F1e() {
   if (gb)
     return X9;
   gb = 1;
@@ -71252,7 +71252,7 @@ function k1e() {
   return X9 = e, X9;
 }
 var J9, vb;
-function P1e() {
+function V1e() {
   if (vb)
     return J9;
   vb = 1;
@@ -71384,7 +71384,7 @@ function P1e() {
   return J9 = e, J9;
 }
 var ed, Eb;
-function F1e() {
+function B1e() {
   if (Eb)
     return ed;
   Eb = 1;
@@ -71431,7 +71431,7 @@ function F1e() {
   return ed = e, ed;
 }
 var td, bb;
-function V1e() {
+function U1e() {
   if (bb)
     return td;
   bb = 1;
@@ -71460,7 +71460,7 @@ function V1e() {
   return td = e, td;
 }
 var rd, yb;
-function B1e() {
+function G1e() {
   if (yb)
     return rd;
   yb = 1;
@@ -74583,7 +74583,7 @@ function B1e() {
   return rd = e, rd;
 }
 var nd, Sb;
-function U1e() {
+function z1e() {
   if (Sb)
     return nd;
   Sb = 1;
@@ -74732,7 +74732,7 @@ function U1e() {
   return nd = e, nd;
 }
 var id, Lb;
-function G1e() {
+function q1e() {
   if (Lb)
     return id;
   Lb = 1;
@@ -74808,7 +74808,7 @@ function G1e() {
   return id = e, id;
 }
 var ad, xb;
-function z1e() {
+function $1e() {
   if (xb)
     return ad;
   xb = 1;
@@ -74993,7 +74993,7 @@ function z1e() {
   return ad = e, ad;
 }
 var od, Cb;
-function q1e() {
+function j1e() {
   if (Cb)
     return od;
   Cb = 1;
@@ -75067,7 +75067,7 @@ function q1e() {
   return od = e, od;
 }
 var sd, Ab;
-function $1e() {
+function Y1e() {
   if (Ab)
     return sd;
   Ab = 1;
@@ -75236,7 +75236,7 @@ function $1e() {
   return sd = t, sd;
 }
 var ld, Db;
-function j1e() {
+function W1e() {
   if (Db)
     return ld;
   Db = 1;
@@ -75344,7 +75344,7 @@ function j1e() {
   return ld = e, ld;
 }
 var ud, Ob;
-function Y1e() {
+function Z1e() {
   if (Ob)
     return ud;
   Ob = 1;
@@ -75544,7 +75544,7 @@ function Y1e() {
   return ud = e, ud;
 }
 var cd, Mb;
-function W1e() {
+function K1e() {
   if (Mb)
     return cd;
   Mb = 1;
@@ -75706,7 +75706,7 @@ function W1e() {
   return cd = e, cd;
 }
 var dd, wb;
-function Z1e() {
+function X1e() {
   if (wb)
     return dd;
   wb = 1;
@@ -75858,7 +75858,7 @@ function Z1e() {
   return dd = e, dd;
 }
 var Td, Rb;
-function K1e() {
+function J1e() {
   if (Rb)
     return Td;
   Rb = 1;
@@ -75907,7 +75907,7 @@ function K1e() {
   return Td = e, Td;
 }
 var fd, Nb;
-function X1e() {
+function ere() {
   if (Nb)
     return fd;
   Nb = 1;
@@ -75993,7 +75993,7 @@ function X1e() {
   return fd = e, fd;
 }
 var Qd, Ib;
-function J1e() {
+function tre() {
   if (Ib)
     return Qd;
   Ib = 1;
@@ -76074,7 +76074,7 @@ function J1e() {
   return Qd = e, Qd;
 }
 var pd, Hb;
-function ere() {
+function rre() {
   if (Hb)
     return pd;
   Hb = 1;
@@ -76128,7 +76128,7 @@ function ere() {
   return pd = e, pd;
 }
 var md, kb;
-function tre() {
+function nre() {
   if (kb)
     return md;
   kb = 1;
@@ -76239,7 +76239,7 @@ function tre() {
   return md = e, md;
 }
 var _d, Pb;
-function rre() {
+function ire() {
   if (Pb)
     return _d;
   Pb = 1;
@@ -76293,7 +76293,7 @@ function rre() {
   return _d = e, _d;
 }
 var hd, Fb;
-function nre() {
+function are() {
   if (Fb)
     return hd;
   Fb = 1;
@@ -76408,7 +76408,7 @@ function nre() {
   return hd = e, hd;
 }
 var gd, Vb;
-function ire() {
+function ore() {
   if (Vb)
     return gd;
   Vb = 1;
@@ -76638,7 +76638,7 @@ function ire() {
   return gd = a, gd;
 }
 var vd, Bb;
-function are() {
+function sre() {
   if (Bb)
     return vd;
   Bb = 1;
@@ -77221,7 +77221,7 @@ function are() {
   return vd = l, vd;
 }
 var Ed, Ub;
-function ore() {
+function lre() {
   if (Ub)
     return Ed;
   Ub = 1;
@@ -77274,7 +77274,7 @@ function ore() {
   return Ed = e, Ed;
 }
 var bd, Gb;
-function sre() {
+function ure() {
   if (Gb)
     return bd;
   Gb = 1;
@@ -77316,7 +77316,7 @@ function sre() {
   return bd = e, bd;
 }
 var yd, zb;
-function lre() {
+function cre() {
   if (zb)
     return yd;
   zb = 1;
@@ -77666,7 +77666,7 @@ function lre() {
   return yd = e, yd;
 }
 var Sd, qb;
-function ure() {
+function dre() {
   if (qb)
     return Sd;
   qb = 1;
@@ -77690,7 +77690,7 @@ function ure() {
   return Sd = e, Sd;
 }
 var Ld, $b;
-function cre() {
+function Tre() {
   if ($b)
     return Ld;
   $b = 1;
@@ -77924,7 +77924,7 @@ function cre() {
   return Ld = i, Ld;
 }
 var xd, jb;
-function dre() {
+function fre() {
   if (jb)
     return xd;
   jb = 1;
@@ -78063,7 +78063,7 @@ function dre() {
   return xd = e, xd;
 }
 var Cd, Yb;
-function Tre() {
+function Qre() {
   if (Yb)
     return Cd;
   Yb = 1;
@@ -78297,7 +78297,7 @@ function Tre() {
   return Cd = e, Cd;
 }
 var Ad, Wb;
-function fre() {
+function pre() {
   if (Wb)
     return Ad;
   Wb = 1;
@@ -78325,7 +78325,7 @@ function fre() {
   return Ad = e, Ad;
 }
 var Dd, Zb;
-function Qre() {
+function mre() {
   if (Zb)
     return Dd;
   Zb = 1;
@@ -78412,7 +78412,7 @@ function Qre() {
   return Dd = e, Dd;
 }
 var Od, Kb;
-function pre() {
+function _re() {
   if (Kb)
     return Od;
   Kb = 1;
@@ -79375,7 +79375,7 @@ function pre() {
   return Od = u, Od;
 }
 var Md, Xb;
-function mre() {
+function hre() {
   if (Xb)
     return Md;
   Xb = 1;
@@ -79495,7 +79495,7 @@ function mre() {
   return Md = e, Md;
 }
 var wd, Jb;
-function _re() {
+function gre() {
   if (Jb)
     return wd;
   Jb = 1;
@@ -79591,7 +79591,7 @@ function _re() {
   return wd = e, wd;
 }
 var Rd, ey;
-function hre() {
+function vre() {
   if (ey)
     return Rd;
   ey = 1;
@@ -79921,7 +79921,7 @@ function hre() {
   return Rd = o, Rd;
 }
 var Nd, ty;
-function gre() {
+function Ere() {
   if (ty)
     return Nd;
   ty = 1;
@@ -80000,7 +80000,7 @@ function gre() {
   return Nd = e, Nd;
 }
 var Id, ry;
-function vre() {
+function bre() {
   if (ry)
     return Id;
   ry = 1;
@@ -80064,7 +80064,7 @@ function vre() {
   return Id = e, Id;
 }
 var Hd, ny;
-function Ere() {
+function yre() {
   if (ny)
     return Hd;
   ny = 1;
@@ -80124,7 +80124,7 @@ function Ere() {
   return Hd = e, Hd;
 }
 var kd, iy;
-function bre() {
+function Sre() {
   if (iy)
     return kd;
   iy = 1;
@@ -80194,7 +80194,7 @@ function bre() {
   return kd = e, kd;
 }
 var Pd, ay;
-function yre() {
+function Lre() {
   if (ay)
     return Pd;
   ay = 1;
@@ -87511,7 +87511,7 @@ function yre() {
   return Pd = t, Pd;
 }
 var Fd, oy;
-function Sre() {
+function xre() {
   if (oy)
     return Fd;
   oy = 1;
@@ -87591,7 +87591,7 @@ function Sre() {
   return Fd = e, Fd;
 }
 var Vd, sy;
-function Lre() {
+function Cre() {
   if (sy)
     return Vd;
   sy = 1;
@@ -87639,7 +87639,7 @@ function Lre() {
   return Vd = e, Vd;
 }
 var Bd, ly;
-function xre() {
+function Are() {
   if (ly)
     return Bd;
   ly = 1;
@@ -87669,7 +87669,7 @@ function xre() {
   return Bd = e, Bd;
 }
 var Ud, uy;
-function Cre() {
+function Dre() {
   if (uy)
     return Ud;
   uy = 1;
@@ -87738,7 +87738,7 @@ function Cre() {
   return Ud = e, Ud;
 }
 var Gd, cy;
-function Are() {
+function Ore() {
   if (cy)
     return Gd;
   cy = 1;
@@ -87808,7 +87808,7 @@ function Are() {
   return Gd = e, Gd;
 }
 var zd, dy;
-function Dre() {
+function Mre() {
   if (dy)
     return zd;
   dy = 1;
@@ -87822,7 +87822,7 @@ function Dre() {
   return zd = e, zd;
 }
 var qd, Ty;
-function Ore() {
+function wre() {
   if (Ty)
     return qd;
   Ty = 1;
@@ -88276,7 +88276,7 @@ function Ore() {
   return qd = e, qd;
 }
 var $d, fy;
-function Mre() {
+function Rre() {
   if (fy)
     return $d;
   fy = 1;
@@ -88307,7 +88307,7 @@ function Mre() {
   return $d = e, $d;
 }
 var jd, Qy;
-function wre() {
+function Nre() {
   if (Qy)
     return jd;
   Qy = 1;
@@ -88481,7 +88481,7 @@ function wre() {
   return jd = e, jd;
 }
 var Yd, py;
-function Rre() {
+function Ire() {
   if (py)
     return Yd;
   py = 1;
@@ -88605,7 +88605,7 @@ function Rre() {
   return Yd = e, Yd;
 }
 var Wd, my;
-function Nre() {
+function Hre() {
   if (my)
     return Wd;
   my = 1;
@@ -88958,7 +88958,7 @@ function Nre() {
   return Wd = e, Wd;
 }
 var Zd, _y;
-function Ire() {
+function kre() {
   if (_y)
     return Zd;
   _y = 1;
@@ -89034,7 +89034,7 @@ function Ire() {
   return Zd = e, Zd;
 }
 var Kd, hy;
-function Hre() {
+function Pre() {
   if (hy)
     return Kd;
   hy = 1;
@@ -89173,7 +89173,7 @@ function Hre() {
   return Kd = e, Kd;
 }
 var Xd, gy;
-function kre() {
+function Fre() {
   if (gy)
     return Xd;
   gy = 1;
@@ -89354,7 +89354,7 @@ function kre() {
   return Xd = e, Xd;
 }
 var Jd, vy;
-function Pre() {
+function Vre() {
   if (vy)
     return Jd;
   vy = 1;
@@ -89665,7 +89665,7 @@ function Pre() {
   return Jd = e, Jd;
 }
 var eT, Ey;
-function Fre() {
+function Bre() {
   if (Ey)
     return eT;
   Ey = 1;
@@ -89693,7 +89693,7 @@ function Fre() {
   return eT = e, eT;
 }
 var tT, by;
-function Vre() {
+function Ure() {
   if (by)
     return tT;
   by = 1;
@@ -90204,7 +90204,7 @@ function Vre() {
   return tT = e, tT;
 }
 var rT, yy;
-function Bre() {
+function Gre() {
   if (yy)
     return rT;
   yy = 1;
@@ -90445,7 +90445,7 @@ function Bre() {
   return rT = e, rT;
 }
 var nT, Sy;
-function Ure() {
+function zre() {
   if (Sy)
     return nT;
   Sy = 1;
@@ -90507,7 +90507,7 @@ function Ure() {
   return nT = e, nT;
 }
 var iT, Ly;
-function Gre() {
+function qre() {
   if (Ly)
     return iT;
   Ly = 1;
@@ -90573,7 +90573,7 @@ function Gre() {
   return iT = e, iT;
 }
 var aT, xy;
-function zre() {
+function $re() {
   if (xy)
     return aT;
   xy = 1;
@@ -90641,7 +90641,7 @@ function zre() {
   return aT = e, aT;
 }
 var oT, Cy;
-function qre() {
+function jre() {
   if (Cy)
     return oT;
   Cy = 1;
@@ -90693,7 +90693,7 @@ function qre() {
   return oT = e, oT;
 }
 var sT, Ay;
-function $re() {
+function Yre() {
   if (Ay)
     return sT;
   Ay = 1;
@@ -90728,7 +90728,7 @@ function $re() {
   return sT = e, sT;
 }
 var lT, Dy;
-function jre() {
+function Wre() {
   if (Dy)
     return lT;
   Dy = 1;
@@ -90942,7 +90942,7 @@ function jre() {
   return lT = e, lT;
 }
 var uT, Oy;
-function Yre() {
+function Zre() {
   if (Oy)
     return uT;
   Oy = 1;
@@ -91482,7 +91482,7 @@ function Yre() {
   return uT = e, uT;
 }
 var cT, My;
-function Wre() {
+function Kre() {
   if (My)
     return cT;
   My = 1;
@@ -91531,7 +91531,7 @@ function Wre() {
   return cT = e, cT;
 }
 var dT, wy;
-function Zre() {
+function Xre() {
   if (wy)
     return dT;
   wy = 1;
@@ -91548,7 +91548,7 @@ function Zre() {
   return dT = e, dT;
 }
 var TT, Ry;
-function Kre() {
+function Jre() {
   if (Ry)
     return TT;
   Ry = 1;
@@ -91603,7 +91603,7 @@ function Kre() {
   return TT = e, TT;
 }
 var fT, Ny;
-function Xre() {
+function ene() {
   if (Ny)
     return fT;
   Ny = 1;
@@ -91833,7 +91833,7 @@ function Xre() {
   return fT = e, fT;
 }
 var QT, Iy;
-function Jre() {
+function tne() {
   if (Iy)
     return QT;
   Iy = 1;
@@ -92255,7 +92255,7 @@ function Jre() {
   return QT = e, QT;
 }
 var pT, Hy;
-function ene() {
+function rne() {
   if (Hy)
     return pT;
   Hy = 1;
@@ -92297,7 +92297,7 @@ function ene() {
   return pT = e, pT;
 }
 var mT, ky;
-function tne() {
+function nne() {
   if (ky)
     return mT;
   ky = 1;
@@ -92364,7 +92364,7 @@ function tne() {
   return mT = e, mT;
 }
 var _T, Py;
-function rne() {
+function ine() {
   if (Py)
     return _T;
   Py = 1;
@@ -92414,7 +92414,7 @@ function rne() {
   return _T = e, _T;
 }
 var hT, Fy;
-function nne() {
+function ane() {
   if (Fy)
     return hT;
   Fy = 1;
@@ -92487,7 +92487,7 @@ function nne() {
   return hT = e, hT;
 }
 var gT, Vy;
-function ine() {
+function one() {
   if (Vy)
     return gT;
   Vy = 1;
@@ -92589,7 +92589,7 @@ function ine() {
   return gT = e, gT;
 }
 var vT, By;
-function ane() {
+function sne() {
   if (By)
     return vT;
   By = 1;
@@ -92639,7 +92639,7 @@ function ane() {
   return vT = e, vT;
 }
 var ET, Uy;
-function one() {
+function lne() {
   if (Uy)
     return ET;
   Uy = 1;
@@ -93018,7 +93018,7 @@ function one() {
   return ET = e, ET;
 }
 var bT, Gy;
-function sne() {
+function une() {
   if (Gy)
     return bT;
   Gy = 1;
@@ -93046,7 +93046,7 @@ function sne() {
   return bT = e, bT;
 }
 var yT, zy;
-function lne() {
+function cne() {
   if (zy)
     return yT;
   zy = 1;
@@ -93074,7 +93074,7 @@ function lne() {
   return yT = e, yT;
 }
 var ST, qy;
-function une() {
+function dne() {
   if (qy)
     return ST;
   qy = 1;
@@ -93216,7 +93216,7 @@ function une() {
   return ST = e, ST;
 }
 var LT, $y;
-function cne() {
+function Tne() {
   if ($y)
     return LT;
   $y = 1;
@@ -93398,7 +93398,7 @@ function cne() {
   return LT = e, LT;
 }
 var xT, jy;
-function dne() {
+function fne() {
   if (jy)
     return xT;
   jy = 1;
@@ -93536,7 +93536,7 @@ function dne() {
   return xT = e, xT;
 }
 var CT, Yy;
-function Tne() {
+function Qne() {
   if (Yy)
     return CT;
   Yy = 1;
@@ -93556,7 +93556,7 @@ function Tne() {
   return CT = e, CT;
 }
 var AT, Wy;
-function fne() {
+function pne() {
   if (Wy)
     return AT;
   Wy = 1;
@@ -93625,7 +93625,7 @@ function fne() {
   return AT = e, AT;
 }
 var DT, Zy;
-function Qne() {
+function mne() {
   if (Zy)
     return DT;
   Zy = 1;
@@ -93744,7 +93744,7 @@ function Qne() {
   return DT = e, DT;
 }
 var OT, Ky;
-function pne() {
+function _ne() {
   if (Ky)
     return OT;
   Ky = 1;
@@ -93883,7 +93883,7 @@ function pne() {
   return OT = e, OT;
 }
 var MT, Xy;
-function mne() {
+function hne() {
   if (Xy)
     return MT;
   Xy = 1;
@@ -93916,7 +93916,7 @@ function mne() {
   return MT = e, MT;
 }
 var wT, Jy;
-function _ne() {
+function gne() {
   if (Jy)
     return wT;
   Jy = 1;
@@ -94220,7 +94220,7 @@ function _ne() {
   return wT = e, wT;
 }
 var RT, eS;
-function hne() {
+function vne() {
   if (eS)
     return RT;
   eS = 1;
@@ -94757,7 +94757,7 @@ function hne() {
   return RT = e, RT;
 }
 var NT, tS;
-function gne() {
+function Ene() {
   if (tS)
     return NT;
   tS = 1;
@@ -94934,7 +94934,7 @@ function gne() {
   return NT = e, NT;
 }
 var IT, rS;
-function vne() {
+function bne() {
   if (rS)
     return IT;
   rS = 1;
@@ -95063,7 +95063,7 @@ function vne() {
   return IT = e, IT;
 }
 var HT, nS;
-function Ene() {
+function yne() {
   if (nS)
     return HT;
   nS = 1;
@@ -95121,7 +95121,7 @@ function Ene() {
   return HT = e, HT;
 }
 var kT, iS;
-function bne() {
+function Sne() {
   if (iS)
     return kT;
   iS = 1;
@@ -96010,7 +96010,7 @@ function bne() {
   return kT = l, kT;
 }
 var PT, aS;
-function yne() {
+function Lne() {
   if (aS)
     return PT;
   aS = 1;
@@ -96036,7 +96036,7 @@ function yne() {
   return PT = e, PT;
 }
 var FT, oS;
-function Sne() {
+function xne() {
   if (oS)
     return FT;
   oS = 1;
@@ -96158,7 +96158,7 @@ function Sne() {
   return FT = e, FT;
 }
 var VT, sS;
-function Lne() {
+function Cne() {
   if (sS)
     return VT;
   sS = 1;
@@ -96219,7 +96219,7 @@ function Lne() {
   return VT = e, VT;
 }
 var BT, lS;
-function xne() {
+function Ane() {
   if (lS)
     return BT;
   lS = 1;
@@ -96280,7 +96280,7 @@ function xne() {
   return BT = e, BT;
 }
 var UT, uS;
-function Cne() {
+function Dne() {
   if (uS)
     return UT;
   uS = 1;
@@ -98884,7 +98884,7 @@ function Cne() {
   return UT = e, UT;
 }
 var GT, cS;
-function Ane() {
+function One() {
   if (cS)
     return GT;
   cS = 1;
@@ -99499,7 +99499,7 @@ function Ane() {
   return GT = e, GT;
 }
 var zT, dS;
-function Dne() {
+function Mne() {
   if (dS)
     return zT;
   dS = 1;
@@ -99978,7 +99978,7 @@ function Dne() {
   return zT = e, zT;
 }
 var qT, TS;
-function One() {
+function wne() {
   if (TS)
     return qT;
   TS = 1;
@@ -100023,7 +100023,7 @@ function One() {
   return qT = e, qT;
 }
 var $T, fS;
-function Mne() {
+function Rne() {
   if (fS)
     return $T;
   fS = 1;
@@ -100082,7 +100082,7 @@ function Mne() {
   return $T = e, $T;
 }
 var jT, QS;
-function wne() {
+function Nne() {
   if (QS)
     return jT;
   QS = 1;
@@ -101002,7 +101002,7 @@ function wne() {
   return jT = l, jT;
 }
 var YT, pS;
-function Rne() {
+function Ine() {
   if (pS)
     return YT;
   pS = 1;
@@ -101042,7 +101042,7 @@ function Rne() {
   return YT = e, YT;
 }
 var WT, mS;
-function Nne() {
+function Hne() {
   if (mS)
     return WT;
   mS = 1;
@@ -101777,7 +101777,7 @@ function Nne() {
   return WT = w, WT;
 }
 var ZT, _S;
-function Ine() {
+function kne() {
   if (_S)
     return ZT;
   _S = 1;
@@ -101824,7 +101824,7 @@ function Ine() {
   return ZT = e, ZT;
 }
 var KT, hS;
-function Hne() {
+function Pne() {
   if (hS)
     return KT;
   hS = 1;
@@ -101864,7 +101864,7 @@ function Hne() {
   return KT = e, KT;
 }
 var XT, gS;
-function kne() {
+function Fne() {
   if (gS)
     return XT;
   gS = 1;
@@ -102046,7 +102046,7 @@ function kne() {
   return XT = e, XT;
 }
 var JT, vS;
-function Pne() {
+function Vne() {
   if (vS)
     return JT;
   vS = 1;
@@ -102119,7 +102119,7 @@ function Pne() {
   return JT = e, JT;
 }
 var ef, ES;
-function Fne() {
+function Bne() {
   if (ES)
     return ef;
   ES = 1;
@@ -102277,7 +102277,7 @@ function Fne() {
   return ef = e, ef;
 }
 var tf, bS;
-function Vne() {
+function Une() {
   if (bS)
     return tf;
   bS = 1;
@@ -102509,7 +102509,7 @@ function Vne() {
   return tf = e, tf;
 }
 var rf, yS;
-function Bne() {
+function Gne() {
   if (yS)
     return rf;
   yS = 1;
@@ -103182,7 +103182,7 @@ function Bne() {
   return rf = u, rf;
 }
 var nf, SS;
-function Une() {
+function zne() {
   if (SS)
     return nf;
   SS = 1;
@@ -103225,7 +103225,7 @@ function Une() {
   return nf = e, nf;
 }
 var af, LS;
-function Gne() {
+function qne() {
   if (LS)
     return af;
   LS = 1;
@@ -103333,7 +103333,7 @@ function Gne() {
   return af = e, af;
 }
 var of, xS;
-function zne() {
+function $ne() {
   if (xS)
     return of;
   xS = 1;
@@ -103537,7 +103537,7 @@ function zne() {
   return of = e, of;
 }
 var sf, CS;
-function qne() {
+function jne() {
   if (CS)
     return sf;
   CS = 1;
@@ -103557,7 +103557,7 @@ function qne() {
   return sf = e, sf;
 }
 var lf, AS;
-function $ne() {
+function Yne() {
   if (AS)
     return lf;
   AS = 1;
@@ -104098,7 +104098,7 @@ function $ne() {
   return lf = e, lf;
 }
 var uf, DS;
-function jne() {
+function Wne() {
   if (DS)
     return uf;
   DS = 1;
@@ -104293,7 +104293,7 @@ function jne() {
   return uf = e, uf;
 }
 var cf, OS;
-function Yne() {
+function Zne() {
   if (OS)
     return cf;
   OS = 1;
@@ -104353,7 +104353,7 @@ function Yne() {
   return cf = e, cf;
 }
 var df, MS;
-function Wne() {
+function Kne() {
   if (MS)
     return df;
   MS = 1;
@@ -104468,7 +104468,7 @@ function Wne() {
   return df = e, df;
 }
 var Tf, wS;
-function Zne() {
+function Xne() {
   if (wS)
     return Tf;
   wS = 1;
@@ -104723,7 +104723,7 @@ function Zne() {
   return Tf = e, Tf;
 }
 var ff, RS;
-function Kne() {
+function Jne() {
   if (RS)
     return ff;
   RS = 1;
@@ -104801,7 +104801,7 @@ function Kne() {
   return ff = e, ff;
 }
 var Qf, NS;
-function Xne() {
+function e2e() {
   if (NS)
     return Qf;
   NS = 1;
@@ -104993,7 +104993,7 @@ function Xne() {
   return Qf = e, Qf;
 }
 var pf, IS;
-function Jne() {
+function t2e() {
   if (IS)
     return pf;
   IS = 1;
@@ -105311,7 +105311,7 @@ function Jne() {
   return pf = e, pf;
 }
 var mf, HS;
-function e2e() {
+function r2e() {
   if (HS)
     return mf;
   HS = 1;
@@ -105406,10 +105406,10 @@ function e2e() {
   }
   return mf = e, mf;
 }
-var WA;
+var KA;
 Object.defineProperty(Ef, "__esModule", { value: !0 });
-var ZA = XS, ti = oC.exports, t2e = xo, r2e = fD, ji = Bf.exports, kS = EC.exports, n2e = KG, i2e = H2, a2e = Hl, o2e = Zl, s2e = n7, l2e = Rl, u2e = YA();
-class KA extends Error {
+var XA = eL, ti = lC.exports, n2e = xo, i2e = pD, ji = Bf.exports, kS = yC.exports, a2e = JG, o2e = H2, s2e = Hl, l2e = Zl, u2e = n7, c2e = Rl, d2e = ZA();
+class JA extends Error {
   constructor(r, n, i, a) {
     super(r);
     Vr(this, "sourceStart");
@@ -105418,14 +105418,14 @@ class KA extends Error {
     this.name = "ParseError", this.sourceStart = n, this.sourceEnd = i, this.parserState = a;
   }
 }
-class w2 extends KA {
+class w2 extends JA {
   constructor(r, n, i, a, o) {
     super(r, n, i, a);
     Vr(this, "token");
     this.token = o;
   }
 }
-const c2e = "Unexpected newline while consuming a string token.", d2e = "Unexpected EOF while consuming a string token.", T2e = "Unexpected EOF while consuming a comment.", PS = "Unexpected EOF while consuming a url token.", f2e = "Unexpected EOF while consuming an escaped code point.", Q2e = "Unexpected character while consuming a url token.", p2e = "Invalid escape sequence while consuming a url token.", m2e = 'Invalid escape sequence after "\\"', Ji = 13, cr = 45, ea = 10, ta = 43, ra = 65533;
+const T2e = "Unexpected newline while consuming a string token.", f2e = "Unexpected EOF while consuming a string token.", Q2e = "Unexpected EOF while consuming a comment.", PS = "Unexpected EOF while consuming a url token.", p2e = "Unexpected EOF while consuming an escaped code point.", m2e = "Unexpected character while consuming a url token.", _2e = "Invalid escape sequence while consuming a url token.", h2e = 'Invalid escape sequence after "\\"', Ji = 13, cr = 45, ea = 10, ta = 43, ra = 65533;
 function Lr(e) {
   return e >= 48 && e <= 57;
 }
@@ -105443,7 +105443,7 @@ function $s(e) {
     return t === 183 || t === 8204 || t === 8205 || t === 8255 || t === 8256 || t === 8204 || 192 <= t && t <= 214 || 216 <= t && t <= 246 || 248 <= t && t <= 893 || 895 <= t && t <= 8191 || 8304 <= t && t <= 8591 || 11264 <= t && t <= 12271 || 12289 <= t && t <= 55295 || 63744 <= t && t <= 64975 || 65008 <= t && t <= 65533 || t === 0 || !!Ka(t) || t >= 65536;
   }(e) || e === 95;
 }
-function XA(e) {
+function eD(e) {
   return $s(e) || Lr(e) || e === cr;
 }
 function js(e) {
@@ -105472,7 +105472,7 @@ function Fu(e, t) {
   var n;
   const r = t.readCodePoint();
   if (r === void 0)
-    return e.onParseError(new KA(f2e, t.representationStart, t.representationEnd, ["4.3.7. Consume an escaped code point", "Unexpected EOF"])), ra;
+    return e.onParseError(new JA(p2e, t.representationStart, t.representationEnd, ["4.3.7. Consume an escaped code point", "Unexpected EOF"])), ra;
   if (Wi(r)) {
     const i = [r];
     let a;
@@ -105491,7 +105491,7 @@ function Vu(e, t) {
     const i = (n = t.source.codePointAt(t.cursor)) != null ? n : -1;
     if (i === 0 || Ka(i))
       r.push(ra), t.advanceCodePoint(+(i > 65535) + 1);
-    else if (XA(i))
+    else if (eD(i))
       r.push(i), t.advanceCodePoint(+(i > 65535) + 1);
     else {
       if (!p4(t))
@@ -105500,10 +105500,10 @@ function Vu(e, t) {
     }
   }
 }
-function _2e(e, t) {
+function g2e(e, t) {
   t.advanceCodePoint();
   const r = t.source.codePointAt(t.cursor);
-  if (r !== void 0 && (XA(r) || p4(t))) {
+  if (r !== void 0 && (eD(r) || p4(t))) {
     let n = Ws.Unrestricted;
     Ys(0, t) && (n = Ws.ID);
     const i = Vu(e, t);
@@ -105551,7 +105551,7 @@ function _f(e, t) {
 }(z0 || (z0 = {})), function(e) {
   e.Unrestricted = "unrestricted", e.ID = "id";
 }(Ws || (Ws = {}));
-class h2e {
+class v2e {
   constructor(t) {
     Vr(this, "cursor", 0);
     Vr(this, "source", "");
@@ -105584,7 +105584,7 @@ function hf(e, t) {
     p4(t) ? (t.advanceCodePoint(), Fu(e, t)) : t.advanceCodePoint();
   }
 }
-function g2e(e, t) {
+function E2e(e, t) {
   var i, a, o, s;
   for (; R3((i = t.source.codePointAt(t.cursor)) != null ? i : -1); )
     t.advanceCodePoint();
@@ -105609,7 +105609,7 @@ function g2e(e, t) {
     if (l === 34 || l === 39 || l === 40 || (n = l != null ? l : -1) === 11 || n === 127 || 0 <= n && n <= 8 || 14 <= n && n <= 31) {
       hf(e, t);
       const u = [nt.BadURL, t.source.slice(t.representationStart, t.representationEnd + 1), t.representationStart, t.representationEnd, void 0];
-      return e.onParseError(new w2(Q2e, t.representationStart, t.representationEnd, ["4.3.6. Consume a url token", `Unexpected U+0022 QUOTATION MARK ("), U+0027 APOSTROPHE ('), U+0028 LEFT PARENTHESIS (() or non-printable code point`], u)), u;
+      return e.onParseError(new w2(m2e, t.representationStart, t.representationEnd, ["4.3.6. Consume a url token", `Unexpected U+0022 QUOTATION MARK ("), U+0027 APOSTROPHE ('), U+0028 LEFT PARENTHESIS (() or non-printable code point`], u)), u;
     }
     if (l === 92) {
       if (p4(t)) {
@@ -105618,7 +105618,7 @@ function g2e(e, t) {
       }
       hf(e, t);
       const u = [nt.BadURL, t.source.slice(t.representationStart, t.representationEnd + 1), t.representationStart, t.representationEnd, void 0];
-      return e.onParseError(new w2(p2e, t.representationStart, t.representationEnd, ["4.3.6. Consume a url token", "U+005C REVERSE SOLIDUS (\\)", "The input stream does not start with a valid escape sequence"], u)), u;
+      return e.onParseError(new w2(_2e, t.representationStart, t.representationEnd, ["4.3.6. Consume a url token", "U+005C REVERSE SOLIDUS (\\)", "The input stream does not start with a valid escape sequence"], u)), u;
     }
     t.source.codePointAt(t.cursor) === 0 || Ka((s = t.source.codePointAt(t.cursor)) != null ? s : -1) ? (r += String.fromCodePoint(ra), t.advanceCodePoint()) : (r += t.source[t.cursor], t.advanceCodePoint());
   }
@@ -105645,13 +105645,13 @@ function gf(e, t) {
         return a > 0 && t.unreadCodePoint(a), [nt.Function, t.source.slice(t.representationStart, t.representationEnd + 1), t.representationStart, t.representationEnd, { value: String.fromCodePoint(...r) }];
       break;
     }
-    return g2e(e, t);
+    return E2e(e, t);
   }
   return t.advanceCodePoint(), [nt.Function, t.source.slice(t.representationStart, t.representationEnd + 1), t.representationStart, t.representationEnd, { value: String.fromCodePoint(...r) }];
 }
-function v2e(e, t) {
+function b2e(e, t) {
   var o;
-  const r = e.css.valueOf(), n = (o = e.unicodeRangesAllowed) != null ? o : !1, i = new h2e(r), a = { onParseError: E2e };
+  const r = e.css.valueOf(), n = (o = e.unicodeRangesAllowed) != null ? o : !1, i = new v2e(r), a = { onParseError: y2e };
   return { nextToken: function() {
     i.resetRepresentation();
     const s = i.source.codePointAt(i.cursor);
@@ -105665,7 +105665,7 @@ function v2e(e, t) {
           const c = u.readCodePoint();
           if (c === void 0) {
             const d = [nt.Comment, u.source.slice(u.representationStart, u.representationEnd + 1), u.representationStart, u.representationEnd, void 0];
-            return l.onParseError(new w2(T2e, u.representationStart, u.representationEnd, ["4.3.2. Consume comments", "Unexpected EOF"], d)), d;
+            return l.onParseError(new w2(Q2e, u.representationStart, u.representationEnd, ["4.3.2. Consume comments", "Unexpected EOF"], d)), d;
           }
           if (c === 42 && u.source.codePointAt(u.cursor) !== void 0 && u.source.codePointAt(u.cursor) === 47) {
             u.advanceCodePoint();
@@ -105730,12 +105730,12 @@ function v2e(e, t) {
             const f = u.readCodePoint();
             if (f === void 0) {
               const Q = [nt.String, u.source.slice(u.representationStart, u.representationEnd + 1), u.representationStart, u.representationEnd, { value: c }];
-              return l.onParseError(new w2(d2e, u.representationStart, u.representationEnd, ["4.3.5. Consume a string token", "Unexpected EOF"], Q)), Q;
+              return l.onParseError(new w2(f2e, u.representationStart, u.representationEnd, ["4.3.5. Consume a string token", "Unexpected EOF"], Q)), Q;
             }
             if (js(f)) {
               u.unreadCodePoint();
               const Q = [nt.BadString, u.source.slice(u.representationStart, u.representationEnd + 1), u.representationStart, u.representationEnd, void 0];
-              return l.onParseError(new w2(c2e, u.representationStart, u.source.codePointAt(u.cursor) === Ji && u.source.codePointAt(u.cursor + 1) === ea ? u.representationEnd + 2 : u.representationEnd + 1, ["4.3.5. Consume a string token", "Unexpected newline"], Q)), Q;
+              return l.onParseError(new w2(T2e, u.representationStart, u.source.codePointAt(u.cursor) === Ji && u.source.codePointAt(u.cursor + 1) === ea ? u.representationEnd + 2 : u.representationEnd + 1, ["4.3.5. Consume a string token", "Unexpected newline"], Q)), Q;
             }
             if (f === d)
               return [nt.String, u.source.slice(u.representationStart, u.representationEnd + 1), u.representationStart, u.representationEnd, { value: c }];
@@ -105753,7 +105753,7 @@ function v2e(e, t) {
           }
         }(a, i);
       case 35:
-        return _2e(a, i);
+        return g2e(a, i);
       case ta:
       case 46:
         return FS(i) ? _f(a, i) : (i.advanceCodePoint(), [nt.Delim, i.source[i.representationStart], i.representationStart, i.representationEnd, { value: i.source[i.representationStart] }]);
@@ -105787,7 +105787,7 @@ function v2e(e, t) {
           return gf(a, i);
         i.advanceCodePoint();
         const l = [nt.Delim, "\\", i.representationStart, i.representationEnd, { value: "\\" }];
-        return a.onParseError(new w2(m2e, i.representationStart, i.representationEnd, ["4.3.1. Consume a token", "U+005C REVERSE SOLIDUS (\\)", "The input stream does not start with a valid escape sequence"], l)), l;
+        return a.onParseError(new w2(h2e, i.representationStart, i.representationEnd, ["4.3.1. Consume a token", "U+005C REVERSE SOLIDUS (\\)", "The input stream does not start with a valid escape sequence"], l)), l;
       }
     }
     return i.advanceCodePoint(), [nt.Delim, i.source[i.representationStart], i.representationStart, i.representationEnd, { value: i.source[i.representationStart] }];
@@ -105795,16 +105795,16 @@ function v2e(e, t) {
     return i.source.codePointAt(i.cursor) === void 0;
   } };
 }
-function E2e() {
+function y2e() {
 }
-function b2e(e) {
+function S2e(e) {
   return !!e && e[0] === nt.Comment;
 }
-function y2e(e) {
+function L2e(e) {
   return !!e && e[0] === nt.Whitespace;
 }
 Object.values(nt);
-const S2e = /license|copyright|sourcemappingurl/i, L2e = /\s|\/\*/, x2e = /^layer$/i;
+const x2e = /license|copyright|sourcemappingurl/i, C2e = /\s|\/\*/, A2e = /^layer$/i;
 function vf(e, t) {
   if (!t)
     return t;
@@ -105813,13 +105813,13 @@ function vf(e, t) {
   const r = t.trim();
   if (r === "")
     return e.set(t, ""), "";
-  if (!L2e.test(r))
+  if (!C2e.test(r))
     return e.set(t, r), r;
   let n = !1, i = !1, a = "";
-  const o = v2e({ css: r });
+  const o = b2e({ css: r });
   for (; !o.endOfFile(); ) {
     const s = o.nextToken();
-    y2e(s) ? (n || (a += " "), n = !0, i = !1) : b2e(s) ? (i || (a += "/**/"), n = !1, i = !0) : (n = !1, i = !1, a += s[1]);
+    L2e(s) ? (n || (a += " "), n = !0, i = !1) : S2e(s) ? (i || (a += "/**/"), n = !1, i = !0) : (n = !1, i = !1, a += s[1]);
   }
   return e.set(t, a), a;
 }
@@ -105830,7 +105830,7 @@ function Zs(e) {
       const n = e.parent;
       return !!n && (e.remove(), Zs(n), !0);
     }
-  } else if (e.type === "atrule" && ((r = e.nodes) == null ? void 0 : r.length) === 0 && !x2e.test(e.name)) {
+  } else if (e.type === "atrule" && ((r = e.nodes) == null ? void 0 : r.length) === 0 && !A2e.test(e.name)) {
     const n = e.parent;
     return !!n && (e.remove(), Zs(n), !0);
   }
@@ -105842,7 +105842,7 @@ function VS(e) {
   const t = e.last;
   (t == null ? void 0 : t.type) === "decl" && t.variable || (e.raws.semicolon = !1);
 }
-const JA = () => {
+const tD = () => {
   const e = /* @__PURE__ */ new Map();
   return { postcssPlugin: "postcss-minify", OnceExit(t) {
     t.raws.before = "", t.raws.after = `
@@ -105855,22 +105855,22 @@ const JA = () => {
         case "decl":
           return r.prop.startsWith("--") ? void (r.raws.before = "") : (r.raws.before = "", r.raws.between = ":", r.raws.important = r.important ? "!important" : "", r.raws.value = void 0, void (r.value = vf(e, r.value)));
         case "comment":
-          return r.text.startsWith("!") || S2e.test(r.text) ? void (r.raws.before = "") : void r.remove();
+          return r.text.startsWith("!") || x2e.test(r.text) ? void (r.raws.before = "") : void r.remove();
       }
     });
   } };
 };
-JA.postcss = !0;
+tD.postcss = !0;
 const cm = (e, t) => {
   const r = e.lastGlobalDirectives, n = e.themeSet.get((r || {}).theme, !0), i = n && e.themeSet.getThemeMeta(n, "auto-scaling");
   return !!(i === "true" || t && (i || "").includes(t));
-}, C2e = /^(<pre[^>]*?><code[^>]*?>)([\s\S]*)(<\/code><\/pre>\n*)$/, A2e = ti((e) => {
+}, D2e = /^(<pre[^>]*?><code[^>]*?>)([\s\S]*)(<\/code><\/pre>\n*)$/, O2e = ti((e) => {
   const { code_block: t, fence: r } = e.renderer.rules, n = (i) => (...a) => {
     const o = i(...a);
-    return e.marpit.options.inlineSVG && cm(e.marpit, "code") ? o.replace(C2e, (s, l, u, c) => '<pre is="marp-pre" data-auto-scaling="downscale-only"' + l.slice(4) + u + c) : o;
+    return e.marpit.options.inlineSVG && cm(e.marpit, "code") ? o.replace(D2e, (s, l, u, c) => '<pre is="marp-pre" data-auto-scaling="downscale-only"' + l.slice(4) + u + c) : o;
   };
   e.renderer.rules.code_block = n(t), e.renderer.rules.fence = n(r);
-}), D2e = ti((e) => {
+}), M2e = ti((e) => {
   const { heading_open: t } = e.renderer.rules;
   e.core.ruler.after("inline", "marp_fitting_header", ({ tokens: r }) => {
     if (!e.marpit.options.inlineSVG)
@@ -105889,9 +105889,9 @@ const cm = (e, t) => {
     const s = t ? t.call(this, r, n, i, a, o) : o.renderToken(r, n, i), { tag: l, meta: u } = r[n];
     return (u == null ? void 0 : u.marpAutoScaling) && cm(e.marpit, "fittingHeader") ? s.replace(new RegExp(`<${l}`, "i"), `<${l} is="marp-${l}" data-auto-scaling`) : s;
   };
-}), O2e = ti((e) => e.use(D2e).use(A2e)), M2e = { h1: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "1" }, style: "display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, h2: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "2" }, style: "display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, h3: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "3" }, style: "display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, h4: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "4" }, style: "display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, h5: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "5" }, style: "display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, h6: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "6" }, style: "display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, span: { proto: () => HTMLSpanElement }, pre: { proto: () => HTMLElement, style: "display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;" } }, BS = Object.keys(M2e), w2e = Object.assign(() => ({ postcssPlugin: "marp-core-custom-elements", Root: (e) => {
+}), w2e = ti((e) => e.use(M2e).use(O2e)), R2e = { h1: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "1" }, style: "display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, h2: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "2" }, style: "display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, h3: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "3" }, style: "display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, h4: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "4" }, style: "display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, h5: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "5" }, style: "display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, h6: { proto: () => HTMLHeadingElement, attrs: { role: "heading", "aria-level": "6" }, style: "display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;" }, span: { proto: () => HTMLSpanElement }, pre: { proto: () => HTMLElement, style: "display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;" } }, BS = Object.keys(R2e), N2e = Object.assign(() => ({ postcssPlugin: "marp-core-custom-elements", Root: (e) => {
   e.walkRules(new RegExp(BS.join("|"), "i"), (t) => {
-    t2e((r) => {
+    n2e((r) => {
       r.walkTags((n) => {
         const i = n.value.toLowerCase();
         if (BS.includes(i)) {
@@ -105912,7 +105912,7 @@ const cm = (e, t) => {
   });
 } }), { postcss: !0 });
 /*! Copyright Twitter Inc. and other contributors. Licensed under MIT */
-var R2e = function() {
+var I2e = function() {
   var e = { base: "https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/", ext: ".png", size: "72x72", className: "emoji", convert: { fromCodePoint: function(L) {
     var x = typeof L == "string" ? parseInt(L, 16) : L;
     return x < 65536 ? s(x) : s(55296 + ((x -= 65536) >> 10), 56320 + (1023 & x));
@@ -105984,10 +105984,10 @@ var R2e = function() {
     return C.join(x || "-");
   }
 }();
-function N2e(e, t) {
+function H2e(e, t) {
   return e[t].content;
 }
-function I2e(e, t) {
+function k2e(e, t) {
   const r = function(n) {
     let i = n.defs;
     n.enabled.length && (i = Object.keys(i).reduce((c, d) => (n.enabled.indexOf(d) >= 0 && (c[d] = i[d]), c), {}));
@@ -105999,7 +105999,7 @@ function I2e(e, t) {
     const l = RegExp(s), u = RegExp(s, "g");
     return { defs: i, shortcuts: a, scanRE: l, replaceRE: u };
   }(e.utils.assign({}, { defs: {}, shortcuts: {}, enabled: [] }, t || {}));
-  e.renderer.rules.emoji = N2e, e.core.ruler.after("linkify", "emoji", function(n, i, a, o, s) {
+  e.renderer.rules.emoji = H2e, e.core.ruler.after("linkify", "emoji", function(n, i, a, o, s) {
     const l = n.utils.arrayReplaceAt, u = n.utils.lib.ucmicro, c = n.utils.has, d = new RegExp([u.Z.source, u.P.source, u.Cc.source].join("|"));
     function T(f, Q, h) {
       let v = 0;
@@ -106037,16 +106037,16 @@ function I2e(e, t) {
     };
   }(e, r.defs, r.shortcuts, r.scanRE, r.replaceRE));
 }
-var H2e = { angry: [">:(", ">:-("], blush: [':")', ':-")'], broken_heart: ["</3", "<\\3"], confused: [":/", ":-/"], cry: [":'(", ":'-(", ":,(", ":,-("], frowning: [":(", ":-("], heart: ["<3"], imp: ["]:(", "]:-("], innocent: ["o:)", "O:)", "o:-)", "O:-)", "0:)", "0:-)"], joy: [":')", ":'-)", ":,)", ":,-)", ":'D", ":'-D", ":,D", ":,-D"], kissing: [":*", ":-*"], laughing: ["x-)", "X-)"], neutral_face: [":|", ":-|"], open_mouth: [":o", ":-o", ":O", ":-O"], rage: [":@", ":-@"], smile: [":D", ":-D"], smiley: [":)", ":-)"], smiling_imp: ["]:)", "]:-)"], sob: [":,'(", ":,'-(", ";(", ";-("], stuck_out_tongue: [":P", ":-P"], sunglasses: ["8-)", "B-)"], sweat: [",:(", ",:-("], sweat_smile: [",:)", ",:-)"], unamused: [":s", ":-S", ":z", ":-Z", ":$", ":-$"], wink: [";)", ";-)"] }, k2e = { 100: "\u{1F4AF}", 1234: "\u{1F522}", grinning: "\u{1F600}", smiley: "\u{1F603}", smile: "\u{1F604}", grin: "\u{1F601}", laughing: "\u{1F606}", satisfied: "\u{1F606}", sweat_smile: "\u{1F605}", rofl: "\u{1F923}", joy: "\u{1F602}", slightly_smiling_face: "\u{1F642}", upside_down_face: "\u{1F643}", melting_face: "\u{1FAE0}", wink: "\u{1F609}", blush: "\u{1F60A}", innocent: "\u{1F607}", smiling_face_with_three_hearts: "\u{1F970}", heart_eyes: "\u{1F60D}", star_struck: "\u{1F929}", kissing_heart: "\u{1F618}", kissing: "\u{1F617}", relaxed: "\u263A\uFE0F", kissing_closed_eyes: "\u{1F61A}", kissing_smiling_eyes: "\u{1F619}", smiling_face_with_tear: "\u{1F972}", yum: "\u{1F60B}", stuck_out_tongue: "\u{1F61B}", stuck_out_tongue_winking_eye: "\u{1F61C}", zany_face: "\u{1F92A}", stuck_out_tongue_closed_eyes: "\u{1F61D}", money_mouth_face: "\u{1F911}", hugs: "\u{1F917}", hand_over_mouth: "\u{1F92D}", face_with_open_eyes_and_hand_over_mouth: "\u{1FAE2}", face_with_peeking_eye: "\u{1FAE3}", shushing_face: "\u{1F92B}", thinking: "\u{1F914}", saluting_face: "\u{1FAE1}", zipper_mouth_face: "\u{1F910}", raised_eyebrow: "\u{1F928}", neutral_face: "\u{1F610}", expressionless: "\u{1F611}", no_mouth: "\u{1F636}", dotted_line_face: "\u{1FAE5}", face_in_clouds: "\u{1F636}\u200D\u{1F32B}\uFE0F", smirk: "\u{1F60F}", unamused: "\u{1F612}", roll_eyes: "\u{1F644}", grimacing: "\u{1F62C}", face_exhaling: "\u{1F62E}\u200D\u{1F4A8}", lying_face: "\u{1F925}", shaking_face: "\u{1FAE8}", relieved: "\u{1F60C}", pensive: "\u{1F614}", sleepy: "\u{1F62A}", drooling_face: "\u{1F924}", sleeping: "\u{1F634}", mask: "\u{1F637}", face_with_thermometer: "\u{1F912}", face_with_head_bandage: "\u{1F915}", nauseated_face: "\u{1F922}", vomiting_face: "\u{1F92E}", sneezing_face: "\u{1F927}", hot_face: "\u{1F975}", cold_face: "\u{1F976}", woozy_face: "\u{1F974}", dizzy_face: "\u{1F635}", face_with_spiral_eyes: "\u{1F635}\u200D\u{1F4AB}", exploding_head: "\u{1F92F}", cowboy_hat_face: "\u{1F920}", partying_face: "\u{1F973}", disguised_face: "\u{1F978}", sunglasses: "\u{1F60E}", nerd_face: "\u{1F913}", monocle_face: "\u{1F9D0}", confused: "\u{1F615}", face_with_diagonal_mouth: "\u{1FAE4}", worried: "\u{1F61F}", slightly_frowning_face: "\u{1F641}", frowning_face: "\u2639\uFE0F", open_mouth: "\u{1F62E}", hushed: "\u{1F62F}", astonished: "\u{1F632}", flushed: "\u{1F633}", pleading_face: "\u{1F97A}", face_holding_back_tears: "\u{1F979}", frowning: "\u{1F626}", anguished: "\u{1F627}", fearful: "\u{1F628}", cold_sweat: "\u{1F630}", disappointed_relieved: "\u{1F625}", cry: "\u{1F622}", sob: "\u{1F62D}", scream: "\u{1F631}", confounded: "\u{1F616}", persevere: "\u{1F623}", disappointed: "\u{1F61E}", sweat: "\u{1F613}", weary: "\u{1F629}", tired_face: "\u{1F62B}", yawning_face: "\u{1F971}", triumph: "\u{1F624}", rage: "\u{1F621}", pout: "\u{1F621}", angry: "\u{1F620}", cursing_face: "\u{1F92C}", smiling_imp: "\u{1F608}", imp: "\u{1F47F}", skull: "\u{1F480}", skull_and_crossbones: "\u2620\uFE0F", hankey: "\u{1F4A9}", poop: "\u{1F4A9}", shit: "\u{1F4A9}", clown_face: "\u{1F921}", japanese_ogre: "\u{1F479}", japanese_goblin: "\u{1F47A}", ghost: "\u{1F47B}", alien: "\u{1F47D}", space_invader: "\u{1F47E}", robot: "\u{1F916}", smiley_cat: "\u{1F63A}", smile_cat: "\u{1F638}", joy_cat: "\u{1F639}", heart_eyes_cat: "\u{1F63B}", smirk_cat: "\u{1F63C}", kissing_cat: "\u{1F63D}", scream_cat: "\u{1F640}", crying_cat_face: "\u{1F63F}", pouting_cat: "\u{1F63E}", see_no_evil: "\u{1F648}", hear_no_evil: "\u{1F649}", speak_no_evil: "\u{1F64A}", love_letter: "\u{1F48C}", cupid: "\u{1F498}", gift_heart: "\u{1F49D}", sparkling_heart: "\u{1F496}", heartpulse: "\u{1F497}", heartbeat: "\u{1F493}", revolving_hearts: "\u{1F49E}", two_hearts: "\u{1F495}", heart_decoration: "\u{1F49F}", heavy_heart_exclamation: "\u2763\uFE0F", broken_heart: "\u{1F494}", heart_on_fire: "\u2764\uFE0F\u200D\u{1F525}", mending_heart: "\u2764\uFE0F\u200D\u{1FA79}", heart: "\u2764\uFE0F", pink_heart: "\u{1FA77}", orange_heart: "\u{1F9E1}", yellow_heart: "\u{1F49B}", green_heart: "\u{1F49A}", blue_heart: "\u{1F499}", light_blue_heart: "\u{1FA75}", purple_heart: "\u{1F49C}", brown_heart: "\u{1F90E}", black_heart: "\u{1F5A4}", grey_heart: "\u{1FA76}", white_heart: "\u{1F90D}", kiss: "\u{1F48B}", anger: "\u{1F4A2}", boom: "\u{1F4A5}", collision: "\u{1F4A5}", dizzy: "\u{1F4AB}", sweat_drops: "\u{1F4A6}", dash: "\u{1F4A8}", hole: "\u{1F573}\uFE0F", speech_balloon: "\u{1F4AC}", eye_speech_bubble: "\u{1F441}\uFE0F\u200D\u{1F5E8}\uFE0F", left_speech_bubble: "\u{1F5E8}\uFE0F", right_anger_bubble: "\u{1F5EF}\uFE0F", thought_balloon: "\u{1F4AD}", zzz: "\u{1F4A4}", wave: "\u{1F44B}", raised_back_of_hand: "\u{1F91A}", raised_hand_with_fingers_splayed: "\u{1F590}\uFE0F", hand: "\u270B", raised_hand: "\u270B", vulcan_salute: "\u{1F596}", rightwards_hand: "\u{1FAF1}", leftwards_hand: "\u{1FAF2}", palm_down_hand: "\u{1FAF3}", palm_up_hand: "\u{1FAF4}", leftwards_pushing_hand: "\u{1FAF7}", rightwards_pushing_hand: "\u{1FAF8}", ok_hand: "\u{1F44C}", pinched_fingers: "\u{1F90C}", pinching_hand: "\u{1F90F}", v: "\u270C\uFE0F", crossed_fingers: "\u{1F91E}", hand_with_index_finger_and_thumb_crossed: "\u{1FAF0}", love_you_gesture: "\u{1F91F}", metal: "\u{1F918}", call_me_hand: "\u{1F919}", point_left: "\u{1F448}", point_right: "\u{1F449}", point_up_2: "\u{1F446}", middle_finger: "\u{1F595}", fu: "\u{1F595}", point_down: "\u{1F447}", point_up: "\u261D\uFE0F", index_pointing_at_the_viewer: "\u{1FAF5}", "+1": "\u{1F44D}", thumbsup: "\u{1F44D}", "-1": "\u{1F44E}", thumbsdown: "\u{1F44E}", fist_raised: "\u270A", fist: "\u270A", fist_oncoming: "\u{1F44A}", facepunch: "\u{1F44A}", punch: "\u{1F44A}", fist_left: "\u{1F91B}", fist_right: "\u{1F91C}", clap: "\u{1F44F}", raised_hands: "\u{1F64C}", heart_hands: "\u{1FAF6}", open_hands: "\u{1F450}", palms_up_together: "\u{1F932}", handshake: "\u{1F91D}", pray: "\u{1F64F}", writing_hand: "\u270D\uFE0F", nail_care: "\u{1F485}", selfie: "\u{1F933}", muscle: "\u{1F4AA}", mechanical_arm: "\u{1F9BE}", mechanical_leg: "\u{1F9BF}", leg: "\u{1F9B5}", foot: "\u{1F9B6}", ear: "\u{1F442}", ear_with_hearing_aid: "\u{1F9BB}", nose: "\u{1F443}", brain: "\u{1F9E0}", anatomical_heart: "\u{1FAC0}", lungs: "\u{1FAC1}", tooth: "\u{1F9B7}", bone: "\u{1F9B4}", eyes: "\u{1F440}", eye: "\u{1F441}\uFE0F", tongue: "\u{1F445}", lips: "\u{1F444}", biting_lip: "\u{1FAE6}", baby: "\u{1F476}", child: "\u{1F9D2}", boy: "\u{1F466}", girl: "\u{1F467}", adult: "\u{1F9D1}", blond_haired_person: "\u{1F471}", man: "\u{1F468}", bearded_person: "\u{1F9D4}", man_beard: "\u{1F9D4}\u200D\u2642\uFE0F", woman_beard: "\u{1F9D4}\u200D\u2640\uFE0F", red_haired_man: "\u{1F468}\u200D\u{1F9B0}", curly_haired_man: "\u{1F468}\u200D\u{1F9B1}", white_haired_man: "\u{1F468}\u200D\u{1F9B3}", bald_man: "\u{1F468}\u200D\u{1F9B2}", woman: "\u{1F469}", red_haired_woman: "\u{1F469}\u200D\u{1F9B0}", person_red_hair: "\u{1F9D1}\u200D\u{1F9B0}", curly_haired_woman: "\u{1F469}\u200D\u{1F9B1}", person_curly_hair: "\u{1F9D1}\u200D\u{1F9B1}", white_haired_woman: "\u{1F469}\u200D\u{1F9B3}", person_white_hair: "\u{1F9D1}\u200D\u{1F9B3}", bald_woman: "\u{1F469}\u200D\u{1F9B2}", person_bald: "\u{1F9D1}\u200D\u{1F9B2}", blond_haired_woman: "\u{1F471}\u200D\u2640\uFE0F", blonde_woman: "\u{1F471}\u200D\u2640\uFE0F", blond_haired_man: "\u{1F471}\u200D\u2642\uFE0F", older_adult: "\u{1F9D3}", older_man: "\u{1F474}", older_woman: "\u{1F475}", frowning_person: "\u{1F64D}", frowning_man: "\u{1F64D}\u200D\u2642\uFE0F", frowning_woman: "\u{1F64D}\u200D\u2640\uFE0F", pouting_face: "\u{1F64E}", pouting_man: "\u{1F64E}\u200D\u2642\uFE0F", pouting_woman: "\u{1F64E}\u200D\u2640\uFE0F", no_good: "\u{1F645}", no_good_man: "\u{1F645}\u200D\u2642\uFE0F", ng_man: "\u{1F645}\u200D\u2642\uFE0F", no_good_woman: "\u{1F645}\u200D\u2640\uFE0F", ng_woman: "\u{1F645}\u200D\u2640\uFE0F", ok_person: "\u{1F646}", ok_man: "\u{1F646}\u200D\u2642\uFE0F", ok_woman: "\u{1F646}\u200D\u2640\uFE0F", tipping_hand_person: "\u{1F481}", information_desk_person: "\u{1F481}", tipping_hand_man: "\u{1F481}\u200D\u2642\uFE0F", sassy_man: "\u{1F481}\u200D\u2642\uFE0F", tipping_hand_woman: "\u{1F481}\u200D\u2640\uFE0F", sassy_woman: "\u{1F481}\u200D\u2640\uFE0F", raising_hand: "\u{1F64B}", raising_hand_man: "\u{1F64B}\u200D\u2642\uFE0F", raising_hand_woman: "\u{1F64B}\u200D\u2640\uFE0F", deaf_person: "\u{1F9CF}", deaf_man: "\u{1F9CF}\u200D\u2642\uFE0F", deaf_woman: "\u{1F9CF}\u200D\u2640\uFE0F", bow: "\u{1F647}", bowing_man: "\u{1F647}\u200D\u2642\uFE0F", bowing_woman: "\u{1F647}\u200D\u2640\uFE0F", facepalm: "\u{1F926}", man_facepalming: "\u{1F926}\u200D\u2642\uFE0F", woman_facepalming: "\u{1F926}\u200D\u2640\uFE0F", shrug: "\u{1F937}", man_shrugging: "\u{1F937}\u200D\u2642\uFE0F", woman_shrugging: "\u{1F937}\u200D\u2640\uFE0F", health_worker: "\u{1F9D1}\u200D\u2695\uFE0F", man_health_worker: "\u{1F468}\u200D\u2695\uFE0F", woman_health_worker: "\u{1F469}\u200D\u2695\uFE0F", student: "\u{1F9D1}\u200D\u{1F393}", man_student: "\u{1F468}\u200D\u{1F393}", woman_student: "\u{1F469}\u200D\u{1F393}", teacher: "\u{1F9D1}\u200D\u{1F3EB}", man_teacher: "\u{1F468}\u200D\u{1F3EB}", woman_teacher: "\u{1F469}\u200D\u{1F3EB}", judge: "\u{1F9D1}\u200D\u2696\uFE0F", man_judge: "\u{1F468}\u200D\u2696\uFE0F", woman_judge: "\u{1F469}\u200D\u2696\uFE0F", farmer: "\u{1F9D1}\u200D\u{1F33E}", man_farmer: "\u{1F468}\u200D\u{1F33E}", woman_farmer: "\u{1F469}\u200D\u{1F33E}", cook: "\u{1F9D1}\u200D\u{1F373}", man_cook: "\u{1F468}\u200D\u{1F373}", woman_cook: "\u{1F469}\u200D\u{1F373}", mechanic: "\u{1F9D1}\u200D\u{1F527}", man_mechanic: "\u{1F468}\u200D\u{1F527}", woman_mechanic: "\u{1F469}\u200D\u{1F527}", factory_worker: "\u{1F9D1}\u200D\u{1F3ED}", man_factory_worker: "\u{1F468}\u200D\u{1F3ED}", woman_factory_worker: "\u{1F469}\u200D\u{1F3ED}", office_worker: "\u{1F9D1}\u200D\u{1F4BC}", man_office_worker: "\u{1F468}\u200D\u{1F4BC}", woman_office_worker: "\u{1F469}\u200D\u{1F4BC}", scientist: "\u{1F9D1}\u200D\u{1F52C}", man_scientist: "\u{1F468}\u200D\u{1F52C}", woman_scientist: "\u{1F469}\u200D\u{1F52C}", technologist: "\u{1F9D1}\u200D\u{1F4BB}", man_technologist: "\u{1F468}\u200D\u{1F4BB}", woman_technologist: "\u{1F469}\u200D\u{1F4BB}", singer: "\u{1F9D1}\u200D\u{1F3A4}", man_singer: "\u{1F468}\u200D\u{1F3A4}", woman_singer: "\u{1F469}\u200D\u{1F3A4}", artist: "\u{1F9D1}\u200D\u{1F3A8}", man_artist: "\u{1F468}\u200D\u{1F3A8}", woman_artist: "\u{1F469}\u200D\u{1F3A8}", pilot: "\u{1F9D1}\u200D\u2708\uFE0F", man_pilot: "\u{1F468}\u200D\u2708\uFE0F", woman_pilot: "\u{1F469}\u200D\u2708\uFE0F", astronaut: "\u{1F9D1}\u200D\u{1F680}", man_astronaut: "\u{1F468}\u200D\u{1F680}", woman_astronaut: "\u{1F469}\u200D\u{1F680}", firefighter: "\u{1F9D1}\u200D\u{1F692}", man_firefighter: "\u{1F468}\u200D\u{1F692}", woman_firefighter: "\u{1F469}\u200D\u{1F692}", police_officer: "\u{1F46E}", cop: "\u{1F46E}", policeman: "\u{1F46E}\u200D\u2642\uFE0F", policewoman: "\u{1F46E}\u200D\u2640\uFE0F", detective: "\u{1F575}\uFE0F", male_detective: "\u{1F575}\uFE0F\u200D\u2642\uFE0F", female_detective: "\u{1F575}\uFE0F\u200D\u2640\uFE0F", guard: "\u{1F482}", guardsman: "\u{1F482}\u200D\u2642\uFE0F", guardswoman: "\u{1F482}\u200D\u2640\uFE0F", ninja: "\u{1F977}", construction_worker: "\u{1F477}", construction_worker_man: "\u{1F477}\u200D\u2642\uFE0F", construction_worker_woman: "\u{1F477}\u200D\u2640\uFE0F", person_with_crown: "\u{1FAC5}", prince: "\u{1F934}", princess: "\u{1F478}", person_with_turban: "\u{1F473}", man_with_turban: "\u{1F473}\u200D\u2642\uFE0F", woman_with_turban: "\u{1F473}\u200D\u2640\uFE0F", man_with_gua_pi_mao: "\u{1F472}", woman_with_headscarf: "\u{1F9D5}", person_in_tuxedo: "\u{1F935}", man_in_tuxedo: "\u{1F935}\u200D\u2642\uFE0F", woman_in_tuxedo: "\u{1F935}\u200D\u2640\uFE0F", person_with_veil: "\u{1F470}", man_with_veil: "\u{1F470}\u200D\u2642\uFE0F", woman_with_veil: "\u{1F470}\u200D\u2640\uFE0F", bride_with_veil: "\u{1F470}\u200D\u2640\uFE0F", pregnant_woman: "\u{1F930}", pregnant_man: "\u{1FAC3}", pregnant_person: "\u{1FAC4}", breast_feeding: "\u{1F931}", woman_feeding_baby: "\u{1F469}\u200D\u{1F37C}", man_feeding_baby: "\u{1F468}\u200D\u{1F37C}", person_feeding_baby: "\u{1F9D1}\u200D\u{1F37C}", angel: "\u{1F47C}", santa: "\u{1F385}", mrs_claus: "\u{1F936}", mx_claus: "\u{1F9D1}\u200D\u{1F384}", superhero: "\u{1F9B8}", superhero_man: "\u{1F9B8}\u200D\u2642\uFE0F", superhero_woman: "\u{1F9B8}\u200D\u2640\uFE0F", supervillain: "\u{1F9B9}", supervillain_man: "\u{1F9B9}\u200D\u2642\uFE0F", supervillain_woman: "\u{1F9B9}\u200D\u2640\uFE0F", mage: "\u{1F9D9}", mage_man: "\u{1F9D9}\u200D\u2642\uFE0F", mage_woman: "\u{1F9D9}\u200D\u2640\uFE0F", fairy: "\u{1F9DA}", fairy_man: "\u{1F9DA}\u200D\u2642\uFE0F", fairy_woman: "\u{1F9DA}\u200D\u2640\uFE0F", vampire: "\u{1F9DB}", vampire_man: "\u{1F9DB}\u200D\u2642\uFE0F", vampire_woman: "\u{1F9DB}\u200D\u2640\uFE0F", merperson: "\u{1F9DC}", merman: "\u{1F9DC}\u200D\u2642\uFE0F", mermaid: "\u{1F9DC}\u200D\u2640\uFE0F", elf: "\u{1F9DD}", elf_man: "\u{1F9DD}\u200D\u2642\uFE0F", elf_woman: "\u{1F9DD}\u200D\u2640\uFE0F", genie: "\u{1F9DE}", genie_man: "\u{1F9DE}\u200D\u2642\uFE0F", genie_woman: "\u{1F9DE}\u200D\u2640\uFE0F", zombie: "\u{1F9DF}", zombie_man: "\u{1F9DF}\u200D\u2642\uFE0F", zombie_woman: "\u{1F9DF}\u200D\u2640\uFE0F", troll: "\u{1F9CC}", massage: "\u{1F486}", massage_man: "\u{1F486}\u200D\u2642\uFE0F", massage_woman: "\u{1F486}\u200D\u2640\uFE0F", haircut: "\u{1F487}", haircut_man: "\u{1F487}\u200D\u2642\uFE0F", haircut_woman: "\u{1F487}\u200D\u2640\uFE0F", walking: "\u{1F6B6}", walking_man: "\u{1F6B6}\u200D\u2642\uFE0F", walking_woman: "\u{1F6B6}\u200D\u2640\uFE0F", standing_person: "\u{1F9CD}", standing_man: "\u{1F9CD}\u200D\u2642\uFE0F", standing_woman: "\u{1F9CD}\u200D\u2640\uFE0F", kneeling_person: "\u{1F9CE}", kneeling_man: "\u{1F9CE}\u200D\u2642\uFE0F", kneeling_woman: "\u{1F9CE}\u200D\u2640\uFE0F", person_with_probing_cane: "\u{1F9D1}\u200D\u{1F9AF}", man_with_probing_cane: "\u{1F468}\u200D\u{1F9AF}", woman_with_probing_cane: "\u{1F469}\u200D\u{1F9AF}", person_in_motorized_wheelchair: "\u{1F9D1}\u200D\u{1F9BC}", man_in_motorized_wheelchair: "\u{1F468}\u200D\u{1F9BC}", woman_in_motorized_wheelchair: "\u{1F469}\u200D\u{1F9BC}", person_in_manual_wheelchair: "\u{1F9D1}\u200D\u{1F9BD}", man_in_manual_wheelchair: "\u{1F468}\u200D\u{1F9BD}", woman_in_manual_wheelchair: "\u{1F469}\u200D\u{1F9BD}", runner: "\u{1F3C3}", running: "\u{1F3C3}", running_man: "\u{1F3C3}\u200D\u2642\uFE0F", running_woman: "\u{1F3C3}\u200D\u2640\uFE0F", woman_dancing: "\u{1F483}", dancer: "\u{1F483}", man_dancing: "\u{1F57A}", business_suit_levitating: "\u{1F574}\uFE0F", dancers: "\u{1F46F}", dancing_men: "\u{1F46F}\u200D\u2642\uFE0F", dancing_women: "\u{1F46F}\u200D\u2640\uFE0F", sauna_person: "\u{1F9D6}", sauna_man: "\u{1F9D6}\u200D\u2642\uFE0F", sauna_woman: "\u{1F9D6}\u200D\u2640\uFE0F", climbing: "\u{1F9D7}", climbing_man: "\u{1F9D7}\u200D\u2642\uFE0F", climbing_woman: "\u{1F9D7}\u200D\u2640\uFE0F", person_fencing: "\u{1F93A}", horse_racing: "\u{1F3C7}", skier: "\u26F7\uFE0F", snowboarder: "\u{1F3C2}", golfing: "\u{1F3CC}\uFE0F", golfing_man: "\u{1F3CC}\uFE0F\u200D\u2642\uFE0F", golfing_woman: "\u{1F3CC}\uFE0F\u200D\u2640\uFE0F", surfer: "\u{1F3C4}", surfing_man: "\u{1F3C4}\u200D\u2642\uFE0F", surfing_woman: "\u{1F3C4}\u200D\u2640\uFE0F", rowboat: "\u{1F6A3}", rowing_man: "\u{1F6A3}\u200D\u2642\uFE0F", rowing_woman: "\u{1F6A3}\u200D\u2640\uFE0F", swimmer: "\u{1F3CA}", swimming_man: "\u{1F3CA}\u200D\u2642\uFE0F", swimming_woman: "\u{1F3CA}\u200D\u2640\uFE0F", bouncing_ball_person: "\u26F9\uFE0F", bouncing_ball_man: "\u26F9\uFE0F\u200D\u2642\uFE0F", basketball_man: "\u26F9\uFE0F\u200D\u2642\uFE0F", bouncing_ball_woman: "\u26F9\uFE0F\u200D\u2640\uFE0F", basketball_woman: "\u26F9\uFE0F\u200D\u2640\uFE0F", weight_lifting: "\u{1F3CB}\uFE0F", weight_lifting_man: "\u{1F3CB}\uFE0F\u200D\u2642\uFE0F", weight_lifting_woman: "\u{1F3CB}\uFE0F\u200D\u2640\uFE0F", bicyclist: "\u{1F6B4}", biking_man: "\u{1F6B4}\u200D\u2642\uFE0F", biking_woman: "\u{1F6B4}\u200D\u2640\uFE0F", mountain_bicyclist: "\u{1F6B5}", mountain_biking_man: "\u{1F6B5}\u200D\u2642\uFE0F", mountain_biking_woman: "\u{1F6B5}\u200D\u2640\uFE0F", cartwheeling: "\u{1F938}", man_cartwheeling: "\u{1F938}\u200D\u2642\uFE0F", woman_cartwheeling: "\u{1F938}\u200D\u2640\uFE0F", wrestling: "\u{1F93C}", men_wrestling: "\u{1F93C}\u200D\u2642\uFE0F", women_wrestling: "\u{1F93C}\u200D\u2640\uFE0F", water_polo: "\u{1F93D}", man_playing_water_polo: "\u{1F93D}\u200D\u2642\uFE0F", woman_playing_water_polo: "\u{1F93D}\u200D\u2640\uFE0F", handball_person: "\u{1F93E}", man_playing_handball: "\u{1F93E}\u200D\u2642\uFE0F", woman_playing_handball: "\u{1F93E}\u200D\u2640\uFE0F", juggling_person: "\u{1F939}", man_juggling: "\u{1F939}\u200D\u2642\uFE0F", woman_juggling: "\u{1F939}\u200D\u2640\uFE0F", lotus_position: "\u{1F9D8}", lotus_position_man: "\u{1F9D8}\u200D\u2642\uFE0F", lotus_position_woman: "\u{1F9D8}\u200D\u2640\uFE0F", bath: "\u{1F6C0}", sleeping_bed: "\u{1F6CC}", people_holding_hands: "\u{1F9D1}\u200D\u{1F91D}\u200D\u{1F9D1}", two_women_holding_hands: "\u{1F46D}", couple: "\u{1F46B}", two_men_holding_hands: "\u{1F46C}", couplekiss: "\u{1F48F}", couplekiss_man_woman: "\u{1F469}\u200D\u2764\uFE0F\u200D\u{1F48B}\u200D\u{1F468}", couplekiss_man_man: "\u{1F468}\u200D\u2764\uFE0F\u200D\u{1F48B}\u200D\u{1F468}", couplekiss_woman_woman: "\u{1F469}\u200D\u2764\uFE0F\u200D\u{1F48B}\u200D\u{1F469}", couple_with_heart: "\u{1F491}", couple_with_heart_woman_man: "\u{1F469}\u200D\u2764\uFE0F\u200D\u{1F468}", couple_with_heart_man_man: "\u{1F468}\u200D\u2764\uFE0F\u200D\u{1F468}", couple_with_heart_woman_woman: "\u{1F469}\u200D\u2764\uFE0F\u200D\u{1F469}", family: "\u{1F46A}", family_man_woman_boy: "\u{1F468}\u200D\u{1F469}\u200D\u{1F466}", family_man_woman_girl: "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}", family_man_woman_girl_boy: "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466}", family_man_woman_boy_boy: "\u{1F468}\u200D\u{1F469}\u200D\u{1F466}\u200D\u{1F466}", family_man_woman_girl_girl: "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F467}", family_man_man_boy: "\u{1F468}\u200D\u{1F468}\u200D\u{1F466}", family_man_man_girl: "\u{1F468}\u200D\u{1F468}\u200D\u{1F467}", family_man_man_girl_boy: "\u{1F468}\u200D\u{1F468}\u200D\u{1F467}\u200D\u{1F466}", family_man_man_boy_boy: "\u{1F468}\u200D\u{1F468}\u200D\u{1F466}\u200D\u{1F466}", family_man_man_girl_girl: "\u{1F468}\u200D\u{1F468}\u200D\u{1F467}\u200D\u{1F467}", family_woman_woman_boy: "\u{1F469}\u200D\u{1F469}\u200D\u{1F466}", family_woman_woman_girl: "\u{1F469}\u200D\u{1F469}\u200D\u{1F467}", family_woman_woman_girl_boy: "\u{1F469}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466}", family_woman_woman_boy_boy: "\u{1F469}\u200D\u{1F469}\u200D\u{1F466}\u200D\u{1F466}", family_woman_woman_girl_girl: "\u{1F469}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F467}", family_man_boy: "\u{1F468}\u200D\u{1F466}", family_man_boy_boy: "\u{1F468}\u200D\u{1F466}\u200D\u{1F466}", family_man_girl: "\u{1F468}\u200D\u{1F467}", family_man_girl_boy: "\u{1F468}\u200D\u{1F467}\u200D\u{1F466}", family_man_girl_girl: "\u{1F468}\u200D\u{1F467}\u200D\u{1F467}", family_woman_boy: "\u{1F469}\u200D\u{1F466}", family_woman_boy_boy: "\u{1F469}\u200D\u{1F466}\u200D\u{1F466}", family_woman_girl: "\u{1F469}\u200D\u{1F467}", family_woman_girl_boy: "\u{1F469}\u200D\u{1F467}\u200D\u{1F466}", family_woman_girl_girl: "\u{1F469}\u200D\u{1F467}\u200D\u{1F467}", speaking_head: "\u{1F5E3}\uFE0F", bust_in_silhouette: "\u{1F464}", busts_in_silhouette: "\u{1F465}", people_hugging: "\u{1FAC2}", footprints: "\u{1F463}", monkey_face: "\u{1F435}", monkey: "\u{1F412}", gorilla: "\u{1F98D}", orangutan: "\u{1F9A7}", dog: "\u{1F436}", dog2: "\u{1F415}", guide_dog: "\u{1F9AE}", service_dog: "\u{1F415}\u200D\u{1F9BA}", poodle: "\u{1F429}", wolf: "\u{1F43A}", fox_face: "\u{1F98A}", raccoon: "\u{1F99D}", cat: "\u{1F431}", cat2: "\u{1F408}", black_cat: "\u{1F408}\u200D\u2B1B", lion: "\u{1F981}", tiger: "\u{1F42F}", tiger2: "\u{1F405}", leopard: "\u{1F406}", horse: "\u{1F434}", moose: "\u{1FACE}", donkey: "\u{1FACF}", racehorse: "\u{1F40E}", unicorn: "\u{1F984}", zebra: "\u{1F993}", deer: "\u{1F98C}", bison: "\u{1F9AC}", cow: "\u{1F42E}", ox: "\u{1F402}", water_buffalo: "\u{1F403}", cow2: "\u{1F404}", pig: "\u{1F437}", pig2: "\u{1F416}", boar: "\u{1F417}", pig_nose: "\u{1F43D}", ram: "\u{1F40F}", sheep: "\u{1F411}", goat: "\u{1F410}", dromedary_camel: "\u{1F42A}", camel: "\u{1F42B}", llama: "\u{1F999}", giraffe: "\u{1F992}", elephant: "\u{1F418}", mammoth: "\u{1F9A3}", rhinoceros: "\u{1F98F}", hippopotamus: "\u{1F99B}", mouse: "\u{1F42D}", mouse2: "\u{1F401}", rat: "\u{1F400}", hamster: "\u{1F439}", rabbit: "\u{1F430}", rabbit2: "\u{1F407}", chipmunk: "\u{1F43F}\uFE0F", beaver: "\u{1F9AB}", hedgehog: "\u{1F994}", bat: "\u{1F987}", bear: "\u{1F43B}", polar_bear: "\u{1F43B}\u200D\u2744\uFE0F", koala: "\u{1F428}", panda_face: "\u{1F43C}", sloth: "\u{1F9A5}", otter: "\u{1F9A6}", skunk: "\u{1F9A8}", kangaroo: "\u{1F998}", badger: "\u{1F9A1}", feet: "\u{1F43E}", paw_prints: "\u{1F43E}", turkey: "\u{1F983}", chicken: "\u{1F414}", rooster: "\u{1F413}", hatching_chick: "\u{1F423}", baby_chick: "\u{1F424}", hatched_chick: "\u{1F425}", bird: "\u{1F426}", penguin: "\u{1F427}", dove: "\u{1F54A}\uFE0F", eagle: "\u{1F985}", duck: "\u{1F986}", swan: "\u{1F9A2}", owl: "\u{1F989}", dodo: "\u{1F9A4}", feather: "\u{1FAB6}", flamingo: "\u{1F9A9}", peacock: "\u{1F99A}", parrot: "\u{1F99C}", wing: "\u{1FABD}", black_bird: "\u{1F426}\u200D\u2B1B", goose: "\u{1FABF}", frog: "\u{1F438}", crocodile: "\u{1F40A}", turtle: "\u{1F422}", lizard: "\u{1F98E}", snake: "\u{1F40D}", dragon_face: "\u{1F432}", dragon: "\u{1F409}", sauropod: "\u{1F995}", "t-rex": "\u{1F996}", whale: "\u{1F433}", whale2: "\u{1F40B}", dolphin: "\u{1F42C}", flipper: "\u{1F42C}", seal: "\u{1F9AD}", fish: "\u{1F41F}", tropical_fish: "\u{1F420}", blowfish: "\u{1F421}", shark: "\u{1F988}", octopus: "\u{1F419}", shell: "\u{1F41A}", coral: "\u{1FAB8}", jellyfish: "\u{1FABC}", snail: "\u{1F40C}", butterfly: "\u{1F98B}", bug: "\u{1F41B}", ant: "\u{1F41C}", bee: "\u{1F41D}", honeybee: "\u{1F41D}", beetle: "\u{1FAB2}", lady_beetle: "\u{1F41E}", cricket: "\u{1F997}", cockroach: "\u{1FAB3}", spider: "\u{1F577}\uFE0F", spider_web: "\u{1F578}\uFE0F", scorpion: "\u{1F982}", mosquito: "\u{1F99F}", fly: "\u{1FAB0}", worm: "\u{1FAB1}", microbe: "\u{1F9A0}", bouquet: "\u{1F490}", cherry_blossom: "\u{1F338}", white_flower: "\u{1F4AE}", lotus: "\u{1FAB7}", rosette: "\u{1F3F5}\uFE0F", rose: "\u{1F339}", wilted_flower: "\u{1F940}", hibiscus: "\u{1F33A}", sunflower: "\u{1F33B}", blossom: "\u{1F33C}", tulip: "\u{1F337}", hyacinth: "\u{1FABB}", seedling: "\u{1F331}", potted_plant: "\u{1FAB4}", evergreen_tree: "\u{1F332}", deciduous_tree: "\u{1F333}", palm_tree: "\u{1F334}", cactus: "\u{1F335}", ear_of_rice: "\u{1F33E}", herb: "\u{1F33F}", shamrock: "\u2618\uFE0F", four_leaf_clover: "\u{1F340}", maple_leaf: "\u{1F341}", fallen_leaf: "\u{1F342}", leaves: "\u{1F343}", empty_nest: "\u{1FAB9}", nest_with_eggs: "\u{1FABA}", mushroom: "\u{1F344}", grapes: "\u{1F347}", melon: "\u{1F348}", watermelon: "\u{1F349}", tangerine: "\u{1F34A}", orange: "\u{1F34A}", mandarin: "\u{1F34A}", lemon: "\u{1F34B}", banana: "\u{1F34C}", pineapple: "\u{1F34D}", mango: "\u{1F96D}", apple: "\u{1F34E}", green_apple: "\u{1F34F}", pear: "\u{1F350}", peach: "\u{1F351}", cherries: "\u{1F352}", strawberry: "\u{1F353}", blueberries: "\u{1FAD0}", kiwi_fruit: "\u{1F95D}", tomato: "\u{1F345}", olive: "\u{1FAD2}", coconut: "\u{1F965}", avocado: "\u{1F951}", eggplant: "\u{1F346}", potato: "\u{1F954}", carrot: "\u{1F955}", corn: "\u{1F33D}", hot_pepper: "\u{1F336}\uFE0F", bell_pepper: "\u{1FAD1}", cucumber: "\u{1F952}", leafy_green: "\u{1F96C}", broccoli: "\u{1F966}", garlic: "\u{1F9C4}", onion: "\u{1F9C5}", peanuts: "\u{1F95C}", beans: "\u{1FAD8}", chestnut: "\u{1F330}", ginger_root: "\u{1FADA}", pea_pod: "\u{1FADB}", bread: "\u{1F35E}", croissant: "\u{1F950}", baguette_bread: "\u{1F956}", flatbread: "\u{1FAD3}", pretzel: "\u{1F968}", bagel: "\u{1F96F}", pancakes: "\u{1F95E}", waffle: "\u{1F9C7}", cheese: "\u{1F9C0}", meat_on_bone: "\u{1F356}", poultry_leg: "\u{1F357}", cut_of_meat: "\u{1F969}", bacon: "\u{1F953}", hamburger: "\u{1F354}", fries: "\u{1F35F}", pizza: "\u{1F355}", hotdog: "\u{1F32D}", sandwich: "\u{1F96A}", taco: "\u{1F32E}", burrito: "\u{1F32F}", tamale: "\u{1FAD4}", stuffed_flatbread: "\u{1F959}", falafel: "\u{1F9C6}", egg: "\u{1F95A}", fried_egg: "\u{1F373}", shallow_pan_of_food: "\u{1F958}", stew: "\u{1F372}", fondue: "\u{1FAD5}", bowl_with_spoon: "\u{1F963}", green_salad: "\u{1F957}", popcorn: "\u{1F37F}", butter: "\u{1F9C8}", salt: "\u{1F9C2}", canned_food: "\u{1F96B}", bento: "\u{1F371}", rice_cracker: "\u{1F358}", rice_ball: "\u{1F359}", rice: "\u{1F35A}", curry: "\u{1F35B}", ramen: "\u{1F35C}", spaghetti: "\u{1F35D}", sweet_potato: "\u{1F360}", oden: "\u{1F362}", sushi: "\u{1F363}", fried_shrimp: "\u{1F364}", fish_cake: "\u{1F365}", moon_cake: "\u{1F96E}", dango: "\u{1F361}", dumpling: "\u{1F95F}", fortune_cookie: "\u{1F960}", takeout_box: "\u{1F961}", crab: "\u{1F980}", lobster: "\u{1F99E}", shrimp: "\u{1F990}", squid: "\u{1F991}", oyster: "\u{1F9AA}", icecream: "\u{1F366}", shaved_ice: "\u{1F367}", ice_cream: "\u{1F368}", doughnut: "\u{1F369}", cookie: "\u{1F36A}", birthday: "\u{1F382}", cake: "\u{1F370}", cupcake: "\u{1F9C1}", pie: "\u{1F967}", chocolate_bar: "\u{1F36B}", candy: "\u{1F36C}", lollipop: "\u{1F36D}", custard: "\u{1F36E}", honey_pot: "\u{1F36F}", baby_bottle: "\u{1F37C}", milk_glass: "\u{1F95B}", coffee: "\u2615", teapot: "\u{1FAD6}", tea: "\u{1F375}", sake: "\u{1F376}", champagne: "\u{1F37E}", wine_glass: "\u{1F377}", cocktail: "\u{1F378}", tropical_drink: "\u{1F379}", beer: "\u{1F37A}", beers: "\u{1F37B}", clinking_glasses: "\u{1F942}", tumbler_glass: "\u{1F943}", pouring_liquid: "\u{1FAD7}", cup_with_straw: "\u{1F964}", bubble_tea: "\u{1F9CB}", beverage_box: "\u{1F9C3}", mate: "\u{1F9C9}", ice_cube: "\u{1F9CA}", chopsticks: "\u{1F962}", plate_with_cutlery: "\u{1F37D}\uFE0F", fork_and_knife: "\u{1F374}", spoon: "\u{1F944}", hocho: "\u{1F52A}", knife: "\u{1F52A}", jar: "\u{1FAD9}", amphora: "\u{1F3FA}", earth_africa: "\u{1F30D}", earth_americas: "\u{1F30E}", earth_asia: "\u{1F30F}", globe_with_meridians: "\u{1F310}", world_map: "\u{1F5FA}\uFE0F", japan: "\u{1F5FE}", compass: "\u{1F9ED}", mountain_snow: "\u{1F3D4}\uFE0F", mountain: "\u26F0\uFE0F", volcano: "\u{1F30B}", mount_fuji: "\u{1F5FB}", camping: "\u{1F3D5}\uFE0F", beach_umbrella: "\u{1F3D6}\uFE0F", desert: "\u{1F3DC}\uFE0F", desert_island: "\u{1F3DD}\uFE0F", national_park: "\u{1F3DE}\uFE0F", stadium: "\u{1F3DF}\uFE0F", classical_building: "\u{1F3DB}\uFE0F", building_construction: "\u{1F3D7}\uFE0F", bricks: "\u{1F9F1}", rock: "\u{1FAA8}", wood: "\u{1FAB5}", hut: "\u{1F6D6}", houses: "\u{1F3D8}\uFE0F", derelict_house: "\u{1F3DA}\uFE0F", house: "\u{1F3E0}", house_with_garden: "\u{1F3E1}", office: "\u{1F3E2}", post_office: "\u{1F3E3}", european_post_office: "\u{1F3E4}", hospital: "\u{1F3E5}", bank: "\u{1F3E6}", hotel: "\u{1F3E8}", love_hotel: "\u{1F3E9}", convenience_store: "\u{1F3EA}", school: "\u{1F3EB}", department_store: "\u{1F3EC}", factory: "\u{1F3ED}", japanese_castle: "\u{1F3EF}", european_castle: "\u{1F3F0}", wedding: "\u{1F492}", tokyo_tower: "\u{1F5FC}", statue_of_liberty: "\u{1F5FD}", church: "\u26EA", mosque: "\u{1F54C}", hindu_temple: "\u{1F6D5}", synagogue: "\u{1F54D}", shinto_shrine: "\u26E9\uFE0F", kaaba: "\u{1F54B}", fountain: "\u26F2", tent: "\u26FA", foggy: "\u{1F301}", night_with_stars: "\u{1F303}", cityscape: "\u{1F3D9}\uFE0F", sunrise_over_mountains: "\u{1F304}", sunrise: "\u{1F305}", city_sunset: "\u{1F306}", city_sunrise: "\u{1F307}", bridge_at_night: "\u{1F309}", hotsprings: "\u2668\uFE0F", carousel_horse: "\u{1F3A0}", playground_slide: "\u{1F6DD}", ferris_wheel: "\u{1F3A1}", roller_coaster: "\u{1F3A2}", barber: "\u{1F488}", circus_tent: "\u{1F3AA}", steam_locomotive: "\u{1F682}", railway_car: "\u{1F683}", bullettrain_side: "\u{1F684}", bullettrain_front: "\u{1F685}", train2: "\u{1F686}", metro: "\u{1F687}", light_rail: "\u{1F688}", station: "\u{1F689}", tram: "\u{1F68A}", monorail: "\u{1F69D}", mountain_railway: "\u{1F69E}", train: "\u{1F68B}", bus: "\u{1F68C}", oncoming_bus: "\u{1F68D}", trolleybus: "\u{1F68E}", minibus: "\u{1F690}", ambulance: "\u{1F691}", fire_engine: "\u{1F692}", police_car: "\u{1F693}", oncoming_police_car: "\u{1F694}", taxi: "\u{1F695}", oncoming_taxi: "\u{1F696}", car: "\u{1F697}", red_car: "\u{1F697}", oncoming_automobile: "\u{1F698}", blue_car: "\u{1F699}", pickup_truck: "\u{1F6FB}", truck: "\u{1F69A}", articulated_lorry: "\u{1F69B}", tractor: "\u{1F69C}", racing_car: "\u{1F3CE}\uFE0F", motorcycle: "\u{1F3CD}\uFE0F", motor_scooter: "\u{1F6F5}", manual_wheelchair: "\u{1F9BD}", motorized_wheelchair: "\u{1F9BC}", auto_rickshaw: "\u{1F6FA}", bike: "\u{1F6B2}", kick_scooter: "\u{1F6F4}", skateboard: "\u{1F6F9}", roller_skate: "\u{1F6FC}", busstop: "\u{1F68F}", motorway: "\u{1F6E3}\uFE0F", railway_track: "\u{1F6E4}\uFE0F", oil_drum: "\u{1F6E2}\uFE0F", fuelpump: "\u26FD", wheel: "\u{1F6DE}", rotating_light: "\u{1F6A8}", traffic_light: "\u{1F6A5}", vertical_traffic_light: "\u{1F6A6}", stop_sign: "\u{1F6D1}", construction: "\u{1F6A7}", anchor: "\u2693", ring_buoy: "\u{1F6DF}", boat: "\u26F5", sailboat: "\u26F5", canoe: "\u{1F6F6}", speedboat: "\u{1F6A4}", passenger_ship: "\u{1F6F3}\uFE0F", ferry: "\u26F4\uFE0F", motor_boat: "\u{1F6E5}\uFE0F", ship: "\u{1F6A2}", airplane: "\u2708\uFE0F", small_airplane: "\u{1F6E9}\uFE0F", flight_departure: "\u{1F6EB}", flight_arrival: "\u{1F6EC}", parachute: "\u{1FA82}", seat: "\u{1F4BA}", helicopter: "\u{1F681}", suspension_railway: "\u{1F69F}", mountain_cableway: "\u{1F6A0}", aerial_tramway: "\u{1F6A1}", artificial_satellite: "\u{1F6F0}\uFE0F", rocket: "\u{1F680}", flying_saucer: "\u{1F6F8}", bellhop_bell: "\u{1F6CE}\uFE0F", luggage: "\u{1F9F3}", hourglass: "\u231B", hourglass_flowing_sand: "\u23F3", watch: "\u231A", alarm_clock: "\u23F0", stopwatch: "\u23F1\uFE0F", timer_clock: "\u23F2\uFE0F", mantelpiece_clock: "\u{1F570}\uFE0F", clock12: "\u{1F55B}", clock1230: "\u{1F567}", clock1: "\u{1F550}", clock130: "\u{1F55C}", clock2: "\u{1F551}", clock230: "\u{1F55D}", clock3: "\u{1F552}", clock330: "\u{1F55E}", clock4: "\u{1F553}", clock430: "\u{1F55F}", clock5: "\u{1F554}", clock530: "\u{1F560}", clock6: "\u{1F555}", clock630: "\u{1F561}", clock7: "\u{1F556}", clock730: "\u{1F562}", clock8: "\u{1F557}", clock830: "\u{1F563}", clock9: "\u{1F558}", clock930: "\u{1F564}", clock10: "\u{1F559}", clock1030: "\u{1F565}", clock11: "\u{1F55A}", clock1130: "\u{1F566}", new_moon: "\u{1F311}", waxing_crescent_moon: "\u{1F312}", first_quarter_moon: "\u{1F313}", moon: "\u{1F314}", waxing_gibbous_moon: "\u{1F314}", full_moon: "\u{1F315}", waning_gibbous_moon: "\u{1F316}", last_quarter_moon: "\u{1F317}", waning_crescent_moon: "\u{1F318}", crescent_moon: "\u{1F319}", new_moon_with_face: "\u{1F31A}", first_quarter_moon_with_face: "\u{1F31B}", last_quarter_moon_with_face: "\u{1F31C}", thermometer: "\u{1F321}\uFE0F", sunny: "\u2600\uFE0F", full_moon_with_face: "\u{1F31D}", sun_with_face: "\u{1F31E}", ringed_planet: "\u{1FA90}", star: "\u2B50", star2: "\u{1F31F}", stars: "\u{1F320}", milky_way: "\u{1F30C}", cloud: "\u2601\uFE0F", partly_sunny: "\u26C5", cloud_with_lightning_and_rain: "\u26C8\uFE0F", sun_behind_small_cloud: "\u{1F324}\uFE0F", sun_behind_large_cloud: "\u{1F325}\uFE0F", sun_behind_rain_cloud: "\u{1F326}\uFE0F", cloud_with_rain: "\u{1F327}\uFE0F", cloud_with_snow: "\u{1F328}\uFE0F", cloud_with_lightning: "\u{1F329}\uFE0F", tornado: "\u{1F32A}\uFE0F", fog: "\u{1F32B}\uFE0F", wind_face: "\u{1F32C}\uFE0F", cyclone: "\u{1F300}", rainbow: "\u{1F308}", closed_umbrella: "\u{1F302}", open_umbrella: "\u2602\uFE0F", umbrella: "\u2614", parasol_on_ground: "\u26F1\uFE0F", zap: "\u26A1", snowflake: "\u2744\uFE0F", snowman_with_snow: "\u2603\uFE0F", snowman: "\u26C4", comet: "\u2604\uFE0F", fire: "\u{1F525}", droplet: "\u{1F4A7}", ocean: "\u{1F30A}", jack_o_lantern: "\u{1F383}", christmas_tree: "\u{1F384}", fireworks: "\u{1F386}", sparkler: "\u{1F387}", firecracker: "\u{1F9E8}", sparkles: "\u2728", balloon: "\u{1F388}", tada: "\u{1F389}", confetti_ball: "\u{1F38A}", tanabata_tree: "\u{1F38B}", bamboo: "\u{1F38D}", dolls: "\u{1F38E}", flags: "\u{1F38F}", wind_chime: "\u{1F390}", rice_scene: "\u{1F391}", red_envelope: "\u{1F9E7}", ribbon: "\u{1F380}", gift: "\u{1F381}", reminder_ribbon: "\u{1F397}\uFE0F", tickets: "\u{1F39F}\uFE0F", ticket: "\u{1F3AB}", medal_military: "\u{1F396}\uFE0F", trophy: "\u{1F3C6}", medal_sports: "\u{1F3C5}", "1st_place_medal": "\u{1F947}", "2nd_place_medal": "\u{1F948}", "3rd_place_medal": "\u{1F949}", soccer: "\u26BD", baseball: "\u26BE", softball: "\u{1F94E}", basketball: "\u{1F3C0}", volleyball: "\u{1F3D0}", football: "\u{1F3C8}", rugby_football: "\u{1F3C9}", tennis: "\u{1F3BE}", flying_disc: "\u{1F94F}", bowling: "\u{1F3B3}", cricket_game: "\u{1F3CF}", field_hockey: "\u{1F3D1}", ice_hockey: "\u{1F3D2}", lacrosse: "\u{1F94D}", ping_pong: "\u{1F3D3}", badminton: "\u{1F3F8}", boxing_glove: "\u{1F94A}", martial_arts_uniform: "\u{1F94B}", goal_net: "\u{1F945}", golf: "\u26F3", ice_skate: "\u26F8\uFE0F", fishing_pole_and_fish: "\u{1F3A3}", diving_mask: "\u{1F93F}", running_shirt_with_sash: "\u{1F3BD}", ski: "\u{1F3BF}", sled: "\u{1F6F7}", curling_stone: "\u{1F94C}", dart: "\u{1F3AF}", yo_yo: "\u{1FA80}", kite: "\u{1FA81}", gun: "\u{1F52B}", "8ball": "\u{1F3B1}", crystal_ball: "\u{1F52E}", magic_wand: "\u{1FA84}", video_game: "\u{1F3AE}", joystick: "\u{1F579}\uFE0F", slot_machine: "\u{1F3B0}", game_die: "\u{1F3B2}", jigsaw: "\u{1F9E9}", teddy_bear: "\u{1F9F8}", pinata: "\u{1FA85}", mirror_ball: "\u{1FAA9}", nesting_dolls: "\u{1FA86}", spades: "\u2660\uFE0F", hearts: "\u2665\uFE0F", diamonds: "\u2666\uFE0F", clubs: "\u2663\uFE0F", chess_pawn: "\u265F\uFE0F", black_joker: "\u{1F0CF}", mahjong: "\u{1F004}", flower_playing_cards: "\u{1F3B4}", performing_arts: "\u{1F3AD}", framed_picture: "\u{1F5BC}\uFE0F", art: "\u{1F3A8}", thread: "\u{1F9F5}", sewing_needle: "\u{1FAA1}", yarn: "\u{1F9F6}", knot: "\u{1FAA2}", eyeglasses: "\u{1F453}", dark_sunglasses: "\u{1F576}\uFE0F", goggles: "\u{1F97D}", lab_coat: "\u{1F97C}", safety_vest: "\u{1F9BA}", necktie: "\u{1F454}", shirt: "\u{1F455}", tshirt: "\u{1F455}", jeans: "\u{1F456}", scarf: "\u{1F9E3}", gloves: "\u{1F9E4}", coat: "\u{1F9E5}", socks: "\u{1F9E6}", dress: "\u{1F457}", kimono: "\u{1F458}", sari: "\u{1F97B}", one_piece_swimsuit: "\u{1FA71}", swim_brief: "\u{1FA72}", shorts: "\u{1FA73}", bikini: "\u{1F459}", womans_clothes: "\u{1F45A}", folding_hand_fan: "\u{1FAAD}", purse: "\u{1F45B}", handbag: "\u{1F45C}", pouch: "\u{1F45D}", shopping: "\u{1F6CD}\uFE0F", school_satchel: "\u{1F392}", thong_sandal: "\u{1FA74}", mans_shoe: "\u{1F45E}", shoe: "\u{1F45E}", athletic_shoe: "\u{1F45F}", hiking_boot: "\u{1F97E}", flat_shoe: "\u{1F97F}", high_heel: "\u{1F460}", sandal: "\u{1F461}", ballet_shoes: "\u{1FA70}", boot: "\u{1F462}", hair_pick: "\u{1FAAE}", crown: "\u{1F451}", womans_hat: "\u{1F452}", tophat: "\u{1F3A9}", mortar_board: "\u{1F393}", billed_cap: "\u{1F9E2}", military_helmet: "\u{1FA96}", rescue_worker_helmet: "\u26D1\uFE0F", prayer_beads: "\u{1F4FF}", lipstick: "\u{1F484}", ring: "\u{1F48D}", gem: "\u{1F48E}", mute: "\u{1F507}", speaker: "\u{1F508}", sound: "\u{1F509}", loud_sound: "\u{1F50A}", loudspeaker: "\u{1F4E2}", mega: "\u{1F4E3}", postal_horn: "\u{1F4EF}", bell: "\u{1F514}", no_bell: "\u{1F515}", musical_score: "\u{1F3BC}", musical_note: "\u{1F3B5}", notes: "\u{1F3B6}", studio_microphone: "\u{1F399}\uFE0F", level_slider: "\u{1F39A}\uFE0F", control_knobs: "\u{1F39B}\uFE0F", microphone: "\u{1F3A4}", headphones: "\u{1F3A7}", radio: "\u{1F4FB}", saxophone: "\u{1F3B7}", accordion: "\u{1FA97}", guitar: "\u{1F3B8}", musical_keyboard: "\u{1F3B9}", trumpet: "\u{1F3BA}", violin: "\u{1F3BB}", banjo: "\u{1FA95}", drum: "\u{1F941}", long_drum: "\u{1FA98}", maracas: "\u{1FA87}", flute: "\u{1FA88}", iphone: "\u{1F4F1}", calling: "\u{1F4F2}", phone: "\u260E\uFE0F", telephone: "\u260E\uFE0F", telephone_receiver: "\u{1F4DE}", pager: "\u{1F4DF}", fax: "\u{1F4E0}", battery: "\u{1F50B}", low_battery: "\u{1FAAB}", electric_plug: "\u{1F50C}", computer: "\u{1F4BB}", desktop_computer: "\u{1F5A5}\uFE0F", printer: "\u{1F5A8}\uFE0F", keyboard: "\u2328\uFE0F", computer_mouse: "\u{1F5B1}\uFE0F", trackball: "\u{1F5B2}\uFE0F", minidisc: "\u{1F4BD}", floppy_disk: "\u{1F4BE}", cd: "\u{1F4BF}", dvd: "\u{1F4C0}", abacus: "\u{1F9EE}", movie_camera: "\u{1F3A5}", film_strip: "\u{1F39E}\uFE0F", film_projector: "\u{1F4FD}\uFE0F", clapper: "\u{1F3AC}", tv: "\u{1F4FA}", camera: "\u{1F4F7}", camera_flash: "\u{1F4F8}", video_camera: "\u{1F4F9}", vhs: "\u{1F4FC}", mag: "\u{1F50D}", mag_right: "\u{1F50E}", candle: "\u{1F56F}\uFE0F", bulb: "\u{1F4A1}", flashlight: "\u{1F526}", izakaya_lantern: "\u{1F3EE}", lantern: "\u{1F3EE}", diya_lamp: "\u{1FA94}", notebook_with_decorative_cover: "\u{1F4D4}", closed_book: "\u{1F4D5}", book: "\u{1F4D6}", open_book: "\u{1F4D6}", green_book: "\u{1F4D7}", blue_book: "\u{1F4D8}", orange_book: "\u{1F4D9}", books: "\u{1F4DA}", notebook: "\u{1F4D3}", ledger: "\u{1F4D2}", page_with_curl: "\u{1F4C3}", scroll: "\u{1F4DC}", page_facing_up: "\u{1F4C4}", newspaper: "\u{1F4F0}", newspaper_roll: "\u{1F5DE}\uFE0F", bookmark_tabs: "\u{1F4D1}", bookmark: "\u{1F516}", label: "\u{1F3F7}\uFE0F", moneybag: "\u{1F4B0}", coin: "\u{1FA99}", yen: "\u{1F4B4}", dollar: "\u{1F4B5}", euro: "\u{1F4B6}", pound: "\u{1F4B7}", money_with_wings: "\u{1F4B8}", credit_card: "\u{1F4B3}", receipt: "\u{1F9FE}", chart: "\u{1F4B9}", envelope: "\u2709\uFE0F", email: "\u{1F4E7}", "e-mail": "\u{1F4E7}", incoming_envelope: "\u{1F4E8}", envelope_with_arrow: "\u{1F4E9}", outbox_tray: "\u{1F4E4}", inbox_tray: "\u{1F4E5}", package: "\u{1F4E6}", mailbox: "\u{1F4EB}", mailbox_closed: "\u{1F4EA}", mailbox_with_mail: "\u{1F4EC}", mailbox_with_no_mail: "\u{1F4ED}", postbox: "\u{1F4EE}", ballot_box: "\u{1F5F3}\uFE0F", pencil2: "\u270F\uFE0F", black_nib: "\u2712\uFE0F", fountain_pen: "\u{1F58B}\uFE0F", pen: "\u{1F58A}\uFE0F", paintbrush: "\u{1F58C}\uFE0F", crayon: "\u{1F58D}\uFE0F", memo: "\u{1F4DD}", pencil: "\u{1F4DD}", briefcase: "\u{1F4BC}", file_folder: "\u{1F4C1}", open_file_folder: "\u{1F4C2}", card_index_dividers: "\u{1F5C2}\uFE0F", date: "\u{1F4C5}", calendar: "\u{1F4C6}", spiral_notepad: "\u{1F5D2}\uFE0F", spiral_calendar: "\u{1F5D3}\uFE0F", card_index: "\u{1F4C7}", chart_with_upwards_trend: "\u{1F4C8}", chart_with_downwards_trend: "\u{1F4C9}", bar_chart: "\u{1F4CA}", clipboard: "\u{1F4CB}", pushpin: "\u{1F4CC}", round_pushpin: "\u{1F4CD}", paperclip: "\u{1F4CE}", paperclips: "\u{1F587}\uFE0F", straight_ruler: "\u{1F4CF}", triangular_ruler: "\u{1F4D0}", scissors: "\u2702\uFE0F", card_file_box: "\u{1F5C3}\uFE0F", file_cabinet: "\u{1F5C4}\uFE0F", wastebasket: "\u{1F5D1}\uFE0F", lock: "\u{1F512}", unlock: "\u{1F513}", lock_with_ink_pen: "\u{1F50F}", closed_lock_with_key: "\u{1F510}", key: "\u{1F511}", old_key: "\u{1F5DD}\uFE0F", hammer: "\u{1F528}", axe: "\u{1FA93}", pick: "\u26CF\uFE0F", hammer_and_pick: "\u2692\uFE0F", hammer_and_wrench: "\u{1F6E0}\uFE0F", dagger: "\u{1F5E1}\uFE0F", crossed_swords: "\u2694\uFE0F", bomb: "\u{1F4A3}", boomerang: "\u{1FA83}", bow_and_arrow: "\u{1F3F9}", shield: "\u{1F6E1}\uFE0F", carpentry_saw: "\u{1FA9A}", wrench: "\u{1F527}", screwdriver: "\u{1FA9B}", nut_and_bolt: "\u{1F529}", gear: "\u2699\uFE0F", clamp: "\u{1F5DC}\uFE0F", balance_scale: "\u2696\uFE0F", probing_cane: "\u{1F9AF}", link: "\u{1F517}", chains: "\u26D3\uFE0F", hook: "\u{1FA9D}", toolbox: "\u{1F9F0}", magnet: "\u{1F9F2}", ladder: "\u{1FA9C}", alembic: "\u2697\uFE0F", test_tube: "\u{1F9EA}", petri_dish: "\u{1F9EB}", dna: "\u{1F9EC}", microscope: "\u{1F52C}", telescope: "\u{1F52D}", satellite: "\u{1F4E1}", syringe: "\u{1F489}", drop_of_blood: "\u{1FA78}", pill: "\u{1F48A}", adhesive_bandage: "\u{1FA79}", crutch: "\u{1FA7C}", stethoscope: "\u{1FA7A}", x_ray: "\u{1FA7B}", door: "\u{1F6AA}", elevator: "\u{1F6D7}", mirror: "\u{1FA9E}", window: "\u{1FA9F}", bed: "\u{1F6CF}\uFE0F", couch_and_lamp: "\u{1F6CB}\uFE0F", chair: "\u{1FA91}", toilet: "\u{1F6BD}", plunger: "\u{1FAA0}", shower: "\u{1F6BF}", bathtub: "\u{1F6C1}", mouse_trap: "\u{1FAA4}", razor: "\u{1FA92}", lotion_bottle: "\u{1F9F4}", safety_pin: "\u{1F9F7}", broom: "\u{1F9F9}", basket: "\u{1F9FA}", roll_of_paper: "\u{1F9FB}", bucket: "\u{1FAA3}", soap: "\u{1F9FC}", bubbles: "\u{1FAE7}", toothbrush: "\u{1FAA5}", sponge: "\u{1F9FD}", fire_extinguisher: "\u{1F9EF}", shopping_cart: "\u{1F6D2}", smoking: "\u{1F6AC}", coffin: "\u26B0\uFE0F", headstone: "\u{1FAA6}", funeral_urn: "\u26B1\uFE0F", nazar_amulet: "\u{1F9FF}", hamsa: "\u{1FAAC}", moyai: "\u{1F5FF}", placard: "\u{1FAA7}", identification_card: "\u{1FAAA}", atm: "\u{1F3E7}", put_litter_in_its_place: "\u{1F6AE}", potable_water: "\u{1F6B0}", wheelchair: "\u267F", mens: "\u{1F6B9}", womens: "\u{1F6BA}", restroom: "\u{1F6BB}", baby_symbol: "\u{1F6BC}", wc: "\u{1F6BE}", passport_control: "\u{1F6C2}", customs: "\u{1F6C3}", baggage_claim: "\u{1F6C4}", left_luggage: "\u{1F6C5}", warning: "\u26A0\uFE0F", children_crossing: "\u{1F6B8}", no_entry: "\u26D4", no_entry_sign: "\u{1F6AB}", no_bicycles: "\u{1F6B3}", no_smoking: "\u{1F6AD}", do_not_litter: "\u{1F6AF}", "non-potable_water": "\u{1F6B1}", no_pedestrians: "\u{1F6B7}", no_mobile_phones: "\u{1F4F5}", underage: "\u{1F51E}", radioactive: "\u2622\uFE0F", biohazard: "\u2623\uFE0F", arrow_up: "\u2B06\uFE0F", arrow_upper_right: "\u2197\uFE0F", arrow_right: "\u27A1\uFE0F", arrow_lower_right: "\u2198\uFE0F", arrow_down: "\u2B07\uFE0F", arrow_lower_left: "\u2199\uFE0F", arrow_left: "\u2B05\uFE0F", arrow_upper_left: "\u2196\uFE0F", arrow_up_down: "\u2195\uFE0F", left_right_arrow: "\u2194\uFE0F", leftwards_arrow_with_hook: "\u21A9\uFE0F", arrow_right_hook: "\u21AA\uFE0F", arrow_heading_up: "\u2934\uFE0F", arrow_heading_down: "\u2935\uFE0F", arrows_clockwise: "\u{1F503}", arrows_counterclockwise: "\u{1F504}", back: "\u{1F519}", end: "\u{1F51A}", on: "\u{1F51B}", soon: "\u{1F51C}", top: "\u{1F51D}", place_of_worship: "\u{1F6D0}", atom_symbol: "\u269B\uFE0F", om: "\u{1F549}\uFE0F", star_of_david: "\u2721\uFE0F", wheel_of_dharma: "\u2638\uFE0F", yin_yang: "\u262F\uFE0F", latin_cross: "\u271D\uFE0F", orthodox_cross: "\u2626\uFE0F", star_and_crescent: "\u262A\uFE0F", peace_symbol: "\u262E\uFE0F", menorah: "\u{1F54E}", six_pointed_star: "\u{1F52F}", khanda: "\u{1FAAF}", aries: "\u2648", taurus: "\u2649", gemini: "\u264A", cancer: "\u264B", leo: "\u264C", virgo: "\u264D", libra: "\u264E", scorpius: "\u264F", sagittarius: "\u2650", capricorn: "\u2651", aquarius: "\u2652", pisces: "\u2653", ophiuchus: "\u26CE", twisted_rightwards_arrows: "\u{1F500}", repeat: "\u{1F501}", repeat_one: "\u{1F502}", arrow_forward: "\u25B6\uFE0F", fast_forward: "\u23E9", next_track_button: "\u23ED\uFE0F", play_or_pause_button: "\u23EF\uFE0F", arrow_backward: "\u25C0\uFE0F", rewind: "\u23EA", previous_track_button: "\u23EE\uFE0F", arrow_up_small: "\u{1F53C}", arrow_double_up: "\u23EB", arrow_down_small: "\u{1F53D}", arrow_double_down: "\u23EC", pause_button: "\u23F8\uFE0F", stop_button: "\u23F9\uFE0F", record_button: "\u23FA\uFE0F", eject_button: "\u23CF\uFE0F", cinema: "\u{1F3A6}", low_brightness: "\u{1F505}", high_brightness: "\u{1F506}", signal_strength: "\u{1F4F6}", wireless: "\u{1F6DC}", vibration_mode: "\u{1F4F3}", mobile_phone_off: "\u{1F4F4}", female_sign: "\u2640\uFE0F", male_sign: "\u2642\uFE0F", transgender_symbol: "\u26A7\uFE0F", heavy_multiplication_x: "\u2716\uFE0F", heavy_plus_sign: "\u2795", heavy_minus_sign: "\u2796", heavy_division_sign: "\u2797", heavy_equals_sign: "\u{1F7F0}", infinity: "\u267E\uFE0F", bangbang: "\u203C\uFE0F", interrobang: "\u2049\uFE0F", question: "\u2753", grey_question: "\u2754", grey_exclamation: "\u2755", exclamation: "\u2757", heavy_exclamation_mark: "\u2757", wavy_dash: "\u3030\uFE0F", currency_exchange: "\u{1F4B1}", heavy_dollar_sign: "\u{1F4B2}", medical_symbol: "\u2695\uFE0F", recycle: "\u267B\uFE0F", fleur_de_lis: "\u269C\uFE0F", trident: "\u{1F531}", name_badge: "\u{1F4DB}", beginner: "\u{1F530}", o: "\u2B55", white_check_mark: "\u2705", ballot_box_with_check: "\u2611\uFE0F", heavy_check_mark: "\u2714\uFE0F", x: "\u274C", negative_squared_cross_mark: "\u274E", curly_loop: "\u27B0", loop: "\u27BF", part_alternation_mark: "\u303D\uFE0F", eight_spoked_asterisk: "\u2733\uFE0F", eight_pointed_black_star: "\u2734\uFE0F", sparkle: "\u2747\uFE0F", copyright: "\xA9\uFE0F", registered: "\xAE\uFE0F", tm: "\u2122\uFE0F", hash: "#\uFE0F\u20E3", asterisk: "*\uFE0F\u20E3", zero: "0\uFE0F\u20E3", one: "1\uFE0F\u20E3", two: "2\uFE0F\u20E3", three: "3\uFE0F\u20E3", four: "4\uFE0F\u20E3", five: "5\uFE0F\u20E3", six: "6\uFE0F\u20E3", seven: "7\uFE0F\u20E3", eight: "8\uFE0F\u20E3", nine: "9\uFE0F\u20E3", keycap_ten: "\u{1F51F}", capital_abcd: "\u{1F520}", abcd: "\u{1F521}", symbols: "\u{1F523}", abc: "\u{1F524}", a: "\u{1F170}\uFE0F", ab: "\u{1F18E}", b: "\u{1F171}\uFE0F", cl: "\u{1F191}", cool: "\u{1F192}", free: "\u{1F193}", information_source: "\u2139\uFE0F", id: "\u{1F194}", m: "\u24C2\uFE0F", new: "\u{1F195}", ng: "\u{1F196}", o2: "\u{1F17E}\uFE0F", ok: "\u{1F197}", parking: "\u{1F17F}\uFE0F", sos: "\u{1F198}", up: "\u{1F199}", vs: "\u{1F19A}", koko: "\u{1F201}", sa: "\u{1F202}\uFE0F", ideograph_advantage: "\u{1F250}", accept: "\u{1F251}", congratulations: "\u3297\uFE0F", secret: "\u3299\uFE0F", u6e80: "\u{1F235}", red_circle: "\u{1F534}", orange_circle: "\u{1F7E0}", yellow_circle: "\u{1F7E1}", green_circle: "\u{1F7E2}", large_blue_circle: "\u{1F535}", purple_circle: "\u{1F7E3}", brown_circle: "\u{1F7E4}", black_circle: "\u26AB", white_circle: "\u26AA", red_square: "\u{1F7E5}", orange_square: "\u{1F7E7}", yellow_square: "\u{1F7E8}", green_square: "\u{1F7E9}", blue_square: "\u{1F7E6}", purple_square: "\u{1F7EA}", brown_square: "\u{1F7EB}", black_large_square: "\u2B1B", white_large_square: "\u2B1C", black_medium_square: "\u25FC\uFE0F", white_medium_square: "\u25FB\uFE0F", black_medium_small_square: "\u25FE", white_medium_small_square: "\u25FD", black_small_square: "\u25AA\uFE0F", white_small_square: "\u25AB\uFE0F", large_orange_diamond: "\u{1F536}", large_blue_diamond: "\u{1F537}", small_orange_diamond: "\u{1F538}", small_blue_diamond: "\u{1F539}", small_red_triangle: "\u{1F53A}", small_red_triangle_down: "\u{1F53B}", diamond_shape_with_a_dot_inside: "\u{1F4A0}", radio_button: "\u{1F518}", white_square_button: "\u{1F533}", black_square_button: "\u{1F532}", checkered_flag: "\u{1F3C1}", triangular_flag_on_post: "\u{1F6A9}", crossed_flags: "\u{1F38C}", black_flag: "\u{1F3F4}", white_flag: "\u{1F3F3}\uFE0F", rainbow_flag: "\u{1F3F3}\uFE0F\u200D\u{1F308}", transgender_flag: "\u{1F3F3}\uFE0F\u200D\u26A7\uFE0F", pirate_flag: "\u{1F3F4}\u200D\u2620\uFE0F", ascension_island: "\u{1F1E6}\u{1F1E8}", andorra: "\u{1F1E6}\u{1F1E9}", united_arab_emirates: "\u{1F1E6}\u{1F1EA}", afghanistan: "\u{1F1E6}\u{1F1EB}", antigua_barbuda: "\u{1F1E6}\u{1F1EC}", anguilla: "\u{1F1E6}\u{1F1EE}", albania: "\u{1F1E6}\u{1F1F1}", armenia: "\u{1F1E6}\u{1F1F2}", angola: "\u{1F1E6}\u{1F1F4}", antarctica: "\u{1F1E6}\u{1F1F6}", argentina: "\u{1F1E6}\u{1F1F7}", american_samoa: "\u{1F1E6}\u{1F1F8}", austria: "\u{1F1E6}\u{1F1F9}", australia: "\u{1F1E6}\u{1F1FA}", aruba: "\u{1F1E6}\u{1F1FC}", aland_islands: "\u{1F1E6}\u{1F1FD}", azerbaijan: "\u{1F1E6}\u{1F1FF}", bosnia_herzegovina: "\u{1F1E7}\u{1F1E6}", barbados: "\u{1F1E7}\u{1F1E7}", bangladesh: "\u{1F1E7}\u{1F1E9}", belgium: "\u{1F1E7}\u{1F1EA}", burkina_faso: "\u{1F1E7}\u{1F1EB}", bulgaria: "\u{1F1E7}\u{1F1EC}", bahrain: "\u{1F1E7}\u{1F1ED}", burundi: "\u{1F1E7}\u{1F1EE}", benin: "\u{1F1E7}\u{1F1EF}", st_barthelemy: "\u{1F1E7}\u{1F1F1}", bermuda: "\u{1F1E7}\u{1F1F2}", brunei: "\u{1F1E7}\u{1F1F3}", bolivia: "\u{1F1E7}\u{1F1F4}", caribbean_netherlands: "\u{1F1E7}\u{1F1F6}", brazil: "\u{1F1E7}\u{1F1F7}", bahamas: "\u{1F1E7}\u{1F1F8}", bhutan: "\u{1F1E7}\u{1F1F9}", bouvet_island: "\u{1F1E7}\u{1F1FB}", botswana: "\u{1F1E7}\u{1F1FC}", belarus: "\u{1F1E7}\u{1F1FE}", belize: "\u{1F1E7}\u{1F1FF}", canada: "\u{1F1E8}\u{1F1E6}", cocos_islands: "\u{1F1E8}\u{1F1E8}", congo_kinshasa: "\u{1F1E8}\u{1F1E9}", central_african_republic: "\u{1F1E8}\u{1F1EB}", congo_brazzaville: "\u{1F1E8}\u{1F1EC}", switzerland: "\u{1F1E8}\u{1F1ED}", cote_divoire: "\u{1F1E8}\u{1F1EE}", cook_islands: "\u{1F1E8}\u{1F1F0}", chile: "\u{1F1E8}\u{1F1F1}", cameroon: "\u{1F1E8}\u{1F1F2}", cn: "\u{1F1E8}\u{1F1F3}", colombia: "\u{1F1E8}\u{1F1F4}", clipperton_island: "\u{1F1E8}\u{1F1F5}", costa_rica: "\u{1F1E8}\u{1F1F7}", cuba: "\u{1F1E8}\u{1F1FA}", cape_verde: "\u{1F1E8}\u{1F1FB}", curacao: "\u{1F1E8}\u{1F1FC}", christmas_island: "\u{1F1E8}\u{1F1FD}", cyprus: "\u{1F1E8}\u{1F1FE}", czech_republic: "\u{1F1E8}\u{1F1FF}", de: "\u{1F1E9}\u{1F1EA}", diego_garcia: "\u{1F1E9}\u{1F1EC}", djibouti: "\u{1F1E9}\u{1F1EF}", denmark: "\u{1F1E9}\u{1F1F0}", dominica: "\u{1F1E9}\u{1F1F2}", dominican_republic: "\u{1F1E9}\u{1F1F4}", algeria: "\u{1F1E9}\u{1F1FF}", ceuta_melilla: "\u{1F1EA}\u{1F1E6}", ecuador: "\u{1F1EA}\u{1F1E8}", estonia: "\u{1F1EA}\u{1F1EA}", egypt: "\u{1F1EA}\u{1F1EC}", western_sahara: "\u{1F1EA}\u{1F1ED}", eritrea: "\u{1F1EA}\u{1F1F7}", es: "\u{1F1EA}\u{1F1F8}", ethiopia: "\u{1F1EA}\u{1F1F9}", eu: "\u{1F1EA}\u{1F1FA}", european_union: "\u{1F1EA}\u{1F1FA}", finland: "\u{1F1EB}\u{1F1EE}", fiji: "\u{1F1EB}\u{1F1EF}", falkland_islands: "\u{1F1EB}\u{1F1F0}", micronesia: "\u{1F1EB}\u{1F1F2}", faroe_islands: "\u{1F1EB}\u{1F1F4}", fr: "\u{1F1EB}\u{1F1F7}", gabon: "\u{1F1EC}\u{1F1E6}", gb: "\u{1F1EC}\u{1F1E7}", uk: "\u{1F1EC}\u{1F1E7}", grenada: "\u{1F1EC}\u{1F1E9}", georgia: "\u{1F1EC}\u{1F1EA}", french_guiana: "\u{1F1EC}\u{1F1EB}", guernsey: "\u{1F1EC}\u{1F1EC}", ghana: "\u{1F1EC}\u{1F1ED}", gibraltar: "\u{1F1EC}\u{1F1EE}", greenland: "\u{1F1EC}\u{1F1F1}", gambia: "\u{1F1EC}\u{1F1F2}", guinea: "\u{1F1EC}\u{1F1F3}", guadeloupe: "\u{1F1EC}\u{1F1F5}", equatorial_guinea: "\u{1F1EC}\u{1F1F6}", greece: "\u{1F1EC}\u{1F1F7}", south_georgia_south_sandwich_islands: "\u{1F1EC}\u{1F1F8}", guatemala: "\u{1F1EC}\u{1F1F9}", guam: "\u{1F1EC}\u{1F1FA}", guinea_bissau: "\u{1F1EC}\u{1F1FC}", guyana: "\u{1F1EC}\u{1F1FE}", hong_kong: "\u{1F1ED}\u{1F1F0}", heard_mcdonald_islands: "\u{1F1ED}\u{1F1F2}", honduras: "\u{1F1ED}\u{1F1F3}", croatia: "\u{1F1ED}\u{1F1F7}", haiti: "\u{1F1ED}\u{1F1F9}", hungary: "\u{1F1ED}\u{1F1FA}", canary_islands: "\u{1F1EE}\u{1F1E8}", indonesia: "\u{1F1EE}\u{1F1E9}", ireland: "\u{1F1EE}\u{1F1EA}", israel: "\u{1F1EE}\u{1F1F1}", isle_of_man: "\u{1F1EE}\u{1F1F2}", india: "\u{1F1EE}\u{1F1F3}", british_indian_ocean_territory: "\u{1F1EE}\u{1F1F4}", iraq: "\u{1F1EE}\u{1F1F6}", iran: "\u{1F1EE}\u{1F1F7}", iceland: "\u{1F1EE}\u{1F1F8}", it: "\u{1F1EE}\u{1F1F9}", jersey: "\u{1F1EF}\u{1F1EA}", jamaica: "\u{1F1EF}\u{1F1F2}", jordan: "\u{1F1EF}\u{1F1F4}", jp: "\u{1F1EF}\u{1F1F5}", kenya: "\u{1F1F0}\u{1F1EA}", kyrgyzstan: "\u{1F1F0}\u{1F1EC}", cambodia: "\u{1F1F0}\u{1F1ED}", kiribati: "\u{1F1F0}\u{1F1EE}", comoros: "\u{1F1F0}\u{1F1F2}", st_kitts_nevis: "\u{1F1F0}\u{1F1F3}", north_korea: "\u{1F1F0}\u{1F1F5}", kr: "\u{1F1F0}\u{1F1F7}", kuwait: "\u{1F1F0}\u{1F1FC}", cayman_islands: "\u{1F1F0}\u{1F1FE}", kazakhstan: "\u{1F1F0}\u{1F1FF}", laos: "\u{1F1F1}\u{1F1E6}", lebanon: "\u{1F1F1}\u{1F1E7}", st_lucia: "\u{1F1F1}\u{1F1E8}", liechtenstein: "\u{1F1F1}\u{1F1EE}", sri_lanka: "\u{1F1F1}\u{1F1F0}", liberia: "\u{1F1F1}\u{1F1F7}", lesotho: "\u{1F1F1}\u{1F1F8}", lithuania: "\u{1F1F1}\u{1F1F9}", luxembourg: "\u{1F1F1}\u{1F1FA}", latvia: "\u{1F1F1}\u{1F1FB}", libya: "\u{1F1F1}\u{1F1FE}", morocco: "\u{1F1F2}\u{1F1E6}", monaco: "\u{1F1F2}\u{1F1E8}", moldova: "\u{1F1F2}\u{1F1E9}", montenegro: "\u{1F1F2}\u{1F1EA}", st_martin: "\u{1F1F2}\u{1F1EB}", madagascar: "\u{1F1F2}\u{1F1EC}", marshall_islands: "\u{1F1F2}\u{1F1ED}", macedonia: "\u{1F1F2}\u{1F1F0}", mali: "\u{1F1F2}\u{1F1F1}", myanmar: "\u{1F1F2}\u{1F1F2}", mongolia: "\u{1F1F2}\u{1F1F3}", macau: "\u{1F1F2}\u{1F1F4}", northern_mariana_islands: "\u{1F1F2}\u{1F1F5}", martinique: "\u{1F1F2}\u{1F1F6}", mauritania: "\u{1F1F2}\u{1F1F7}", montserrat: "\u{1F1F2}\u{1F1F8}", malta: "\u{1F1F2}\u{1F1F9}", mauritius: "\u{1F1F2}\u{1F1FA}", maldives: "\u{1F1F2}\u{1F1FB}", malawi: "\u{1F1F2}\u{1F1FC}", mexico: "\u{1F1F2}\u{1F1FD}", malaysia: "\u{1F1F2}\u{1F1FE}", mozambique: "\u{1F1F2}\u{1F1FF}", namibia: "\u{1F1F3}\u{1F1E6}", new_caledonia: "\u{1F1F3}\u{1F1E8}", niger: "\u{1F1F3}\u{1F1EA}", norfolk_island: "\u{1F1F3}\u{1F1EB}", nigeria: "\u{1F1F3}\u{1F1EC}", nicaragua: "\u{1F1F3}\u{1F1EE}", netherlands: "\u{1F1F3}\u{1F1F1}", norway: "\u{1F1F3}\u{1F1F4}", nepal: "\u{1F1F3}\u{1F1F5}", nauru: "\u{1F1F3}\u{1F1F7}", niue: "\u{1F1F3}\u{1F1FA}", new_zealand: "\u{1F1F3}\u{1F1FF}", oman: "\u{1F1F4}\u{1F1F2}", panama: "\u{1F1F5}\u{1F1E6}", peru: "\u{1F1F5}\u{1F1EA}", french_polynesia: "\u{1F1F5}\u{1F1EB}", papua_new_guinea: "\u{1F1F5}\u{1F1EC}", philippines: "\u{1F1F5}\u{1F1ED}", pakistan: "\u{1F1F5}\u{1F1F0}", poland: "\u{1F1F5}\u{1F1F1}", st_pierre_miquelon: "\u{1F1F5}\u{1F1F2}", pitcairn_islands: "\u{1F1F5}\u{1F1F3}", puerto_rico: "\u{1F1F5}\u{1F1F7}", palestinian_territories: "\u{1F1F5}\u{1F1F8}", portugal: "\u{1F1F5}\u{1F1F9}", palau: "\u{1F1F5}\u{1F1FC}", paraguay: "\u{1F1F5}\u{1F1FE}", qatar: "\u{1F1F6}\u{1F1E6}", reunion: "\u{1F1F7}\u{1F1EA}", romania: "\u{1F1F7}\u{1F1F4}", serbia: "\u{1F1F7}\u{1F1F8}", ru: "\u{1F1F7}\u{1F1FA}", rwanda: "\u{1F1F7}\u{1F1FC}", saudi_arabia: "\u{1F1F8}\u{1F1E6}", solomon_islands: "\u{1F1F8}\u{1F1E7}", seychelles: "\u{1F1F8}\u{1F1E8}", sudan: "\u{1F1F8}\u{1F1E9}", sweden: "\u{1F1F8}\u{1F1EA}", singapore: "\u{1F1F8}\u{1F1EC}", st_helena: "\u{1F1F8}\u{1F1ED}", slovenia: "\u{1F1F8}\u{1F1EE}", svalbard_jan_mayen: "\u{1F1F8}\u{1F1EF}", slovakia: "\u{1F1F8}\u{1F1F0}", sierra_leone: "\u{1F1F8}\u{1F1F1}", san_marino: "\u{1F1F8}\u{1F1F2}", senegal: "\u{1F1F8}\u{1F1F3}", somalia: "\u{1F1F8}\u{1F1F4}", suriname: "\u{1F1F8}\u{1F1F7}", south_sudan: "\u{1F1F8}\u{1F1F8}", sao_tome_principe: "\u{1F1F8}\u{1F1F9}", el_salvador: "\u{1F1F8}\u{1F1FB}", sint_maarten: "\u{1F1F8}\u{1F1FD}", syria: "\u{1F1F8}\u{1F1FE}", swaziland: "\u{1F1F8}\u{1F1FF}", tristan_da_cunha: "\u{1F1F9}\u{1F1E6}", turks_caicos_islands: "\u{1F1F9}\u{1F1E8}", chad: "\u{1F1F9}\u{1F1E9}", french_southern_territories: "\u{1F1F9}\u{1F1EB}", togo: "\u{1F1F9}\u{1F1EC}", thailand: "\u{1F1F9}\u{1F1ED}", tajikistan: "\u{1F1F9}\u{1F1EF}", tokelau: "\u{1F1F9}\u{1F1F0}", timor_leste: "\u{1F1F9}\u{1F1F1}", turkmenistan: "\u{1F1F9}\u{1F1F2}", tunisia: "\u{1F1F9}\u{1F1F3}", tonga: "\u{1F1F9}\u{1F1F4}", tr: "\u{1F1F9}\u{1F1F7}", trinidad_tobago: "\u{1F1F9}\u{1F1F9}", tuvalu: "\u{1F1F9}\u{1F1FB}", taiwan: "\u{1F1F9}\u{1F1FC}", tanzania: "\u{1F1F9}\u{1F1FF}", ukraine: "\u{1F1FA}\u{1F1E6}", uganda: "\u{1F1FA}\u{1F1EC}", us_outlying_islands: "\u{1F1FA}\u{1F1F2}", united_nations: "\u{1F1FA}\u{1F1F3}", us: "\u{1F1FA}\u{1F1F8}", uruguay: "\u{1F1FA}\u{1F1FE}", uzbekistan: "\u{1F1FA}\u{1F1FF}", vatican_city: "\u{1F1FB}\u{1F1E6}", st_vincent_grenadines: "\u{1F1FB}\u{1F1E8}", venezuela: "\u{1F1FB}\u{1F1EA}", british_virgin_islands: "\u{1F1FB}\u{1F1EC}", us_virgin_islands: "\u{1F1FB}\u{1F1EE}", vietnam: "\u{1F1FB}\u{1F1F3}", vanuatu: "\u{1F1FB}\u{1F1FA}", wallis_futuna: "\u{1F1FC}\u{1F1EB}", samoa: "\u{1F1FC}\u{1F1F8}", kosovo: "\u{1F1FD}\u{1F1F0}", yemen: "\u{1F1FE}\u{1F1EA}", mayotte: "\u{1F1FE}\u{1F1F9}", south_africa: "\u{1F1FF}\u{1F1E6}", zambia: "\u{1F1FF}\u{1F1F2}", zimbabwe: "\u{1F1FF}\u{1F1FC}", england: "\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}", scotland: "\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}", wales: "\u{1F3F4}\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}" };
-const US = new RegExp(`(${/[#*0-9]\uFE0F?\u20E3|[\xA9\xAE\u203C\u2049\u2122\u2139\u2194-\u2199\u21A9\u21AA\u231A\u231B\u2328\u23CF\u23ED-\u23EF\u23F1\u23F2\u23F8-\u23FA\u24C2\u25AA\u25AB\u25B6\u25C0\u25FB\u25FC\u25FE\u2600-\u2604\u260E\u2611\u2614\u2615\u2618\u2620\u2622\u2623\u2626\u262A\u262E\u262F\u2638-\u263A\u2640\u2642\u2648-\u2653\u265F\u2660\u2663\u2665\u2666\u2668\u267B\u267E\u267F\u2692\u2694-\u2697\u2699\u269B\u269C\u26A0\u26A7\u26AA\u26B0\u26B1\u26BD\u26BE\u26C4\u26C8\u26CF\u26D1\u26E9\u26F0-\u26F5\u26F7\u26F8\u26FA\u2702\u2708\u2709\u270F\u2712\u2714\u2716\u271D\u2721\u2733\u2734\u2744\u2747\u2757\u2763\u27A1\u2934\u2935\u2B05-\u2B07\u2B1B\u2B1C\u2B55\u3030\u303D\u3297\u3299]\uFE0F?|[\u261D\u270C\u270D](?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?|[\u270A\u270B](?:\uD83C[\uDFFB-\uDFFF])?|[\u23E9-\u23EC\u23F0\u23F3\u25FD\u2693\u26A1\u26AB\u26C5\u26CE\u26D4\u26EA\u26FD\u2705\u2728\u274C\u274E\u2753-\u2755\u2795-\u2797\u27B0\u27BF\u2B50]|\u26D3\uFE0F?(?:\u200D\uD83D\uDCA5)?|\u26F9(?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?(?:\u200D[\u2640\u2642]\uFE0F?)?|\u2764\uFE0F?(?:\u200D(?:\uD83D\uDD25|\uD83E\uDE79))?|\uD83C(?:[\uDC04\uDD70\uDD71\uDD7E\uDD7F\uDE02\uDE37\uDF21\uDF24-\uDF2C\uDF36\uDF7D\uDF96\uDF97\uDF99-\uDF9B\uDF9E\uDF9F\uDFCD\uDFCE\uDFD4-\uDFDF\uDFF5\uDFF7]\uFE0F?|[\uDF85\uDFC2\uDFC7](?:\uD83C[\uDFFB-\uDFFF])?|[\uDFC4\uDFCA](?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDFCB\uDFCC](?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDCCF\uDD8E\uDD91-\uDD9A\uDE01\uDE1A\uDE2F\uDE32-\uDE36\uDE38-\uDE3A\uDE50\uDE51\uDF00-\uDF20\uDF2D-\uDF35\uDF37-\uDF43\uDF45-\uDF4A\uDF4C-\uDF7C\uDF7E-\uDF84\uDF86-\uDF93\uDFA0-\uDFC1\uDFC5\uDFC6\uDFC8\uDFC9\uDFCF-\uDFD3\uDFE0-\uDFF0\uDFF8-\uDFFF]|\uDDE6\uD83C[\uDDE8-\uDDEC\uDDEE\uDDF1\uDDF2\uDDF4\uDDF6-\uDDFA\uDDFC\uDDFD\uDDFF]|\uDDE7\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEF\uDDF1-\uDDF4\uDDF6-\uDDF9\uDDFB\uDDFC\uDDFE\uDDFF]|\uDDE8\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDEE\uDDF0-\uDDF7\uDDFA-\uDDFF]|\uDDE9\uD83C[\uDDEA\uDDEC\uDDEF\uDDF0\uDDF2\uDDF4\uDDFF]|\uDDEA\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDED\uDDF7-\uDDFA]|\uDDEB\uD83C[\uDDEE-\uDDF0\uDDF2\uDDF4\uDDF7]|\uDDEC\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEE\uDDF1-\uDDF3\uDDF5-\uDDFA\uDDFC\uDDFE]|\uDDED\uD83C[\uDDF0\uDDF2\uDDF3\uDDF7\uDDF9\uDDFA]|\uDDEE\uD83C[\uDDE8-\uDDEA\uDDF1-\uDDF4\uDDF6-\uDDF9]|\uDDEF\uD83C[\uDDEA\uDDF2\uDDF4\uDDF5]|\uDDF0\uD83C[\uDDEA\uDDEC-\uDDEE\uDDF2\uDDF3\uDDF5\uDDF7\uDDFC\uDDFE\uDDFF]|\uDDF1\uD83C[\uDDE6-\uDDE8\uDDEE\uDDF0\uDDF7-\uDDFB\uDDFE]|\uDDF2\uD83C[\uDDE6\uDDE8-\uDDED\uDDF0-\uDDFF]|\uDDF3\uD83C[\uDDE6\uDDE8\uDDEA-\uDDEC\uDDEE\uDDF1\uDDF4\uDDF5\uDDF7\uDDFA\uDDFF]|\uDDF4\uD83C\uDDF2|\uDDF5\uD83C[\uDDE6\uDDEA-\uDDED\uDDF0-\uDDF3\uDDF7-\uDDF9\uDDFC\uDDFE]|\uDDF6\uD83C\uDDE6|\uDDF7\uD83C[\uDDEA\uDDF4\uDDF8\uDDFA\uDDFC]|\uDDF8\uD83C[\uDDE6-\uDDEA\uDDEC-\uDDF4\uDDF7-\uDDF9\uDDFB\uDDFD-\uDDFF]|\uDDF9\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDED\uDDEF-\uDDF4\uDDF7\uDDF9\uDDFB\uDDFC\uDDFF]|\uDDFA\uD83C[\uDDE6\uDDEC\uDDF2\uDDF3\uDDF8\uDDFE\uDDFF]|\uDDFB\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDEE\uDDF3\uDDFA]|\uDDFC\uD83C[\uDDEB\uDDF8]|\uDDFD\uD83C\uDDF0|\uDDFE\uD83C[\uDDEA\uDDF9]|\uDDFF\uD83C[\uDDE6\uDDF2\uDDFC]|\uDF44(?:\u200D\uD83D\uDFEB)?|\uDF4B(?:\u200D\uD83D\uDFE9)?|\uDFC3(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D(?:[\u2640\u2642]\uFE0F?(?:\u200D\u27A1\uFE0F?)?|\u27A1\uFE0F?))?|\uDFF3\uFE0F?(?:\u200D(?:\u26A7\uFE0F?|\uD83C\uDF08))?|\uDFF4(?:\u200D\u2620\uFE0F?|\uDB40\uDC67\uDB40\uDC62\uDB40(?:\uDC65\uDB40\uDC6E\uDB40\uDC67|\uDC73\uDB40\uDC63\uDB40\uDC74|\uDC77\uDB40\uDC6C\uDB40\uDC73)\uDB40\uDC7F)?)|\uD83D(?:[\uDC3F\uDCFD\uDD49\uDD4A\uDD6F\uDD70\uDD73\uDD76-\uDD79\uDD87\uDD8A-\uDD8D\uDDA5\uDDA8\uDDB1\uDDB2\uDDBC\uDDC2-\uDDC4\uDDD1-\uDDD3\uDDDC-\uDDDE\uDDE1\uDDE3\uDDE8\uDDEF\uDDF3\uDDFA\uDECB\uDECD-\uDECF\uDEE0-\uDEE5\uDEE9\uDEF0\uDEF3]\uFE0F?|[\uDC42\uDC43\uDC46-\uDC50\uDC66\uDC67\uDC6B-\uDC6D\uDC72\uDC74-\uDC76\uDC78\uDC7C\uDC83\uDC85\uDC8F\uDC91\uDCAA\uDD7A\uDD95\uDD96\uDE4C\uDE4F\uDEC0\uDECC](?:\uD83C[\uDFFB-\uDFFF])?|[\uDC6E-\uDC71\uDC73\uDC77\uDC81\uDC82\uDC86\uDC87\uDE45-\uDE47\uDE4B\uDE4D\uDE4E\uDEA3\uDEB4\uDEB5](?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDD74\uDD90](?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?|[\uDC00-\uDC07\uDC09-\uDC14\uDC16-\uDC25\uDC27-\uDC3A\uDC3C-\uDC3E\uDC40\uDC44\uDC45\uDC51-\uDC65\uDC6A\uDC79-\uDC7B\uDC7D-\uDC80\uDC84\uDC88-\uDC8E\uDC90\uDC92-\uDCA9\uDCAB-\uDCFC\uDCFF-\uDD3D\uDD4B-\uDD4E\uDD50-\uDD67\uDDA4\uDDFB-\uDE2D\uDE2F-\uDE34\uDE37-\uDE41\uDE43\uDE44\uDE48-\uDE4A\uDE80-\uDEA2\uDEA4-\uDEB3\uDEB7-\uDEBF\uDEC1-\uDEC5\uDED0-\uDED2\uDED5-\uDED8\uDEDC-\uDEDF\uDEEB\uDEEC\uDEF4-\uDEFC\uDFE0-\uDFEB\uDFF0]|\uDC08(?:\u200D\u2B1B)?|\uDC15(?:\u200D\uD83E\uDDBA)?|\uDC26(?:\u200D(?:\u2B1B|\uD83D\uDD25))?|\uDC3B(?:\u200D\u2744\uFE0F?)?|\uDC41\uFE0F?(?:\u200D\uD83D\uDDE8\uFE0F?)?|\uDC68(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDC68\uDC69]\u200D\uD83D(?:\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?)|[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?)|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]))|\uD83C(?:\uDFFB(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFC-\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFC-\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFC(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFD-\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFD(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFE(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFD\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFF(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFE])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFE]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?))?|\uDC69(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?[\uDC68\uDC69]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?|\uDC69\u200D\uD83D(?:\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?))|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]))|\uD83C(?:\uDFFB(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFC-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFC-\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFC-\uDFFF])))?|\uDFFC(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB\uDFFD-\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFD-\uDFFF])))?|\uDFFD(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])))?|\uDFFE(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB-\uDFFD\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFD\uDFFF])))?|\uDFFF(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFE])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB-\uDFFE]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFE])))?))?|\uDD75(?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?(?:\u200D[\u2640\u2642]\uFE0F?)?|\uDE2E(?:\u200D\uD83D\uDCA8)?|\uDE35(?:\u200D\uD83D\uDCAB)?|\uDE36(?:\u200D\uD83C\uDF2B\uFE0F?)?|\uDE42(?:\u200D[\u2194\u2195]\uFE0F?)?|\uDEB6(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D(?:[\u2640\u2642]\uFE0F?(?:\u200D\u27A1\uFE0F?)?|\u27A1\uFE0F?))?)|\uD83E(?:[\uDD0C\uDD0F\uDD18-\uDD1F\uDD30-\uDD34\uDD36\uDD77\uDDB5\uDDB6\uDDBB\uDDD2\uDDD3\uDDD5\uDEC3-\uDEC5\uDEF0\uDEF2-\uDEF8](?:\uD83C[\uDFFB-\uDFFF])?|[\uDD26\uDD35\uDD37-\uDD39\uDD3C-\uDD3E\uDDB8\uDDB9\uDDCD\uDDCF\uDDD4\uDDD6-\uDDDD](?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDDDE\uDDDF](?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDD0D\uDD0E\uDD10-\uDD17\uDD20-\uDD25\uDD27-\uDD2F\uDD3A\uDD3F-\uDD45\uDD47-\uDD76\uDD78-\uDDB4\uDDB7\uDDBA\uDDBC-\uDDCC\uDDD0\uDDE0-\uDDFF\uDE70-\uDE7C\uDE80-\uDE8A\uDE8E-\uDEC2\uDEC6\uDEC8\uDECD-\uDEDC\uDEDF-\uDEEA\uDEEF]|\uDDCE(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D(?:[\u2640\u2642]\uFE0F?(?:\u200D\u27A1\uFE0F?)?|\u27A1\uFE0F?))?|\uDDD1(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1|\uDDD1\u200D\uD83E\uDDD2(?:\u200D\uD83E\uDDD2)?|\uDDD2(?:\u200D\uD83E\uDDD2)?))|\uD83C(?:\uDFFB(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFC-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFC-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFC-\uDFFF])))?|\uDFFC(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB\uDFFD-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFD-\uDFFF])))?|\uDFFD(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])))?|\uDFFE(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB-\uDFFD\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFD\uDFFF])))?|\uDFFF(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB-\uDFFE]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFE])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFE])))?))?|\uDEF1(?:\uD83C(?:\uDFFB(?:\u200D\uD83E\uDEF2\uD83C[\uDFFC-\uDFFF])?|\uDFFC(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB\uDFFD-\uDFFF])?|\uDFFD(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])?|\uDFFE(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB-\uDFFD\uDFFF])?|\uDFFF(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB-\uDFFE])?))?)/g.source})(?!\uFE0E)`, "g"), P2e = ti((e) => {
-  const t = e.marpit.options.emoji, r = t.twemoji || {}, n = r.ext || "svg", i = (o) => R2e.parse(o, { attributes: () => ({ "data-marp-twemoji": "" }), base: r.base || void 0, ext: `.${n}`, size: n === "svg" ? "svg" : void 0 }), a = (o, s) => i(o[s].content);
+var P2e = { angry: [">:(", ">:-("], blush: [':")', ':-")'], broken_heart: ["</3", "<\\3"], confused: [":/", ":-/"], cry: [":'(", ":'-(", ":,(", ":,-("], frowning: [":(", ":-("], heart: ["<3"], imp: ["]:(", "]:-("], innocent: ["o:)", "O:)", "o:-)", "O:-)", "0:)", "0:-)"], joy: [":')", ":'-)", ":,)", ":,-)", ":'D", ":'-D", ":,D", ":,-D"], kissing: [":*", ":-*"], laughing: ["x-)", "X-)"], neutral_face: [":|", ":-|"], open_mouth: [":o", ":-o", ":O", ":-O"], rage: [":@", ":-@"], smile: [":D", ":-D"], smiley: [":)", ":-)"], smiling_imp: ["]:)", "]:-)"], sob: [":,'(", ":,'-(", ";(", ";-("], stuck_out_tongue: [":P", ":-P"], sunglasses: ["8-)", "B-)"], sweat: [",:(", ",:-("], sweat_smile: [",:)", ",:-)"], unamused: [":s", ":-S", ":z", ":-Z", ":$", ":-$"], wink: [";)", ";-)"] }, F2e = { 100: "\u{1F4AF}", 1234: "\u{1F522}", grinning: "\u{1F600}", smiley: "\u{1F603}", smile: "\u{1F604}", grin: "\u{1F601}", laughing: "\u{1F606}", satisfied: "\u{1F606}", sweat_smile: "\u{1F605}", rofl: "\u{1F923}", joy: "\u{1F602}", slightly_smiling_face: "\u{1F642}", upside_down_face: "\u{1F643}", melting_face: "\u{1FAE0}", wink: "\u{1F609}", blush: "\u{1F60A}", innocent: "\u{1F607}", smiling_face_with_three_hearts: "\u{1F970}", heart_eyes: "\u{1F60D}", star_struck: "\u{1F929}", kissing_heart: "\u{1F618}", kissing: "\u{1F617}", relaxed: "\u263A\uFE0F", kissing_closed_eyes: "\u{1F61A}", kissing_smiling_eyes: "\u{1F619}", smiling_face_with_tear: "\u{1F972}", yum: "\u{1F60B}", stuck_out_tongue: "\u{1F61B}", stuck_out_tongue_winking_eye: "\u{1F61C}", zany_face: "\u{1F92A}", stuck_out_tongue_closed_eyes: "\u{1F61D}", money_mouth_face: "\u{1F911}", hugs: "\u{1F917}", hand_over_mouth: "\u{1F92D}", face_with_open_eyes_and_hand_over_mouth: "\u{1FAE2}", face_with_peeking_eye: "\u{1FAE3}", shushing_face: "\u{1F92B}", thinking: "\u{1F914}", saluting_face: "\u{1FAE1}", zipper_mouth_face: "\u{1F910}", raised_eyebrow: "\u{1F928}", neutral_face: "\u{1F610}", expressionless: "\u{1F611}", no_mouth: "\u{1F636}", dotted_line_face: "\u{1FAE5}", face_in_clouds: "\u{1F636}\u200D\u{1F32B}\uFE0F", smirk: "\u{1F60F}", unamused: "\u{1F612}", roll_eyes: "\u{1F644}", grimacing: "\u{1F62C}", face_exhaling: "\u{1F62E}\u200D\u{1F4A8}", lying_face: "\u{1F925}", shaking_face: "\u{1FAE8}", relieved: "\u{1F60C}", pensive: "\u{1F614}", sleepy: "\u{1F62A}", drooling_face: "\u{1F924}", sleeping: "\u{1F634}", mask: "\u{1F637}", face_with_thermometer: "\u{1F912}", face_with_head_bandage: "\u{1F915}", nauseated_face: "\u{1F922}", vomiting_face: "\u{1F92E}", sneezing_face: "\u{1F927}", hot_face: "\u{1F975}", cold_face: "\u{1F976}", woozy_face: "\u{1F974}", dizzy_face: "\u{1F635}", face_with_spiral_eyes: "\u{1F635}\u200D\u{1F4AB}", exploding_head: "\u{1F92F}", cowboy_hat_face: "\u{1F920}", partying_face: "\u{1F973}", disguised_face: "\u{1F978}", sunglasses: "\u{1F60E}", nerd_face: "\u{1F913}", monocle_face: "\u{1F9D0}", confused: "\u{1F615}", face_with_diagonal_mouth: "\u{1FAE4}", worried: "\u{1F61F}", slightly_frowning_face: "\u{1F641}", frowning_face: "\u2639\uFE0F", open_mouth: "\u{1F62E}", hushed: "\u{1F62F}", astonished: "\u{1F632}", flushed: "\u{1F633}", pleading_face: "\u{1F97A}", face_holding_back_tears: "\u{1F979}", frowning: "\u{1F626}", anguished: "\u{1F627}", fearful: "\u{1F628}", cold_sweat: "\u{1F630}", disappointed_relieved: "\u{1F625}", cry: "\u{1F622}", sob: "\u{1F62D}", scream: "\u{1F631}", confounded: "\u{1F616}", persevere: "\u{1F623}", disappointed: "\u{1F61E}", sweat: "\u{1F613}", weary: "\u{1F629}", tired_face: "\u{1F62B}", yawning_face: "\u{1F971}", triumph: "\u{1F624}", rage: "\u{1F621}", pout: "\u{1F621}", angry: "\u{1F620}", cursing_face: "\u{1F92C}", smiling_imp: "\u{1F608}", imp: "\u{1F47F}", skull: "\u{1F480}", skull_and_crossbones: "\u2620\uFE0F", hankey: "\u{1F4A9}", poop: "\u{1F4A9}", shit: "\u{1F4A9}", clown_face: "\u{1F921}", japanese_ogre: "\u{1F479}", japanese_goblin: "\u{1F47A}", ghost: "\u{1F47B}", alien: "\u{1F47D}", space_invader: "\u{1F47E}", robot: "\u{1F916}", smiley_cat: "\u{1F63A}", smile_cat: "\u{1F638}", joy_cat: "\u{1F639}", heart_eyes_cat: "\u{1F63B}", smirk_cat: "\u{1F63C}", kissing_cat: "\u{1F63D}", scream_cat: "\u{1F640}", crying_cat_face: "\u{1F63F}", pouting_cat: "\u{1F63E}", see_no_evil: "\u{1F648}", hear_no_evil: "\u{1F649}", speak_no_evil: "\u{1F64A}", love_letter: "\u{1F48C}", cupid: "\u{1F498}", gift_heart: "\u{1F49D}", sparkling_heart: "\u{1F496}", heartpulse: "\u{1F497}", heartbeat: "\u{1F493}", revolving_hearts: "\u{1F49E}", two_hearts: "\u{1F495}", heart_decoration: "\u{1F49F}", heavy_heart_exclamation: "\u2763\uFE0F", broken_heart: "\u{1F494}", heart_on_fire: "\u2764\uFE0F\u200D\u{1F525}", mending_heart: "\u2764\uFE0F\u200D\u{1FA79}", heart: "\u2764\uFE0F", pink_heart: "\u{1FA77}", orange_heart: "\u{1F9E1}", yellow_heart: "\u{1F49B}", green_heart: "\u{1F49A}", blue_heart: "\u{1F499}", light_blue_heart: "\u{1FA75}", purple_heart: "\u{1F49C}", brown_heart: "\u{1F90E}", black_heart: "\u{1F5A4}", grey_heart: "\u{1FA76}", white_heart: "\u{1F90D}", kiss: "\u{1F48B}", anger: "\u{1F4A2}", boom: "\u{1F4A5}", collision: "\u{1F4A5}", dizzy: "\u{1F4AB}", sweat_drops: "\u{1F4A6}", dash: "\u{1F4A8}", hole: "\u{1F573}\uFE0F", speech_balloon: "\u{1F4AC}", eye_speech_bubble: "\u{1F441}\uFE0F\u200D\u{1F5E8}\uFE0F", left_speech_bubble: "\u{1F5E8}\uFE0F", right_anger_bubble: "\u{1F5EF}\uFE0F", thought_balloon: "\u{1F4AD}", zzz: "\u{1F4A4}", wave: "\u{1F44B}", raised_back_of_hand: "\u{1F91A}", raised_hand_with_fingers_splayed: "\u{1F590}\uFE0F", hand: "\u270B", raised_hand: "\u270B", vulcan_salute: "\u{1F596}", rightwards_hand: "\u{1FAF1}", leftwards_hand: "\u{1FAF2}", palm_down_hand: "\u{1FAF3}", palm_up_hand: "\u{1FAF4}", leftwards_pushing_hand: "\u{1FAF7}", rightwards_pushing_hand: "\u{1FAF8}", ok_hand: "\u{1F44C}", pinched_fingers: "\u{1F90C}", pinching_hand: "\u{1F90F}", v: "\u270C\uFE0F", crossed_fingers: "\u{1F91E}", hand_with_index_finger_and_thumb_crossed: "\u{1FAF0}", love_you_gesture: "\u{1F91F}", metal: "\u{1F918}", call_me_hand: "\u{1F919}", point_left: "\u{1F448}", point_right: "\u{1F449}", point_up_2: "\u{1F446}", middle_finger: "\u{1F595}", fu: "\u{1F595}", point_down: "\u{1F447}", point_up: "\u261D\uFE0F", index_pointing_at_the_viewer: "\u{1FAF5}", "+1": "\u{1F44D}", thumbsup: "\u{1F44D}", "-1": "\u{1F44E}", thumbsdown: "\u{1F44E}", fist_raised: "\u270A", fist: "\u270A", fist_oncoming: "\u{1F44A}", facepunch: "\u{1F44A}", punch: "\u{1F44A}", fist_left: "\u{1F91B}", fist_right: "\u{1F91C}", clap: "\u{1F44F}", raised_hands: "\u{1F64C}", heart_hands: "\u{1FAF6}", open_hands: "\u{1F450}", palms_up_together: "\u{1F932}", handshake: "\u{1F91D}", pray: "\u{1F64F}", writing_hand: "\u270D\uFE0F", nail_care: "\u{1F485}", selfie: "\u{1F933}", muscle: "\u{1F4AA}", mechanical_arm: "\u{1F9BE}", mechanical_leg: "\u{1F9BF}", leg: "\u{1F9B5}", foot: "\u{1F9B6}", ear: "\u{1F442}", ear_with_hearing_aid: "\u{1F9BB}", nose: "\u{1F443}", brain: "\u{1F9E0}", anatomical_heart: "\u{1FAC0}", lungs: "\u{1FAC1}", tooth: "\u{1F9B7}", bone: "\u{1F9B4}", eyes: "\u{1F440}", eye: "\u{1F441}\uFE0F", tongue: "\u{1F445}", lips: "\u{1F444}", biting_lip: "\u{1FAE6}", baby: "\u{1F476}", child: "\u{1F9D2}", boy: "\u{1F466}", girl: "\u{1F467}", adult: "\u{1F9D1}", blond_haired_person: "\u{1F471}", man: "\u{1F468}", bearded_person: "\u{1F9D4}", man_beard: "\u{1F9D4}\u200D\u2642\uFE0F", woman_beard: "\u{1F9D4}\u200D\u2640\uFE0F", red_haired_man: "\u{1F468}\u200D\u{1F9B0}", curly_haired_man: "\u{1F468}\u200D\u{1F9B1}", white_haired_man: "\u{1F468}\u200D\u{1F9B3}", bald_man: "\u{1F468}\u200D\u{1F9B2}", woman: "\u{1F469}", red_haired_woman: "\u{1F469}\u200D\u{1F9B0}", person_red_hair: "\u{1F9D1}\u200D\u{1F9B0}", curly_haired_woman: "\u{1F469}\u200D\u{1F9B1}", person_curly_hair: "\u{1F9D1}\u200D\u{1F9B1}", white_haired_woman: "\u{1F469}\u200D\u{1F9B3}", person_white_hair: "\u{1F9D1}\u200D\u{1F9B3}", bald_woman: "\u{1F469}\u200D\u{1F9B2}", person_bald: "\u{1F9D1}\u200D\u{1F9B2}", blond_haired_woman: "\u{1F471}\u200D\u2640\uFE0F", blonde_woman: "\u{1F471}\u200D\u2640\uFE0F", blond_haired_man: "\u{1F471}\u200D\u2642\uFE0F", older_adult: "\u{1F9D3}", older_man: "\u{1F474}", older_woman: "\u{1F475}", frowning_person: "\u{1F64D}", frowning_man: "\u{1F64D}\u200D\u2642\uFE0F", frowning_woman: "\u{1F64D}\u200D\u2640\uFE0F", pouting_face: "\u{1F64E}", pouting_man: "\u{1F64E}\u200D\u2642\uFE0F", pouting_woman: "\u{1F64E}\u200D\u2640\uFE0F", no_good: "\u{1F645}", no_good_man: "\u{1F645}\u200D\u2642\uFE0F", ng_man: "\u{1F645}\u200D\u2642\uFE0F", no_good_woman: "\u{1F645}\u200D\u2640\uFE0F", ng_woman: "\u{1F645}\u200D\u2640\uFE0F", ok_person: "\u{1F646}", ok_man: "\u{1F646}\u200D\u2642\uFE0F", ok_woman: "\u{1F646}\u200D\u2640\uFE0F", tipping_hand_person: "\u{1F481}", information_desk_person: "\u{1F481}", tipping_hand_man: "\u{1F481}\u200D\u2642\uFE0F", sassy_man: "\u{1F481}\u200D\u2642\uFE0F", tipping_hand_woman: "\u{1F481}\u200D\u2640\uFE0F", sassy_woman: "\u{1F481}\u200D\u2640\uFE0F", raising_hand: "\u{1F64B}", raising_hand_man: "\u{1F64B}\u200D\u2642\uFE0F", raising_hand_woman: "\u{1F64B}\u200D\u2640\uFE0F", deaf_person: "\u{1F9CF}", deaf_man: "\u{1F9CF}\u200D\u2642\uFE0F", deaf_woman: "\u{1F9CF}\u200D\u2640\uFE0F", bow: "\u{1F647}", bowing_man: "\u{1F647}\u200D\u2642\uFE0F", bowing_woman: "\u{1F647}\u200D\u2640\uFE0F", facepalm: "\u{1F926}", man_facepalming: "\u{1F926}\u200D\u2642\uFE0F", woman_facepalming: "\u{1F926}\u200D\u2640\uFE0F", shrug: "\u{1F937}", man_shrugging: "\u{1F937}\u200D\u2642\uFE0F", woman_shrugging: "\u{1F937}\u200D\u2640\uFE0F", health_worker: "\u{1F9D1}\u200D\u2695\uFE0F", man_health_worker: "\u{1F468}\u200D\u2695\uFE0F", woman_health_worker: "\u{1F469}\u200D\u2695\uFE0F", student: "\u{1F9D1}\u200D\u{1F393}", man_student: "\u{1F468}\u200D\u{1F393}", woman_student: "\u{1F469}\u200D\u{1F393}", teacher: "\u{1F9D1}\u200D\u{1F3EB}", man_teacher: "\u{1F468}\u200D\u{1F3EB}", woman_teacher: "\u{1F469}\u200D\u{1F3EB}", judge: "\u{1F9D1}\u200D\u2696\uFE0F", man_judge: "\u{1F468}\u200D\u2696\uFE0F", woman_judge: "\u{1F469}\u200D\u2696\uFE0F", farmer: "\u{1F9D1}\u200D\u{1F33E}", man_farmer: "\u{1F468}\u200D\u{1F33E}", woman_farmer: "\u{1F469}\u200D\u{1F33E}", cook: "\u{1F9D1}\u200D\u{1F373}", man_cook: "\u{1F468}\u200D\u{1F373}", woman_cook: "\u{1F469}\u200D\u{1F373}", mechanic: "\u{1F9D1}\u200D\u{1F527}", man_mechanic: "\u{1F468}\u200D\u{1F527}", woman_mechanic: "\u{1F469}\u200D\u{1F527}", factory_worker: "\u{1F9D1}\u200D\u{1F3ED}", man_factory_worker: "\u{1F468}\u200D\u{1F3ED}", woman_factory_worker: "\u{1F469}\u200D\u{1F3ED}", office_worker: "\u{1F9D1}\u200D\u{1F4BC}", man_office_worker: "\u{1F468}\u200D\u{1F4BC}", woman_office_worker: "\u{1F469}\u200D\u{1F4BC}", scientist: "\u{1F9D1}\u200D\u{1F52C}", man_scientist: "\u{1F468}\u200D\u{1F52C}", woman_scientist: "\u{1F469}\u200D\u{1F52C}", technologist: "\u{1F9D1}\u200D\u{1F4BB}", man_technologist: "\u{1F468}\u200D\u{1F4BB}", woman_technologist: "\u{1F469}\u200D\u{1F4BB}", singer: "\u{1F9D1}\u200D\u{1F3A4}", man_singer: "\u{1F468}\u200D\u{1F3A4}", woman_singer: "\u{1F469}\u200D\u{1F3A4}", artist: "\u{1F9D1}\u200D\u{1F3A8}", man_artist: "\u{1F468}\u200D\u{1F3A8}", woman_artist: "\u{1F469}\u200D\u{1F3A8}", pilot: "\u{1F9D1}\u200D\u2708\uFE0F", man_pilot: "\u{1F468}\u200D\u2708\uFE0F", woman_pilot: "\u{1F469}\u200D\u2708\uFE0F", astronaut: "\u{1F9D1}\u200D\u{1F680}", man_astronaut: "\u{1F468}\u200D\u{1F680}", woman_astronaut: "\u{1F469}\u200D\u{1F680}", firefighter: "\u{1F9D1}\u200D\u{1F692}", man_firefighter: "\u{1F468}\u200D\u{1F692}", woman_firefighter: "\u{1F469}\u200D\u{1F692}", police_officer: "\u{1F46E}", cop: "\u{1F46E}", policeman: "\u{1F46E}\u200D\u2642\uFE0F", policewoman: "\u{1F46E}\u200D\u2640\uFE0F", detective: "\u{1F575}\uFE0F", male_detective: "\u{1F575}\uFE0F\u200D\u2642\uFE0F", female_detective: "\u{1F575}\uFE0F\u200D\u2640\uFE0F", guard: "\u{1F482}", guardsman: "\u{1F482}\u200D\u2642\uFE0F", guardswoman: "\u{1F482}\u200D\u2640\uFE0F", ninja: "\u{1F977}", construction_worker: "\u{1F477}", construction_worker_man: "\u{1F477}\u200D\u2642\uFE0F", construction_worker_woman: "\u{1F477}\u200D\u2640\uFE0F", person_with_crown: "\u{1FAC5}", prince: "\u{1F934}", princess: "\u{1F478}", person_with_turban: "\u{1F473}", man_with_turban: "\u{1F473}\u200D\u2642\uFE0F", woman_with_turban: "\u{1F473}\u200D\u2640\uFE0F", man_with_gua_pi_mao: "\u{1F472}", woman_with_headscarf: "\u{1F9D5}", person_in_tuxedo: "\u{1F935}", man_in_tuxedo: "\u{1F935}\u200D\u2642\uFE0F", woman_in_tuxedo: "\u{1F935}\u200D\u2640\uFE0F", person_with_veil: "\u{1F470}", man_with_veil: "\u{1F470}\u200D\u2642\uFE0F", woman_with_veil: "\u{1F470}\u200D\u2640\uFE0F", bride_with_veil: "\u{1F470}\u200D\u2640\uFE0F", pregnant_woman: "\u{1F930}", pregnant_man: "\u{1FAC3}", pregnant_person: "\u{1FAC4}", breast_feeding: "\u{1F931}", woman_feeding_baby: "\u{1F469}\u200D\u{1F37C}", man_feeding_baby: "\u{1F468}\u200D\u{1F37C}", person_feeding_baby: "\u{1F9D1}\u200D\u{1F37C}", angel: "\u{1F47C}", santa: "\u{1F385}", mrs_claus: "\u{1F936}", mx_claus: "\u{1F9D1}\u200D\u{1F384}", superhero: "\u{1F9B8}", superhero_man: "\u{1F9B8}\u200D\u2642\uFE0F", superhero_woman: "\u{1F9B8}\u200D\u2640\uFE0F", supervillain: "\u{1F9B9}", supervillain_man: "\u{1F9B9}\u200D\u2642\uFE0F", supervillain_woman: "\u{1F9B9}\u200D\u2640\uFE0F", mage: "\u{1F9D9}", mage_man: "\u{1F9D9}\u200D\u2642\uFE0F", mage_woman: "\u{1F9D9}\u200D\u2640\uFE0F", fairy: "\u{1F9DA}", fairy_man: "\u{1F9DA}\u200D\u2642\uFE0F", fairy_woman: "\u{1F9DA}\u200D\u2640\uFE0F", vampire: "\u{1F9DB}", vampire_man: "\u{1F9DB}\u200D\u2642\uFE0F", vampire_woman: "\u{1F9DB}\u200D\u2640\uFE0F", merperson: "\u{1F9DC}", merman: "\u{1F9DC}\u200D\u2642\uFE0F", mermaid: "\u{1F9DC}\u200D\u2640\uFE0F", elf: "\u{1F9DD}", elf_man: "\u{1F9DD}\u200D\u2642\uFE0F", elf_woman: "\u{1F9DD}\u200D\u2640\uFE0F", genie: "\u{1F9DE}", genie_man: "\u{1F9DE}\u200D\u2642\uFE0F", genie_woman: "\u{1F9DE}\u200D\u2640\uFE0F", zombie: "\u{1F9DF}", zombie_man: "\u{1F9DF}\u200D\u2642\uFE0F", zombie_woman: "\u{1F9DF}\u200D\u2640\uFE0F", troll: "\u{1F9CC}", massage: "\u{1F486}", massage_man: "\u{1F486}\u200D\u2642\uFE0F", massage_woman: "\u{1F486}\u200D\u2640\uFE0F", haircut: "\u{1F487}", haircut_man: "\u{1F487}\u200D\u2642\uFE0F", haircut_woman: "\u{1F487}\u200D\u2640\uFE0F", walking: "\u{1F6B6}", walking_man: "\u{1F6B6}\u200D\u2642\uFE0F", walking_woman: "\u{1F6B6}\u200D\u2640\uFE0F", standing_person: "\u{1F9CD}", standing_man: "\u{1F9CD}\u200D\u2642\uFE0F", standing_woman: "\u{1F9CD}\u200D\u2640\uFE0F", kneeling_person: "\u{1F9CE}", kneeling_man: "\u{1F9CE}\u200D\u2642\uFE0F", kneeling_woman: "\u{1F9CE}\u200D\u2640\uFE0F", person_with_probing_cane: "\u{1F9D1}\u200D\u{1F9AF}", man_with_probing_cane: "\u{1F468}\u200D\u{1F9AF}", woman_with_probing_cane: "\u{1F469}\u200D\u{1F9AF}", person_in_motorized_wheelchair: "\u{1F9D1}\u200D\u{1F9BC}", man_in_motorized_wheelchair: "\u{1F468}\u200D\u{1F9BC}", woman_in_motorized_wheelchair: "\u{1F469}\u200D\u{1F9BC}", person_in_manual_wheelchair: "\u{1F9D1}\u200D\u{1F9BD}", man_in_manual_wheelchair: "\u{1F468}\u200D\u{1F9BD}", woman_in_manual_wheelchair: "\u{1F469}\u200D\u{1F9BD}", runner: "\u{1F3C3}", running: "\u{1F3C3}", running_man: "\u{1F3C3}\u200D\u2642\uFE0F", running_woman: "\u{1F3C3}\u200D\u2640\uFE0F", woman_dancing: "\u{1F483}", dancer: "\u{1F483}", man_dancing: "\u{1F57A}", business_suit_levitating: "\u{1F574}\uFE0F", dancers: "\u{1F46F}", dancing_men: "\u{1F46F}\u200D\u2642\uFE0F", dancing_women: "\u{1F46F}\u200D\u2640\uFE0F", sauna_person: "\u{1F9D6}", sauna_man: "\u{1F9D6}\u200D\u2642\uFE0F", sauna_woman: "\u{1F9D6}\u200D\u2640\uFE0F", climbing: "\u{1F9D7}", climbing_man: "\u{1F9D7}\u200D\u2642\uFE0F", climbing_woman: "\u{1F9D7}\u200D\u2640\uFE0F", person_fencing: "\u{1F93A}", horse_racing: "\u{1F3C7}", skier: "\u26F7\uFE0F", snowboarder: "\u{1F3C2}", golfing: "\u{1F3CC}\uFE0F", golfing_man: "\u{1F3CC}\uFE0F\u200D\u2642\uFE0F", golfing_woman: "\u{1F3CC}\uFE0F\u200D\u2640\uFE0F", surfer: "\u{1F3C4}", surfing_man: "\u{1F3C4}\u200D\u2642\uFE0F", surfing_woman: "\u{1F3C4}\u200D\u2640\uFE0F", rowboat: "\u{1F6A3}", rowing_man: "\u{1F6A3}\u200D\u2642\uFE0F", rowing_woman: "\u{1F6A3}\u200D\u2640\uFE0F", swimmer: "\u{1F3CA}", swimming_man: "\u{1F3CA}\u200D\u2642\uFE0F", swimming_woman: "\u{1F3CA}\u200D\u2640\uFE0F", bouncing_ball_person: "\u26F9\uFE0F", bouncing_ball_man: "\u26F9\uFE0F\u200D\u2642\uFE0F", basketball_man: "\u26F9\uFE0F\u200D\u2642\uFE0F", bouncing_ball_woman: "\u26F9\uFE0F\u200D\u2640\uFE0F", basketball_woman: "\u26F9\uFE0F\u200D\u2640\uFE0F", weight_lifting: "\u{1F3CB}\uFE0F", weight_lifting_man: "\u{1F3CB}\uFE0F\u200D\u2642\uFE0F", weight_lifting_woman: "\u{1F3CB}\uFE0F\u200D\u2640\uFE0F", bicyclist: "\u{1F6B4}", biking_man: "\u{1F6B4}\u200D\u2642\uFE0F", biking_woman: "\u{1F6B4}\u200D\u2640\uFE0F", mountain_bicyclist: "\u{1F6B5}", mountain_biking_man: "\u{1F6B5}\u200D\u2642\uFE0F", mountain_biking_woman: "\u{1F6B5}\u200D\u2640\uFE0F", cartwheeling: "\u{1F938}", man_cartwheeling: "\u{1F938}\u200D\u2642\uFE0F", woman_cartwheeling: "\u{1F938}\u200D\u2640\uFE0F", wrestling: "\u{1F93C}", men_wrestling: "\u{1F93C}\u200D\u2642\uFE0F", women_wrestling: "\u{1F93C}\u200D\u2640\uFE0F", water_polo: "\u{1F93D}", man_playing_water_polo: "\u{1F93D}\u200D\u2642\uFE0F", woman_playing_water_polo: "\u{1F93D}\u200D\u2640\uFE0F", handball_person: "\u{1F93E}", man_playing_handball: "\u{1F93E}\u200D\u2642\uFE0F", woman_playing_handball: "\u{1F93E}\u200D\u2640\uFE0F", juggling_person: "\u{1F939}", man_juggling: "\u{1F939}\u200D\u2642\uFE0F", woman_juggling: "\u{1F939}\u200D\u2640\uFE0F", lotus_position: "\u{1F9D8}", lotus_position_man: "\u{1F9D8}\u200D\u2642\uFE0F", lotus_position_woman: "\u{1F9D8}\u200D\u2640\uFE0F", bath: "\u{1F6C0}", sleeping_bed: "\u{1F6CC}", people_holding_hands: "\u{1F9D1}\u200D\u{1F91D}\u200D\u{1F9D1}", two_women_holding_hands: "\u{1F46D}", couple: "\u{1F46B}", two_men_holding_hands: "\u{1F46C}", couplekiss: "\u{1F48F}", couplekiss_man_woman: "\u{1F469}\u200D\u2764\uFE0F\u200D\u{1F48B}\u200D\u{1F468}", couplekiss_man_man: "\u{1F468}\u200D\u2764\uFE0F\u200D\u{1F48B}\u200D\u{1F468}", couplekiss_woman_woman: "\u{1F469}\u200D\u2764\uFE0F\u200D\u{1F48B}\u200D\u{1F469}", couple_with_heart: "\u{1F491}", couple_with_heart_woman_man: "\u{1F469}\u200D\u2764\uFE0F\u200D\u{1F468}", couple_with_heart_man_man: "\u{1F468}\u200D\u2764\uFE0F\u200D\u{1F468}", couple_with_heart_woman_woman: "\u{1F469}\u200D\u2764\uFE0F\u200D\u{1F469}", family: "\u{1F46A}", family_man_woman_boy: "\u{1F468}\u200D\u{1F469}\u200D\u{1F466}", family_man_woman_girl: "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}", family_man_woman_girl_boy: "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466}", family_man_woman_boy_boy: "\u{1F468}\u200D\u{1F469}\u200D\u{1F466}\u200D\u{1F466}", family_man_woman_girl_girl: "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F467}", family_man_man_boy: "\u{1F468}\u200D\u{1F468}\u200D\u{1F466}", family_man_man_girl: "\u{1F468}\u200D\u{1F468}\u200D\u{1F467}", family_man_man_girl_boy: "\u{1F468}\u200D\u{1F468}\u200D\u{1F467}\u200D\u{1F466}", family_man_man_boy_boy: "\u{1F468}\u200D\u{1F468}\u200D\u{1F466}\u200D\u{1F466}", family_man_man_girl_girl: "\u{1F468}\u200D\u{1F468}\u200D\u{1F467}\u200D\u{1F467}", family_woman_woman_boy: "\u{1F469}\u200D\u{1F469}\u200D\u{1F466}", family_woman_woman_girl: "\u{1F469}\u200D\u{1F469}\u200D\u{1F467}", family_woman_woman_girl_boy: "\u{1F469}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466}", family_woman_woman_boy_boy: "\u{1F469}\u200D\u{1F469}\u200D\u{1F466}\u200D\u{1F466}", family_woman_woman_girl_girl: "\u{1F469}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F467}", family_man_boy: "\u{1F468}\u200D\u{1F466}", family_man_boy_boy: "\u{1F468}\u200D\u{1F466}\u200D\u{1F466}", family_man_girl: "\u{1F468}\u200D\u{1F467}", family_man_girl_boy: "\u{1F468}\u200D\u{1F467}\u200D\u{1F466}", family_man_girl_girl: "\u{1F468}\u200D\u{1F467}\u200D\u{1F467}", family_woman_boy: "\u{1F469}\u200D\u{1F466}", family_woman_boy_boy: "\u{1F469}\u200D\u{1F466}\u200D\u{1F466}", family_woman_girl: "\u{1F469}\u200D\u{1F467}", family_woman_girl_boy: "\u{1F469}\u200D\u{1F467}\u200D\u{1F466}", family_woman_girl_girl: "\u{1F469}\u200D\u{1F467}\u200D\u{1F467}", speaking_head: "\u{1F5E3}\uFE0F", bust_in_silhouette: "\u{1F464}", busts_in_silhouette: "\u{1F465}", people_hugging: "\u{1FAC2}", footprints: "\u{1F463}", monkey_face: "\u{1F435}", monkey: "\u{1F412}", gorilla: "\u{1F98D}", orangutan: "\u{1F9A7}", dog: "\u{1F436}", dog2: "\u{1F415}", guide_dog: "\u{1F9AE}", service_dog: "\u{1F415}\u200D\u{1F9BA}", poodle: "\u{1F429}", wolf: "\u{1F43A}", fox_face: "\u{1F98A}", raccoon: "\u{1F99D}", cat: "\u{1F431}", cat2: "\u{1F408}", black_cat: "\u{1F408}\u200D\u2B1B", lion: "\u{1F981}", tiger: "\u{1F42F}", tiger2: "\u{1F405}", leopard: "\u{1F406}", horse: "\u{1F434}", moose: "\u{1FACE}", donkey: "\u{1FACF}", racehorse: "\u{1F40E}", unicorn: "\u{1F984}", zebra: "\u{1F993}", deer: "\u{1F98C}", bison: "\u{1F9AC}", cow: "\u{1F42E}", ox: "\u{1F402}", water_buffalo: "\u{1F403}", cow2: "\u{1F404}", pig: "\u{1F437}", pig2: "\u{1F416}", boar: "\u{1F417}", pig_nose: "\u{1F43D}", ram: "\u{1F40F}", sheep: "\u{1F411}", goat: "\u{1F410}", dromedary_camel: "\u{1F42A}", camel: "\u{1F42B}", llama: "\u{1F999}", giraffe: "\u{1F992}", elephant: "\u{1F418}", mammoth: "\u{1F9A3}", rhinoceros: "\u{1F98F}", hippopotamus: "\u{1F99B}", mouse: "\u{1F42D}", mouse2: "\u{1F401}", rat: "\u{1F400}", hamster: "\u{1F439}", rabbit: "\u{1F430}", rabbit2: "\u{1F407}", chipmunk: "\u{1F43F}\uFE0F", beaver: "\u{1F9AB}", hedgehog: "\u{1F994}", bat: "\u{1F987}", bear: "\u{1F43B}", polar_bear: "\u{1F43B}\u200D\u2744\uFE0F", koala: "\u{1F428}", panda_face: "\u{1F43C}", sloth: "\u{1F9A5}", otter: "\u{1F9A6}", skunk: "\u{1F9A8}", kangaroo: "\u{1F998}", badger: "\u{1F9A1}", feet: "\u{1F43E}", paw_prints: "\u{1F43E}", turkey: "\u{1F983}", chicken: "\u{1F414}", rooster: "\u{1F413}", hatching_chick: "\u{1F423}", baby_chick: "\u{1F424}", hatched_chick: "\u{1F425}", bird: "\u{1F426}", penguin: "\u{1F427}", dove: "\u{1F54A}\uFE0F", eagle: "\u{1F985}", duck: "\u{1F986}", swan: "\u{1F9A2}", owl: "\u{1F989}", dodo: "\u{1F9A4}", feather: "\u{1FAB6}", flamingo: "\u{1F9A9}", peacock: "\u{1F99A}", parrot: "\u{1F99C}", wing: "\u{1FABD}", black_bird: "\u{1F426}\u200D\u2B1B", goose: "\u{1FABF}", frog: "\u{1F438}", crocodile: "\u{1F40A}", turtle: "\u{1F422}", lizard: "\u{1F98E}", snake: "\u{1F40D}", dragon_face: "\u{1F432}", dragon: "\u{1F409}", sauropod: "\u{1F995}", "t-rex": "\u{1F996}", whale: "\u{1F433}", whale2: "\u{1F40B}", dolphin: "\u{1F42C}", flipper: "\u{1F42C}", seal: "\u{1F9AD}", fish: "\u{1F41F}", tropical_fish: "\u{1F420}", blowfish: "\u{1F421}", shark: "\u{1F988}", octopus: "\u{1F419}", shell: "\u{1F41A}", coral: "\u{1FAB8}", jellyfish: "\u{1FABC}", snail: "\u{1F40C}", butterfly: "\u{1F98B}", bug: "\u{1F41B}", ant: "\u{1F41C}", bee: "\u{1F41D}", honeybee: "\u{1F41D}", beetle: "\u{1FAB2}", lady_beetle: "\u{1F41E}", cricket: "\u{1F997}", cockroach: "\u{1FAB3}", spider: "\u{1F577}\uFE0F", spider_web: "\u{1F578}\uFE0F", scorpion: "\u{1F982}", mosquito: "\u{1F99F}", fly: "\u{1FAB0}", worm: "\u{1FAB1}", microbe: "\u{1F9A0}", bouquet: "\u{1F490}", cherry_blossom: "\u{1F338}", white_flower: "\u{1F4AE}", lotus: "\u{1FAB7}", rosette: "\u{1F3F5}\uFE0F", rose: "\u{1F339}", wilted_flower: "\u{1F940}", hibiscus: "\u{1F33A}", sunflower: "\u{1F33B}", blossom: "\u{1F33C}", tulip: "\u{1F337}", hyacinth: "\u{1FABB}", seedling: "\u{1F331}", potted_plant: "\u{1FAB4}", evergreen_tree: "\u{1F332}", deciduous_tree: "\u{1F333}", palm_tree: "\u{1F334}", cactus: "\u{1F335}", ear_of_rice: "\u{1F33E}", herb: "\u{1F33F}", shamrock: "\u2618\uFE0F", four_leaf_clover: "\u{1F340}", maple_leaf: "\u{1F341}", fallen_leaf: "\u{1F342}", leaves: "\u{1F343}", empty_nest: "\u{1FAB9}", nest_with_eggs: "\u{1FABA}", mushroom: "\u{1F344}", grapes: "\u{1F347}", melon: "\u{1F348}", watermelon: "\u{1F349}", tangerine: "\u{1F34A}", orange: "\u{1F34A}", mandarin: "\u{1F34A}", lemon: "\u{1F34B}", banana: "\u{1F34C}", pineapple: "\u{1F34D}", mango: "\u{1F96D}", apple: "\u{1F34E}", green_apple: "\u{1F34F}", pear: "\u{1F350}", peach: "\u{1F351}", cherries: "\u{1F352}", strawberry: "\u{1F353}", blueberries: "\u{1FAD0}", kiwi_fruit: "\u{1F95D}", tomato: "\u{1F345}", olive: "\u{1FAD2}", coconut: "\u{1F965}", avocado: "\u{1F951}", eggplant: "\u{1F346}", potato: "\u{1F954}", carrot: "\u{1F955}", corn: "\u{1F33D}", hot_pepper: "\u{1F336}\uFE0F", bell_pepper: "\u{1FAD1}", cucumber: "\u{1F952}", leafy_green: "\u{1F96C}", broccoli: "\u{1F966}", garlic: "\u{1F9C4}", onion: "\u{1F9C5}", peanuts: "\u{1F95C}", beans: "\u{1FAD8}", chestnut: "\u{1F330}", ginger_root: "\u{1FADA}", pea_pod: "\u{1FADB}", bread: "\u{1F35E}", croissant: "\u{1F950}", baguette_bread: "\u{1F956}", flatbread: "\u{1FAD3}", pretzel: "\u{1F968}", bagel: "\u{1F96F}", pancakes: "\u{1F95E}", waffle: "\u{1F9C7}", cheese: "\u{1F9C0}", meat_on_bone: "\u{1F356}", poultry_leg: "\u{1F357}", cut_of_meat: "\u{1F969}", bacon: "\u{1F953}", hamburger: "\u{1F354}", fries: "\u{1F35F}", pizza: "\u{1F355}", hotdog: "\u{1F32D}", sandwich: "\u{1F96A}", taco: "\u{1F32E}", burrito: "\u{1F32F}", tamale: "\u{1FAD4}", stuffed_flatbread: "\u{1F959}", falafel: "\u{1F9C6}", egg: "\u{1F95A}", fried_egg: "\u{1F373}", shallow_pan_of_food: "\u{1F958}", stew: "\u{1F372}", fondue: "\u{1FAD5}", bowl_with_spoon: "\u{1F963}", green_salad: "\u{1F957}", popcorn: "\u{1F37F}", butter: "\u{1F9C8}", salt: "\u{1F9C2}", canned_food: "\u{1F96B}", bento: "\u{1F371}", rice_cracker: "\u{1F358}", rice_ball: "\u{1F359}", rice: "\u{1F35A}", curry: "\u{1F35B}", ramen: "\u{1F35C}", spaghetti: "\u{1F35D}", sweet_potato: "\u{1F360}", oden: "\u{1F362}", sushi: "\u{1F363}", fried_shrimp: "\u{1F364}", fish_cake: "\u{1F365}", moon_cake: "\u{1F96E}", dango: "\u{1F361}", dumpling: "\u{1F95F}", fortune_cookie: "\u{1F960}", takeout_box: "\u{1F961}", crab: "\u{1F980}", lobster: "\u{1F99E}", shrimp: "\u{1F990}", squid: "\u{1F991}", oyster: "\u{1F9AA}", icecream: "\u{1F366}", shaved_ice: "\u{1F367}", ice_cream: "\u{1F368}", doughnut: "\u{1F369}", cookie: "\u{1F36A}", birthday: "\u{1F382}", cake: "\u{1F370}", cupcake: "\u{1F9C1}", pie: "\u{1F967}", chocolate_bar: "\u{1F36B}", candy: "\u{1F36C}", lollipop: "\u{1F36D}", custard: "\u{1F36E}", honey_pot: "\u{1F36F}", baby_bottle: "\u{1F37C}", milk_glass: "\u{1F95B}", coffee: "\u2615", teapot: "\u{1FAD6}", tea: "\u{1F375}", sake: "\u{1F376}", champagne: "\u{1F37E}", wine_glass: "\u{1F377}", cocktail: "\u{1F378}", tropical_drink: "\u{1F379}", beer: "\u{1F37A}", beers: "\u{1F37B}", clinking_glasses: "\u{1F942}", tumbler_glass: "\u{1F943}", pouring_liquid: "\u{1FAD7}", cup_with_straw: "\u{1F964}", bubble_tea: "\u{1F9CB}", beverage_box: "\u{1F9C3}", mate: "\u{1F9C9}", ice_cube: "\u{1F9CA}", chopsticks: "\u{1F962}", plate_with_cutlery: "\u{1F37D}\uFE0F", fork_and_knife: "\u{1F374}", spoon: "\u{1F944}", hocho: "\u{1F52A}", knife: "\u{1F52A}", jar: "\u{1FAD9}", amphora: "\u{1F3FA}", earth_africa: "\u{1F30D}", earth_americas: "\u{1F30E}", earth_asia: "\u{1F30F}", globe_with_meridians: "\u{1F310}", world_map: "\u{1F5FA}\uFE0F", japan: "\u{1F5FE}", compass: "\u{1F9ED}", mountain_snow: "\u{1F3D4}\uFE0F", mountain: "\u26F0\uFE0F", volcano: "\u{1F30B}", mount_fuji: "\u{1F5FB}", camping: "\u{1F3D5}\uFE0F", beach_umbrella: "\u{1F3D6}\uFE0F", desert: "\u{1F3DC}\uFE0F", desert_island: "\u{1F3DD}\uFE0F", national_park: "\u{1F3DE}\uFE0F", stadium: "\u{1F3DF}\uFE0F", classical_building: "\u{1F3DB}\uFE0F", building_construction: "\u{1F3D7}\uFE0F", bricks: "\u{1F9F1}", rock: "\u{1FAA8}", wood: "\u{1FAB5}", hut: "\u{1F6D6}", houses: "\u{1F3D8}\uFE0F", derelict_house: "\u{1F3DA}\uFE0F", house: "\u{1F3E0}", house_with_garden: "\u{1F3E1}", office: "\u{1F3E2}", post_office: "\u{1F3E3}", european_post_office: "\u{1F3E4}", hospital: "\u{1F3E5}", bank: "\u{1F3E6}", hotel: "\u{1F3E8}", love_hotel: "\u{1F3E9}", convenience_store: "\u{1F3EA}", school: "\u{1F3EB}", department_store: "\u{1F3EC}", factory: "\u{1F3ED}", japanese_castle: "\u{1F3EF}", european_castle: "\u{1F3F0}", wedding: "\u{1F492}", tokyo_tower: "\u{1F5FC}", statue_of_liberty: "\u{1F5FD}", church: "\u26EA", mosque: "\u{1F54C}", hindu_temple: "\u{1F6D5}", synagogue: "\u{1F54D}", shinto_shrine: "\u26E9\uFE0F", kaaba: "\u{1F54B}", fountain: "\u26F2", tent: "\u26FA", foggy: "\u{1F301}", night_with_stars: "\u{1F303}", cityscape: "\u{1F3D9}\uFE0F", sunrise_over_mountains: "\u{1F304}", sunrise: "\u{1F305}", city_sunset: "\u{1F306}", city_sunrise: "\u{1F307}", bridge_at_night: "\u{1F309}", hotsprings: "\u2668\uFE0F", carousel_horse: "\u{1F3A0}", playground_slide: "\u{1F6DD}", ferris_wheel: "\u{1F3A1}", roller_coaster: "\u{1F3A2}", barber: "\u{1F488}", circus_tent: "\u{1F3AA}", steam_locomotive: "\u{1F682}", railway_car: "\u{1F683}", bullettrain_side: "\u{1F684}", bullettrain_front: "\u{1F685}", train2: "\u{1F686}", metro: "\u{1F687}", light_rail: "\u{1F688}", station: "\u{1F689}", tram: "\u{1F68A}", monorail: "\u{1F69D}", mountain_railway: "\u{1F69E}", train: "\u{1F68B}", bus: "\u{1F68C}", oncoming_bus: "\u{1F68D}", trolleybus: "\u{1F68E}", minibus: "\u{1F690}", ambulance: "\u{1F691}", fire_engine: "\u{1F692}", police_car: "\u{1F693}", oncoming_police_car: "\u{1F694}", taxi: "\u{1F695}", oncoming_taxi: "\u{1F696}", car: "\u{1F697}", red_car: "\u{1F697}", oncoming_automobile: "\u{1F698}", blue_car: "\u{1F699}", pickup_truck: "\u{1F6FB}", truck: "\u{1F69A}", articulated_lorry: "\u{1F69B}", tractor: "\u{1F69C}", racing_car: "\u{1F3CE}\uFE0F", motorcycle: "\u{1F3CD}\uFE0F", motor_scooter: "\u{1F6F5}", manual_wheelchair: "\u{1F9BD}", motorized_wheelchair: "\u{1F9BC}", auto_rickshaw: "\u{1F6FA}", bike: "\u{1F6B2}", kick_scooter: "\u{1F6F4}", skateboard: "\u{1F6F9}", roller_skate: "\u{1F6FC}", busstop: "\u{1F68F}", motorway: "\u{1F6E3}\uFE0F", railway_track: "\u{1F6E4}\uFE0F", oil_drum: "\u{1F6E2}\uFE0F", fuelpump: "\u26FD", wheel: "\u{1F6DE}", rotating_light: "\u{1F6A8}", traffic_light: "\u{1F6A5}", vertical_traffic_light: "\u{1F6A6}", stop_sign: "\u{1F6D1}", construction: "\u{1F6A7}", anchor: "\u2693", ring_buoy: "\u{1F6DF}", boat: "\u26F5", sailboat: "\u26F5", canoe: "\u{1F6F6}", speedboat: "\u{1F6A4}", passenger_ship: "\u{1F6F3}\uFE0F", ferry: "\u26F4\uFE0F", motor_boat: "\u{1F6E5}\uFE0F", ship: "\u{1F6A2}", airplane: "\u2708\uFE0F", small_airplane: "\u{1F6E9}\uFE0F", flight_departure: "\u{1F6EB}", flight_arrival: "\u{1F6EC}", parachute: "\u{1FA82}", seat: "\u{1F4BA}", helicopter: "\u{1F681}", suspension_railway: "\u{1F69F}", mountain_cableway: "\u{1F6A0}", aerial_tramway: "\u{1F6A1}", artificial_satellite: "\u{1F6F0}\uFE0F", rocket: "\u{1F680}", flying_saucer: "\u{1F6F8}", bellhop_bell: "\u{1F6CE}\uFE0F", luggage: "\u{1F9F3}", hourglass: "\u231B", hourglass_flowing_sand: "\u23F3", watch: "\u231A", alarm_clock: "\u23F0", stopwatch: "\u23F1\uFE0F", timer_clock: "\u23F2\uFE0F", mantelpiece_clock: "\u{1F570}\uFE0F", clock12: "\u{1F55B}", clock1230: "\u{1F567}", clock1: "\u{1F550}", clock130: "\u{1F55C}", clock2: "\u{1F551}", clock230: "\u{1F55D}", clock3: "\u{1F552}", clock330: "\u{1F55E}", clock4: "\u{1F553}", clock430: "\u{1F55F}", clock5: "\u{1F554}", clock530: "\u{1F560}", clock6: "\u{1F555}", clock630: "\u{1F561}", clock7: "\u{1F556}", clock730: "\u{1F562}", clock8: "\u{1F557}", clock830: "\u{1F563}", clock9: "\u{1F558}", clock930: "\u{1F564}", clock10: "\u{1F559}", clock1030: "\u{1F565}", clock11: "\u{1F55A}", clock1130: "\u{1F566}", new_moon: "\u{1F311}", waxing_crescent_moon: "\u{1F312}", first_quarter_moon: "\u{1F313}", moon: "\u{1F314}", waxing_gibbous_moon: "\u{1F314}", full_moon: "\u{1F315}", waning_gibbous_moon: "\u{1F316}", last_quarter_moon: "\u{1F317}", waning_crescent_moon: "\u{1F318}", crescent_moon: "\u{1F319}", new_moon_with_face: "\u{1F31A}", first_quarter_moon_with_face: "\u{1F31B}", last_quarter_moon_with_face: "\u{1F31C}", thermometer: "\u{1F321}\uFE0F", sunny: "\u2600\uFE0F", full_moon_with_face: "\u{1F31D}", sun_with_face: "\u{1F31E}", ringed_planet: "\u{1FA90}", star: "\u2B50", star2: "\u{1F31F}", stars: "\u{1F320}", milky_way: "\u{1F30C}", cloud: "\u2601\uFE0F", partly_sunny: "\u26C5", cloud_with_lightning_and_rain: "\u26C8\uFE0F", sun_behind_small_cloud: "\u{1F324}\uFE0F", sun_behind_large_cloud: "\u{1F325}\uFE0F", sun_behind_rain_cloud: "\u{1F326}\uFE0F", cloud_with_rain: "\u{1F327}\uFE0F", cloud_with_snow: "\u{1F328}\uFE0F", cloud_with_lightning: "\u{1F329}\uFE0F", tornado: "\u{1F32A}\uFE0F", fog: "\u{1F32B}\uFE0F", wind_face: "\u{1F32C}\uFE0F", cyclone: "\u{1F300}", rainbow: "\u{1F308}", closed_umbrella: "\u{1F302}", open_umbrella: "\u2602\uFE0F", umbrella: "\u2614", parasol_on_ground: "\u26F1\uFE0F", zap: "\u26A1", snowflake: "\u2744\uFE0F", snowman_with_snow: "\u2603\uFE0F", snowman: "\u26C4", comet: "\u2604\uFE0F", fire: "\u{1F525}", droplet: "\u{1F4A7}", ocean: "\u{1F30A}", jack_o_lantern: "\u{1F383}", christmas_tree: "\u{1F384}", fireworks: "\u{1F386}", sparkler: "\u{1F387}", firecracker: "\u{1F9E8}", sparkles: "\u2728", balloon: "\u{1F388}", tada: "\u{1F389}", confetti_ball: "\u{1F38A}", tanabata_tree: "\u{1F38B}", bamboo: "\u{1F38D}", dolls: "\u{1F38E}", flags: "\u{1F38F}", wind_chime: "\u{1F390}", rice_scene: "\u{1F391}", red_envelope: "\u{1F9E7}", ribbon: "\u{1F380}", gift: "\u{1F381}", reminder_ribbon: "\u{1F397}\uFE0F", tickets: "\u{1F39F}\uFE0F", ticket: "\u{1F3AB}", medal_military: "\u{1F396}\uFE0F", trophy: "\u{1F3C6}", medal_sports: "\u{1F3C5}", "1st_place_medal": "\u{1F947}", "2nd_place_medal": "\u{1F948}", "3rd_place_medal": "\u{1F949}", soccer: "\u26BD", baseball: "\u26BE", softball: "\u{1F94E}", basketball: "\u{1F3C0}", volleyball: "\u{1F3D0}", football: "\u{1F3C8}", rugby_football: "\u{1F3C9}", tennis: "\u{1F3BE}", flying_disc: "\u{1F94F}", bowling: "\u{1F3B3}", cricket_game: "\u{1F3CF}", field_hockey: "\u{1F3D1}", ice_hockey: "\u{1F3D2}", lacrosse: "\u{1F94D}", ping_pong: "\u{1F3D3}", badminton: "\u{1F3F8}", boxing_glove: "\u{1F94A}", martial_arts_uniform: "\u{1F94B}", goal_net: "\u{1F945}", golf: "\u26F3", ice_skate: "\u26F8\uFE0F", fishing_pole_and_fish: "\u{1F3A3}", diving_mask: "\u{1F93F}", running_shirt_with_sash: "\u{1F3BD}", ski: "\u{1F3BF}", sled: "\u{1F6F7}", curling_stone: "\u{1F94C}", dart: "\u{1F3AF}", yo_yo: "\u{1FA80}", kite: "\u{1FA81}", gun: "\u{1F52B}", "8ball": "\u{1F3B1}", crystal_ball: "\u{1F52E}", magic_wand: "\u{1FA84}", video_game: "\u{1F3AE}", joystick: "\u{1F579}\uFE0F", slot_machine: "\u{1F3B0}", game_die: "\u{1F3B2}", jigsaw: "\u{1F9E9}", teddy_bear: "\u{1F9F8}", pinata: "\u{1FA85}", mirror_ball: "\u{1FAA9}", nesting_dolls: "\u{1FA86}", spades: "\u2660\uFE0F", hearts: "\u2665\uFE0F", diamonds: "\u2666\uFE0F", clubs: "\u2663\uFE0F", chess_pawn: "\u265F\uFE0F", black_joker: "\u{1F0CF}", mahjong: "\u{1F004}", flower_playing_cards: "\u{1F3B4}", performing_arts: "\u{1F3AD}", framed_picture: "\u{1F5BC}\uFE0F", art: "\u{1F3A8}", thread: "\u{1F9F5}", sewing_needle: "\u{1FAA1}", yarn: "\u{1F9F6}", knot: "\u{1FAA2}", eyeglasses: "\u{1F453}", dark_sunglasses: "\u{1F576}\uFE0F", goggles: "\u{1F97D}", lab_coat: "\u{1F97C}", safety_vest: "\u{1F9BA}", necktie: "\u{1F454}", shirt: "\u{1F455}", tshirt: "\u{1F455}", jeans: "\u{1F456}", scarf: "\u{1F9E3}", gloves: "\u{1F9E4}", coat: "\u{1F9E5}", socks: "\u{1F9E6}", dress: "\u{1F457}", kimono: "\u{1F458}", sari: "\u{1F97B}", one_piece_swimsuit: "\u{1FA71}", swim_brief: "\u{1FA72}", shorts: "\u{1FA73}", bikini: "\u{1F459}", womans_clothes: "\u{1F45A}", folding_hand_fan: "\u{1FAAD}", purse: "\u{1F45B}", handbag: "\u{1F45C}", pouch: "\u{1F45D}", shopping: "\u{1F6CD}\uFE0F", school_satchel: "\u{1F392}", thong_sandal: "\u{1FA74}", mans_shoe: "\u{1F45E}", shoe: "\u{1F45E}", athletic_shoe: "\u{1F45F}", hiking_boot: "\u{1F97E}", flat_shoe: "\u{1F97F}", high_heel: "\u{1F460}", sandal: "\u{1F461}", ballet_shoes: "\u{1FA70}", boot: "\u{1F462}", hair_pick: "\u{1FAAE}", crown: "\u{1F451}", womans_hat: "\u{1F452}", tophat: "\u{1F3A9}", mortar_board: "\u{1F393}", billed_cap: "\u{1F9E2}", military_helmet: "\u{1FA96}", rescue_worker_helmet: "\u26D1\uFE0F", prayer_beads: "\u{1F4FF}", lipstick: "\u{1F484}", ring: "\u{1F48D}", gem: "\u{1F48E}", mute: "\u{1F507}", speaker: "\u{1F508}", sound: "\u{1F509}", loud_sound: "\u{1F50A}", loudspeaker: "\u{1F4E2}", mega: "\u{1F4E3}", postal_horn: "\u{1F4EF}", bell: "\u{1F514}", no_bell: "\u{1F515}", musical_score: "\u{1F3BC}", musical_note: "\u{1F3B5}", notes: "\u{1F3B6}", studio_microphone: "\u{1F399}\uFE0F", level_slider: "\u{1F39A}\uFE0F", control_knobs: "\u{1F39B}\uFE0F", microphone: "\u{1F3A4}", headphones: "\u{1F3A7}", radio: "\u{1F4FB}", saxophone: "\u{1F3B7}", accordion: "\u{1FA97}", guitar: "\u{1F3B8}", musical_keyboard: "\u{1F3B9}", trumpet: "\u{1F3BA}", violin: "\u{1F3BB}", banjo: "\u{1FA95}", drum: "\u{1F941}", long_drum: "\u{1FA98}", maracas: "\u{1FA87}", flute: "\u{1FA88}", iphone: "\u{1F4F1}", calling: "\u{1F4F2}", phone: "\u260E\uFE0F", telephone: "\u260E\uFE0F", telephone_receiver: "\u{1F4DE}", pager: "\u{1F4DF}", fax: "\u{1F4E0}", battery: "\u{1F50B}", low_battery: "\u{1FAAB}", electric_plug: "\u{1F50C}", computer: "\u{1F4BB}", desktop_computer: "\u{1F5A5}\uFE0F", printer: "\u{1F5A8}\uFE0F", keyboard: "\u2328\uFE0F", computer_mouse: "\u{1F5B1}\uFE0F", trackball: "\u{1F5B2}\uFE0F", minidisc: "\u{1F4BD}", floppy_disk: "\u{1F4BE}", cd: "\u{1F4BF}", dvd: "\u{1F4C0}", abacus: "\u{1F9EE}", movie_camera: "\u{1F3A5}", film_strip: "\u{1F39E}\uFE0F", film_projector: "\u{1F4FD}\uFE0F", clapper: "\u{1F3AC}", tv: "\u{1F4FA}", camera: "\u{1F4F7}", camera_flash: "\u{1F4F8}", video_camera: "\u{1F4F9}", vhs: "\u{1F4FC}", mag: "\u{1F50D}", mag_right: "\u{1F50E}", candle: "\u{1F56F}\uFE0F", bulb: "\u{1F4A1}", flashlight: "\u{1F526}", izakaya_lantern: "\u{1F3EE}", lantern: "\u{1F3EE}", diya_lamp: "\u{1FA94}", notebook_with_decorative_cover: "\u{1F4D4}", closed_book: "\u{1F4D5}", book: "\u{1F4D6}", open_book: "\u{1F4D6}", green_book: "\u{1F4D7}", blue_book: "\u{1F4D8}", orange_book: "\u{1F4D9}", books: "\u{1F4DA}", notebook: "\u{1F4D3}", ledger: "\u{1F4D2}", page_with_curl: "\u{1F4C3}", scroll: "\u{1F4DC}", page_facing_up: "\u{1F4C4}", newspaper: "\u{1F4F0}", newspaper_roll: "\u{1F5DE}\uFE0F", bookmark_tabs: "\u{1F4D1}", bookmark: "\u{1F516}", label: "\u{1F3F7}\uFE0F", moneybag: "\u{1F4B0}", coin: "\u{1FA99}", yen: "\u{1F4B4}", dollar: "\u{1F4B5}", euro: "\u{1F4B6}", pound: "\u{1F4B7}", money_with_wings: "\u{1F4B8}", credit_card: "\u{1F4B3}", receipt: "\u{1F9FE}", chart: "\u{1F4B9}", envelope: "\u2709\uFE0F", email: "\u{1F4E7}", "e-mail": "\u{1F4E7}", incoming_envelope: "\u{1F4E8}", envelope_with_arrow: "\u{1F4E9}", outbox_tray: "\u{1F4E4}", inbox_tray: "\u{1F4E5}", package: "\u{1F4E6}", mailbox: "\u{1F4EB}", mailbox_closed: "\u{1F4EA}", mailbox_with_mail: "\u{1F4EC}", mailbox_with_no_mail: "\u{1F4ED}", postbox: "\u{1F4EE}", ballot_box: "\u{1F5F3}\uFE0F", pencil2: "\u270F\uFE0F", black_nib: "\u2712\uFE0F", fountain_pen: "\u{1F58B}\uFE0F", pen: "\u{1F58A}\uFE0F", paintbrush: "\u{1F58C}\uFE0F", crayon: "\u{1F58D}\uFE0F", memo: "\u{1F4DD}", pencil: "\u{1F4DD}", briefcase: "\u{1F4BC}", file_folder: "\u{1F4C1}", open_file_folder: "\u{1F4C2}", card_index_dividers: "\u{1F5C2}\uFE0F", date: "\u{1F4C5}", calendar: "\u{1F4C6}", spiral_notepad: "\u{1F5D2}\uFE0F", spiral_calendar: "\u{1F5D3}\uFE0F", card_index: "\u{1F4C7}", chart_with_upwards_trend: "\u{1F4C8}", chart_with_downwards_trend: "\u{1F4C9}", bar_chart: "\u{1F4CA}", clipboard: "\u{1F4CB}", pushpin: "\u{1F4CC}", round_pushpin: "\u{1F4CD}", paperclip: "\u{1F4CE}", paperclips: "\u{1F587}\uFE0F", straight_ruler: "\u{1F4CF}", triangular_ruler: "\u{1F4D0}", scissors: "\u2702\uFE0F", card_file_box: "\u{1F5C3}\uFE0F", file_cabinet: "\u{1F5C4}\uFE0F", wastebasket: "\u{1F5D1}\uFE0F", lock: "\u{1F512}", unlock: "\u{1F513}", lock_with_ink_pen: "\u{1F50F}", closed_lock_with_key: "\u{1F510}", key: "\u{1F511}", old_key: "\u{1F5DD}\uFE0F", hammer: "\u{1F528}", axe: "\u{1FA93}", pick: "\u26CF\uFE0F", hammer_and_pick: "\u2692\uFE0F", hammer_and_wrench: "\u{1F6E0}\uFE0F", dagger: "\u{1F5E1}\uFE0F", crossed_swords: "\u2694\uFE0F", bomb: "\u{1F4A3}", boomerang: "\u{1FA83}", bow_and_arrow: "\u{1F3F9}", shield: "\u{1F6E1}\uFE0F", carpentry_saw: "\u{1FA9A}", wrench: "\u{1F527}", screwdriver: "\u{1FA9B}", nut_and_bolt: "\u{1F529}", gear: "\u2699\uFE0F", clamp: "\u{1F5DC}\uFE0F", balance_scale: "\u2696\uFE0F", probing_cane: "\u{1F9AF}", link: "\u{1F517}", chains: "\u26D3\uFE0F", hook: "\u{1FA9D}", toolbox: "\u{1F9F0}", magnet: "\u{1F9F2}", ladder: "\u{1FA9C}", alembic: "\u2697\uFE0F", test_tube: "\u{1F9EA}", petri_dish: "\u{1F9EB}", dna: "\u{1F9EC}", microscope: "\u{1F52C}", telescope: "\u{1F52D}", satellite: "\u{1F4E1}", syringe: "\u{1F489}", drop_of_blood: "\u{1FA78}", pill: "\u{1F48A}", adhesive_bandage: "\u{1FA79}", crutch: "\u{1FA7C}", stethoscope: "\u{1FA7A}", x_ray: "\u{1FA7B}", door: "\u{1F6AA}", elevator: "\u{1F6D7}", mirror: "\u{1FA9E}", window: "\u{1FA9F}", bed: "\u{1F6CF}\uFE0F", couch_and_lamp: "\u{1F6CB}\uFE0F", chair: "\u{1FA91}", toilet: "\u{1F6BD}", plunger: "\u{1FAA0}", shower: "\u{1F6BF}", bathtub: "\u{1F6C1}", mouse_trap: "\u{1FAA4}", razor: "\u{1FA92}", lotion_bottle: "\u{1F9F4}", safety_pin: "\u{1F9F7}", broom: "\u{1F9F9}", basket: "\u{1F9FA}", roll_of_paper: "\u{1F9FB}", bucket: "\u{1FAA3}", soap: "\u{1F9FC}", bubbles: "\u{1FAE7}", toothbrush: "\u{1FAA5}", sponge: "\u{1F9FD}", fire_extinguisher: "\u{1F9EF}", shopping_cart: "\u{1F6D2}", smoking: "\u{1F6AC}", coffin: "\u26B0\uFE0F", headstone: "\u{1FAA6}", funeral_urn: "\u26B1\uFE0F", nazar_amulet: "\u{1F9FF}", hamsa: "\u{1FAAC}", moyai: "\u{1F5FF}", placard: "\u{1FAA7}", identification_card: "\u{1FAAA}", atm: "\u{1F3E7}", put_litter_in_its_place: "\u{1F6AE}", potable_water: "\u{1F6B0}", wheelchair: "\u267F", mens: "\u{1F6B9}", womens: "\u{1F6BA}", restroom: "\u{1F6BB}", baby_symbol: "\u{1F6BC}", wc: "\u{1F6BE}", passport_control: "\u{1F6C2}", customs: "\u{1F6C3}", baggage_claim: "\u{1F6C4}", left_luggage: "\u{1F6C5}", warning: "\u26A0\uFE0F", children_crossing: "\u{1F6B8}", no_entry: "\u26D4", no_entry_sign: "\u{1F6AB}", no_bicycles: "\u{1F6B3}", no_smoking: "\u{1F6AD}", do_not_litter: "\u{1F6AF}", "non-potable_water": "\u{1F6B1}", no_pedestrians: "\u{1F6B7}", no_mobile_phones: "\u{1F4F5}", underage: "\u{1F51E}", radioactive: "\u2622\uFE0F", biohazard: "\u2623\uFE0F", arrow_up: "\u2B06\uFE0F", arrow_upper_right: "\u2197\uFE0F", arrow_right: "\u27A1\uFE0F", arrow_lower_right: "\u2198\uFE0F", arrow_down: "\u2B07\uFE0F", arrow_lower_left: "\u2199\uFE0F", arrow_left: "\u2B05\uFE0F", arrow_upper_left: "\u2196\uFE0F", arrow_up_down: "\u2195\uFE0F", left_right_arrow: "\u2194\uFE0F", leftwards_arrow_with_hook: "\u21A9\uFE0F", arrow_right_hook: "\u21AA\uFE0F", arrow_heading_up: "\u2934\uFE0F", arrow_heading_down: "\u2935\uFE0F", arrows_clockwise: "\u{1F503}", arrows_counterclockwise: "\u{1F504}", back: "\u{1F519}", end: "\u{1F51A}", on: "\u{1F51B}", soon: "\u{1F51C}", top: "\u{1F51D}", place_of_worship: "\u{1F6D0}", atom_symbol: "\u269B\uFE0F", om: "\u{1F549}\uFE0F", star_of_david: "\u2721\uFE0F", wheel_of_dharma: "\u2638\uFE0F", yin_yang: "\u262F\uFE0F", latin_cross: "\u271D\uFE0F", orthodox_cross: "\u2626\uFE0F", star_and_crescent: "\u262A\uFE0F", peace_symbol: "\u262E\uFE0F", menorah: "\u{1F54E}", six_pointed_star: "\u{1F52F}", khanda: "\u{1FAAF}", aries: "\u2648", taurus: "\u2649", gemini: "\u264A", cancer: "\u264B", leo: "\u264C", virgo: "\u264D", libra: "\u264E", scorpius: "\u264F", sagittarius: "\u2650", capricorn: "\u2651", aquarius: "\u2652", pisces: "\u2653", ophiuchus: "\u26CE", twisted_rightwards_arrows: "\u{1F500}", repeat: "\u{1F501}", repeat_one: "\u{1F502}", arrow_forward: "\u25B6\uFE0F", fast_forward: "\u23E9", next_track_button: "\u23ED\uFE0F", play_or_pause_button: "\u23EF\uFE0F", arrow_backward: "\u25C0\uFE0F", rewind: "\u23EA", previous_track_button: "\u23EE\uFE0F", arrow_up_small: "\u{1F53C}", arrow_double_up: "\u23EB", arrow_down_small: "\u{1F53D}", arrow_double_down: "\u23EC", pause_button: "\u23F8\uFE0F", stop_button: "\u23F9\uFE0F", record_button: "\u23FA\uFE0F", eject_button: "\u23CF\uFE0F", cinema: "\u{1F3A6}", low_brightness: "\u{1F505}", high_brightness: "\u{1F506}", signal_strength: "\u{1F4F6}", wireless: "\u{1F6DC}", vibration_mode: "\u{1F4F3}", mobile_phone_off: "\u{1F4F4}", female_sign: "\u2640\uFE0F", male_sign: "\u2642\uFE0F", transgender_symbol: "\u26A7\uFE0F", heavy_multiplication_x: "\u2716\uFE0F", heavy_plus_sign: "\u2795", heavy_minus_sign: "\u2796", heavy_division_sign: "\u2797", heavy_equals_sign: "\u{1F7F0}", infinity: "\u267E\uFE0F", bangbang: "\u203C\uFE0F", interrobang: "\u2049\uFE0F", question: "\u2753", grey_question: "\u2754", grey_exclamation: "\u2755", exclamation: "\u2757", heavy_exclamation_mark: "\u2757", wavy_dash: "\u3030\uFE0F", currency_exchange: "\u{1F4B1}", heavy_dollar_sign: "\u{1F4B2}", medical_symbol: "\u2695\uFE0F", recycle: "\u267B\uFE0F", fleur_de_lis: "\u269C\uFE0F", trident: "\u{1F531}", name_badge: "\u{1F4DB}", beginner: "\u{1F530}", o: "\u2B55", white_check_mark: "\u2705", ballot_box_with_check: "\u2611\uFE0F", heavy_check_mark: "\u2714\uFE0F", x: "\u274C", negative_squared_cross_mark: "\u274E", curly_loop: "\u27B0", loop: "\u27BF", part_alternation_mark: "\u303D\uFE0F", eight_spoked_asterisk: "\u2733\uFE0F", eight_pointed_black_star: "\u2734\uFE0F", sparkle: "\u2747\uFE0F", copyright: "\xA9\uFE0F", registered: "\xAE\uFE0F", tm: "\u2122\uFE0F", hash: "#\uFE0F\u20E3", asterisk: "*\uFE0F\u20E3", zero: "0\uFE0F\u20E3", one: "1\uFE0F\u20E3", two: "2\uFE0F\u20E3", three: "3\uFE0F\u20E3", four: "4\uFE0F\u20E3", five: "5\uFE0F\u20E3", six: "6\uFE0F\u20E3", seven: "7\uFE0F\u20E3", eight: "8\uFE0F\u20E3", nine: "9\uFE0F\u20E3", keycap_ten: "\u{1F51F}", capital_abcd: "\u{1F520}", abcd: "\u{1F521}", symbols: "\u{1F523}", abc: "\u{1F524}", a: "\u{1F170}\uFE0F", ab: "\u{1F18E}", b: "\u{1F171}\uFE0F", cl: "\u{1F191}", cool: "\u{1F192}", free: "\u{1F193}", information_source: "\u2139\uFE0F", id: "\u{1F194}", m: "\u24C2\uFE0F", new: "\u{1F195}", ng: "\u{1F196}", o2: "\u{1F17E}\uFE0F", ok: "\u{1F197}", parking: "\u{1F17F}\uFE0F", sos: "\u{1F198}", up: "\u{1F199}", vs: "\u{1F19A}", koko: "\u{1F201}", sa: "\u{1F202}\uFE0F", ideograph_advantage: "\u{1F250}", accept: "\u{1F251}", congratulations: "\u3297\uFE0F", secret: "\u3299\uFE0F", u6e80: "\u{1F235}", red_circle: "\u{1F534}", orange_circle: "\u{1F7E0}", yellow_circle: "\u{1F7E1}", green_circle: "\u{1F7E2}", large_blue_circle: "\u{1F535}", purple_circle: "\u{1F7E3}", brown_circle: "\u{1F7E4}", black_circle: "\u26AB", white_circle: "\u26AA", red_square: "\u{1F7E5}", orange_square: "\u{1F7E7}", yellow_square: "\u{1F7E8}", green_square: "\u{1F7E9}", blue_square: "\u{1F7E6}", purple_square: "\u{1F7EA}", brown_square: "\u{1F7EB}", black_large_square: "\u2B1B", white_large_square: "\u2B1C", black_medium_square: "\u25FC\uFE0F", white_medium_square: "\u25FB\uFE0F", black_medium_small_square: "\u25FE", white_medium_small_square: "\u25FD", black_small_square: "\u25AA\uFE0F", white_small_square: "\u25AB\uFE0F", large_orange_diamond: "\u{1F536}", large_blue_diamond: "\u{1F537}", small_orange_diamond: "\u{1F538}", small_blue_diamond: "\u{1F539}", small_red_triangle: "\u{1F53A}", small_red_triangle_down: "\u{1F53B}", diamond_shape_with_a_dot_inside: "\u{1F4A0}", radio_button: "\u{1F518}", white_square_button: "\u{1F533}", black_square_button: "\u{1F532}", checkered_flag: "\u{1F3C1}", triangular_flag_on_post: "\u{1F6A9}", crossed_flags: "\u{1F38C}", black_flag: "\u{1F3F4}", white_flag: "\u{1F3F3}\uFE0F", rainbow_flag: "\u{1F3F3}\uFE0F\u200D\u{1F308}", transgender_flag: "\u{1F3F3}\uFE0F\u200D\u26A7\uFE0F", pirate_flag: "\u{1F3F4}\u200D\u2620\uFE0F", ascension_island: "\u{1F1E6}\u{1F1E8}", andorra: "\u{1F1E6}\u{1F1E9}", united_arab_emirates: "\u{1F1E6}\u{1F1EA}", afghanistan: "\u{1F1E6}\u{1F1EB}", antigua_barbuda: "\u{1F1E6}\u{1F1EC}", anguilla: "\u{1F1E6}\u{1F1EE}", albania: "\u{1F1E6}\u{1F1F1}", armenia: "\u{1F1E6}\u{1F1F2}", angola: "\u{1F1E6}\u{1F1F4}", antarctica: "\u{1F1E6}\u{1F1F6}", argentina: "\u{1F1E6}\u{1F1F7}", american_samoa: "\u{1F1E6}\u{1F1F8}", austria: "\u{1F1E6}\u{1F1F9}", australia: "\u{1F1E6}\u{1F1FA}", aruba: "\u{1F1E6}\u{1F1FC}", aland_islands: "\u{1F1E6}\u{1F1FD}", azerbaijan: "\u{1F1E6}\u{1F1FF}", bosnia_herzegovina: "\u{1F1E7}\u{1F1E6}", barbados: "\u{1F1E7}\u{1F1E7}", bangladesh: "\u{1F1E7}\u{1F1E9}", belgium: "\u{1F1E7}\u{1F1EA}", burkina_faso: "\u{1F1E7}\u{1F1EB}", bulgaria: "\u{1F1E7}\u{1F1EC}", bahrain: "\u{1F1E7}\u{1F1ED}", burundi: "\u{1F1E7}\u{1F1EE}", benin: "\u{1F1E7}\u{1F1EF}", st_barthelemy: "\u{1F1E7}\u{1F1F1}", bermuda: "\u{1F1E7}\u{1F1F2}", brunei: "\u{1F1E7}\u{1F1F3}", bolivia: "\u{1F1E7}\u{1F1F4}", caribbean_netherlands: "\u{1F1E7}\u{1F1F6}", brazil: "\u{1F1E7}\u{1F1F7}", bahamas: "\u{1F1E7}\u{1F1F8}", bhutan: "\u{1F1E7}\u{1F1F9}", bouvet_island: "\u{1F1E7}\u{1F1FB}", botswana: "\u{1F1E7}\u{1F1FC}", belarus: "\u{1F1E7}\u{1F1FE}", belize: "\u{1F1E7}\u{1F1FF}", canada: "\u{1F1E8}\u{1F1E6}", cocos_islands: "\u{1F1E8}\u{1F1E8}", congo_kinshasa: "\u{1F1E8}\u{1F1E9}", central_african_republic: "\u{1F1E8}\u{1F1EB}", congo_brazzaville: "\u{1F1E8}\u{1F1EC}", switzerland: "\u{1F1E8}\u{1F1ED}", cote_divoire: "\u{1F1E8}\u{1F1EE}", cook_islands: "\u{1F1E8}\u{1F1F0}", chile: "\u{1F1E8}\u{1F1F1}", cameroon: "\u{1F1E8}\u{1F1F2}", cn: "\u{1F1E8}\u{1F1F3}", colombia: "\u{1F1E8}\u{1F1F4}", clipperton_island: "\u{1F1E8}\u{1F1F5}", costa_rica: "\u{1F1E8}\u{1F1F7}", cuba: "\u{1F1E8}\u{1F1FA}", cape_verde: "\u{1F1E8}\u{1F1FB}", curacao: "\u{1F1E8}\u{1F1FC}", christmas_island: "\u{1F1E8}\u{1F1FD}", cyprus: "\u{1F1E8}\u{1F1FE}", czech_republic: "\u{1F1E8}\u{1F1FF}", de: "\u{1F1E9}\u{1F1EA}", diego_garcia: "\u{1F1E9}\u{1F1EC}", djibouti: "\u{1F1E9}\u{1F1EF}", denmark: "\u{1F1E9}\u{1F1F0}", dominica: "\u{1F1E9}\u{1F1F2}", dominican_republic: "\u{1F1E9}\u{1F1F4}", algeria: "\u{1F1E9}\u{1F1FF}", ceuta_melilla: "\u{1F1EA}\u{1F1E6}", ecuador: "\u{1F1EA}\u{1F1E8}", estonia: "\u{1F1EA}\u{1F1EA}", egypt: "\u{1F1EA}\u{1F1EC}", western_sahara: "\u{1F1EA}\u{1F1ED}", eritrea: "\u{1F1EA}\u{1F1F7}", es: "\u{1F1EA}\u{1F1F8}", ethiopia: "\u{1F1EA}\u{1F1F9}", eu: "\u{1F1EA}\u{1F1FA}", european_union: "\u{1F1EA}\u{1F1FA}", finland: "\u{1F1EB}\u{1F1EE}", fiji: "\u{1F1EB}\u{1F1EF}", falkland_islands: "\u{1F1EB}\u{1F1F0}", micronesia: "\u{1F1EB}\u{1F1F2}", faroe_islands: "\u{1F1EB}\u{1F1F4}", fr: "\u{1F1EB}\u{1F1F7}", gabon: "\u{1F1EC}\u{1F1E6}", gb: "\u{1F1EC}\u{1F1E7}", uk: "\u{1F1EC}\u{1F1E7}", grenada: "\u{1F1EC}\u{1F1E9}", georgia: "\u{1F1EC}\u{1F1EA}", french_guiana: "\u{1F1EC}\u{1F1EB}", guernsey: "\u{1F1EC}\u{1F1EC}", ghana: "\u{1F1EC}\u{1F1ED}", gibraltar: "\u{1F1EC}\u{1F1EE}", greenland: "\u{1F1EC}\u{1F1F1}", gambia: "\u{1F1EC}\u{1F1F2}", guinea: "\u{1F1EC}\u{1F1F3}", guadeloupe: "\u{1F1EC}\u{1F1F5}", equatorial_guinea: "\u{1F1EC}\u{1F1F6}", greece: "\u{1F1EC}\u{1F1F7}", south_georgia_south_sandwich_islands: "\u{1F1EC}\u{1F1F8}", guatemala: "\u{1F1EC}\u{1F1F9}", guam: "\u{1F1EC}\u{1F1FA}", guinea_bissau: "\u{1F1EC}\u{1F1FC}", guyana: "\u{1F1EC}\u{1F1FE}", hong_kong: "\u{1F1ED}\u{1F1F0}", heard_mcdonald_islands: "\u{1F1ED}\u{1F1F2}", honduras: "\u{1F1ED}\u{1F1F3}", croatia: "\u{1F1ED}\u{1F1F7}", haiti: "\u{1F1ED}\u{1F1F9}", hungary: "\u{1F1ED}\u{1F1FA}", canary_islands: "\u{1F1EE}\u{1F1E8}", indonesia: "\u{1F1EE}\u{1F1E9}", ireland: "\u{1F1EE}\u{1F1EA}", israel: "\u{1F1EE}\u{1F1F1}", isle_of_man: "\u{1F1EE}\u{1F1F2}", india: "\u{1F1EE}\u{1F1F3}", british_indian_ocean_territory: "\u{1F1EE}\u{1F1F4}", iraq: "\u{1F1EE}\u{1F1F6}", iran: "\u{1F1EE}\u{1F1F7}", iceland: "\u{1F1EE}\u{1F1F8}", it: "\u{1F1EE}\u{1F1F9}", jersey: "\u{1F1EF}\u{1F1EA}", jamaica: "\u{1F1EF}\u{1F1F2}", jordan: "\u{1F1EF}\u{1F1F4}", jp: "\u{1F1EF}\u{1F1F5}", kenya: "\u{1F1F0}\u{1F1EA}", kyrgyzstan: "\u{1F1F0}\u{1F1EC}", cambodia: "\u{1F1F0}\u{1F1ED}", kiribati: "\u{1F1F0}\u{1F1EE}", comoros: "\u{1F1F0}\u{1F1F2}", st_kitts_nevis: "\u{1F1F0}\u{1F1F3}", north_korea: "\u{1F1F0}\u{1F1F5}", kr: "\u{1F1F0}\u{1F1F7}", kuwait: "\u{1F1F0}\u{1F1FC}", cayman_islands: "\u{1F1F0}\u{1F1FE}", kazakhstan: "\u{1F1F0}\u{1F1FF}", laos: "\u{1F1F1}\u{1F1E6}", lebanon: "\u{1F1F1}\u{1F1E7}", st_lucia: "\u{1F1F1}\u{1F1E8}", liechtenstein: "\u{1F1F1}\u{1F1EE}", sri_lanka: "\u{1F1F1}\u{1F1F0}", liberia: "\u{1F1F1}\u{1F1F7}", lesotho: "\u{1F1F1}\u{1F1F8}", lithuania: "\u{1F1F1}\u{1F1F9}", luxembourg: "\u{1F1F1}\u{1F1FA}", latvia: "\u{1F1F1}\u{1F1FB}", libya: "\u{1F1F1}\u{1F1FE}", morocco: "\u{1F1F2}\u{1F1E6}", monaco: "\u{1F1F2}\u{1F1E8}", moldova: "\u{1F1F2}\u{1F1E9}", montenegro: "\u{1F1F2}\u{1F1EA}", st_martin: "\u{1F1F2}\u{1F1EB}", madagascar: "\u{1F1F2}\u{1F1EC}", marshall_islands: "\u{1F1F2}\u{1F1ED}", macedonia: "\u{1F1F2}\u{1F1F0}", mali: "\u{1F1F2}\u{1F1F1}", myanmar: "\u{1F1F2}\u{1F1F2}", mongolia: "\u{1F1F2}\u{1F1F3}", macau: "\u{1F1F2}\u{1F1F4}", northern_mariana_islands: "\u{1F1F2}\u{1F1F5}", martinique: "\u{1F1F2}\u{1F1F6}", mauritania: "\u{1F1F2}\u{1F1F7}", montserrat: "\u{1F1F2}\u{1F1F8}", malta: "\u{1F1F2}\u{1F1F9}", mauritius: "\u{1F1F2}\u{1F1FA}", maldives: "\u{1F1F2}\u{1F1FB}", malawi: "\u{1F1F2}\u{1F1FC}", mexico: "\u{1F1F2}\u{1F1FD}", malaysia: "\u{1F1F2}\u{1F1FE}", mozambique: "\u{1F1F2}\u{1F1FF}", namibia: "\u{1F1F3}\u{1F1E6}", new_caledonia: "\u{1F1F3}\u{1F1E8}", niger: "\u{1F1F3}\u{1F1EA}", norfolk_island: "\u{1F1F3}\u{1F1EB}", nigeria: "\u{1F1F3}\u{1F1EC}", nicaragua: "\u{1F1F3}\u{1F1EE}", netherlands: "\u{1F1F3}\u{1F1F1}", norway: "\u{1F1F3}\u{1F1F4}", nepal: "\u{1F1F3}\u{1F1F5}", nauru: "\u{1F1F3}\u{1F1F7}", niue: "\u{1F1F3}\u{1F1FA}", new_zealand: "\u{1F1F3}\u{1F1FF}", oman: "\u{1F1F4}\u{1F1F2}", panama: "\u{1F1F5}\u{1F1E6}", peru: "\u{1F1F5}\u{1F1EA}", french_polynesia: "\u{1F1F5}\u{1F1EB}", papua_new_guinea: "\u{1F1F5}\u{1F1EC}", philippines: "\u{1F1F5}\u{1F1ED}", pakistan: "\u{1F1F5}\u{1F1F0}", poland: "\u{1F1F5}\u{1F1F1}", st_pierre_miquelon: "\u{1F1F5}\u{1F1F2}", pitcairn_islands: "\u{1F1F5}\u{1F1F3}", puerto_rico: "\u{1F1F5}\u{1F1F7}", palestinian_territories: "\u{1F1F5}\u{1F1F8}", portugal: "\u{1F1F5}\u{1F1F9}", palau: "\u{1F1F5}\u{1F1FC}", paraguay: "\u{1F1F5}\u{1F1FE}", qatar: "\u{1F1F6}\u{1F1E6}", reunion: "\u{1F1F7}\u{1F1EA}", romania: "\u{1F1F7}\u{1F1F4}", serbia: "\u{1F1F7}\u{1F1F8}", ru: "\u{1F1F7}\u{1F1FA}", rwanda: "\u{1F1F7}\u{1F1FC}", saudi_arabia: "\u{1F1F8}\u{1F1E6}", solomon_islands: "\u{1F1F8}\u{1F1E7}", seychelles: "\u{1F1F8}\u{1F1E8}", sudan: "\u{1F1F8}\u{1F1E9}", sweden: "\u{1F1F8}\u{1F1EA}", singapore: "\u{1F1F8}\u{1F1EC}", st_helena: "\u{1F1F8}\u{1F1ED}", slovenia: "\u{1F1F8}\u{1F1EE}", svalbard_jan_mayen: "\u{1F1F8}\u{1F1EF}", slovakia: "\u{1F1F8}\u{1F1F0}", sierra_leone: "\u{1F1F8}\u{1F1F1}", san_marino: "\u{1F1F8}\u{1F1F2}", senegal: "\u{1F1F8}\u{1F1F3}", somalia: "\u{1F1F8}\u{1F1F4}", suriname: "\u{1F1F8}\u{1F1F7}", south_sudan: "\u{1F1F8}\u{1F1F8}", sao_tome_principe: "\u{1F1F8}\u{1F1F9}", el_salvador: "\u{1F1F8}\u{1F1FB}", sint_maarten: "\u{1F1F8}\u{1F1FD}", syria: "\u{1F1F8}\u{1F1FE}", swaziland: "\u{1F1F8}\u{1F1FF}", tristan_da_cunha: "\u{1F1F9}\u{1F1E6}", turks_caicos_islands: "\u{1F1F9}\u{1F1E8}", chad: "\u{1F1F9}\u{1F1E9}", french_southern_territories: "\u{1F1F9}\u{1F1EB}", togo: "\u{1F1F9}\u{1F1EC}", thailand: "\u{1F1F9}\u{1F1ED}", tajikistan: "\u{1F1F9}\u{1F1EF}", tokelau: "\u{1F1F9}\u{1F1F0}", timor_leste: "\u{1F1F9}\u{1F1F1}", turkmenistan: "\u{1F1F9}\u{1F1F2}", tunisia: "\u{1F1F9}\u{1F1F3}", tonga: "\u{1F1F9}\u{1F1F4}", tr: "\u{1F1F9}\u{1F1F7}", trinidad_tobago: "\u{1F1F9}\u{1F1F9}", tuvalu: "\u{1F1F9}\u{1F1FB}", taiwan: "\u{1F1F9}\u{1F1FC}", tanzania: "\u{1F1F9}\u{1F1FF}", ukraine: "\u{1F1FA}\u{1F1E6}", uganda: "\u{1F1FA}\u{1F1EC}", us_outlying_islands: "\u{1F1FA}\u{1F1F2}", united_nations: "\u{1F1FA}\u{1F1F3}", us: "\u{1F1FA}\u{1F1F8}", uruguay: "\u{1F1FA}\u{1F1FE}", uzbekistan: "\u{1F1FA}\u{1F1FF}", vatican_city: "\u{1F1FB}\u{1F1E6}", st_vincent_grenadines: "\u{1F1FB}\u{1F1E8}", venezuela: "\u{1F1FB}\u{1F1EA}", british_virgin_islands: "\u{1F1FB}\u{1F1EC}", us_virgin_islands: "\u{1F1FB}\u{1F1EE}", vietnam: "\u{1F1FB}\u{1F1F3}", vanuatu: "\u{1F1FB}\u{1F1FA}", wallis_futuna: "\u{1F1FC}\u{1F1EB}", samoa: "\u{1F1FC}\u{1F1F8}", kosovo: "\u{1F1FD}\u{1F1F0}", yemen: "\u{1F1FE}\u{1F1EA}", mayotte: "\u{1F1FE}\u{1F1F9}", south_africa: "\u{1F1FF}\u{1F1E6}", zambia: "\u{1F1FF}\u{1F1F2}", zimbabwe: "\u{1F1FF}\u{1F1FC}", england: "\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}", scotland: "\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}", wales: "\u{1F3F4}\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}" };
+const US = new RegExp(`(${/[#*0-9]\uFE0F?\u20E3|[\xA9\xAE\u203C\u2049\u2122\u2139\u2194-\u2199\u21A9\u21AA\u231A\u231B\u2328\u23CF\u23ED-\u23EF\u23F1\u23F2\u23F8-\u23FA\u24C2\u25AA\u25AB\u25B6\u25C0\u25FB\u25FC\u25FE\u2600-\u2604\u260E\u2611\u2614\u2615\u2618\u2620\u2622\u2623\u2626\u262A\u262E\u262F\u2638-\u263A\u2640\u2642\u2648-\u2653\u265F\u2660\u2663\u2665\u2666\u2668\u267B\u267E\u267F\u2692\u2694-\u2697\u2699\u269B\u269C\u26A0\u26A7\u26AA\u26B0\u26B1\u26BD\u26BE\u26C4\u26C8\u26CF\u26D1\u26E9\u26F0-\u26F5\u26F7\u26F8\u26FA\u2702\u2708\u2709\u270F\u2712\u2714\u2716\u271D\u2721\u2733\u2734\u2744\u2747\u2757\u2763\u27A1\u2934\u2935\u2B05-\u2B07\u2B1B\u2B1C\u2B55\u3030\u303D\u3297\u3299]\uFE0F?|[\u261D\u270C\u270D](?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?|[\u270A\u270B](?:\uD83C[\uDFFB-\uDFFF])?|[\u23E9-\u23EC\u23F0\u23F3\u25FD\u2693\u26A1\u26AB\u26C5\u26CE\u26D4\u26EA\u26FD\u2705\u2728\u274C\u274E\u2753-\u2755\u2795-\u2797\u27B0\u27BF\u2B50]|\u26D3\uFE0F?(?:\u200D\uD83D\uDCA5)?|\u26F9(?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?(?:\u200D[\u2640\u2642]\uFE0F?)?|\u2764\uFE0F?(?:\u200D(?:\uD83D\uDD25|\uD83E\uDE79))?|\uD83C(?:[\uDC04\uDD70\uDD71\uDD7E\uDD7F\uDE02\uDE37\uDF21\uDF24-\uDF2C\uDF36\uDF7D\uDF96\uDF97\uDF99-\uDF9B\uDF9E\uDF9F\uDFCD\uDFCE\uDFD4-\uDFDF\uDFF5\uDFF7]\uFE0F?|[\uDF85\uDFC2\uDFC7](?:\uD83C[\uDFFB-\uDFFF])?|[\uDFC4\uDFCA](?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDFCB\uDFCC](?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDCCF\uDD8E\uDD91-\uDD9A\uDE01\uDE1A\uDE2F\uDE32-\uDE36\uDE38-\uDE3A\uDE50\uDE51\uDF00-\uDF20\uDF2D-\uDF35\uDF37-\uDF43\uDF45-\uDF4A\uDF4C-\uDF7C\uDF7E-\uDF84\uDF86-\uDF93\uDFA0-\uDFC1\uDFC5\uDFC6\uDFC8\uDFC9\uDFCF-\uDFD3\uDFE0-\uDFF0\uDFF8-\uDFFF]|\uDDE6\uD83C[\uDDE8-\uDDEC\uDDEE\uDDF1\uDDF2\uDDF4\uDDF6-\uDDFA\uDDFC\uDDFD\uDDFF]|\uDDE7\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEF\uDDF1-\uDDF4\uDDF6-\uDDF9\uDDFB\uDDFC\uDDFE\uDDFF]|\uDDE8\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDEE\uDDF0-\uDDF7\uDDFA-\uDDFF]|\uDDE9\uD83C[\uDDEA\uDDEC\uDDEF\uDDF0\uDDF2\uDDF4\uDDFF]|\uDDEA\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDED\uDDF7-\uDDFA]|\uDDEB\uD83C[\uDDEE-\uDDF0\uDDF2\uDDF4\uDDF7]|\uDDEC\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEE\uDDF1-\uDDF3\uDDF5-\uDDFA\uDDFC\uDDFE]|\uDDED\uD83C[\uDDF0\uDDF2\uDDF3\uDDF7\uDDF9\uDDFA]|\uDDEE\uD83C[\uDDE8-\uDDEA\uDDF1-\uDDF4\uDDF6-\uDDF9]|\uDDEF\uD83C[\uDDEA\uDDF2\uDDF4\uDDF5]|\uDDF0\uD83C[\uDDEA\uDDEC-\uDDEE\uDDF2\uDDF3\uDDF5\uDDF7\uDDFC\uDDFE\uDDFF]|\uDDF1\uD83C[\uDDE6-\uDDE8\uDDEE\uDDF0\uDDF7-\uDDFB\uDDFE]|\uDDF2\uD83C[\uDDE6\uDDE8-\uDDED\uDDF0-\uDDFF]|\uDDF3\uD83C[\uDDE6\uDDE8\uDDEA-\uDDEC\uDDEE\uDDF1\uDDF4\uDDF5\uDDF7\uDDFA\uDDFF]|\uDDF4\uD83C\uDDF2|\uDDF5\uD83C[\uDDE6\uDDEA-\uDDED\uDDF0-\uDDF3\uDDF7-\uDDF9\uDDFC\uDDFE]|\uDDF6\uD83C\uDDE6|\uDDF7\uD83C[\uDDEA\uDDF4\uDDF8\uDDFA\uDDFC]|\uDDF8\uD83C[\uDDE6-\uDDEA\uDDEC-\uDDF4\uDDF7-\uDDF9\uDDFB\uDDFD-\uDDFF]|\uDDF9\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDED\uDDEF-\uDDF4\uDDF7\uDDF9\uDDFB\uDDFC\uDDFF]|\uDDFA\uD83C[\uDDE6\uDDEC\uDDF2\uDDF3\uDDF8\uDDFE\uDDFF]|\uDDFB\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDEE\uDDF3\uDDFA]|\uDDFC\uD83C[\uDDEB\uDDF8]|\uDDFD\uD83C\uDDF0|\uDDFE\uD83C[\uDDEA\uDDF9]|\uDDFF\uD83C[\uDDE6\uDDF2\uDDFC]|\uDF44(?:\u200D\uD83D\uDFEB)?|\uDF4B(?:\u200D\uD83D\uDFE9)?|\uDFC3(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D(?:[\u2640\u2642]\uFE0F?(?:\u200D\u27A1\uFE0F?)?|\u27A1\uFE0F?))?|\uDFF3\uFE0F?(?:\u200D(?:\u26A7\uFE0F?|\uD83C\uDF08))?|\uDFF4(?:\u200D\u2620\uFE0F?|\uDB40\uDC67\uDB40\uDC62\uDB40(?:\uDC65\uDB40\uDC6E\uDB40\uDC67|\uDC73\uDB40\uDC63\uDB40\uDC74|\uDC77\uDB40\uDC6C\uDB40\uDC73)\uDB40\uDC7F)?)|\uD83D(?:[\uDC3F\uDCFD\uDD49\uDD4A\uDD6F\uDD70\uDD73\uDD76-\uDD79\uDD87\uDD8A-\uDD8D\uDDA5\uDDA8\uDDB1\uDDB2\uDDBC\uDDC2-\uDDC4\uDDD1-\uDDD3\uDDDC-\uDDDE\uDDE1\uDDE3\uDDE8\uDDEF\uDDF3\uDDFA\uDECB\uDECD-\uDECF\uDEE0-\uDEE5\uDEE9\uDEF0\uDEF3]\uFE0F?|[\uDC42\uDC43\uDC46-\uDC50\uDC66\uDC67\uDC6B-\uDC6D\uDC72\uDC74-\uDC76\uDC78\uDC7C\uDC83\uDC85\uDC8F\uDC91\uDCAA\uDD7A\uDD95\uDD96\uDE4C\uDE4F\uDEC0\uDECC](?:\uD83C[\uDFFB-\uDFFF])?|[\uDC6E-\uDC71\uDC73\uDC77\uDC81\uDC82\uDC86\uDC87\uDE45-\uDE47\uDE4B\uDE4D\uDE4E\uDEA3\uDEB4\uDEB5](?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDD74\uDD90](?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?|[\uDC00-\uDC07\uDC09-\uDC14\uDC16-\uDC25\uDC27-\uDC3A\uDC3C-\uDC3E\uDC40\uDC44\uDC45\uDC51-\uDC65\uDC6A\uDC79-\uDC7B\uDC7D-\uDC80\uDC84\uDC88-\uDC8E\uDC90\uDC92-\uDCA9\uDCAB-\uDCFC\uDCFF-\uDD3D\uDD4B-\uDD4E\uDD50-\uDD67\uDDA4\uDDFB-\uDE2D\uDE2F-\uDE34\uDE37-\uDE41\uDE43\uDE44\uDE48-\uDE4A\uDE80-\uDEA2\uDEA4-\uDEB3\uDEB7-\uDEBF\uDEC1-\uDEC5\uDED0-\uDED2\uDED5-\uDED8\uDEDC-\uDEDF\uDEEB\uDEEC\uDEF4-\uDEFC\uDFE0-\uDFEB\uDFF0]|\uDC08(?:\u200D\u2B1B)?|\uDC15(?:\u200D\uD83E\uDDBA)?|\uDC26(?:\u200D(?:\u2B1B|\uD83D\uDD25))?|\uDC3B(?:\u200D\u2744\uFE0F?)?|\uDC41\uFE0F?(?:\u200D\uD83D\uDDE8\uFE0F?)?|\uDC68(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDC68\uDC69]\u200D\uD83D(?:\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?)|[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?)|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]))|\uD83C(?:\uDFFB(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFC-\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFC-\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFC(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFD-\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFD(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFE(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFD\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFF(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFE])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFE]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?))?|\uDC69(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?[\uDC68\uDC69]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?|\uDC69\u200D\uD83D(?:\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?))|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]))|\uD83C(?:\uDFFB(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFC-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFC-\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFC-\uDFFF])))?|\uDFFC(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB\uDFFD-\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFD-\uDFFF])))?|\uDFFD(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])))?|\uDFFE(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB-\uDFFD\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFD\uDFFF])))?|\uDFFF(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFE])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB-\uDFFE]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFE])))?))?|\uDD75(?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?(?:\u200D[\u2640\u2642]\uFE0F?)?|\uDE2E(?:\u200D\uD83D\uDCA8)?|\uDE35(?:\u200D\uD83D\uDCAB)?|\uDE36(?:\u200D\uD83C\uDF2B\uFE0F?)?|\uDE42(?:\u200D[\u2194\u2195]\uFE0F?)?|\uDEB6(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D(?:[\u2640\u2642]\uFE0F?(?:\u200D\u27A1\uFE0F?)?|\u27A1\uFE0F?))?)|\uD83E(?:[\uDD0C\uDD0F\uDD18-\uDD1F\uDD30-\uDD34\uDD36\uDD77\uDDB5\uDDB6\uDDBB\uDDD2\uDDD3\uDDD5\uDEC3-\uDEC5\uDEF0\uDEF2-\uDEF8](?:\uD83C[\uDFFB-\uDFFF])?|[\uDD26\uDD35\uDD37-\uDD39\uDD3C-\uDD3E\uDDB8\uDDB9\uDDCD\uDDCF\uDDD4\uDDD6-\uDDDD](?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDDDE\uDDDF](?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDD0D\uDD0E\uDD10-\uDD17\uDD20-\uDD25\uDD27-\uDD2F\uDD3A\uDD3F-\uDD45\uDD47-\uDD76\uDD78-\uDDB4\uDDB7\uDDBA\uDDBC-\uDDCC\uDDD0\uDDE0-\uDDFF\uDE70-\uDE7C\uDE80-\uDE8A\uDE8E-\uDEC2\uDEC6\uDEC8\uDECD-\uDEDC\uDEDF-\uDEEA\uDEEF]|\uDDCE(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D(?:[\u2640\u2642]\uFE0F?(?:\u200D\u27A1\uFE0F?)?|\u27A1\uFE0F?))?|\uDDD1(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1|\uDDD1\u200D\uD83E\uDDD2(?:\u200D\uD83E\uDDD2)?|\uDDD2(?:\u200D\uD83E\uDDD2)?))|\uD83C(?:\uDFFB(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFC-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFC-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFC-\uDFFF])))?|\uDFFC(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB\uDFFD-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFD-\uDFFF])))?|\uDFFD(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])))?|\uDFFE(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB-\uDFFD\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFD\uDFFF])))?|\uDFFF(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB-\uDFFE]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFE])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFE])))?))?|\uDEF1(?:\uD83C(?:\uDFFB(?:\u200D\uD83E\uDEF2\uD83C[\uDFFC-\uDFFF])?|\uDFFC(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB\uDFFD-\uDFFF])?|\uDFFD(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])?|\uDFFE(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB-\uDFFD\uDFFF])?|\uDFFF(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB-\uDFFE])?))?)/g.source})(?!\uFE0E)`, "g"), V2e = ti((e) => {
+  const t = e.marpit.options.emoji, r = t.twemoji || {}, n = r.ext || "svg", i = (o) => I2e.parse(o, { attributes: () => ({ "data-marp-twemoji": "" }), base: r.base || void 0, ext: `.${n}`, size: n === "svg" ? "svg" : void 0 }), a = (o, s) => i(o[s].content);
   if (t.shortcode) {
     const o = { core: { ruler: { push: (s, l) => o.rule = l, after: (s, l, u) => o.rule = u } }, renderer: { rules: { emoji: () => {
     } } }, rule: () => {
     }, utils: e.utils };
     (function(s, l) {
-      const u = { defs: k2e, shortcuts: H2e, enabled: [] }, c = s.utils.assign({}, u, l || {});
-      I2e(s, c);
+      const u = { defs: F2e, shortcuts: P2e, enabled: [] }, c = s.utils.assign({}, u, l || {});
+      k2e(s, c);
     })(o, { shortcuts: {} }), e.core.ruler.push("marp_emoji", (s) => {
       const { Token: l } = s;
       s.Token = function(u, ...c) {
@@ -106077,7 +106077,7 @@ const US = new RegExp(`(${/[#*0-9]\uFE0F?\u20E3|[\xA9\xAE\u203C\u2049\u2122\u213
 }), Fe = { class: !0, dir: (e) => {
   const t = e.toLowerCase();
   return ["rtl", "ltr", "auto"].includes(t) ? t : "";
-}, lang: !0, title: !0 }, eD = (e) => (t) => {
+}, lang: !0, title: !0 }, rD = (e) => (t) => {
   if (t.includes(":")) {
     const r = t.trim().toLowerCase(), n = r.split(":", 1)[0];
     for (const i of e)
@@ -106086,24 +106086,24 @@ const US = new RegExp(`(${/[#*0-9]\uFE0F?\u20E3|[\xA9\xAE\u203C\u2049\u2122\u213
     return "";
   }
   return t;
-}, C3 = eD(["http", "https"]), ns = eD(["http", "https", "data:image/"]), GS = (e) => {
+}, C3 = rD(["http", "https"]), ns = rD(["http", "https", "data:image/"]), GS = (e) => {
   for (const t of e.split(","))
     if (!ns(t))
       return "";
   return e;
-}, F2e = Object.assign(/* @__PURE__ */ Object.create(null), { a: { ...Fe, href: C3, name: !0, rel: !0, target: !0 }, abbr: Fe, address: Fe, article: Fe, aside: Fe, audio: { ...Fe, autoplay: !0, controls: !0, loop: !0, muted: !0, preload: !0, src: C3 }, b: Fe, bdi: Fe, bdo: Fe, big: Fe, blockquote: { ...Fe, cite: C3 }, br: Fe, caption: Fe, center: Fe, cite: Fe, code: Fe, col: { ...Fe, align: !0, valign: !0, span: !0, width: !0 }, colgroup: { ...Fe, align: !0, valign: !0, span: !0, width: !0 }, dd: Fe, del: { ...Fe, cite: C3, datetime: !0 }, details: { ...Fe, open: !0 }, div: Fe, dl: Fe, dt: Fe, em: Fe, figcaption: Fe, figure: Fe, h1: Fe, h2: Fe, h3: Fe, h4: Fe, h5: Fe, h6: Fe, hr: Fe, i: Fe, img: { ...Fe, align: !0, alt: !0, decoding: !0, height: !0, loading: !0, src: ns, srcset: GS, title: !0, width: !0 }, ins: { ...Fe, cite: C3, datetime: !0 }, kbd: Fe, li: { ...Fe, type: !0, value: !0 }, mark: Fe, nav: Fe, ol: { ...Fe, reversed: !0, start: !0, type: !0 }, p: Fe, picture: Fe, pre: Fe, source: { height: !0, media: !0, sizes: !0, src: ns, srcset: GS, type: !0, width: !0 }, q: { ...Fe, cite: C3 }, rp: Fe, rt: Fe, ruby: Fe, s: Fe, section: Fe, small: Fe, span: Fe, sub: Fe, summary: Fe, sup: Fe, strong: Fe, strike: Fe, table: { ...Fe, width: !0, border: !0, align: !0, valign: !0 }, tbody: { ...Fe, align: !0, valign: !0 }, td: { ...Fe, width: !0, rowspan: !0, colspan: !0, align: !0, valign: !0 }, tfoot: { ...Fe, align: !0, valign: !0 }, th: { ...Fe, width: !0, rowspan: !0, colspan: !0, align: !0, valign: !0 }, thead: { ...Fe, align: !0, valign: !0 }, time: { ...Fe, datetime: !0 }, tr: { ...Fe, rowspan: !0, align: !0, valign: !0 }, u: Fe, ul: Fe, video: { ...Fe, autoplay: !0, controls: !0, loop: !0, muted: !0, playsinline: !0, poster: ns, preload: !0, src: C3, height: !0, width: !0 }, wbr: Fe });
-function V2e(e) {
+}, B2e = Object.assign(/* @__PURE__ */ Object.create(null), { a: { ...Fe, href: C3, name: !0, rel: !0, target: !0 }, abbr: Fe, address: Fe, article: Fe, aside: Fe, audio: { ...Fe, autoplay: !0, controls: !0, loop: !0, muted: !0, preload: !0, src: C3 }, b: Fe, bdi: Fe, bdo: Fe, big: Fe, blockquote: { ...Fe, cite: C3 }, br: Fe, caption: Fe, center: Fe, cite: Fe, code: Fe, col: { ...Fe, align: !0, valign: !0, span: !0, width: !0 }, colgroup: { ...Fe, align: !0, valign: !0, span: !0, width: !0 }, dd: Fe, del: { ...Fe, cite: C3, datetime: !0 }, details: { ...Fe, open: !0 }, div: Fe, dl: Fe, dt: Fe, em: Fe, figcaption: Fe, figure: Fe, h1: Fe, h2: Fe, h3: Fe, h4: Fe, h5: Fe, h6: Fe, hr: Fe, i: Fe, img: { ...Fe, align: !0, alt: !0, decoding: !0, height: !0, loading: !0, src: ns, srcset: GS, title: !0, width: !0 }, ins: { ...Fe, cite: C3, datetime: !0 }, kbd: Fe, li: { ...Fe, type: !0, value: !0 }, mark: Fe, nav: Fe, ol: { ...Fe, reversed: !0, start: !0, type: !0 }, p: Fe, picture: Fe, pre: Fe, source: { height: !0, media: !0, sizes: !0, src: ns, srcset: GS, type: !0, width: !0 }, q: { ...Fe, cite: C3 }, rp: Fe, rt: Fe, ruby: Fe, s: Fe, section: Fe, small: Fe, span: Fe, sub: Fe, summary: Fe, sup: Fe, strong: Fe, strike: Fe, table: { ...Fe, width: !0, border: !0, align: !0, valign: !0 }, tbody: { ...Fe, align: !0, valign: !0 }, td: { ...Fe, width: !0, rowspan: !0, colspan: !0, align: !0, valign: !0 }, tfoot: { ...Fe, align: !0, valign: !0 }, th: { ...Fe, width: !0, rowspan: !0, colspan: !0, align: !0, valign: !0 }, thead: { ...Fe, align: !0, valign: !0 }, time: { ...Fe, datetime: !0 }, tr: { ...Fe, rowspan: !0, align: !0, valign: !0 }, u: Fe, ul: Fe, video: { ...Fe, autoplay: !0, controls: !0, loop: !0, muted: !0, playsinline: !0, poster: ns, preload: !0, src: C3, height: !0, width: !0 }, wbr: Fe });
+function U2e(e) {
   return e && e.__esModule && Object.prototype.hasOwnProperty.call(e, "default") ? e.default : e;
 }
-var zS, I0 = { exports: {} }, B2e = V2e(function() {
+var zS, I0 = { exports: {} }, G2e = U2e(function() {
   if (zS)
     return I0.exports;
   zS = 1;
   var e = ["circle", "ellipse", "line", "path", "polygon", "polyline", "rect", "stop", "use"], t = ["area", "base", "br", "col", "command", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr"];
   return I0.exports = t.concat(e), I0.exports.voidElements = t, I0.exports.svgElements = e, I0.exports;
 }());
-const U2e = /\s*\/?>$/, G2e = new ji.FilterXSS({ onIgnoreTag: (e, t, { isClosing: r }) => B2e.includes(e) ? `<${e} ${t.slice(e.length + (r ? 2 : 1), -1).trim()}>`.replace(U2e, " />") : t, allowList: {} }), z2e = /^<script(?:>|[ \t\f\n\r][\s\S]*?>)([\s\S]*)<\/script>[ \t\f\n\r]*$/i, q2e = /<\/script[>/\t\f\n\r ]/i;
-function $2e(e) {
+const z2e = /\s*\/?>$/, q2e = new ji.FilterXSS({ onIgnoreTag: (e, t, { isClosing: r }) => G2e.includes(e) ? `<${e} ${t.slice(e.length + (r ? 2 : 1), -1).trim()}>`.replace(z2e, " />") : t, allowList: {} }), $2e = /^<script(?:>|[ \t\f\n\r][\s\S]*?>)([\s\S]*)<\/script>[ \t\f\n\r]*$/i, j2e = /<\/script[>/\t\f\n\r ]/i;
+function Y2e(e) {
   const { html_inline: t, html_block: r } = e.renderer.rules, n = () => e.options.html, i = (s = n()) => {
     const l = /* @__PURE__ */ Object.create(null);
     if (typeof s == "object")
@@ -106117,13 +106117,13 @@ function $2e(e) {
     return typeof s == "object" && s[l] && !Array.isArray(s[l]) && typeof s[l][u] == "function" && (d = s[l][u](d)), ji.escapeAttrValue(d);
   }, o = (s) => {
     const l = n(), u = new ji.FilterXSS({ allowList: i(l), onIgnoreTag: (c, d) => l === !0 ? d : void 0, safeAttrValue: a(l) }).process(s);
-    return e.options.xhtmlOut ? G2e.process(u) : u;
+    return e.options.xhtmlOut ? q2e.process(u) : u;
   };
   e.renderer.rules.html_inline = (...s) => o(t(...s)), e.renderer.rules.html_block = (...s) => {
     const l = r(...s), u = n(), c = u === !0 ? [] : typeof u == "object" && u.script ? i({ script: u.script }).script : void 0;
     return c && ((d) => {
-      const T = d.match(z2e);
-      return !(!T || q2e.test(T[1]));
+      const T = d.match($2e);
+      return !(!T || j2e.test(T[1]));
     })(l) ? new ji.FilterXSS({ allowList: { script: c || [] }, allowCommentTag: !0, onIgnoreTagAttr: (T, f, Q) => {
       if (u === !0)
         return `${f}="${ji.escapeAttrValue(Q)}"`;
@@ -107315,13 +107315,13 @@ body{
 .katex .delimcenter,.katex .op-symbol{
   display:inline-block;
 }`;
-const $S = /* @__PURE__ */ Object.create(null), j2e = /url\(['"]?fonts\/(.*?)['"]?\)/g, tD = (e) => {
+const $S = /* @__PURE__ */ Object.create(null), W2e = /url\(['"]?fonts\/(.*?)['"]?\)/g, nD = (e) => {
   if (e === !1)
     return qS;
-  const t = e || `https://cdn.jsdelivr.net/npm/katex@${n2e.version}/dist/fonts/`;
-  return $S[t] = $S[t] || qS.replace(j2e, (r, n) => `url('${t}${n}')`);
+  const t = e || `https://cdn.jsdelivr.net/npm/katex@${a2e.version}/dist/fonts/`;
+  return $S[t] = $S[t] || qS.replace(W2e, (r, n) => `url('${t}${n}')`);
 };
-var Y2e = Object.freeze({ __proto__: null, block: (e) => (t, r) => {
+var Z2e = Object.freeze({ __proto__: null, block: (e) => (t, r) => {
   const { content: n } = t[r], { options: { katexOption: i }, katexMacroContext: a } = N3(e);
   try {
     let o = kS.renderToString(n, { throwOnError: !1, ...i || {}, macros: a, displayMode: !0 });
@@ -107329,7 +107329,7 @@ var Y2e = Object.freeze({ __proto__: null, block: (e) => (t, r) => {
   } catch (o) {
     return console.warn(o), `<p>${n}</p>`;
   }
-}, css: tD, inline: (e) => (t, r) => {
+}, css: nD, inline: (e) => (t, r) => {
   const { content: n } = t[r], { options: { katexOption: i }, katexMacroContext: a } = N3(e);
   try {
     return kS.renderToString(n, { throwOnError: !1, ...i || {}, macros: a, displayMode: !1 });
@@ -107340,19 +107340,19 @@ var Y2e = Object.freeze({ __proto__: null, block: (e) => (t, r) => {
 const vQ = (e) => {
   let { mathjaxContext: t } = N3(e);
   if (!t) {
-    const r = i2e.liteAdaptor();
-    a2e.RegisterHTMLHandler(r);
-    const n = new o2e.TeX({ packages: s2e.AllPackages }), i = new u2e.SVG({ fontCache: "none" }), a = l2e.mathjax.document("", { InputJax: n, OutputJax: i }), o = r.textContent(i.styleSheet(a));
+    const r = o2e.liteAdaptor();
+    s2e.RegisterHTMLHandler(r);
+    const n = new l2e.TeX({ packages: u2e.AllPackages }), i = new d2e.SVG({ fontCache: "none" }), a = c2e.mathjax.document("", { InputJax: n, OutputJax: i }), o = r.textContent(i.styleSheet(a));
     t = { adaptor: r, css: o, document: a }, B0(e, (s) => ({ ...s, mathjaxContext: t }));
   }
   return t;
-}, rD = (e) => vQ(e).css + `
+}, iD = (e) => vQ(e).css + `
 @media print{
   mjx-container[jax=SVG] path[data-c],mjx-container[jax=SVG] use[data-c]{
     stroke-width:0;
   }
 }`;
-var W2e = Object.freeze({ __proto__: null, block: (e) => Object.assign((t, r) => {
+var K2e = Object.freeze({ __proto__: null, block: (e) => Object.assign((t, r) => {
   const { adaptor: n, document: i } = vQ(e), { content: a } = t[r];
   try {
     const o = i.convert(a, { display: !0 }), s = n.firstChild(o), l = n.getAttribute(s, "height");
@@ -107360,7 +107360,7 @@ var W2e = Object.freeze({ __proto__: null, block: (e) => Object.assign((t, r) =>
   } catch (o) {
     return console.warn(o), `<p>${a}</p>`;
   }
-}, { scaled: !0 }), css: rD, inline: (e) => (t, r) => {
+}, { scaled: !0 }), css: iD, inline: (e) => (t, r) => {
   const { adaptor: n, document: i } = vQ(e), { content: a } = t[r];
   try {
     return n.outerHTML(i.convert(a, { display: !1 }));
@@ -107368,10 +107368,10 @@ var W2e = Object.freeze({ __proto__: null, block: (e) => Object.assign((t, r) =>
     return console.warn(o), a;
   }
 } });
-const nD = "mathjax", iD = (e) => {
+const aD = "mathjax", oD = (e) => {
   var t;
-  return (t = e.lib) != null ? t : nD;
-}, Z2e = ti((e) => {
+  return (t = e.lib) != null ? t : aD;
+}, X2e = ti((e) => {
   const t = e.marpit, r = t.options.math;
   if (!r)
     return;
@@ -107440,12 +107440,12 @@ const nD = "mathjax", iD = (e) => {
     const c = t.lastGlobalDirectives.math;
     B0(t, (d) => {
       var T;
-      return { ...d, options: { ...d.options, lib: (T = c != null ? c : n.lib) != null ? T : nD } };
+      return { ...d, options: { ...d.options, lib: (T = c != null ? c : n.lib) != null ? T : aD } };
     });
   });
   const l = (u) => (c, d) => (() => {
     const { options: T } = N3(t);
-    return iD(T) === "mathjax" ? W2e : Y2e;
+    return oD(T) === "mathjax" ? K2e : Z2e;
   })()[u](t)(c, d);
   e.renderer.rules.marp_math_inline = l("inline"), e.renderer.rules.marp_math_block = l("block");
 });
@@ -107454,7 +107454,7 @@ function jS(e, t = e.pos) {
   return o !== 32 && o !== 9 || (r.openable = !1), (a === 32 || a === 9 || o >= 48 && o <= 57) && (r.closable = !1), r;
 }
 const YS = { source: "inline" };
-function K2e(e) {
+function J2e(e) {
   const t = e.marpit, r = t.options.script !== !1 && (t.options.script === !0 ? YS : { ...YS, ...t.options.script });
   e.core.ruler.before("marpit_collect", "marp_core_script", (i) => {
     if (r === !1)
@@ -107472,7 +107472,7 @@ function K2e(e) {
     return (d = c == null ? void 0 : c.meta) != null && d.marpCoreScriptTokens ? `${u}${c.meta.marpCoreScriptTokens.filter((T) => T.type === "marp_core_script").map((T) => `<script${l.renderAttrs(T)}>${T.content || ""}<\/script>`).join("")}` : u;
   };
 }
-const H0 = Symbol("marp-size-plugin"), X2e = ti((e) => {
+const H0 = Symbol("marp-size-plugin"), e3e = ti((e) => {
   const t = e.marpit, { render: r } = t, n = { themes: /* @__PURE__ */ new Set(), default: void 0 };
   Object.defineProperty(t.customDirectives.global, "size", { value: (i) => typeof i == "string" ? { size: i } : {} }), t.render = (...i) => {
     try {
@@ -107498,7 +107498,7 @@ const H0 = Symbol("marp-size-plugin"), X2e = ti((e) => {
     if (l) {
       i[H0] = o;
       const { width: u, height: c } = l, d = `${s.css}
-section{width:${u};height:${c};}`, T = Object.assign(new ZA.Theme(), { ...s, ...l, css: d });
+section{width:${u};height:${c};}`, T = Object.assign(new XA.Theme(), { ...s, ...l, css: d });
       n.themes.add(s), s === t.themeSet.default && (n.default = s, t.themeSet.default = T), t.themeSet.has(T.name) && t.themeSet.addTheme(T);
     }
   }), e.core.ruler.after("marpit_directives_apply", "marp_size_apply", (i) => {
@@ -107512,7 +107512,7 @@ section{width:${u};height:${c};}`, T = Object.assign(new ZA.Theme(), { ...s, ...
       for (const a of i.tokens)
         a.type === "marpit_advanced_pseudo_section_open" && a.attrSet("data-size", i[H0]);
   });
-}), J2e = ["text", "code_inline", "image", "html_inline", "marp_emoji", "marp_unicode_emoji"], WS = (e, t) => t > 0 ? `${e}-${t}` : e, e3e = ti((e) => {
+}), t3e = ["text", "code_inline", "image", "html_inline", "marp_emoji", "marp_unicode_emoji"], WS = (e, t) => t > 0 ? `${e}-${t}` : e, r3e = ti((e) => {
   const t = e.marpit;
   e.core.ruler.push("marp_slug", (r) => {
     var s;
@@ -107521,7 +107521,7 @@ section{width:${u};height:${c};}`, T = Object.assign(new ZA.Theme(), { ...s, ...
         return !1;
       if (typeof l == "function")
         return { slugifier: l, postSlugify: WS };
-      const u = { slugifier: t3e, postSlugify: WS };
+      const u = { slugifier: n3e, postSlugify: WS };
       return l === !0 ? u : { ...u, ...l };
     })((s = t.options.slug) != null ? s : !0);
     if (!n)
@@ -107538,7 +107538,7 @@ section{width:${u};height:${c};}`, T = Object.assign(new ZA.Theme(), { ...s, ...
         if (a)
           if (l.type === "heading_close") {
             let u = l.attrGet("id");
-            u == null && (u = n.slugifier(o.map((d) => d.type === "inline" ? d.children.map((T) => T.hidden ? "" : J2e.includes(T.type) ? T.content : "").join("") : "").join("")));
+            u == null && (u = n.slugifier(o.map((d) => d.type === "inline" ? d.children.map((T) => T.hidden ? "" : t3e.includes(T.type) ? T.content : "").join("") : "").join("")));
             const c = i.has(u) ? i.get(u) + 1 : 0;
             a.attrSet("id", n.postSlugify(u, c)), i.set(u, c), a = void 0;
           } else
@@ -107546,7 +107546,7 @@ section{width:${u};height:${c};}`, T = Object.assign(new ZA.Theme(), { ...s, ...
       } else
         a = l, o = [];
   });
-}), t3e = (e) => encodeURI(e.trim().toLowerCase().replace(/\s+/g, "-").replace(/[\][!/'"#$%&()*+,./:;<=>?@\\^{|}~`。，、；：？！…—·ˉ¨‘’“”々～‖∶＂＇｀｜〃〔〕〈〉《》「」『』．〖〗【】（）［］｛｝]/g, "").replace(/(?:^-+|-+$)/, "")), dm = class extends ZA.Marpit {
+}), n3e = (e) => encodeURI(e.trim().toLowerCase().replace(/\s+/g, "-").replace(/[\][!/'"#$%&()*+,./:;<=>?@\\^{|}~`。，、；：？！…—·ˉ¨‘’“”々～‖∶＂＇｀｜〃〔〕〈〉《》「」『』．〖〗【】（）［］｛｝]/g, "").replace(/(?:^-+|-+$)/, "")), dm = class extends XA.Marpit {
   constructor(r = {}) {
     var i;
     const n = { breaks: !0, linkify: !0, highlight: (a, o, s) => this.highlighter(a, o, s), html: (i = r.html) != null ? i : dm.html, ...typeof r.markdown == "object" ? r.markdown : {} };
@@ -109327,15 +109327,15 @@ section blockquote>:last-child{
 section mark{
   color:var(--color-highlight);
   background:transparent;
-}`), this.use(w2e).use(Object.assign(() => ({ ...this.options.minifyCSS ? JA() : {}, postcssPlugin: "marp-core-minify-css" }), { postcss: !0 }));
+}`), this.use(N2e).use(Object.assign(() => ({ ...this.options.minifyCSS ? tD() : {}, postcssPlugin: "marp-core-minify-css" }), { postcss: !0 }));
   }
   applyMarkdownItPlugins(r) {
-    super.applyMarkdownItPlugins(r), r.use($2e).use(P2e).use(Z2e).use(O2e).use(X2e).use(K2e).use(e3e);
+    super.applyMarkdownItPlugins(r), r.use(Y2e).use(V2e).use(X2e).use(w2e).use(e3e).use(J2e).use(r3e);
   }
   get highlightjs() {
     return this._highlightjs || (this._highlightjs = (() => {
-      const r = r2e.newInstance();
-      return r.registerLanguage("1c", xte()), r.registerLanguage("abnf", Cte()), r.registerLanguage("accesslog", Ate()), r.registerLanguage("actionscript", Dte()), r.registerLanguage("ada", Ote()), r.registerLanguage("angelscript", Mte()), r.registerLanguage("apache", wte()), r.registerLanguage("applescript", Rte()), r.registerLanguage("arcade", Nte()), r.registerLanguage("arduino", Ite()), r.registerLanguage("armasm", Hte()), r.registerLanguage("xml", kte()), r.registerLanguage("asciidoc", Pte()), r.registerLanguage("aspectj", Fte()), r.registerLanguage("autohotkey", Vte()), r.registerLanguage("autoit", Bte()), r.registerLanguage("avrasm", Ute()), r.registerLanguage("awk", Gte()), r.registerLanguage("axapta", zte()), r.registerLanguage("bash", qte()), r.registerLanguage("basic", $te()), r.registerLanguage("bnf", jte()), r.registerLanguage("brainfuck", Yte()), r.registerLanguage("c", Wte()), r.registerLanguage("cal", Zte()), r.registerLanguage("capnproto", Kte()), r.registerLanguage("ceylon", Xte()), r.registerLanguage("clean", Jte()), r.registerLanguage("clojure", e1e()), r.registerLanguage("clojure-repl", t1e()), r.registerLanguage("cmake", r1e()), r.registerLanguage("coffeescript", n1e()), r.registerLanguage("coq", i1e()), r.registerLanguage("cos", a1e()), r.registerLanguage("cpp", o1e()), r.registerLanguage("crmsh", s1e()), r.registerLanguage("crystal", l1e()), r.registerLanguage("csharp", u1e()), r.registerLanguage("csp", c1e()), r.registerLanguage("css", d1e()), r.registerLanguage("d", T1e()), r.registerLanguage("markdown", f1e()), r.registerLanguage("dart", Q1e()), r.registerLanguage("delphi", p1e()), r.registerLanguage("diff", m1e()), r.registerLanguage("django", _1e()), r.registerLanguage("dns", h1e()), r.registerLanguage("dockerfile", g1e()), r.registerLanguage("dos", v1e()), r.registerLanguage("dsconfig", E1e()), r.registerLanguage("dts", b1e()), r.registerLanguage("dust", y1e()), r.registerLanguage("ebnf", S1e()), r.registerLanguage("elixir", L1e()), r.registerLanguage("elm", x1e()), r.registerLanguage("ruby", C1e()), r.registerLanguage("erb", A1e()), r.registerLanguage("erlang-repl", D1e()), r.registerLanguage("erlang", O1e()), r.registerLanguage("excel", M1e()), r.registerLanguage("fix", w1e()), r.registerLanguage("flix", R1e()), r.registerLanguage("fortran", N1e()), r.registerLanguage("fsharp", I1e()), r.registerLanguage("gams", H1e()), r.registerLanguage("gauss", k1e()), r.registerLanguage("gcode", P1e()), r.registerLanguage("gherkin", F1e()), r.registerLanguage("glsl", V1e()), r.registerLanguage("gml", B1e()), r.registerLanguage("go", U1e()), r.registerLanguage("golo", G1e()), r.registerLanguage("gradle", z1e()), r.registerLanguage("graphql", q1e()), r.registerLanguage("groovy", $1e()), r.registerLanguage("haml", j1e()), r.registerLanguage("handlebars", Y1e()), r.registerLanguage("haskell", W1e()), r.registerLanguage("haxe", Z1e()), r.registerLanguage("hsp", K1e()), r.registerLanguage("http", X1e()), r.registerLanguage("hy", J1e()), r.registerLanguage("inform7", ere()), r.registerLanguage("ini", tre()), r.registerLanguage("irpf90", rre()), r.registerLanguage("isbl", nre()), r.registerLanguage("java", ire()), r.registerLanguage("javascript", are()), r.registerLanguage("jboss-cli", ore()), r.registerLanguage("json", sre()), r.registerLanguage("julia", lre()), r.registerLanguage("julia-repl", ure()), r.registerLanguage("kotlin", cre()), r.registerLanguage("lasso", dre()), r.registerLanguage("latex", Tre()), r.registerLanguage("ldif", fre()), r.registerLanguage("leaf", Qre()), r.registerLanguage("less", pre()), r.registerLanguage("lisp", mre()), r.registerLanguage("livecodeserver", _re()), r.registerLanguage("livescript", hre()), r.registerLanguage("llvm", gre()), r.registerLanguage("lsl", vre()), r.registerLanguage("lua", Ere()), r.registerLanguage("makefile", bre()), r.registerLanguage("mathematica", yre()), r.registerLanguage("matlab", Sre()), r.registerLanguage("maxima", Lre()), r.registerLanguage("mel", xre()), r.registerLanguage("mercury", Cre()), r.registerLanguage("mipsasm", Are()), r.registerLanguage("mizar", Dre()), r.registerLanguage("perl", Ore()), r.registerLanguage("mojolicious", Mre()), r.registerLanguage("monkey", wre()), r.registerLanguage("moonscript", Rre()), r.registerLanguage("n1ql", Nre()), r.registerLanguage("nestedtext", Ire()), r.registerLanguage("nginx", Hre()), r.registerLanguage("nim", kre()), r.registerLanguage("nix", Pre()), r.registerLanguage("node-repl", Fre()), r.registerLanguage("nsis", Vre()), r.registerLanguage("objectivec", Bre()), r.registerLanguage("ocaml", Ure()), r.registerLanguage("openscad", Gre()), r.registerLanguage("oxygene", zre()), r.registerLanguage("parser3", qre()), r.registerLanguage("pf", $re()), r.registerLanguage("pgsql", jre()), r.registerLanguage("php", Yre()), r.registerLanguage("php-template", Wre()), r.registerLanguage("plaintext", Zre()), r.registerLanguage("pony", Kre()), r.registerLanguage("powershell", Xre()), r.registerLanguage("processing", Jre()), r.registerLanguage("profile", ene()), r.registerLanguage("prolog", tne()), r.registerLanguage("properties", rne()), r.registerLanguage("protobuf", nne()), r.registerLanguage("puppet", ine()), r.registerLanguage("purebasic", ane()), r.registerLanguage("python", one()), r.registerLanguage("python-repl", sne()), r.registerLanguage("q", lne()), r.registerLanguage("qml", une()), r.registerLanguage("r", cne()), r.registerLanguage("reasonml", dne()), r.registerLanguage("rib", Tne()), r.registerLanguage("roboconf", fne()), r.registerLanguage("routeros", Qne()), r.registerLanguage("rsl", pne()), r.registerLanguage("ruleslanguage", mne()), r.registerLanguage("rust", _ne()), r.registerLanguage("sas", hne()), r.registerLanguage("scala", gne()), r.registerLanguage("scheme", vne()), r.registerLanguage("scilab", Ene()), r.registerLanguage("scss", bne()), r.registerLanguage("shell", yne()), r.registerLanguage("smali", Sne()), r.registerLanguage("smalltalk", Lne()), r.registerLanguage("sml", xne()), r.registerLanguage("sqf", Cne()), r.registerLanguage("sql", Ane()), r.registerLanguage("stan", Dne()), r.registerLanguage("stata", One()), r.registerLanguage("step21", Mne()), r.registerLanguage("stylus", wne()), r.registerLanguage("subunit", Rne()), r.registerLanguage("swift", Nne()), r.registerLanguage("taggerscript", Ine()), r.registerLanguage("yaml", TD()), r.registerLanguage("tap", Hne()), r.registerLanguage("tcl", kne()), r.registerLanguage("thrift", Pne()), r.registerLanguage("tp", Fne()), r.registerLanguage("twig", Vne()), r.registerLanguage("typescript", Bne()), r.registerLanguage("vala", Une()), r.registerLanguage("vbnet", Gne()), r.registerLanguage("vbscript", zne()), r.registerLanguage("vbscript-html", qne()), r.registerLanguage("verilog", $ne()), r.registerLanguage("vhdl", jne()), r.registerLanguage("vim", Yne()), r.registerLanguage("wasm", Wne()), r.registerLanguage("wren", Zne()), r.registerLanguage("x86asm", Kne()), r.registerLanguage("xl", Xne()), r.registerLanguage("xquery", Jne()), r.registerLanguage("zephir", e2e()), r;
+      const r = i2e.newInstance();
+      return r.registerLanguage("1c", Ate()), r.registerLanguage("abnf", Dte()), r.registerLanguage("accesslog", Ote()), r.registerLanguage("actionscript", Mte()), r.registerLanguage("ada", wte()), r.registerLanguage("angelscript", Rte()), r.registerLanguage("apache", Nte()), r.registerLanguage("applescript", Ite()), r.registerLanguage("arcade", Hte()), r.registerLanguage("arduino", kte()), r.registerLanguage("armasm", Pte()), r.registerLanguage("xml", Fte()), r.registerLanguage("asciidoc", Vte()), r.registerLanguage("aspectj", Bte()), r.registerLanguage("autohotkey", Ute()), r.registerLanguage("autoit", Gte()), r.registerLanguage("avrasm", zte()), r.registerLanguage("awk", qte()), r.registerLanguage("axapta", $te()), r.registerLanguage("bash", jte()), r.registerLanguage("basic", Yte()), r.registerLanguage("bnf", Wte()), r.registerLanguage("brainfuck", Zte()), r.registerLanguage("c", Kte()), r.registerLanguage("cal", Xte()), r.registerLanguage("capnproto", Jte()), r.registerLanguage("ceylon", e1e()), r.registerLanguage("clean", t1e()), r.registerLanguage("clojure", r1e()), r.registerLanguage("clojure-repl", n1e()), r.registerLanguage("cmake", i1e()), r.registerLanguage("coffeescript", a1e()), r.registerLanguage("coq", o1e()), r.registerLanguage("cos", s1e()), r.registerLanguage("cpp", l1e()), r.registerLanguage("crmsh", u1e()), r.registerLanguage("crystal", c1e()), r.registerLanguage("csharp", d1e()), r.registerLanguage("csp", T1e()), r.registerLanguage("css", f1e()), r.registerLanguage("d", Q1e()), r.registerLanguage("markdown", p1e()), r.registerLanguage("dart", m1e()), r.registerLanguage("delphi", _1e()), r.registerLanguage("diff", h1e()), r.registerLanguage("django", g1e()), r.registerLanguage("dns", v1e()), r.registerLanguage("dockerfile", E1e()), r.registerLanguage("dos", b1e()), r.registerLanguage("dsconfig", y1e()), r.registerLanguage("dts", S1e()), r.registerLanguage("dust", L1e()), r.registerLanguage("ebnf", x1e()), r.registerLanguage("elixir", C1e()), r.registerLanguage("elm", A1e()), r.registerLanguage("ruby", D1e()), r.registerLanguage("erb", O1e()), r.registerLanguage("erlang-repl", M1e()), r.registerLanguage("erlang", w1e()), r.registerLanguage("excel", R1e()), r.registerLanguage("fix", N1e()), r.registerLanguage("flix", I1e()), r.registerLanguage("fortran", H1e()), r.registerLanguage("fsharp", k1e()), r.registerLanguage("gams", P1e()), r.registerLanguage("gauss", F1e()), r.registerLanguage("gcode", V1e()), r.registerLanguage("gherkin", B1e()), r.registerLanguage("glsl", U1e()), r.registerLanguage("gml", G1e()), r.registerLanguage("go", z1e()), r.registerLanguage("golo", q1e()), r.registerLanguage("gradle", $1e()), r.registerLanguage("graphql", j1e()), r.registerLanguage("groovy", Y1e()), r.registerLanguage("haml", W1e()), r.registerLanguage("handlebars", Z1e()), r.registerLanguage("haskell", K1e()), r.registerLanguage("haxe", X1e()), r.registerLanguage("hsp", J1e()), r.registerLanguage("http", ere()), r.registerLanguage("hy", tre()), r.registerLanguage("inform7", rre()), r.registerLanguage("ini", nre()), r.registerLanguage("irpf90", ire()), r.registerLanguage("isbl", are()), r.registerLanguage("java", ore()), r.registerLanguage("javascript", sre()), r.registerLanguage("jboss-cli", lre()), r.registerLanguage("json", ure()), r.registerLanguage("julia", cre()), r.registerLanguage("julia-repl", dre()), r.registerLanguage("kotlin", Tre()), r.registerLanguage("lasso", fre()), r.registerLanguage("latex", Qre()), r.registerLanguage("ldif", pre()), r.registerLanguage("leaf", mre()), r.registerLanguage("less", _re()), r.registerLanguage("lisp", hre()), r.registerLanguage("livecodeserver", gre()), r.registerLanguage("livescript", vre()), r.registerLanguage("llvm", Ere()), r.registerLanguage("lsl", bre()), r.registerLanguage("lua", yre()), r.registerLanguage("makefile", Sre()), r.registerLanguage("mathematica", Lre()), r.registerLanguage("matlab", xre()), r.registerLanguage("maxima", Cre()), r.registerLanguage("mel", Are()), r.registerLanguage("mercury", Dre()), r.registerLanguage("mipsasm", Ore()), r.registerLanguage("mizar", Mre()), r.registerLanguage("perl", wre()), r.registerLanguage("mojolicious", Rre()), r.registerLanguage("monkey", Nre()), r.registerLanguage("moonscript", Ire()), r.registerLanguage("n1ql", Hre()), r.registerLanguage("nestedtext", kre()), r.registerLanguage("nginx", Pre()), r.registerLanguage("nim", Fre()), r.registerLanguage("nix", Vre()), r.registerLanguage("node-repl", Bre()), r.registerLanguage("nsis", Ure()), r.registerLanguage("objectivec", Gre()), r.registerLanguage("ocaml", zre()), r.registerLanguage("openscad", qre()), r.registerLanguage("oxygene", $re()), r.registerLanguage("parser3", jre()), r.registerLanguage("pf", Yre()), r.registerLanguage("pgsql", Wre()), r.registerLanguage("php", Zre()), r.registerLanguage("php-template", Kre()), r.registerLanguage("plaintext", Xre()), r.registerLanguage("pony", Jre()), r.registerLanguage("powershell", ene()), r.registerLanguage("processing", tne()), r.registerLanguage("profile", rne()), r.registerLanguage("prolog", nne()), r.registerLanguage("properties", ine()), r.registerLanguage("protobuf", ane()), r.registerLanguage("puppet", one()), r.registerLanguage("purebasic", sne()), r.registerLanguage("python", lne()), r.registerLanguage("python-repl", une()), r.registerLanguage("q", cne()), r.registerLanguage("qml", dne()), r.registerLanguage("r", Tne()), r.registerLanguage("reasonml", fne()), r.registerLanguage("rib", Qne()), r.registerLanguage("roboconf", pne()), r.registerLanguage("routeros", mne()), r.registerLanguage("rsl", _ne()), r.registerLanguage("ruleslanguage", hne()), r.registerLanguage("rust", gne()), r.registerLanguage("sas", vne()), r.registerLanguage("scala", Ene()), r.registerLanguage("scheme", bne()), r.registerLanguage("scilab", yne()), r.registerLanguage("scss", Sne()), r.registerLanguage("shell", Lne()), r.registerLanguage("smali", xne()), r.registerLanguage("smalltalk", Cne()), r.registerLanguage("sml", Ane()), r.registerLanguage("sqf", Dne()), r.registerLanguage("sql", One()), r.registerLanguage("stan", Mne()), r.registerLanguage("stata", wne()), r.registerLanguage("step21", Rne()), r.registerLanguage("stylus", Nne()), r.registerLanguage("subunit", Ine()), r.registerLanguage("swift", Hne()), r.registerLanguage("taggerscript", kne()), r.registerLanguage("yaml", QD()), r.registerLanguage("tap", Pne()), r.registerLanguage("tcl", Fne()), r.registerLanguage("thrift", Vne()), r.registerLanguage("tp", Bne()), r.registerLanguage("twig", Une()), r.registerLanguage("typescript", Gne()), r.registerLanguage("vala", zne()), r.registerLanguage("vbnet", qne()), r.registerLanguage("vbscript", $ne()), r.registerLanguage("vbscript-html", jne()), r.registerLanguage("verilog", Yne()), r.registerLanguage("vhdl", Wne()), r.registerLanguage("vim", Zne()), r.registerLanguage("wasm", Kne()), r.registerLanguage("wren", Xne()), r.registerLanguage("x86asm", Jne()), r.registerLanguage("xl", e2e()), r.registerLanguage("xquery", t2e()), r.registerLanguage("zephir", r2e()), r;
     })()), this._highlightjs;
   }
   highlighter(r, n, i) {
@@ -109356,20 +109356,20 @@ ${r.before || ""}`), { emoji: i } = this.options;
       const { enabled: l, options: u } = N3(s);
       if (!l)
         return null;
-      switch (iD(u)) {
+      switch (oD(u)) {
         case "mathjax":
-          return rD(s);
+          return iD(s);
         case "katex":
-          return tD(u.katexFontPath);
+          return nD(u.katexFontPath);
       }
     })(this);
     return o && n(o), r;
   }
 };
 let q0 = dm;
-Vr(q0, "html", F2e);
-WA = Ef.Marp = q0, Ef.default = q0;
-function r3e(e, t, r) {
+Vr(q0, "html", B2e);
+KA = Ef.Marp = q0, Ef.default = q0;
+function i3e(e, t, r) {
   function n(T) {
     return T.trim().split(" ", 2)[0] === t;
   }
@@ -109423,8 +109423,8 @@ const ZS = (e) => {
   body { margin: 0; padding: 0; background: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   div.marpit > svg { display: block !important; width: ${t}px !important; height: ${r}px !important; margin: 0 !important; box-shadow: none !important; break-after: page; }
 }`;
-}, n3e = `body { background: #e8e8e8; padding: 16px; }
-div.marpit > svg { display: block; width: 100%; height: auto; margin-bottom: 16px; box-shadow: 0 1px 4px rgb(0 0 0 / .2); }`, i3e = `<script>
+}, a3e = `body { background: #e8e8e8; padding: 16px; }
+div.marpit > svg { display: block; width: 100%; height: auto; margin-bottom: 16px; box-shadow: 0 1px 4px rgb(0 0 0 / .2); }`, o3e = `<script>
 const slides = [...document.querySelectorAll("div.marpit > svg")];
 let current = 0;
 const show = (n) => slides.forEach((s, i) => s.classList.toggle("active", i === (current = Math.max(0, Math.min(slides.length - 1, n)))));
@@ -109433,116 +109433,137 @@ addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft" || e.key === "PageUp") show(current - 1);
 });
 show(0);
-<\/script>`, a3e = async (e) => {
+<\/script>`, s3e = async (e, t) => {
   try {
-    const t = await (await fetch(e)).blob();
-    return await new Promise((r) => {
-      const n = new FileReader();
-      n.onload = () => r(n.result), n.readAsDataURL(t);
+    const r = await fetch(e);
+    if (!r.ok)
+      throw `HTTP ${r.status}`;
+    if (t)
+      return await r.text();
+    const n = await r.blob();
+    return await new Promise((i) => {
+      const a = new FileReader();
+      a.onload = () => i(a.result), a.readAsDataURL(n);
     });
-  } catch (t) {
-    return console.warn(`Not inlined, ${e} stays a link: ${t}`), e;
+  } catch (r) {
+    return console.warn(`Not inlined, ${e} stays a link: ${r}`), t ? null : e;
   }
+}, KS = (e) => new URL(e, location.href).origin === location.origin, XS = async ({
+  html: e,
+  css: t,
+  scripts: r
+}, n, i) => {
+  const a = [
+    ...e.flatMap((l) => [...l.matchAll(/<img [^>]*?src="([^"]+)"|url\(&quot;(.+?)&quot;\)/g)].map((u) => {
+      var c;
+      return (c = u[1]) != null ? c : u[2];
+    })),
+    ...[...t.matchAll(/url\((["']?)(.+?)\1\)/g)].map((l) => l[2])
+  ].filter((l, u, c) => !l.startsWith("data:") && c.indexOf(l) === u && n(l.replaceAll("&amp;", "&"))), o = await Promise.all(a.map((l) => i(l.replaceAll("&amp;", "&"))));
+  a.forEach((l, u) => {
+    e = e.map((c) => c.replaceAll(l, o[u])), t = t.replaceAll(l, o[u]);
+  });
+  const s = await Promise.all(r.map((l) => n(l) && i(l, !0)));
+  return {
+    html: e,
+    css: t,
+    scripts: r.map((l, u) => s[u] ? `<script>${s[u].replaceAll("<\/script", "<\\/script")}<\/script>` : `<script src="${l}"><\/script>`)
+  };
 };
-function d3e({
+function f3e({
   theme: e
 } = {}) {
-  const t = new WA({
+  const t = new KA({
     html: !0
   });
   e && (t.themeSet.default = t.themeSet.add(e));
-  const r = String.raw`((?:\s+(?:\.[\w-]+|#(?![0-9])[\w-]+))*)\s*\}`, n = (u) => {
-    var T, f;
-    const c = (T = u.match(new RegExp("(?<=\\.)[\\w-]+", "g"))) == null ? void 0 : T.join(" "), [, d] = (f = u.match(/.*#([\w-]+)/)) != null ? f : [];
-    return [c && ["class", c], d && ["id", d]].filter(Boolean);
+  const r = String.raw`((?:\s+(?:\.[\w-]+|#(?![0-9])[\w-]+))*)\s*\}`, n = (d) => {
+    var Q, h;
+    const T = (Q = d.match(new RegExp("(?<=\\.)[\\w-]+", "g"))) == null ? void 0 : Q.join(" "), [, f] = (h = d.match(/.*#([\w-]+)/)) != null ? h : [];
+    return [T && ["class", T], f && ["id", f]].filter(Boolean);
   }, i = new RegExp(String.raw`^\{div${r}$`);
-  t.use(r3e, "div", {
-    validate: (u) => i.test(u.trim()),
-    render: (u, c, d, T, f) => (u[c].nesting === 1 && (u[c].attrs = n(u[c].info.trim().match(i)[1])), f.renderToken(u, c, d))
+  t.use(i3e, "div", {
+    validate: (d) => i.test(d.trim()),
+    render: (d, T, f, Q, h) => (d[T].nesting === 1 && (d[T].attrs = n(d[T].info.trim().match(i)[1])), h.renderToken(d, T, f))
   });
   const a = new RegExp(String.raw`^\{span${r}(\`+)`);
-  t.markdown.inline.ruler.before("backticks", "span", (u, c) => {
-    var g, y;
-    const [d, T, f] = (g = u.src.slice(u.pos, u.posMax).match(a)) != null ? g : [];
-    if (!d)
+  t.markdown.inline.ruler.before("backticks", "span", (d, T) => {
+    var L, x;
+    const [f, Q, h] = (L = d.src.slice(d.pos, d.posMax).match(a)) != null ? L : [];
+    if (!f)
       return !1;
-    const Q = u.pos + d.length, h = new RegExp(`(?<!\`)${f}(?!\`)`, "g");
-    h.lastIndex = Q;
-    const v = (y = h.exec(u.src)) == null ? void 0 : y.index;
-    return v === void 0 || v >= u.posMax ? !1 : (c || (u.push("span_open", "span", 1).attrs = n(T), u.md.inline.parse(u.src.slice(Q, v), u.md, u.env, u.tokens), u.push("span_close", "span", -1)), u.pos = v + f.length, !0);
+    const v = d.pos + f.length, g = new RegExp(`(?<!\`)${h}(?!\`)`, "g");
+    g.lastIndex = v;
+    const y = (x = g.exec(d.src)) == null ? void 0 : x.index;
+    return y === void 0 || y >= d.posMax ? !1 : (T || (d.push("span_open", "span", 1).attrs = n(Q), d.md.inline.parse(d.src.slice(v, y), d.md, d.env, d.tokens), d.push("span_close", "span", -1)), d.pos = y + h.length, !0);
   });
   let o;
-  t.customDirectives.global.scripts = (u) => (o.scripts = [u].flat().filter(Boolean), {}), t.customDirectives.global.prefixes = (u) => (o.prefixes = u, {});
-  const s = (u, c) => {
-    var f;
-    const [, d, T] = (f = c.match(/^([\w-]+):(.*)$/s)) != null ? f : [];
-    return o.mapUrl(u, Object.hasOwn(o.prefixes, d != null ? d : "") ? o.prefixes[d] + T : c);
+  t.customDirectives.global.scripts = (d) => (o.scripts = [d].flat().filter(Boolean), {}), t.customDirectives.global.prefixes = (d) => (o.prefixes = d, {});
+  const s = (d, T) => {
+    var v;
+    const [, f, Q] = (v = T.match(/^([\w-]+):(.*)$/s)) != null ? v : [], h = o.mapUrl(d, Object.hasOwn(o.prefixes, f != null ? f : "") ? o.prefixes[f] + Q : T);
+    return h != null && o.mapped.add(h), h;
   };
   t.markdown.core.ruler.after("marpit_directives_global_parse", "map_urls", ({
-    tokens: u
+    tokens: d
   }) => {
-    var c;
-    for (const d of u.flatMap((T) => {
-      var f;
-      return [T, ...(f = T.children) != null ? f : []];
+    var T, f;
+    for (const Q of d.flatMap((h) => {
+      var v;
+      return [h, ...(v = h.children) != null ? v : []];
     }))
-      QD(d, s), (c = d.meta) != null && c.marpitImage && (d.meta.marpitImage.url = d.attrGet("src"));
+      mD(Q, s), (T = Q.meta) != null && T.marpitImage && (Q.meta.marpitImage.url = (f = Q.attrGet("src")) != null ? f : "");
   });
-  const l = (u, c, d) => (o = {
+  const l = (d, T, f) => (o = {
     scripts: [],
     prefixes: {},
-    mapUrl: c
+    mapUrl: T,
+    mapped: /* @__PURE__ */ new Set()
   }, {
-    ...t.render(u, d),
-    scripts: o.scripts.map((f) => s("script", f))
-  });
+    ...t.render(d, f),
+    scripts: o.scripts.map((h) => s("script", h)).filter(Boolean),
+    mapped: o.mapped
+  }), u = /* @__PURE__ */ new Map(), c = (d, T) => {
+    const f = (T ? "text:" : "data:") + d;
+    return u.has(f) || u.set(f, s3e(d, T)), u.get(f);
+  };
   return {
-    render(u, c) {
-      var Q;
-      const {
-        html: d,
-        css: T,
-        scripts: f
-      } = l(u, c, {
+    async render(d, T) {
+      var g;
+      const f = l(d, T, {
         htmlAsArray: !0
-      });
+      }), {
+        html: Q,
+        css: h,
+        scripts: v
+      } = await XS(f, (y) => f.mapped.has(y) && KS(y), c);
       return {
-        css: T + n3e + ZS((Q = d[0]) != null ? Q : ""),
-        chunks: d.map((h) => `<div class="marpit">${h}</div>`),
-        head: f.map((h) => `<script src="${h}"><\/script>`).join("")
+        css: h + a3e + ZS((g = Q[0]) != null ? g : ""),
+        chunks: Q.map((y) => `<div class="marpit">${y}</div>`),
+        head: v.join("")
       };
     },
-    async exportHtml(u, c) {
-      let {
-        html: d,
-        css: T,
-        scripts: f
-      } = l(u, c);
-      const Q = /* @__PURE__ */ new Set([
-        ...[...d.matchAll(/<img [^>]*?src="([^"]+)"|url\(&quot;(.+?)&quot;\)/g)].map((v) => {
-          var g;
-          return (g = v[1]) != null ? g : v[2];
-        }),
-        ...[...T.matchAll(/url\((["']?)(.+?)\1\)/g)].map((v) => v[2])
-      ]);
-      for (const v of [...Q].filter((g) => !g.startsWith("data:"))) {
-        const g = await a3e(v.replaceAll("&amp;", "&"));
-        d = d.replaceAll(v, g), T = T.replaceAll(v, g);
-      }
-      const h = await Promise.all(f.map(async (v) => (await (await fetch(v)).text()).replaceAll("<\/script", "<\\/script")));
+    async exportHtml(d, T) {
+      const f = l(d, T, {
+        htmlAsArray: !0
+      }), {
+        html: Q,
+        css: h,
+        scripts: v
+      } = await XS(f, (y) => f.mapped.has(y) || !KS(y), c), g = Q.map((y) => `<div class="marpit">${y}</div>`).join("");
       return `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<style>${T}
+<style>${h}
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 div.marpit > svg { display: none; width: 100vw; height: 100vh; }
 div.marpit > svg.active { display: block; }
-${ZS(d)}</style>
-${h.map((v) => `<script>${v}<\/script>`).join("")}
-</head><body>${d}${i3e}</body></html>`;
+${ZS(g)}</style>
+${v.join("")}
+</head><body>${g}${o3e}</body></html>`;
     }
   };
 }
 export {
-  d3e as createMarpRenderer
+  f3e as createMarpRenderer
 };
 //# sourceMappingURL=MarpRenderer.js.map
