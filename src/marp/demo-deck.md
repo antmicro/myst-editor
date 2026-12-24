@@ -42,19 +42,18 @@ Without `bg`, an image flows with the text like in any document.
 
 A deck can add CSS on top of the theme, for all of its slides:
 
-- <span class="from-front-matter">Green, from `style:` in the front matter</span>
-- <span class="from-style-tag">Red, from a `<style>` tag, which applies to every slide wherever it is</span>
+- <span class="from-front-matter">This is styled green by `style:` in the front matter</span>
+- <span class="from-style-tag">This is styled red by a `<style>` tag, which applies to every slide wherever it is</span>
 
 ```yaml
 style: |
   .from-front-matter { color: #16a34a; }
 ```
 
+<!-- prettier-ignore -->
 ```html
 <style>
-  .from-style-tag {
-    color: #dc2626;
-  }
+.from-style-tag { color: #dc2626; }
 </style>
 ```
 
@@ -69,14 +68,11 @@ p { font-style: italic; }
 
 `<style scoped>` styles only its own slide, like this one's blue heading and italic paragraphs:
 
+<!-- prettier-ignore -->
 ```html
 <style scoped>
-  h2 {
-    color: #2563eb;
-  }
-  p {
-    font-style: italic;
-  }
+h2 { color: #2563eb; }
+p { font-style: italic; }
 </style>
 ```
 
