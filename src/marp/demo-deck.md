@@ -50,7 +50,6 @@ style: |
   .from-front-matter { color: #16a34a; }
 ```
 
-<!-- prettier-ignore -->
 ```html
 <style>
 .from-style-tag { color: #dc2626; }
@@ -68,7 +67,6 @@ p { font-style: italic; }
 
 `<style scoped>` styles only its own slide, like this one's blue heading and italic paragraphs:
 
-<!-- prettier-ignore -->
 ```html
 <style scoped>
 h2 { color: #2563eb; }
