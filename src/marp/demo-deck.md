@@ -52,7 +52,9 @@ style: |
 
 ```html
 <style>
-.from-style-tag { color: #dc2626; }
+  .from-style-tag {
+    color: #dc2626;
+  }
 </style>
 ```
 
@@ -69,8 +71,12 @@ p { font-style: italic; }
 
 ```html
 <style scoped>
-h2 { color: #2563eb; }
-p { font-style: italic; }
+  h2 {
+    color: #2563eb;
+  }
+  p {
+    font-style: italic;
+  }
 </style>
 ```
 
