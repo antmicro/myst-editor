@@ -215,6 +215,7 @@ doc-deploy:
       - docs.tar
   only:
     - merge_requests
+    - main
 
 deploy-docs:
   stage: deploy
