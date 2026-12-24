@@ -39,6 +39,8 @@
     "highlight.js": "^11.11.1",
     "imurmurhash": "^0.1.4",
     "markdown-it": "^12.3.2",
+    "markdown-it-attrs-myst": "github:antmicro/markdown-it-attrs-myst#myst-v0.1.1",
+    "markdown-it-bracketed-spans": "^1.0.3",
     "markdown-it-docutils": "^0.1.3",
     "pele": "^1.10.1",
     "preact": "^10.11.3",

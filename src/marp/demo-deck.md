@@ -76,6 +76,29 @@ p { font-style: italic; }
 
 ---
 
+<style scoped>
+.callout { border-left: 6px solid #2563eb; padding-left: 24px; }
+.framed { vertical-align: middle; border: 3px solid #2563eb; border-radius: 8px; }
+.highlight { background: #fef08a; }
+</style>
+
+## Classes
+
+{.callout}
+A paragraph gets a class from a line before it.
+
+An image gets one right after it, ![w:48](example-image.svg){.framed}, and so does a [span of text]{.highlight}.
+
+```md
+{.callout}
+A paragraph gets a class from a line before it.
+
+An image gets one right after it, ![w:48](example-image.svg){.framed},
+and so does a [span of text]{.highlight}.
+```
+
+---
+
 ## Widgets
 
 Custom elements defined by the deck's `scripts` work on slides, e.g. compound growth:
