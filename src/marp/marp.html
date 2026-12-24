@@ -19,6 +19,15 @@
       import { createMarpRenderer } from "./MarpRenderer.js";
       import theme from "./example-theme.css?raw";
       import deck from "./demo-deck.md?raw";
+      import widget from "../public/marp/example-widget.js?raw";
+      import image from "../public/marp/example-image.svg?raw";
+
+      // The preview and the downloaded HTML are sandboxed frames with an opaque origin and no credentials, so they can't
+      // fetch from an authenticated host (e.g. a branch deploy behind a login). Inline the demo's own assets as data: URLs.
+      const assets = {
+        "example-widget.js": `data:text/javascript,${encodeURIComponent(widget)}`,
+        "example-image.svg": `data:image/svg+xml,${encodeURIComponent(image)}`,
+      };
 
       MystEditor(
         {
@@ -26,8 +35,7 @@
           title: "Slide deck demo",
           initialText: deck,
           renderer: createMarpRenderer({ theme }),
-          // The preview is a srcdoc frame (about:srcdoc), where relative URLs don't resolve; make the deck's absolute against this page
-          mapUrl: (_tag, url) => new URL(url, location.href).href,
+          mapUrl: (_tag, url) => assets[url] ?? new URL(url, location.href).href,
         },
         document.getElementById("myst"),
       );
