@@ -237,6 +237,7 @@ const defaults = {
   syncScroll: false,
   unfoldedHeadings: null,
   collapsibleHeadingMarker: false,
+  /** Maps the URLs of images, links and scripts, by the element's tag; null refuses one, leaving the element without it. */
   mapUrl: (tag, url) => url,
   yamlSchema: null,
   onPreviewClick: () => {},
@@ -254,8 +255,8 @@ const defaults = {
   onReady: null,
   language: "markdown",
   /** Renders the preview instead of MyST, e.g. as slides (see src/marp), in a frame which can run scripts:
-   * `{ render(text, mapUrl) => { css, chunks: [html], head?: html }, exportHtml?: async (text, mapUrl) => html }`;
-   * the frame loads again when `head` changes. */
+   * `{ render(text, mapUrl) => { css, chunks: [html], head?: html }, exportHtml?: async (text, mapUrl) => html }`,
+   * where `render` may also return a promise of its result; the frame loads again when `head` changes. */
   renderer: null,
 };
 

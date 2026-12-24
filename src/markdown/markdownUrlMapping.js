@@ -5,7 +5,11 @@ const mappedAttrs = ["src", "href"];
 export const mapToken = (token, mapFunc) => {
   for (const attrName of mappedAttrs) {
     const attr = token.attrGet(attrName);
-    if (attr) token.attrSet(attrName, mapFunc(token.tag, attr));
+    if (!attr) continue;
+    const mapped = mapFunc(token.tag, attr);
+    // A URL mapped to null is refused: the element is left without it
+    if (mapped == null) token.attrs.splice(token.attrIndex(attrName), 1);
+    else token.attrSet(attrName, mapped);
   }
 };
 

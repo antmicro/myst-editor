@@ -37,13 +37,19 @@ const shell = (head) => `<!doctype html>
  * (e.g. slide widgets) without reaching the editor: it gets an opaque origin, so no cookies, storage or DOM of the page. */
 const RendererPreview = () => {
   const { options, text, rendererFrame } = useContext(MystState);
-  const rendered = useComputed(() => options.renderer.value.render(text.text.value, options.mapUrl.value));
+  const rendered = useSignal(null);
+  // Rendering may take a while, e.g. fetching files, so only the result for the latest text is shown
+  useSignalEffect(() => {
+    let latest = true;
+    Promise.resolve(options.renderer.value.render(text.text.value, options.mapUrl.value)).then((r) => latest && (rendered.value = r));
+    return () => (latest = false);
+  });
   // Only a change of `head` renders the frame again, which then loads anew
-  const head = useComputed(() => rendered.value.head ?? "");
+  const head = useComputed(() => rendered.value?.head ?? "");
   const loads = useSignal(0);
 
   useSignalEffect(() => {
-    if (!loads.value) return;
+    if (!loads.value || !rendered.value) return;
     rendererFrame.peek().contentWindow.postMessage({ type: "render", ...rendered.value }, "*");
   });
 

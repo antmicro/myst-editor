@@ -28,10 +28,13 @@ addEventListener("keydown", (e) => {
 show(0);
 </script>`;
 
-/** A file the browser can't fetch, e.g. from another origin without CORS, stays a link. */
-const dataUrl = async (url) => {
+/** A file as a `data:` URL, or as text; one the browser can't fetch, e.g. from another origin without CORS, stays a link. */
+const fetchFile = async (url, asText) => {
   try {
-    const blob = await (await fetch(url)).blob();
+    const response = await fetch(url);
+    if (!response.ok) throw `HTTP ${response.status}`;
+    if (asText) return await response.text();
+    const blob = await response.blob();
     return await new Promise((resolve) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);
@@ -39,8 +42,34 @@ const dataUrl = async (url) => {
     });
   } catch (e) {
     console.warn(`Not inlined, ${url} stays a link: ${e}`);
-    return url;
+    return asText ? null : url;
   }
+};
+
+/**
+ * Puts into a rendered deck the files whose URLs `wanted` picks: images of its slides, files of its styles (e.g. fonts),
+ * and its scripts, which it returns as HTML, inlined or still loaded from their URLs.
+ */
+const inline = async ({ html, css, scripts }, wanted, file) => {
+  const urls = [
+    // Images, not e.g. iframes, which show other pages
+    ...html.flatMap((slide) => [...slide.matchAll(/<img [^>]*?src="([^"]+)"|url\(&quot;(.+?)&quot;\)/g)].map((m) => m[1] ?? m[2])),
+    // The theme's and the deck's own styles, e.g. fonts
+    ...[...css.matchAll(/url\((["']?)(.+?)\1\)/g)].map((m) => m[2]),
+  ].filter((url, i, all) => !url.startsWith("data:") && all.indexOf(url) === i && wanted(url));
+  const data = await Promise.all(urls.map((url) => file(url.replaceAll("&amp;", "&"))));
+  urls.forEach((url, i) => {
+    html = html.map((slide) => slide.replaceAll(url, data[i]));
+    css = css.replaceAll(url, data[i]);
+  });
+  const code = await Promise.all(scripts.map((src) => wanted(src) && file(src, true)));
+  return {
+    html,
+    css,
+    scripts: scripts.map((src, i) =>
+      code[i] ? `<script>${code[i].replaceAll("</script", "<\\/script")}</script>` : `<script src="${src}"></script>`,
+    ),
+  };
 };
 
 /**
@@ -52,7 +81,8 @@ const dataUrl = async (url) => {
  * The URLs of images, links and scripts then go through the editor's `mapUrl`.
  * @param {object} opts
  * @param {string} [opts.theme] CSS of a Marp theme (starting with a `@theme name` comment), used unless a deck picks another one.
- *   Its fonts have to be inlined as `data:` URLs: the preview frame has an opaque origin, from which other fonts need CORS.
+ *   Its fonts have to be on the page's origin, inlined as `data:` URLs, or allow CORS: the preview frame has an opaque origin.
+ * The preview fetches files on the page's origin itself, with its session, which the frame doesn't have, and puts them in.
  */
 export function createMarpRenderer({ theme } = {}) {
   const marp = new Marp({ html: true });
@@ -105,49 +135,48 @@ export function createMarpRenderer({ theme } = {}) {
   marp.markdown.core.ruler.after("marpit_directives_global_parse", "map_urls", ({ tokens }) => {
     for (const token of tokens.flatMap((t) => [t, ...(t.children ?? [])])) {
       mapToken(token, resolve);
-      if (token.meta?.marpitImage) token.meta.marpitImage.url = token.attrGet("src");
+      if (token.meta?.marpitImage) token.meta.marpitImage.url = token.attrGet("src") ?? "";
     }
   });
   const renderDeck = (text, mapUrl, opts) => {
     deck = { scripts: [], prefixes: {}, mapUrl };
     const rendered = marp.render(text, opts);
-    return { ...rendered, scripts: deck.scripts.map((src) => resolve("script", src)) };
+    return { ...rendered, scripts: deck.scripts.map((src) => resolve("script", src)).filter(Boolean) };
+  };
+
+  // Each file is fetched once: attachments changed meanwhile show after reloading the page
+  const files = new Map();
+  const file = (url, asText) => {
+    const key = (asText ? "text:" : "data:") + url;
+    if (!files.has(key)) files.set(key, fetchFile(url, asText));
+    return files.get(key);
   };
 
   return {
-    render(text, mapUrl) {
-      const { html, css, scripts } = renderDeck(text, mapUrl, { htmlAsArray: true });
+    async render(text, mapUrl) {
+      // Files on the page's origin may need its session, which the frame doesn't have, so the page fetches them
+      const sameOrigin = (url) => new URL(url, location.href).origin === location.origin;
+      const { html, css, scripts } = await inline(renderDeck(text, mapUrl, { htmlAsArray: true }), sameOrigin, file);
       return {
         css: css + previewCss + printCss(html[0] ?? ""),
         chunks: html.map((slide) => `<div class="marpit">${slide}</div>`),
-        head: scripts.map((src) => `<script src="${src}"></script>`).join(""),
+        head: scripts.join(""),
       };
     },
 
     /** One self-contained file: images, fonts and scripts are inlined. */
     async exportHtml(text, mapUrl) {
-      let { html, css, scripts } = renderDeck(text, mapUrl);
-      const urls = new Set([
-        // Images, not e.g. iframes, which show other pages
-        ...[...html.matchAll(/<img [^>]*?src="([^"]+)"|url\(&quot;(.+?)&quot;\)/g)].map((m) => m[1] ?? m[2]),
-        // The theme's and the deck's own styles, e.g. fonts
-        ...[...css.matchAll(/url\((["']?)(.+?)\1\)/g)].map((m) => m[2]),
-      ]);
-      for (const url of [...urls].filter((u) => !u.startsWith("data:"))) {
-        const data = await dataUrl(url.replaceAll("&amp;", "&"));
-        html = html.replaceAll(url, data);
-        css = css.replaceAll(url, data);
-      }
-      const inlined = await Promise.all(scripts.map(async (src) => (await (await fetch(src)).text()).replaceAll("</script", "<\\/script")));
+      const { html, css, scripts } = await inline(renderDeck(text, mapUrl, { htmlAsArray: true }), () => true, file);
+      const slides = html.map((slide) => `<div class="marpit">${slide}</div>`).join("");
       return `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>${css}
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 div.marpit > svg { display: none; width: 100vw; height: 100vh; }
 div.marpit > svg.active { display: block; }
-${printCss(html)}</style>
-${inlined.map((code) => `<script>${code}</script>`).join("")}
-</head><body>${html}${viewer}</body></html>`;
+${printCss(slides)}</style>
+${scripts.join("")}
+</head><body>${slides}${viewer}</body></html>`;
     },
   };
 }
