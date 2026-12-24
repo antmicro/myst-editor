@@ -47,6 +47,13 @@ const fetchFile = async (url, asText) => {
 };
 
 /**
+ * Whether a URL is on the page's origin, whose files are fetched with the page's session. So only the URLs `mapUrl` gave
+ * are inlined from there, which the embedding keeps to the deck's own files: not e.g. one in the deck's raw HTML or CSS,
+ * which could be anything the viewer can see, with the deck's scripts reading it.
+ */
+const sameOrigin = (url) => new URL(url, location.href).origin === location.origin;
+
+/**
  * Puts into a rendered deck the files whose URLs `wanted` picks: images of its slides, files of its styles (e.g. fonts),
  * and its scripts, which it returns as HTML, inlined or still loaded from their URLs.
  */
@@ -56,7 +63,7 @@ const inline = async ({ html, css, scripts }, wanted, file) => {
     ...html.flatMap((slide) => [...slide.matchAll(/<img [^>]*?src="([^"]+)"|url\(&quot;(.+?)&quot;\)/g)].map((m) => m[1] ?? m[2])),
     // The theme's and the deck's own styles, e.g. fonts
     ...[...css.matchAll(/url\((["']?)(.+?)\1\)/g)].map((m) => m[2]),
-  ].filter((url, i, all) => !url.startsWith("data:") && all.indexOf(url) === i && wanted(url));
+  ].filter((url, i, all) => !url.startsWith("data:") && all.indexOf(url) === i && wanted(url.replaceAll("&amp;", "&")));
   const data = await Promise.all(urls.map((url) => file(url.replaceAll("&amp;", "&"))));
   urls.forEach((url, i) => {
     html = html.map((slide) => slide.replaceAll(url, data[i]));
@@ -129,7 +136,9 @@ export function createMarpRenderer({ theme } = {}) {
   marp.customDirectives.global.prefixes = (value) => ((deck.prefixes = value), {});
   const resolve = (tag, url) => {
     const [, name, rest] = url.match(/^([\w-]+):(.*)$/s) ?? [];
-    return deck.mapUrl(tag, Object.hasOwn(deck.prefixes, name ?? "") ? deck.prefixes[name] + rest : url);
+    const mapped = deck.mapUrl(tag, Object.hasOwn(deck.prefixes, name ?? "") ? deck.prefixes[name] + rest : url);
+    if (mapped != null) deck.mapped.add(mapped);
+    return mapped;
   };
   // Marp parses images before the front matter, so their URLs are mapped after it, also where Marp keeps them for backgrounds
   marp.markdown.core.ruler.after("marpit_directives_global_parse", "map_urls", ({ tokens }) => {
@@ -139,9 +148,9 @@ export function createMarpRenderer({ theme } = {}) {
     }
   });
   const renderDeck = (text, mapUrl, opts) => {
-    deck = { scripts: [], prefixes: {}, mapUrl };
+    deck = { scripts: [], prefixes: {}, mapUrl, mapped: new Set() };
     const rendered = marp.render(text, opts);
-    return { ...rendered, scripts: deck.scripts.map((src) => resolve("script", src)).filter(Boolean) };
+    return { ...rendered, scripts: deck.scripts.map((src) => resolve("script", src)).filter(Boolean), mapped: deck.mapped };
   };
 
   // Each file is fetched once: attachments changed meanwhile show after reloading the page
@@ -155,8 +164,8 @@ export function createMarpRenderer({ theme } = {}) {
   return {
     async render(text, mapUrl) {
       // Files on the page's origin may need its session, which the frame doesn't have, so the page fetches them
-      const sameOrigin = (url) => new URL(url, location.href).origin === location.origin;
-      const { html, css, scripts } = await inline(renderDeck(text, mapUrl, { htmlAsArray: true }), sameOrigin, file);
+      const deck = renderDeck(text, mapUrl, { htmlAsArray: true });
+      const { html, css, scripts } = await inline(deck, (url) => deck.mapped.has(url) && sameOrigin(url), file);
       return {
         css: css + previewCss + printCss(html[0] ?? ""),
         chunks: html.map((slide) => `<div class="marpit">${slide}</div>`),
@@ -166,7 +175,8 @@ export function createMarpRenderer({ theme } = {}) {
 
     /** One self-contained file: images, fonts and scripts are inlined. */
     async exportHtml(text, mapUrl) {
-      const { html, css, scripts } = await inline(renderDeck(text, mapUrl, { htmlAsArray: true }), () => true, file);
+      const deck = renderDeck(text, mapUrl, { htmlAsArray: true });
+      const { html, css, scripts } = await inline(deck, (url) => deck.mapped.has(url) || !sameOrigin(url), file);
       const slides = html.map((slide) => `<div class="marpit">${slide}</div>`).join("");
       return `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
