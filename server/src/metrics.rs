@@ -161,7 +161,13 @@ pub fn watch_outbox(backend: std::sync::Arc<crate::external_backend::ExternalBac
     METER
         .u64_observable_gauge("signal.external_backend.outbox")
         .with_description("Documents waiting to be sent to the external backend")
-        .with_callback(move |gauge| gauge.observe(backend.outbox_len() as u64, &[]))
+        .with_callback(move |gauge| {
+            // skip this export if the lock is poisoned
+            let Some(len) = backend.outbox_len() else {
+                return;
+            };
+            gauge.observe(len as u64, &[]);
+        })
         .build();
 }
 

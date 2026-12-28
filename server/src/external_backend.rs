@@ -82,12 +82,14 @@ impl ExternalBackend {
         backend
     }
 
-    // documents waiting to be sent, for metrics. 0 if the lock is poisoned.
-    pub fn outbox_len(&self) -> usize {
+    // documents waiting to be sent, for metrics. None if the lock is poisoned
+    // (a callback must not panic, so that export is skipped instead).
+    pub fn outbox_len(&self) -> Option<usize> {
         self.outbox
             .documents
             .lock()
-            .map_or(0, |documents| documents.len())
+            .ok()
+            .map(|documents| documents.len())
     }
 
     pub fn watch(self: &Arc<Self>, room: &Arc<Room>) {
