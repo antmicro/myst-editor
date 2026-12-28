@@ -27,6 +27,21 @@ const RECONNECT_DELAY: Duration = Duration::from_secs(1);
 type Socket = WebSocketStream<MaybeTlsStream<TcpStream>>;
 type Sink = SplitSink<Socket, Message>;
 
+struct Connected;
+
+impl Connected {
+    fn new() -> Self {
+        metrics::EXTERNAL_BACKEND_CONNECTED.add(1, &[]);
+        Connected
+    }
+}
+
+impl Drop for Connected {
+    fn drop(&mut self) {
+        metrics::EXTERNAL_BACKEND_CONNECTED.add(-1, &[]);
+    }
+}
+
 pub struct ExternalBackend {
     url: String,
     rooms: Mutex<HashMap<String, Weak<Room>>>, // to send them all again on reconnect
@@ -129,10 +144,10 @@ impl ExternalBackend {
             match tokio_tungstenite::connect_async(self.url.as_str()).await {
                 Ok((socket, _response)) => {
                     println!("Connected to the external backend {}", self.url);
-                    metrics::EXTERNAL_BACKEND_CONNECTED.add(1, &[]);
+                    let connected = Connected::new();
                     self.put_all();
                     let Err(reason) = self.serve(socket).await;
-                    metrics::EXTERNAL_BACKEND_CONNECTED.add(-1, &[]);
+                    drop(connected);
                     metrics::EXTERNAL_BACKEND_DISCONNECTS.add(1, &[]);
                     eprintln!("Disconnected from the external backend: {reason}");
                 }
