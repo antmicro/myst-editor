@@ -8,6 +8,9 @@
 //   OTEL_METRIC_EXPORT_INTERVAL=5000                    (milliseconds, default 60000)
 //   OTEL_RESOURCE_ATTRIBUTES=service.namespace=hrafn,deployment.environment=beta
 //
+// deployment.environment is required. The dashboard filters on that label, and a series
+// without it never matches, so init() leaves metrics off when it is missing or empty.
+//
 // nothing here may tell which room or document a number belongs to: no names, paths, hashes
 // or ids, not even ones only the server could map back. Only totals and counts across rooms.
 
@@ -312,11 +315,13 @@ fn cpu_seconds() -> Option<f64> {
     Some((user + system) as f64 / TICKS_PER_SECOND)
 }
 
-// starts sending metrics. If the exporter can't be built, the server runs without them.
+// starts sending metrics. If the exporter can't be built, or deployment.environment
+// is missing, the server runs without them.
 // numbers counted since the last export are lost when the process stops.
 // must be called inside the tokio runtime: the gRPC connection runs on it.
 #[cfg(feature = "metrics")]
 pub fn init() {
+    use opentelemetry::Key;
     use opentelemetry_otlp::MetricExporter;
     use opentelemetry_sdk::Resource;
     use opentelemetry_sdk::metrics::SdkMeterProvider;
@@ -338,6 +343,17 @@ pub fn init() {
             std::env::var("GIT_SHA").unwrap_or_else(|_| "dev".to_string()),
         ))
         .build();
+
+    // Resource::builder() already copies OTEL_RESOURCE_ATTRIBUTES. Checked after that,
+    // so an empty value is refused the same way a missing one is.
+    let environment = resource.get(&Key::from_static_str("deployment.environment"));
+    if environment
+        .as_ref()
+        .is_none_or(|value| value.as_str().trim().is_empty())
+    {
+        eprintln!("metrics disabled, deployment.environment is not set (OTEL_RESOURCE_ATTRIBUTES)");
+        return;
+    }
 
     // the periodic exporter runs on its own thread, so it doesn't block tokio.
     let provider = SdkMeterProvider::builder()
