@@ -194,14 +194,16 @@ impl Connection {
     async fn send(&mut self, bytes: Vec<u8>) -> Result<(), Closed> {
         let bytes = Bytes::from(bytes);
         let kind = bytes.first().copied().and_then(MessageType::from_repr);
+        let counted = metrics::message_type(bytes.first().copied());
 
-        metrics::MESSAGES_SENT.add(1, &metrics::message_type(bytes.first().copied()));
         self.log(LogEvent::MessageSent {
             connection_id: self.id,
             kind,
             msg: Some(RawMessage(bytes.clone())),
         });
-        self.send_ws(ws::Message::Binary(bytes)).await
+        self.send_ws(ws::Message::Binary(bytes)).await?;
+        metrics::MESSAGES_SENT.add(1, &counted);
+        Ok(())
     }
 
     async fn send_ws(&mut self, msg: ws::Message) -> Result<(), Closed> {
