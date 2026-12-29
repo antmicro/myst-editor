@@ -10,27 +10,12 @@ use std::convert::Infallible;
 use std::sync::Arc;
 use tokio::sync::broadcast::error::RecvError;
 
-struct Counted;
-
-impl Counted {
-    fn new() -> Self {
-        metrics::STATUS_CONNECTIONS.add(1, &[]);
-        Counted
-    }
-}
-
-impl Drop for Counted {
-    fn drop(&mut self) {
-        metrics::STATUS_CONNECTIONS.add(-1, &[]);
-    }
-}
-
 pub struct StatusConnection {
     statuses: Arc<Statuses>,
     repo: String, // like "repositories/myrepo"
     socket: WebSocket,
     keepalive: Keepalive,
-    _counted: Counted, // keeps this socket in signal.status.connections until it's dropped
+    _counted: metrics::UpDownGuard, // keeps this socket in signal.status.connections until it's dropped
 }
 
 impl StatusConnection {
@@ -40,7 +25,7 @@ impl StatusConnection {
             repo,
             socket,
             keepalive: Keepalive::new(), // no heartbeats: the client would read them as broken JSON
-            _counted: Counted::new(),
+            _counted: metrics::UpDownGuard::new(&metrics::STATUS_CONNECTIONS),
         }
     }
 

@@ -18,21 +18,6 @@ use yrs::updates::decoder::Decode;
 
 static NEXT_CONNECTION_ID: AtomicU32 = AtomicU32::new(1);
 
-struct Counted;
-
-impl Counted {
-    fn new() -> Self {
-        metrics::CONNECTIONS.add(1, &[]);
-        Counted
-    }
-}
-
-impl Drop for Counted {
-    fn drop(&mut self) {
-        metrics::CONNECTIONS.add(-1, &[]);
-    }
-}
-
 #[derive(Clone, Copy, strum::IntoStaticStr, strum::EnumIter)]
 #[strum(serialize_all = "snake_case")]
 pub enum Reason {
@@ -70,7 +55,7 @@ pub struct Connection {
     client_ids: HashSet<ClientID>, // to clear their cursors on disconnect
     username: String, // from the first awareness message that has one; empty until then
     keepalive: Keepalive,
-    _counted: Counted, // keeps this connection in signal.connections until it's dropped
+    _counted: metrics::UpDownGuard, // keeps this connection in signal.connections until it's dropped
 }
 
 impl Connection {
@@ -83,7 +68,7 @@ impl Connection {
             client_ids: HashSet::new(),
             username: String::new(),
             keepalive: Keepalive::with_heartbeat(),
-            _counted: Counted::new(),
+            _counted: metrics::UpDownGuard::new(&metrics::CONNECTIONS),
         };
         connection.log(LogEvent::NewConnection {
             msg: "New Connection",

@@ -40,6 +40,24 @@ fn up_down(name: &'static str, description: &'static str) -> UpDownCounter<i64> 
         .build()
 }
 
+// adds 1 while held and subtracts 1 when dropped, including on unwind
+pub struct UpDownGuard {
+    counter: &'static LazyLock<UpDownCounter<i64>>,
+}
+
+impl UpDownGuard {
+    pub fn new(counter: &'static LazyLock<UpDownCounter<i64>>) -> Self {
+        counter.add(1, &[]);
+        Self { counter }
+    }
+}
+
+impl Drop for UpDownGuard {
+    fn drop(&mut self) {
+        self.counter.add(-1, &[]);
+    }
+}
+
 // durations in seconds. The default buckets are meant for milliseconds; these go from 1 ms to 10 s,
 // with 0.5 s and 3 s for the heartbeat thresholds.
 const SECONDS: [f64; 13] = [
