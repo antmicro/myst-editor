@@ -58,6 +58,13 @@ fn seconds(name: &'static str, description: &'static str) -> Histogram<f64> {
 pub static CONNECTIONS: LazyLock<UpDownCounter<i64>> =
     LazyLock::new(|| up_down("signal.connections", "Open websocket connections"));
 
+pub static STATUS_CONNECTIONS: LazyLock<UpDownCounter<i64>> = LazyLock::new(|| {
+    up_down(
+        "signal.status.connections",
+        "Open git status websocket",
+    )
+});
+
 // by `reason`, see connection::Reason
 pub static DISCONNECTS: LazyLock<Counter<u64>> = LazyLock::new(|| {
     counter(
