@@ -155,7 +155,7 @@
       "id": 3,
       "type": "stat",
       "title": "Rooms in memory",
-      "description": "Rooms loaded in the server's memory. They are never unloaded, so this only grows until a restart.",
+      "description": "Rooms loaded in the server's memory. They are never unloaded.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -253,7 +253,7 @@
       "id": 5,
       "type": "stat",
       "title": "Busiest room",
-      "description": "Connections in the room with the most people. Which room it is is never sent.",
+      "description": "Count of connections in the most populated room.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -302,7 +302,7 @@
       "id": 6,
       "type": "stat",
       "title": "External backend",
-      "description": "Whether the server is connected to the external backend (needs the external-backend feature and EXTERNAL_BACKEND_URL).",
+      "description": "Whether the server is connected to the external backend.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -445,7 +445,7 @@
       "id": 8,
       "type": "timeseries",
       "title": "Rooms",
-      "description": "Every room by state. In use + idle = in memory; all three = every known document.",
+      "description": "Every room by state.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -579,7 +579,7 @@
       "id": 9,
       "type": "timeseries",
       "title": "Rooms in use, by how many people are in them",
-      "description": "How many rooms have 1, 2, 3-5, 6-10 or 11+ connections. Counted on the server, so no room is identified.",
+      "description": "Room buckets organized by connection count ranges.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -763,7 +763,7 @@
       "id": 10,
       "type": "timeseries",
       "title": "Disconnects per minute, by reason",
-      "description": "close = the client left; timeout = no answer to pings; send_failed = the socket broke; lagged = the client was too slow; access_removed = dropped by the gateway.",
+      "description": "close = the client left; timeout = no answer to pings; send_failed = the socket broke; lagged = the client was too slow; access_removed = connection removed by calling PATCH /connections/<room>.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -922,7 +922,7 @@
       "id": 11,
       "type": "timeseries",
       "title": "Messages received per second, by type",
-      "description": "sync = document edits; awareness = cursors and presence; initialize = a client opening a document.",
+      "description": "sync = document edits; awareness = cursors, selection and presence; initialize = a document is opened for the first time.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1065,8 +1065,8 @@
     {
       "id": 12,
       "type": "timeseries",
-      "title": "Messages sent per second, by type",
-      "description": "What the server sends to clients: edits and cursors fanned out to everyone in a room, and 'initialized' replies.",
+      "title": "Messages broadcasted per second, by type",
+      "description": "What the server sends to clients: edits and cursors fanned out to everyone in a room, and replies to initialized.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1975,7 +1975,7 @@
       "id": 22,
       "type": "stat",
       "title": "Heartbeat delay, p95 last 5 min",
-      "description": "How late the slowest 5% of heartbeats went out in the last 5 minutes. OK: under 0.5 s. Slow: 0.5-3 s, clients still fine. Clients dropping: 3 s or more, clients get no heartbeat for 5 s and reconnect.",
+      "description": "How late the slowest 5% of heartbeats went out in the last 5 minutes.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
