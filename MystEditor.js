@@ -38030,7 +38030,7 @@ const qqe = Ve.div`
 }) => /* @__PURE__ */ M(Zqe, { children: [
   /* @__PURE__ */ M("input", { type: "checkbox", ...t }),
   /* @__PURE__ */ M("label", { htmlFor: t.id, title: "Toggle setting" })
-] }), d2 = new pi(), p2 = "06688abd1aab2b3a7a7d3e02bd6ef5b8ecd411c3", Uqe = "https://github.com/antmicro/myst-editor/commit/06688abd1aab2b3a7a7d3e02bd6ef5b8ecd411c3", Xqe = () => {
+] }), d2 = new pi(), p2 = "ba55e285057aab94aca46f78c1b2737e4a3e64ff", Uqe = "https://github.com/antmicro/myst-editor/commit/ba55e285057aab94aca46f78c1b2737e4a3e64ff", Xqe = () => {
   const t = `build ${p2.slice(0, 10)}`;
   return /* @__PURE__ */ M(jqe, { children: /* @__PURE__ */ M("a", { href: Uqe, target: "_blank", rel: "noreferrer", title: `Open ${p2}`, children: t }) });
 }, Vqe = () => {
