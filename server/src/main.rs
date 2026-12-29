@@ -86,6 +86,11 @@ async fn main() {
     }
     metrics::watch_process();
     metrics::start_counters_at_zero();
+    // 0 until the first connection. No URL: leave it unset, so it is "not configured".
+    #[cfg(feature = "external-backend")]
+    if state.external_backend.is_some() {
+        metrics::EXTERNAL_BACKEND_CONNECTED.add(0, &[]);
+    }
 
     let addr = format!("{}:{}", state.config.host, state.config.port);
     let app = Router::new()

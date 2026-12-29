@@ -185,7 +185,6 @@ pub fn start_counters_at_zero() {
     }
     #[cfg(feature = "external-backend")]
     {
-        EXTERNAL_BACKEND_CONNECTED.add(0, &[]); // shows "not connected" before the first connection
         EXTERNAL_BACKEND_DISCONNECTS.add(0, &[]);
         EXTERNAL_BACKEND_CONNECT_FAILURES.add(0, &[]);
     }
