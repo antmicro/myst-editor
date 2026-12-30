@@ -36134,7 +36134,7 @@ const kN = wN.exports, gBe = (t, {
 }) => {
   const i = /* @__PURE__ */ new Map(), s = 42, o = /* @__PURE__ */ new Map();
   let a;
-  const l = () => a != null ? a : a = import("./assets/lazy-950901f8.js").then((u) => u.l), c = t.renderer.rules.fence || function(u, h, f, d, g) {
+  const l = () => a != null ? a : a = import("./assets/pele-6bcbdf01.js"), c = t.renderer.rules.fence || function(u, h, f, d, g) {
     return g.renderToken(u, h, f);
   };
   t.renderer.rules.fence = (u, h, f, d, g) => {
@@ -38030,7 +38030,7 @@ const qqe = Ve.div`
 }) => /* @__PURE__ */ M(Zqe, { children: [
   /* @__PURE__ */ M("input", { type: "checkbox", ...t }),
   /* @__PURE__ */ M("label", { htmlFor: t.id, title: "Toggle setting" })
-] }), d2 = new pi(), p2 = "89042a9041ecd09c6124a51788a3b58b500cda9a", Uqe = "https://github.com/antmicro/myst-editor/commit/89042a9041ecd09c6124a51788a3b58b500cda9a", Xqe = () => {
+] }), d2 = new pi(), p2 = "84badc346ee6ed0b8b4eaa77d3df2165a7555954", Uqe = "https://github.com/antmicro/myst-editor/commit/84badc346ee6ed0b8b4eaa77d3df2165a7555954", Xqe = () => {
   const t = `build ${p2.slice(0, 10)}`;
   return /* @__PURE__ */ M(jqe, { children: /* @__PURE__ */ M("a", { href: Uqe, target: "_blank", rel: "noreferrer", title: `Open ${p2}`, children: t }) });
 }, Vqe = () => {
