@@ -197,11 +197,11 @@ as.prototype.parse = function(e, t) {
         const g = Q[h];
         if (!!g && !g.match(xm)) {
           let y = "";
-          for (let L = 0, x = g.length; L < x; L++)
-            g.charCodeAt(L) > 127 ? y += "x" : y += g[L];
+          for (let S = 0, x = g.length; S < x; S++)
+            g.charCodeAt(S) > 127 ? y += "x" : y += g[S];
           if (!y.match(xm)) {
-            const L = Q.slice(0, h), x = Q.slice(h + 1), C = g.match(CD);
-            C && (L.push(C[1]), x.unshift(C[2])), x.length && (a = x.join(".") + a), this.hostname = L.join(".");
+            const S = Q.slice(0, h), x = Q.slice(h + 1), C = g.match(CD);
+            C && (S.push(C[1]), x.unshift(C[2])), x.length && (a = x.join(".") + a), this.hostname = S.join(".");
             break;
           }
         }
@@ -444,7 +444,7 @@ var yf = {};
     }, B;
   }();
   e.EntityDecoder = y;
-  function L(B) {
+  function S(B) {
     var $ = "", X = new y(B, function(ae) {
       return $ += (0, s.fromCodePoint)(ae);
     });
@@ -485,7 +485,7 @@ var yf = {};
     return -1;
   }
   e.determineBranch = x;
-  var C = L(a.default), M = L(o.default);
+  var C = S(a.default), M = S(o.default);
   function w(B, $) {
     return $ === void 0 && ($ = g.Legacy), C(B, $);
   }
@@ -1622,8 +1622,8 @@ function BO(e) {
               const M = new e.Token("text", "", 0);
               M.content = u.slice(f, y), M.level = T, d.push(M);
             }
-            const L = new e.Token("link_open", "a", 1);
-            L.attrs = [["href", v]], L.level = T++, L.markup = "linkify", L.info = "auto", d.push(L);
+            const S = new e.Token("link_open", "a", 1);
+            S.attrs = [["href", v]], S.level = T++, S.markup = "linkify", S.info = "auto", d.push(S);
             const x = new e.Token("text", "", 0);
             x.content = g, x.level = T, d.push(x);
             const C = new e.Token("link_close", "a", -1);
@@ -1751,8 +1751,8 @@ function XO(e, t) {
               g = e[r].content.charCodeAt(0);
               break;
             }
-        const y = K0(v) || Z0(v), L = K0(g) || Z0(g), x = W0(v), C = W0(g);
-        if (C ? f = !1 : L && (x || y || (f = !1)), x ? Q = !1 : y && (C || L || (Q = !1)), g === 34 && T[0] === '"' && v >= 48 && v <= 57 && (Q = f = !1), f && Q && (f = y, Q = L), !f && !Q) {
+        const y = K0(v) || Z0(v), S = K0(g) || Z0(g), x = W0(v), C = W0(g);
+        if (C ? f = !1 : S && (x || y || (f = !1)), x ? Q = !1 : y && (C || S || (Q = !1)), g === 34 && T[0] === '"' && v >= 48 && v <= 57 && (Q = f = !1), f && Q && (f = y, Q = S), !f && !Q) {
           h && a5(a, o, T.index, Nm);
           continue;
         }
@@ -1965,7 +1965,7 @@ function tM(e, t, r, n) {
     M.content = c[x].trim(), M.children = [], e.push("th_close", "th", -1);
   }
   e.push("tr_close", "tr", -1), e.push("thead_close", "thead", -1);
-  let L;
+  let S;
   for (a = t + 2; a < r && !(e.sCount[a] < e.blkIndent); a++) {
     let x = !1;
     for (let w = 0, H = Q.length; w < H; w++)
@@ -1981,7 +1981,7 @@ function tM(e, t, r, n) {
       break;
     if (e.env.tableCellBudget -= C, a === t + 2) {
       const w = e.push("tbody_open", "tbody", 1);
-      w.map = L = [t + 2, 0];
+      w.map = S = [t + 2, 0];
     }
     const M = e.push("tr_open", "tr", 1);
     M.map = [a, a + 1];
@@ -1993,7 +1993,7 @@ function tM(e, t, r, n) {
     }
     e.push("tr_close", "tr", -1);
   }
-  return L && (e.push("tbody_close", "tbody", -1), L[1] = a), e.push("table_close", "table", -1), v[1] = a, e.parentType = f, e.line = a, !0;
+  return S && (e.push("tbody_close", "tbody", -1), S[1] = a), e.push("table_close", "table", -1), v[1] = a, e.parentType = f, e.line = a, !0;
 }
 function rM(e, t, r) {
   if (e.sCount[t] - e.blkIndent < 4)
@@ -2053,10 +2053,10 @@ function iM(e, t, r, n) {
   e.parentType = "blockquote";
   let f = !1, Q;
   for (Q = t; Q < r; Q++) {
-    const L = e.sCount[Q] < e.blkIndent;
+    const S = e.sCount[Q] < e.blkIndent;
     if (i = e.bMarks[Q] + e.tShift[Q], a = e.eMarks[Q], i >= a)
       break;
-    if (e.src.charCodeAt(i++) === 62 && !L) {
+    if (e.src.charCodeAt(i++) === 62 && !S) {
       let C = e.sCount[Q] + 1, M, w;
       e.src.charCodeAt(i) === 32 ? (i++, C++, w = !1, M = !0) : e.src.charCodeAt(i) === 9 ? (M = !0, (e.bsCount[Q] + C) % 4 === 3 ? (i++, C++, w = !1) : w = !0) : M = !1;
       let H = C;
@@ -2093,8 +2093,8 @@ function iM(e, t, r, n) {
   v.map = g, e.md.block.tokenize(e, t, Q);
   const y = e.push("blockquote_close", "blockquote", -1);
   y.markup = ">", e.lineMax = o, e.parentType = T, g[1] = e.line;
-  for (let L = 0; L < c.length; L++)
-    e.bMarks[L + t] = s[L], e.tShift[L + t] = c[L], e.sCount[L + t] = u[L], e.bsCount[L + t] = l[L];
+  for (let S = 0; S < c.length; S++)
+    e.bMarks[S + t] = s[S], e.tShift[S + t] = c[S], e.sCount[S + t] = u[S], e.bsCount[S + t] = l[S];
   return e.blkIndent = h, !0;
 }
 function aM(e, t, r, n) {
@@ -2176,7 +2176,7 @@ function sM(e, t, r, n) {
   const v = [l, 0];
   s.map = v, s.markup = String.fromCharCode(Q);
   let g = !1;
-  const y = e.md.block.ruler.getRules("list"), L = e.parentType;
+  const y = e.md.block.ruler.getRules("list"), S = e.parentType;
   for (e.parentType = "list"; l < r; ) {
     a = f, i = e.eMarks[l];
     const x = e.sCount[l] + f - (e.bMarks[l] + e.tShift[l]);
@@ -2218,7 +2218,7 @@ function sM(e, t, r, n) {
     if (Q !== e.src.charCodeAt(f - 1))
       break;
   }
-  return d ? s = e.push("ordered_list_close", "ol", -1) : s = e.push("bullet_list_close", "ul", -1), s.markup = String.fromCharCode(Q), v[1] = l, e.line = l, e.parentType = L, u && oM(e, h), !0;
+  return d ? s = e.push("ordered_list_close", "ol", -1) : s = e.push("bullet_list_close", "ul", -1), s.markup = String.fromCharCode(Q), v[1] = l, e.line = l, e.parentType = S, u && oM(e, h), !0;
 }
 var C8 = 999;
 function lM(e) {
@@ -2329,8 +2329,8 @@ function uM(e, t, r, n) {
       a++;
   if (a < s && i.charCodeAt(a) !== 10)
     return !1;
-  const L = nl(l);
-  return L ? (n || (typeof e.env.references > "u" && (e.env.references = {}), typeof e.env.references[L] > "u" && (e.env.references[L] = {
+  const S = nl(l);
+  return S ? (n || (typeof e.env.references > "u" && (e.env.references = {}), typeof e.env.references[S] > "u" && (e.env.references[S] = {
     title: y,
     href: T
   }), e.line = o), !0) : !1;
@@ -3531,8 +3531,8 @@ class X0 extends Error {
       let T = s + 1 + d, f = " " + (" " + T).slice(-u) + " | ";
       if (T === this.line) {
         if (c.length > 160) {
-          let h = 20, v = typeof this.endColumn == "number" ? this.endColumn : this.column, g = Math.max(0, this.column - h), y = Math.max(this.column + h, v + h), L = c.slice(g, y), x = n(f.replace(/\d/g, " ")) + c.slice(g, this.column - 1).replace(/[^\t]/g, " ");
-          return i(">") + n(f) + a(L) + `
+          let h = 20, v = typeof this.endColumn == "number" ? this.endColumn : this.column, g = Math.max(0, this.column - h), y = Math.max(this.column + h, v + h), S = c.slice(g, y), x = n(f.replace(/\d/g, " ")) + c.slice(g, this.column - 1).replace(/[^\t]/g, " ");
+          return i(">") + n(f) + a(S) + `
  ` + x + i("^");
         }
         let Q = n(f.replace(/\d/g, " ")) + c.slice(0, this.column - 1).replace(/[^\t]/g, " ");
@@ -5234,7 +5234,7 @@ var lR = function(t, r = {}) {
   function y(M) {
     throw t.error("Unclosed " + M, Q);
   }
-  function L() {
+  function S() {
     return h.length === 0 && Q >= f;
   }
   function x(M) {
@@ -5328,7 +5328,7 @@ var lR = function(t, r = {}) {
   }
   return {
     back: C,
-    endOfFile: L,
+    endOfFile: S,
     nextToken: x,
     position: g
   };
@@ -6494,14 +6494,14 @@ function oN(e) {
                 };
               else {
                 let y = "";
-                for (const L of g)
-                  L.consumed || (y += L.leading + L.content);
+                for (const S of g)
+                  S.consumed || (y += S.leading + S.content);
                 n.images = [...n.images || [], {
                   filter: T,
                   height: f,
                   size: (() => {
-                    const L = Q || l || void 0;
-                    return !["contain", "cover"].includes(L) && (v || f) ? `${v || L || "auto"} ${f || L || "auto"}` : L;
+                    const S = Q || l || void 0;
+                    return !["contain", "cover"].includes(S) && (v || f) ? `${v || S || "auto"} ${f || S || "auto"}` : S;
                   })(),
                   url: h,
                   width: v,
@@ -6757,7 +6757,7 @@ var V2 = {}, k3 = {}, lx = {};
     "off",
     "Off",
     "OFF"
-  ], L = r("tag:yaml.org,2002:bool", {
+  ], S = r("tag:yaml.org,2002:bool", {
     implicit: !0,
     implicitFirstChars: [
       "y",
@@ -7365,7 +7365,7 @@ var V2 = {}, k3 = {}, lx = {};
   ]), Gt = new wr([
     ...rn.tags,
     c,
-    L,
+    S,
     re,
     bt,
     Dn,
@@ -9330,7 +9330,7 @@ ${" ".repeat(_.indent * D)}`;
     return R.documents;
   }
   var $6 = mt.DOCUMENT, j6 = mt.SEQUENCE, Y6 = mt.MAPPING, Q8 = mt.SCALAR, W6 = mt.ALIAS, Z6 = mt.POP, hm = Y.PLAIN, un = Y.SINGLE_QUOTED, K6 = Y.DOUBLE_QUOTED, p8 = Y.LITERAL_BLOCK, m8 = Y.FOLDED_BLOCK, _8 = Pt.BLOCK, h8 = Pt.FLOW, q4 = J.CLIP, g8 = J.STRIP, v8 = J.KEEP;
-  e.CHOMPING_CLIP = q4, e.CHOMPING_KEEP = v8, e.CHOMPING_MODE = J, e.CHOMPING_STRIP = g8, e.COLLECTION_STYLE = Pt, e.COLLECTION_STYLE_BLOCK = _8, e.COLLECTION_STYLE_FLOW = h8, e.CORE_SCHEMA = Mn, e.DEFAULT_SCALAR_STYLE_RULES = Qi, e.DUMP_SCHEMA = O, e.EVENT_ALIAS = W6, e.EVENT_DOCUMENT = $6, e.EVENT_ID = mt, e.EVENT_MAPPING = Y6, e.EVENT_POP = Z6, e.EVENT_SCALAR = Q8, e.EVENT_SEQUENCE = j6, e.FAILSAFE_SCHEMA = rn, e.JSON_SCHEMA = _4, e.NOT_RESOLVED = t, e.SCALAR_STYLE = Y, e.SCALAR_STYLE_DOUBLE_QUOTED = K6, e.SCALAR_STYLE_FOLDED_BLOCK = m8, e.SCALAR_STYLE_LITERAL_BLOCK = p8, e.SCALAR_STYLE_PLAIN = hm, e.SCALAR_STYLE_SINGLE_QUOTED = un, e.Schema = wr, e.VISIT_BREAK = _6, e.VISIT_SKIP = x4, e.YAML11_SCHEMA = Gt, e.YAMLException = Yt, e.binaryTag = Ct, e.boolCoreTag = f, e.boolJsonTag = v, e.boolYaml11Tag = L, e.constructFromEvents = In, e.defineMappingTag = i, e.defineScalarTag = r, e.defineSequenceTag = n, e.dump = z6, e.eventsToAst = z4, e.floatCoreTag = Ie, e.floatJsonTag = Be, e.floatYaml11Tag = bt, e.getScalarValue = f2, e.intCoreTag = V, e.intJsonTag = oe, e.intYaml11Tag = re, e.jsToAst = l3, e.legacyMapTag = Ht, e.load = fi, e.loadAll = Ti, e.mapTag = f1, e.mergeTag = n1, e.nullCoreTag = s, e.nullJsonTag = l, e.nullYaml11Tag = c, e.omapTag = c2, e.pairsTag = d2, e.parseEvents = p6, e.present = U6, e.realMapTag = N, e.seqTag = Or, e.setTag = k1, e.strTag = a, e.timestampTag = Dn, e.visit = C4;
+  e.CHOMPING_CLIP = q4, e.CHOMPING_KEEP = v8, e.CHOMPING_MODE = J, e.CHOMPING_STRIP = g8, e.COLLECTION_STYLE = Pt, e.COLLECTION_STYLE_BLOCK = _8, e.COLLECTION_STYLE_FLOW = h8, e.CORE_SCHEMA = Mn, e.DEFAULT_SCALAR_STYLE_RULES = Qi, e.DUMP_SCHEMA = O, e.EVENT_ALIAS = W6, e.EVENT_DOCUMENT = $6, e.EVENT_ID = mt, e.EVENT_MAPPING = Y6, e.EVENT_POP = Z6, e.EVENT_SCALAR = Q8, e.EVENT_SEQUENCE = j6, e.FAILSAFE_SCHEMA = rn, e.JSON_SCHEMA = _4, e.NOT_RESOLVED = t, e.SCALAR_STYLE = Y, e.SCALAR_STYLE_DOUBLE_QUOTED = K6, e.SCALAR_STYLE_FOLDED_BLOCK = m8, e.SCALAR_STYLE_LITERAL_BLOCK = p8, e.SCALAR_STYLE_PLAIN = hm, e.SCALAR_STYLE_SINGLE_QUOTED = un, e.Schema = wr, e.VISIT_BREAK = _6, e.VISIT_SKIP = x4, e.YAML11_SCHEMA = Gt, e.YAMLException = Yt, e.binaryTag = Ct, e.boolCoreTag = f, e.boolJsonTag = v, e.boolYaml11Tag = S, e.constructFromEvents = In, e.defineMappingTag = i, e.defineScalarTag = r, e.defineSequenceTag = n, e.dump = z6, e.eventsToAst = z4, e.floatCoreTag = Ie, e.floatJsonTag = Be, e.floatYaml11Tag = bt, e.getScalarValue = f2, e.intCoreTag = V, e.intJsonTag = oe, e.intYaml11Tag = re, e.jsToAst = l3, e.legacyMapTag = Ht, e.load = fi, e.loadAll = Ti, e.mapTag = f1, e.mergeTag = n1, e.nullCoreTag = s, e.nullJsonTag = l, e.nullYaml11Tag = c, e.omapTag = c2, e.pairsTag = d2, e.parseEvents = p6, e.present = U6, e.realMapTag = N, e.seqTag = Or, e.setTag = k1, e.strTag = a, e.timestampTag = Dn, e.visit = C4;
 })(lx);
 var gn = {};
 Object.defineProperty(gn, "__esModule", {
@@ -9831,7 +9831,7 @@ Qa.default = FI;
 var pa = {}, VI = function(t, r) {
   var n = 3, i = "-", a = i.charCodeAt(0), o = i.length;
   function s(l, u, c, d) {
-    var T, f, Q, h, v, g, y, L = !1, x = l.bMarks[u] + l.tShift[u], C = l.eMarks[u];
+    var T, f, Q, h, v, g, y, S = !1, x = l.bMarks[u] + l.tShift[u], C = l.eMarks[u];
     if (u !== 0 || a !== l.src.charCodeAt(0))
       return !1;
     for (T = x + 1; T <= C; T++)
@@ -9848,11 +9848,11 @@ var pa = {}, VI = function(t, r) {
         for (T = x + 1; T <= C && i[(T - x) % o] === l.src[T]; T++)
           ;
         if (!(Math.floor((T - x) / o) < Q) && (T -= (T - x) % o, T = l.skipSpaces(T), !(T < C))) {
-          L = !0;
+          S = !0;
           break;
         }
       }
-    return v = l.parentType, g = l.lineMax, l.parentType = "container", l.lineMax = f, h = l.push("front_matter", null, 0), h.hidden = !0, h.markup = l.src.slice(u, T), h.block = !0, h.map = [u, f + (L ? 1 : 0)], h.meta = l.src.slice(y, x - 1), l.parentType = v, l.lineMax = g, l.line = f + (L ? 1 : 0), r(h.meta), !0;
+    return v = l.parentType, g = l.lineMax, l.parentType = "container", l.lineMax = f, h = l.push("front_matter", null, 0), h.hidden = !0, h.markup = l.src.slice(u, T), h.block = !0, h.map = [u, f + (S ? 1 : 0)], h.meta = l.src.slice(y, x - 1), l.parentType = v, l.lineMax = g, l.line = f + (S ? 1 : 0), r(h.meta), !0;
   }
   t.block.ruler.before(
     "table",
@@ -12208,7 +12208,7 @@ Lo.FIELDS = {
   END_POS: 6
 };
 function LF(e) {
-  var t = [], r = e.css.valueOf(), n = r.length, i = -1, a = 1, o = 0, s = 0, l, u, c, d, T, f, Q, h, v, g, y, L, x;
+  var t = [], r = e.css.valueOf(), n = r.length, i = -1, a = 1, o = 0, s = 0, l, u, c, d, T, f, Q, h, v, g, y, S, x;
   function C(M, w) {
     if (e.safe)
       r += w, v = r.length - 1;
@@ -12255,9 +12255,9 @@ function LF(e) {
         break;
       case we.singleQuote:
       case we.doubleQuote:
-        L = l === we.singleQuote ? "'" : '"', v = o;
+        S = l === we.singleQuote ? "'" : '"', v = o;
         do
-          for (T = !1, v = r.indexOf(L, v + 1), v === -1 && C("quote", L), f = v; r.charCodeAt(f - 1) === we.backslash; )
+          for (T = !1, v = r.indexOf(S, v + 1), v === -1 && C("quote", S), f = v; r.charCodeAt(f - 1) === we.backslash; )
             f -= 1, T = !T;
         while (T);
         x = we.str, d = a, c = o - i, s = v + 1;
@@ -12513,8 +12513,8 @@ var FF = function() {
             var v = (0, Mt.getProp)(i, "raws", "attribute") || null;
             v && (i.raws.attribute += T), l = "attribute";
           } else if (!i.value && i.value !== "" || l === "value" && !(u || i.quoteMark)) {
-            var L = (0, Mt.unesc)(T), g = (0, Mt.getProp)(i, "raws", "value") || "", x = i.value || "";
-            i.value = x + L, i.quoteMark = null, (L !== T || g) && ((0, Mt.ensureObject)(i, "raws"), i.raws.value = (g || x) + T), l = "value";
+            var S = (0, Mt.unesc)(T), g = (0, Mt.getProp)(i, "raws", "value") || "", x = i.value || "";
+            i.value = x + S, i.quoteMark = null, (S !== T || g) && ((0, Mt.ensureObject)(i, "raws"), i.raws.value = (g || x) + T), l = "value";
           } else {
             var C = T === "i" || T === "I", M = T === "s" || T === "S";
             (i.value || i.value === "") && (i.quoteMark || u) ? (i.insensitive = C, i.sensitive = M, M ? T === "S" && ((0, Mt.ensureObject)(i, "raws"), i.raws.sensitiveFlag = T) : (!C || T === "I") && ((0, Mt.ensureObject)(i, "raws"), i.raws.insensitiveFlag = T), l = "insensitive", o && ((0, Mt.ensureObject)(i, "spaces", "insensitive"), i.spaces.insensitive.before = o, o = ""), s && ((0, Mt.ensureObject)(i, "raws", "spaces", "insensitive"), i.raws.spaces.insensitive.before = s, s = "")) : (i.value || i.value === "") && (l = "value", i.value += T, i.raws.value && (i.raws.value += T));
@@ -12823,27 +12823,27 @@ var FF = function() {
     }
     var f = new Set(u), Q = new Set(c), h = (0, IF.default)(PF(P_(P_([0], k_(u), !1), k_(c), !1)));
     h.forEach(function(v, g) {
-      var y = h[g + 1] || a.length, L = a.slice(v, y);
+      var y = h[g + 1] || a.length, S = a.slice(v, y);
       if (g === 0 && r)
-        return r.call(n, L, h.length);
+        return r.call(n, S, h.length);
       var x, C = n.currToken, M = C[_e.FIELDS.START_POS] + h[g], w = D3(C[1], C[2] + v, C[3], C[2] + (y - 1));
       if (f.has(v)) {
         var H = {
-          value: L.slice(1),
+          value: S.slice(1),
           source: w,
           sourceIndex: M
         };
         x = new DF.default(Mi(H, "value"));
       } else if (Q.has(v)) {
         var V = {
-          value: L.slice(1),
+          value: S.slice(1),
           source: w,
           sourceIndex: M
         };
         x = new OF.default(Mi(V, "value"));
       } else {
         var q = {
-          value: L,
+          value: S,
           source: w,
           sourceIndex: M
         };
@@ -13480,10 +13480,10 @@ function Xx(e, t, r = 0) {
     let s = !1;
     const l = [];
     if (i1().astSync(o).walkPseudos((c) => {
-      var v, g, y, L, x, C, M, w, H, V;
+      var v, g, y, S, x, C, M, w, H, V;
       if (c.value.toLowerCase() !== ":is" || !c.nodes || !c.nodes.length || c.nodes[0].type === "selector" && c.nodes[0].nodes.length === 0)
         return;
-      if (((g = (v = c.parent) == null ? void 0 : v.parent) == null ? void 0 : g.type) === "pseudo" && ((x = (L = (y = c.parent) == null ? void 0 : y.parent) == null ? void 0 : L.value) == null ? void 0 : x.toLowerCase()) === ":not")
+      if (((g = (v = c.parent) == null ? void 0 : v.parent) == null ? void 0 : g.type) === "pseudo" && ((x = (S = (y = c.parent) == null ? void 0 : y.parent) == null ? void 0 : S.value) == null ? void 0 : x.toLowerCase()) === ":not")
         return void l.push([{ start: c.parent.parent.sourceIndex, end: c.parent.parent.sourceIndex + c.parent.parent.toString().length, option: `:not(${c.nodes.toString()})` }]);
       if (((M = (C = c.parent) == null ? void 0 : C.parent) == null ? void 0 : M.type) === "pseudo" && ((V = (H = (w = c.parent) == null ? void 0 : w.parent) == null ? void 0 : H.value) == null ? void 0 : V.toLowerCase()) === ":has")
         return void (c.value = ":-csstools-matches");
@@ -13903,10 +13903,10 @@ function eC(e, t, r) {
           return;
         let Q = l[c][d];
         d++, Q.type === "root" && Q.nodes.length === 1 && (Q = Q.nodes[0]);
-        const h = C1().astSync(`:is(${Q.toString()})`), v = vs(Q.nodes[0]), g = Ff(Q.nodes[0]), y = vs(f), L = Ff(f);
+        const h = C1().astSync(`:is(${Q.toString()})`), v = vs(Q.nodes[0]), g = Ff(Q.nodes[0]), y = vs(f), S = Ff(f);
         if (v && y)
           return void f.replaceWith(Q.clone());
-        if ((v || g) && (y || L)) {
+        if ((v || g) && (y || S)) {
           const C = f.parent;
           return v && Q.type === "selector" ? f.replaceWith(Q.clone().nodes[0]) : f.replaceWith(...Q.clone().nodes), void (C && C.nodes.length > 1 && A3(C));
         }
@@ -15337,16 +15337,16 @@ bC.prototype.process = function(e) {
   var f = DG(
     e,
     function(Q, h, v, g, y) {
-      var L = {
+      var S = {
         sourcePosition: Q,
         position: h,
         isClosing: y,
         isWhite: Object.prototype.hasOwnProperty.call(n, v)
-      }, x = i(v, g, L);
+      }, x = i(v, g, S);
       if (!b5(x))
         return x;
-      if (L.isWhite) {
-        if (L.isClosing)
+      if (S.isWhite) {
+        if (S.isClosing)
           return "</" + v + ">";
         var C = MG(g), M = n[v], w = OG(C.html, function(H, V) {
           var q = rs.indexOf(M, H) !== -1, B = o(v, H, V, q);
@@ -15354,7 +15354,7 @@ bC.prototype.process = function(e) {
         });
         return g = "<" + v, w && (g += " " + w), C.closing && (g += " /"), g += ">", g;
       } else
-        return x = a(v, g, L), b5(x) ? u(g) : x;
+        return x = a(v, g, S), b5(x) ? u(g) : x;
     },
     u
   );
@@ -15381,14 +15381,14 @@ var NG = bC;
         isClosing: !!(y && y.isClosing)
       }), f)
         return f(v, g, y);
-    }, d.onIgnoreTagAttr = function(v, g, y, L) {
+    }, d.onIgnoreTagAttr = function(v, g, y, S) {
       if (c.push({
         type: "attr",
         tag: v,
         attr: g,
         value: y
       }), Q)
-        return Q(v, g, y, L);
+        return Q(v, g, y, S);
     };
     var h = a(l, d);
     return {
@@ -15432,18 +15432,18 @@ var yC = { exports: {} };
       });
       class i extends Error {
         constructor(p, E) {
-          let S = "KaTeX parse error: " + p, A, I;
+          let L = "KaTeX parse error: " + p, A, I;
           const k = E && E.loc;
           if (k && k.start <= k.end) {
             const G = k.lexer.input;
-            A = k.start, I = k.end, A === G.length ? S += " at end of input: " : S += " at position " + (A + 1) + ": ";
+            A = k.start, I = k.end, A === G.length ? L += " at end of input: " : L += " at position " + (A + 1) + ": ";
             const W = G.slice(A, I).replace(/[^]/g, "$&\u0332");
             let Z;
             A > 15 ? Z = "\u2026" + G.slice(A - 15, A) : Z = G.slice(0, A);
             let ie;
-            I + 15 < G.length ? ie = G.slice(I, I + 15) + "\u2026" : ie = G.slice(I), S += Z + W + ie;
+            I + 15 < G.length ? ie = G.slice(I, I + 15) + "\u2026" : ie = G.slice(I), L += Z + W + ie;
           }
-          super(S), this.name = "ParseError", this.position = void 0, this.length = void 0, this.rawMessage = void 0, Object.setPrototypeOf(this, i.prototype), this.position = A, A != null && I != null && (this.length = I - A), this.rawMessage = p;
+          super(L), this.name = "ParseError", this.position = void 0, this.length = void 0, this.rawMessage = void 0, Object.setPrototypeOf(this, i.prototype), this.position = A, A != null && I != null && (this.length = I - A), this.rawMessage = p;
         }
       }
       var a = i;
@@ -15565,31 +15565,31 @@ var yC = { exports: {} };
         const p = Array.isArray(m.type) ? m.type[0] : m.type;
         return v(p);
       }
-      function y(m, p, E, S) {
+      function y(m, p, E, L) {
         const A = E[p];
-        m[p] = A !== void 0 ? S.processor ? S.processor(A) : A : g(S);
+        m[p] = A !== void 0 ? L.processor ? L.processor(A) : A : g(L);
       }
-      class L {
+      class S {
         constructor(p) {
           p === void 0 && (p = {}), this.displayMode = void 0, this.output = void 0, this.leqno = void 0, this.fleqn = void 0, this.throwOnError = void 0, this.errorColor = void 0, this.macros = void 0, this.minRuleThickness = void 0, this.colorIsTextColor = void 0, this.strict = void 0, this.trust = void 0, this.maxSize = void 0, this.maxExpand = void 0, this.globalGroup = void 0, p = p || {};
           for (const E of Object.keys(h)) {
-            const S = h[E];
-            S && y(this, E, p, S);
+            const L = h[E];
+            L && y(this, E, p, L);
           }
         }
-        reportNonstrict(p, E, S) {
+        reportNonstrict(p, E, L) {
           let A = this.strict;
-          if (typeof A == "function" && (A = A(p, E, S)), !(!A || A === "ignore")) {
+          if (typeof A == "function" && (A = A(p, E, L)), !(!A || A === "ignore")) {
             if (A === !0 || A === "error")
-              throw new a("LaTeX-incompatible input and strict mode is set to 'error': " + (E + " [" + p + "]"), S);
+              throw new a("LaTeX-incompatible input and strict mode is set to 'error': " + (E + " [" + p + "]"), L);
             A === "warn" ? typeof console < "u" && console.warn("LaTeX-incompatible input and strict mode is set to 'warn': " + (E + " [" + p + "]")) : typeof console < "u" && console.warn("LaTeX-incompatible input and strict mode is set to " + ("unrecognized '" + A + "': " + E + " [" + p + "]"));
           }
         }
-        useStrictBehavior(p, E, S) {
+        useStrictBehavior(p, E, L) {
           let A = this.strict;
           if (typeof A == "function")
             try {
-              A = A(p, E, S);
+              A = A(p, E, L);
             } catch {
               A = "error";
             }
@@ -15597,18 +15597,18 @@ var yC = { exports: {} };
         }
         isTrusted(p) {
           if ("url" in p && p.url && !p.protocol) {
-            const S = Q(p.url);
-            if (S == null)
+            const L = Q(p.url);
+            if (L == null)
               return !1;
-            p.protocol = S;
+            p.protocol = L;
           }
           const E = typeof this.trust == "function" ? this.trust(p) : this.trust;
           return Boolean(E);
         }
       }
       class x {
-        constructor(p, E, S) {
-          this.id = void 0, this.size = void 0, this.cramped = void 0, this.id = p, this.size = E, this.cramped = S;
+        constructor(p, E, L) {
+          this.id = void 0, this.size = void 0, this.cramped = void 0, this.id = p, this.size = E, this.cramped = L;
         }
         sup() {
           return X[ae[this.id]];
@@ -15671,8 +15671,8 @@ var yC = { exports: {} };
       function qe(m) {
         for (let p = 0; p < ve.length; p++) {
           const E = ve[p];
-          for (let S = 0; S < E.blocks.length; S++) {
-            const A = E.blocks[S];
+          for (let L = 0; L < E.blocks.length; L++) {
+            const A = E.blocks[L];
             if (m >= A[0] && m <= A[1])
               return E.name;
           }
@@ -15748,35 +15748,35 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
         const p = m / 2;
         return "M400000 " + m + " H0 L" + p + " 0 l65 45 L145 " + (m - 80) + " H400000z";
       }, Ne = function(m, p, E) {
-        const S = E - 54 - p - m;
+        const L = E - 54 - p - m;
         return "M702 " + (m + p) + "H400000" + (40 + m) + `
-H742v` + S + `l-4 4-4 4c-.667.7 -2 1.5-4 2.5s-4.167 1.833-6.5 2.5-5.5 1-9.5 1
+H742v` + L + `l-4 4-4 4c-.667.7 -2 1.5-4 2.5s-4.167 1.833-6.5 2.5-5.5 1-9.5 1
 h-12l-28-84c-16.667-52-96.667 -294.333-240-727l-212 -643 -85 170
 c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 219 661 l218 661zM702 ` + p + "H400000v" + (40 + m) + "H742z";
       }, Ge = function(m, p, E) {
         p = 1e3 * p;
-        let S = "";
+        let L = "";
         switch (m) {
           case "sqrtMain":
-            S = ne(p, Ie);
+            L = ne(p, Ie);
             break;
           case "sqrtSize1":
-            S = se(p, Ie);
+            L = se(p, Ie);
             break;
           case "sqrtSize2":
-            S = ye(p, Ie);
+            L = ye(p, Ie);
             break;
           case "sqrtSize3":
-            S = De(p, Ie);
+            L = De(p, Ie);
             break;
           case "sqrtSize4":
-            S = Le(p, Ie);
+            L = Le(p, Ie);
             break;
           case "sqrtTall":
-            S = Ne(p, Ie, E);
+            L = Ne(p, Ie, E);
         }
-        return S;
+        return L;
       }, Ye = function(m, p) {
         switch (m) {
           case "\u239C":
@@ -16141,14 +16141,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         else if (m.unit === "mu")
           E = p.fontMetrics().cssEmPerMu;
         else {
-          let S;
-          if (p.style.isTight() ? S = p.havingStyle(p.style.text()) : S = p, m.unit === "ex")
-            E = S.fontMetrics().xHeight;
+          let L;
+          if (p.style.isTight() ? L = p.havingStyle(p.style.text()) : L = p, m.unit === "ex")
+            E = L.fontMetrics().xHeight;
           else if (m.unit === "em")
-            E = S.fontMetrics().quad;
+            E = L.fontMetrics().quad;
           else
             throw new a("Invalid unit: '" + m.unit + "'");
-          S !== p && (E *= S.sizeMultiplier / p.sizeMultiplier);
+          L !== p && (E *= L.sizeMultiplier / p.sizeMultiplier);
         }
         return Math.min(m.number * E, p.maxSize);
       }, be = function(m) {
@@ -16158,15 +16158,15 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
       }, H1 = function(m) {
         let p = "";
         for (const E of Object.keys(m)) {
-          const S = m[E];
-          S !== void 0 && (p += s(E) + ":" + S + ";");
+          const L = m[E];
+          L !== void 0 && (p += s(E) + ":" + L + ";");
         }
         return p;
       }, l2 = function(m, p, E) {
         if (this.classes = m || [], this.attributes = {}, this.height = 0, this.depth = 0, this.maxFontSize = 0, this.style = E || {}, p) {
           p.style.isTight() && this.classes.push("mtight");
-          const S = p.getColor();
-          S && (this.style.color = S);
+          const L = p.getColor();
+          L && (this.style.color = L);
         }
       }, u2 = function(m) {
         const p = document.createElement(m);
@@ -16181,19 +16181,19 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         this.classes.length && (p += ' class="' + c(L1(this.classes)) + '"');
         const E = H1(this.style);
         E && (p += ' style="' + c(E) + '"');
-        for (const S of Object.keys(this.attributes)) {
-          if (Dn.test(S))
-            throw new a("Invalid attribute name '" + S + "'");
-          p += " " + S + '="' + c(this.attributes[S]) + '"';
+        for (const L of Object.keys(this.attributes)) {
+          if (Dn.test(L))
+            throw new a("Invalid attribute name '" + L + "'");
+          p += " " + L + '="' + c(this.attributes[L]) + '"';
         }
         p += ">";
-        for (let S = 0; S < this.children.length; S++)
-          p += this.children[S].toMarkup();
+        for (let L = 0; L < this.children.length; L++)
+          p += this.children[L].toMarkup();
         return p += "</" + m + ">", p;
       };
       class U1 {
-        constructor(p, E, S, A) {
-          this.children = void 0, this.attributes = void 0, this.classes = void 0, this.height = void 0, this.depth = void 0, this.width = void 0, this.maxFontSize = void 0, this.style = void 0, this.italic = void 0, l2.call(this, p, S, A), this.children = E || [];
+        constructor(p, E, L, A) {
+          this.children = void 0, this.attributes = void 0, this.classes = void 0, this.height = void 0, this.depth = void 0, this.width = void 0, this.maxFontSize = void 0, this.style = void 0, this.italic = void 0, l2.call(this, p, L, A), this.children = E || [];
         }
         setAttribute(p, E) {
           this.attributes[p] = E;
@@ -16209,8 +16209,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         }
       }
       class ir {
-        constructor(p, E, S, A) {
-          this.children = void 0, this.attributes = void 0, this.classes = void 0, this.height = void 0, this.depth = void 0, this.maxFontSize = void 0, this.style = void 0, l2.call(this, E, A), this.children = S || [], this.setAttribute("href", p);
+        constructor(p, E, L, A) {
+          this.children = void 0, this.attributes = void 0, this.classes = void 0, this.height = void 0, this.depth = void 0, this.maxFontSize = void 0, this.style = void 0, l2.call(this, E, A), this.children = L || [], this.setAttribute("href", p);
         }
         setAttribute(p, E) {
           this.attributes[p] = E;
@@ -16226,8 +16226,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         }
       }
       class c2 {
-        constructor(p, E, S) {
-          this.src = void 0, this.alt = void 0, this.classes = void 0, this.height = void 0, this.depth = void 0, this.maxFontSize = void 0, this.style = void 0, this.alt = E, this.src = p, this.classes = ["mord"], this.height = 0, this.depth = 0, this.maxFontSize = 0, this.style = S;
+        constructor(p, E, L) {
+          this.src = void 0, this.alt = void 0, this.classes = void 0, this.height = void 0, this.depth = void 0, this.maxFontSize = void 0, this.style = void 0, this.alt = E, this.src = p, this.classes = ["mord"], this.height = 0, this.depth = 0, this.maxFontSize = 0, this.style = L;
         }
         hasClass(p) {
           return this.classes.includes(p);
@@ -16249,8 +16249,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         \u00EC: "\u0131\u0300"
       };
       class f1 {
-        constructor(p, E, S, A, I, k, G, W) {
-          this.text = void 0, this.height = void 0, this.depth = void 0, this.italic = void 0, this.skew = void 0, this.width = void 0, this.maxFontSize = void 0, this.classes = void 0, this.style = void 0, this.text = p, this.height = E || 0, this.depth = S || 0, this.italic = A || 0, this.skew = I || 0, this.width = k || 0, this.classes = G || [], this.style = W || {}, this.maxFontSize = 0;
+        constructor(p, E, L, A, I, k, G, W) {
+          this.text = void 0, this.height = void 0, this.depth = void 0, this.italic = void 0, this.skew = void 0, this.width = void 0, this.maxFontSize = void 0, this.classes = void 0, this.style = void 0, this.text = p, this.height = E || 0, this.depth = L || 0, this.italic = A || 0, this.skew = I || 0, this.width = k || 0, this.classes = G || [], this.style = W || {}, this.maxFontSize = 0;
           const Z = qe(this.text.charCodeAt(0));
           Z && this.classes.push(Z + "_fallback"), /[îïíì]/.test(this.text) && (this.text = d2[this.text]);
         }
@@ -16265,8 +16265,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         toMarkup() {
           let p = !1, E = "<span";
           this.classes.length && (p = !0, E += ' class="', E += c(L1(this.classes)), E += '"');
-          let S = "";
-          this.italic > 0 && (S += "margin-right:" + be(this.italic) + ";"), S += H1(this.style), S && (p = !0, E += ' style="' + c(S) + '"');
+          let L = "";
+          this.italic > 0 && (L += "margin-right:" + be(this.italic) + ";"), L += H1(this.style), L && (p = !0, E += ' style="' + c(L) + '"');
           const A = c(this.text);
           return p ? (E += ">", E += A, E += "</span>", E) : A;
         }
@@ -16277,10 +16277,10 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         }
         toNode() {
           const p = "http://www.w3.org/2000/svg", E = document.createElementNS(p, "svg");
-          for (const S of Object.keys(this.attributes))
-            E.setAttribute(S, this.attributes[S]);
-          for (let S = 0; S < this.children.length; S++)
-            E.appendChild(this.children[S].toNode());
+          for (const L of Object.keys(this.attributes))
+            E.setAttribute(L, this.attributes[L]);
+          for (let L = 0; L < this.children.length; L++)
+            E.appendChild(this.children[L].toNode());
           return E;
         }
         toMarkup() {
@@ -16311,8 +16311,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         }
         toNode() {
           const p = "http://www.w3.org/2000/svg", E = document.createElementNS(p, "line");
-          for (const S of Object.keys(this.attributes))
-            E.setAttribute(S, this.attributes[S]);
+          for (const L of Object.keys(this.attributes))
+            E.setAttribute(L, this.attributes[L]);
           return E;
         }
         toMarkup() {
@@ -18522,8 +18522,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
       function wr(m, p, E) {
         if (!tt[p])
           throw new Error("Font metrics not found for font: " + p + ".");
-        let S = m.charCodeAt(0), A = tt[p][S];
-        if (!A && m[0] in ri && (S = ri[m[0]].charCodeAt(0), A = tt[p][S]), !A && E === "text" && Ue(S) && (A = tt[p][77]), A)
+        let L = m.charCodeAt(0), A = tt[p][L];
+        if (!A && m[0] in ri && (L = ri[m[0]].charCodeAt(0), A = tt[p][L]), !A && E === "text" && Ue(L) && (A = tt[p][77]), A)
           return {
             depth: A[0],
             height: A[1],
@@ -18539,8 +18539,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           const E = rn[p] = {
             cssEmPerMu: tn.quad[p] / 18
           };
-          for (const S in tn)
-            tn.hasOwnProperty(S) && (E[S] = tn[S][p]);
+          for (const L in tn)
+            tn.hasOwnProperty(L) && (E[L] = tn[L][p]);
         }
         return rn[p];
       }
@@ -18549,12 +18549,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         text: {}
       };
       var Gt = Mn;
-      function O(m, p, E, S, A, I) {
+      function O(m, p, E, L, A, I) {
         Mn[m][A] = {
           font: p,
           group: E,
-          replace: S
-        }, I && S && (Mn[m][S] = Mn[m][A]);
+          replace: L
+        }, I && L && (Mn[m][L] = Mn[m][A]);
       }
       const N = "math", me = "text", F = "main", K = "ams", Ht = "accent-token", He = "bin", c1 = "close", fr = "inner", We = "mathord", jt = "op-token", Yt = "open", mt = "punct", Y = "rel", Pt = "spacing", J = "textord";
       O(N, F, Y, "\u2261", "\\equiv", !0), O(N, F, Y, "\u227A", "\\prec", !0), O(N, F, Y, "\u227B", "\\succ", !0), O(N, F, Y, "\u223C", "\\sim", !0), O(N, F, Y, "\u22A5", "\\perp"), O(N, F, Y, "\u2AAF", "\\preceq", !0), O(N, F, Y, "\u2AB0", "\\succeq", !0), O(N, F, Y, "\u2243", "\\simeq", !0), O(N, F, Y, "\u2223", "\\mid", !0), O(N, F, Y, "\u226A", "\\ll", !0), O(N, F, Y, "\u226B", "\\gg", !0), O(N, F, Y, "\u224D", "\\asymp", !0), O(N, F, Y, "\u2225", "\\parallel"), O(N, F, Y, "\u22C8", "\\bowtie", !0), O(N, F, Y, "\u2323", "\\smile", !0), O(N, F, Y, "\u2291", "\\sqsubseteq", !0), O(N, F, Y, "\u2292", "\\sqsupseteq", !0), O(N, F, Y, "\u2250", "\\doteq", !0), O(N, F, Y, "\u2322", "\\frown", !0), O(N, F, Y, "\u220B", "\\ni", !0), O(N, F, Y, "\u221D", "\\propto", !0), O(N, F, Y, "\u22A2", "\\vdash", !0), O(N, F, Y, "\u22A3", "\\dashv", !0), O(N, F, Y, "\u220B", "\\owns"), O(N, F, mt, ".", "\\ldotp"), O(N, F, mt, "\u22C5", "\\cdotp"), O(N, F, mt, "\u22C5", "\xB7"), O(me, F, J, "\u22C5", "\xB7"), O(N, F, J, "#", "\\#"), O(me, F, J, "#", "\\#"), O(N, F, J, "&", "\\&"), O(me, F, J, "&", "\\&"), O(N, F, J, "\u2135", "\\aleph", !0), O(N, F, J, "\u2200", "\\forall", !0), O(N, F, J, "\u210F", "\\hbar", !0), O(N, F, J, "\u2203", "\\exists", !0), O(N, F, J, "\u2207", "\\nabla", !0), O(N, F, J, "\u266D", "\\flat", !0), O(N, F, J, "\u2113", "\\ell", !0), O(N, F, J, "\u266E", "\\natural", !0), O(N, F, J, "\u2663", "\\clubsuit", !0), O(N, F, J, "\u2118", "\\wp", !0), O(N, F, J, "\u266F", "\\sharp", !0), O(N, F, J, "\u2662", "\\diamondsuit", !0), O(N, F, J, "\u211C", "\\Re", !0), O(N, F, J, "\u2661", "\\heartsuit", !0), O(N, F, J, "\u2111", "\\Im", !0), O(N, F, J, "\u2660", "\\spadesuit", !0), O(N, F, J, "\xA7", "\\S", !0), O(me, F, J, "\xA7", "\\S"), O(N, F, J, "\xB6", "\\P", !0), O(me, F, J, "\xB6", "\\P"), O(N, F, J, "\u2020", "\\dag"), O(me, F, J, "\u2020", "\\dag"), O(me, F, J, "\u2020", "\\textdagger"), O(N, F, J, "\u2021", "\\ddag"), O(me, F, J, "\u2021", "\\ddag"), O(me, F, J, "\u2021", "\\textdaggerdbl"), O(N, F, c1, "\u23B1", "\\rmoustache", !0), O(N, F, Yt, "\u23B0", "\\lmoustache", !0), O(N, F, c1, "\u27EF", "\\rgroup", !0), O(N, F, Yt, "\u27EE", "\\lgroup", !0), O(N, F, He, "\u2213", "\\mp", !0), O(N, F, He, "\u2296", "\\ominus", !0), O(N, F, He, "\u228E", "\\uplus", !0), O(N, F, He, "\u2293", "\\sqcap", !0), O(N, F, He, "\u2217", "\\ast"), O(N, F, He, "\u2294", "\\sqcup", !0), O(N, F, He, "\u25EF", "\\bigcirc", !0), O(N, F, He, "\u2219", "\\bullet", !0), O(N, F, He, "\u2021", "\\ddagger"), O(N, F, He, "\u2240", "\\wr", !0), O(N, F, He, "\u2A3F", "\\amalg"), O(N, F, He, "&", "\\And"), O(N, F, Y, "\u27F5", "\\longleftarrow", !0), O(N, F, Y, "\u21D0", "\\Leftarrow", !0), O(N, F, Y, "\u27F8", "\\Longleftarrow", !0), O(N, F, Y, "\u27F6", "\\longrightarrow", !0), O(N, F, Y, "\u21D2", "\\Rightarrow", !0), O(N, F, Y, "\u27F9", "\\Longrightarrow", !0), O(N, F, Y, "\u2194", "\\leftrightarrow", !0), O(N, F, Y, "\u27F7", "\\longleftrightarrow", !0), O(N, F, Y, "\u21D4", "\\Leftrightarrow", !0), O(N, F, Y, "\u27FA", "\\Longleftrightarrow", !0), O(N, F, Y, "\u21A6", "\\mapsto", !0), O(N, F, Y, "\u27FC", "\\longmapsto", !0), O(N, F, Y, "\u2197", "\\nearrow", !0), O(N, F, Y, "\u21A9", "\\hookleftarrow", !0), O(N, F, Y, "\u21AA", "\\hookrightarrow", !0), O(N, F, Y, "\u2198", "\\searrow", !0), O(N, F, Y, "\u21BC", "\\leftharpoonup", !0), O(N, F, Y, "\u21C0", "\\rightharpoonup", !0), O(N, F, Y, "\u2199", "\\swarrow", !0), O(N, F, Y, "\u21BD", "\\leftharpoondown", !0), O(N, F, Y, "\u21C1", "\\rightharpoondown", !0), O(N, F, Y, "\u2196", "\\nwarrow", !0), O(N, F, Y, "\u21CC", "\\rightleftharpoons", !0), O(N, K, Y, "\u226E", "\\nless", !0), O(N, K, Y, "\uE010", "\\@nleqslant"), O(N, K, Y, "\uE011", "\\@nleqq"), O(N, K, Y, "\u2A87", "\\lneq", !0), O(N, K, Y, "\u2268", "\\lneqq", !0), O(N, K, Y, "\uE00C", "\\@lvertneqq"), O(N, K, Y, "\u22E6", "\\lnsim", !0), O(N, K, Y, "\u2A89", "\\lnapprox", !0), O(N, K, Y, "\u2280", "\\nprec", !0), O(N, K, Y, "\u22E0", "\\npreceq", !0), O(N, K, Y, "\u22E8", "\\precnsim", !0), O(N, K, Y, "\u2AB9", "\\precnapprox", !0), O(N, K, Y, "\u2241", "\\nsim", !0), O(N, K, Y, "\uE006", "\\@nshortmid"), O(N, K, Y, "\u2224", "\\nmid", !0), O(N, K, Y, "\u22AC", "\\nvdash", !0), O(N, K, Y, "\u22AD", "\\nvDash", !0), O(N, K, Y, "\u22EA", "\\ntriangleleft"), O(N, K, Y, "\u22EC", "\\ntrianglelefteq", !0), O(N, K, Y, "\u228A", "\\subsetneq", !0), O(N, K, Y, "\uE01A", "\\@varsubsetneq"), O(N, K, Y, "\u2ACB", "\\subsetneqq", !0), O(N, K, Y, "\uE017", "\\@varsubsetneqq"), O(N, K, Y, "\u226F", "\\ngtr", !0), O(N, K, Y, "\uE00F", "\\@ngeqslant"), O(N, K, Y, "\uE00E", "\\@ngeqq"), O(N, K, Y, "\u2A88", "\\gneq", !0), O(N, K, Y, "\u2269", "\\gneqq", !0), O(N, K, Y, "\uE00D", "\\@gvertneqq"), O(N, K, Y, "\u22E7", "\\gnsim", !0), O(N, K, Y, "\u2A8A", "\\gnapprox", !0), O(N, K, Y, "\u2281", "\\nsucc", !0), O(N, K, Y, "\u22E1", "\\nsucceq", !0), O(N, K, Y, "\u22E9", "\\succnsim", !0), O(N, K, Y, "\u2ABA", "\\succnapprox", !0), O(N, K, Y, "\u2246", "\\ncong", !0), O(N, K, Y, "\uE007", "\\@nshortparallel"), O(N, K, Y, "\u2226", "\\nparallel", !0), O(N, K, Y, "\u22AF", "\\nVDash", !0), O(N, K, Y, "\u22EB", "\\ntriangleright"), O(N, K, Y, "\u22ED", "\\ntrianglerighteq", !0), O(N, K, Y, "\uE018", "\\@nsupseteqq"), O(N, K, Y, "\u228B", "\\supsetneq", !0), O(N, K, Y, "\uE01B", "\\@varsupsetneq"), O(N, K, Y, "\u2ACC", "\\supsetneqq", !0), O(N, K, Y, "\uE019", "\\@varsupsetneqq"), O(N, K, Y, "\u22AE", "\\nVdash", !0), O(N, K, Y, "\u2AB5", "\\precneqq", !0), O(N, K, Y, "\u2AB6", "\\succneqq", !0), O(N, K, Y, "\uE016", "\\@nsubseteqq"), O(N, K, He, "\u22B4", "\\unlhd"), O(N, K, He, "\u22B5", "\\unrhd"), O(N, K, Y, "\u219A", "\\nleftarrow", !0), O(N, K, Y, "\u219B", "\\nrightarrow", !0), O(N, K, Y, "\u21CD", "\\nLeftarrow", !0), O(N, K, Y, "\u21CF", "\\nRightarrow", !0), O(N, K, Y, "\u21AE", "\\nleftrightarrow", !0), O(N, K, Y, "\u21CE", "\\nLeftrightarrow", !0), O(N, K, Y, "\u25B3", "\\vartriangle"), O(N, K, J, "\u210F", "\\hslash"), O(N, K, J, "\u25BD", "\\triangledown"), O(N, K, J, "\u25CA", "\\lozenge"), O(N, K, J, "\u24C8", "\\circledS"), O(N, K, J, "\xAE", "\\circledR"), O(me, K, J, "\xAE", "\\circledR"), O(N, K, J, "\u2221", "\\measuredangle", !0), O(N, K, J, "\u2204", "\\nexists"), O(N, K, J, "\u2127", "\\mho"), O(N, K, J, "\u2132", "\\Finv", !0), O(N, K, J, "\u2141", "\\Game", !0), O(N, K, J, "\u2035", "\\backprime"), O(N, K, J, "\u25B2", "\\blacktriangle"), O(N, K, J, "\u25BC", "\\blacktriangledown"), O(N, K, J, "\u25A0", "\\blacksquare"), O(N, K, J, "\u29EB", "\\blacklozenge"), O(N, K, J, "\u2605", "\\bigstar"), O(N, K, J, "\u2222", "\\sphericalangle", !0), O(N, K, J, "\u2201", "\\complement", !0), O(N, K, J, "\xF0", "\\eth", !0), O(me, F, J, "\xF0", "\xF0"), O(N, K, J, "\u2571", "\\diagup"), O(N, K, J, "\u2572", "\\diagdown"), O(N, K, J, "\u25A1", "\\square"), O(N, K, J, "\u25A1", "\\Box"), O(N, K, J, "\u25CA", "\\Diamond"), O(N, K, J, "\xA5", "\\yen", !0), O(me, K, J, "\xA5", "\\yen", !0), O(N, K, J, "\u2713", "\\checkmark", !0), O(me, K, J, "\u2713", "\\checkmark"), O(N, K, J, "\u2136", "\\beth", !0), O(N, K, J, "\u2138", "\\daleth", !0), O(N, K, J, "\u2137", "\\gimel", !0), O(N, K, J, "\u03DD", "\\digamma", !0), O(N, K, J, "\u03F0", "\\varkappa"), O(N, K, Yt, "\u250C", "\\@ulcorner", !0), O(N, K, c1, "\u2510", "\\@urcorner", !0), O(N, K, Yt, "\u2514", "\\@llcorner", !0), O(N, K, c1, "\u2518", "\\@lrcorner", !0), O(N, K, Y, "\u2266", "\\leqq", !0), O(N, K, Y, "\u2A7D", "\\leqslant", !0), O(N, K, Y, "\u2A95", "\\eqslantless", !0), O(N, K, Y, "\u2272", "\\lesssim", !0), O(N, K, Y, "\u2A85", "\\lessapprox", !0), O(N, K, Y, "\u224A", "\\approxeq", !0), O(N, K, He, "\u22D6", "\\lessdot"), O(N, K, Y, "\u22D8", "\\lll", !0), O(N, K, Y, "\u2276", "\\lessgtr", !0), O(N, K, Y, "\u22DA", "\\lesseqgtr", !0), O(N, K, Y, "\u2A8B", "\\lesseqqgtr", !0), O(N, K, Y, "\u2251", "\\doteqdot"), O(N, K, Y, "\u2253", "\\risingdotseq", !0), O(N, K, Y, "\u2252", "\\fallingdotseq", !0), O(N, K, Y, "\u223D", "\\backsim", !0), O(N, K, Y, "\u22CD", "\\backsimeq", !0), O(N, K, Y, "\u2AC5", "\\subseteqq", !0), O(N, K, Y, "\u22D0", "\\Subset", !0), O(N, K, Y, "\u228F", "\\sqsubset", !0), O(N, K, Y, "\u227C", "\\preccurlyeq", !0), O(N, K, Y, "\u22DE", "\\curlyeqprec", !0), O(N, K, Y, "\u227E", "\\precsim", !0), O(N, K, Y, "\u2AB7", "\\precapprox", !0), O(N, K, Y, "\u22B2", "\\vartriangleleft"), O(N, K, Y, "\u22B4", "\\trianglelefteq"), O(N, K, Y, "\u22A8", "\\vDash", !0), O(N, K, Y, "\u22AA", "\\Vvdash", !0), O(N, K, Y, "\u2323", "\\smallsmile"), O(N, K, Y, "\u2322", "\\smallfrown"), O(N, K, Y, "\u224F", "\\bumpeq", !0), O(N, K, Y, "\u224E", "\\Bumpeq", !0), O(N, K, Y, "\u2267", "\\geqq", !0), O(N, K, Y, "\u2A7E", "\\geqslant", !0), O(N, K, Y, "\u2A96", "\\eqslantgtr", !0), O(N, K, Y, "\u2273", "\\gtrsim", !0), O(N, K, Y, "\u2A86", "\\gtrapprox", !0), O(N, K, He, "\u22D7", "\\gtrdot"), O(N, K, Y, "\u22D9", "\\ggg", !0), O(N, K, Y, "\u2277", "\\gtrless", !0), O(N, K, Y, "\u22DB", "\\gtreqless", !0), O(N, K, Y, "\u2A8C", "\\gtreqqless", !0), O(N, K, Y, "\u2256", "\\eqcirc", !0), O(N, K, Y, "\u2257", "\\circeq", !0), O(N, K, Y, "\u225C", "\\triangleq", !0), O(N, K, Y, "\u223C", "\\thicksim"), O(N, K, Y, "\u2248", "\\thickapprox"), O(N, K, Y, "\u2AC6", "\\supseteqq", !0), O(N, K, Y, "\u22D1", "\\Supset", !0), O(N, K, Y, "\u2290", "\\sqsupset", !0), O(N, K, Y, "\u227D", "\\succcurlyeq", !0), O(N, K, Y, "\u22DF", "\\curlyeqsucc", !0), O(N, K, Y, "\u227F", "\\succsim", !0), O(N, K, Y, "\u2AB8", "\\succapprox", !0), O(N, K, Y, "\u22B3", "\\vartriangleright"), O(N, K, Y, "\u22B5", "\\trianglerighteq"), O(N, K, Y, "\u22A9", "\\Vdash", !0), O(N, K, Y, "\u2223", "\\shortmid"), O(N, K, Y, "\u2225", "\\shortparallel"), O(N, K, Y, "\u226C", "\\between", !0), O(N, K, Y, "\u22D4", "\\pitchfork", !0), O(N, K, Y, "\u221D", "\\varpropto"), O(N, K, Y, "\u25C0", "\\blacktriangleleft"), O(N, K, Y, "\u2234", "\\therefore", !0), O(N, K, Y, "\u220D", "\\backepsilon"), O(N, K, Y, "\u25B6", "\\blacktriangleright"), O(N, K, Y, "\u2235", "\\because", !0), O(N, K, Y, "\u22D8", "\\llless"), O(N, K, Y, "\u22D9", "\\gggtr"), O(N, K, He, "\u22B2", "\\lhd"), O(N, K, He, "\u22B3", "\\rhd"), O(N, K, Y, "\u2242", "\\eqsim", !0), O(N, F, Y, "\u22C8", "\\Join"), O(N, K, Y, "\u2251", "\\Doteq", !0), O(N, K, He, "\u2214", "\\dotplus", !0), O(N, K, He, "\u2216", "\\smallsetminus"), O(N, K, He, "\u22D2", "\\Cap", !0), O(N, K, He, "\u22D3", "\\Cup", !0), O(N, K, He, "\u2A5E", "\\doublebarwedge", !0), O(N, K, He, "\u229F", "\\boxminus", !0), O(N, K, He, "\u229E", "\\boxplus", !0), O(N, K, He, "\u22C7", "\\divideontimes", !0), O(N, K, He, "\u22C9", "\\ltimes", !0), O(N, K, He, "\u22CA", "\\rtimes", !0), O(N, K, He, "\u22CB", "\\leftthreetimes", !0), O(N, K, He, "\u22CC", "\\rightthreetimes", !0), O(N, K, He, "\u22CF", "\\curlywedge", !0), O(N, K, He, "\u22CE", "\\curlyvee", !0), O(N, K, He, "\u229D", "\\circleddash", !0), O(N, K, He, "\u229B", "\\circledast", !0), O(N, K, He, "\u22C5", "\\centerdot"), O(N, K, He, "\u22BA", "\\intercal", !0), O(N, K, He, "\u22D2", "\\doublecap"), O(N, K, He, "\u22D3", "\\doublecup"), O(N, K, He, "\u22A0", "\\boxtimes", !0), O(N, K, Y, "\u21E2", "\\dashrightarrow", !0), O(N, K, Y, "\u21E0", "\\dashleftarrow", !0), O(N, K, Y, "\u21C7", "\\leftleftarrows", !0), O(N, K, Y, "\u21C6", "\\leftrightarrows", !0), O(N, K, Y, "\u21DA", "\\Lleftarrow", !0), O(N, K, Y, "\u219E", "\\twoheadleftarrow", !0), O(N, K, Y, "\u21A2", "\\leftarrowtail", !0), O(N, K, Y, "\u21AB", "\\looparrowleft", !0), O(N, K, Y, "\u21CB", "\\leftrightharpoons", !0), O(N, K, Y, "\u21B6", "\\curvearrowleft", !0), O(N, K, Y, "\u21BA", "\\circlearrowleft", !0), O(N, K, Y, "\u21B0", "\\Lsh", !0), O(N, K, Y, "\u21C8", "\\upuparrows", !0), O(N, K, Y, "\u21BF", "\\upharpoonleft", !0), O(N, K, Y, "\u21C3", "\\downharpoonleft", !0), O(N, F, Y, "\u22B6", "\\origof", !0), O(N, F, Y, "\u22B7", "\\imageof", !0), O(N, K, Y, "\u22B8", "\\multimap", !0), O(N, K, Y, "\u21AD", "\\leftrightsquigarrow", !0), O(N, K, Y, "\u21C9", "\\rightrightarrows", !0), O(N, K, Y, "\u21C4", "\\rightleftarrows", !0), O(N, K, Y, "\u21A0", "\\twoheadrightarrow", !0), O(N, K, Y, "\u21A3", "\\rightarrowtail", !0), O(N, K, Y, "\u21AC", "\\looparrowright", !0), O(N, K, Y, "\u21B7", "\\curvearrowright", !0), O(N, K, Y, "\u21BB", "\\circlearrowright", !0), O(N, K, Y, "\u21B1", "\\Rsh", !0), O(N, K, Y, "\u21CA", "\\downdownarrows", !0), O(N, K, Y, "\u21BE", "\\upharpoonright", !0), O(N, K, Y, "\u21C2", "\\downharpoonright", !0), O(N, K, Y, "\u21DD", "\\rightsquigarrow", !0), O(N, K, Y, "\u21DD", "\\leadsto"), O(N, K, Y, "\u21DB", "\\Rrightarrow", !0), O(N, K, Y, "\u21BE", "\\restriction"), O(N, F, J, "\u2018", "`"), O(N, F, J, "$", "\\$"), O(me, F, J, "$", "\\$"), O(me, F, J, "$", "\\textdollar"), O(N, F, J, "%", "\\%"), O(me, F, J, "%", "\\%"), O(N, F, J, "_", "\\_"), O(me, F, J, "_", "\\_"), O(me, F, J, "_", "\\textunderscore"), O(N, F, J, "\u2220", "\\angle", !0), O(N, F, J, "\u221E", "\\infty", !0), O(N, F, J, "\u2032", "\\prime"), O(N, F, J, "\u25B3", "\\triangle"), O(N, F, J, "\u0393", "\\Gamma", !0), O(N, F, J, "\u0394", "\\Delta", !0), O(N, F, J, "\u0398", "\\Theta", !0), O(N, F, J, "\u039B", "\\Lambda", !0), O(N, F, J, "\u039E", "\\Xi", !0), O(N, F, J, "\u03A0", "\\Pi", !0), O(N, F, J, "\u03A3", "\\Sigma", !0), O(N, F, J, "\u03A5", "\\Upsilon", !0), O(N, F, J, "\u03A6", "\\Phi", !0), O(N, F, J, "\u03A8", "\\Psi", !0), O(N, F, J, "\u03A9", "\\Omega", !0), O(N, F, J, "A", "\u0391"), O(N, F, J, "B", "\u0392"), O(N, F, J, "E", "\u0395"), O(N, F, J, "Z", "\u0396"), O(N, F, J, "H", "\u0397"), O(N, F, J, "I", "\u0399"), O(N, F, J, "K", "\u039A"), O(N, F, J, "M", "\u039C"), O(N, F, J, "N", "\u039D"), O(N, F, J, "O", "\u039F"), O(N, F, J, "P", "\u03A1"), O(N, F, J, "T", "\u03A4"), O(N, F, J, "X", "\u03A7"), O(N, F, J, "\xAC", "\\neg", !0), O(N, F, J, "\xAC", "\\lnot"), O(N, F, J, "\u22A4", "\\top"), O(N, F, J, "\u22A5", "\\bot"), O(N, F, J, "\u2205", "\\emptyset"), O(N, K, J, "\u2205", "\\varnothing"), O(N, F, We, "\u03B1", "\\alpha", !0), O(N, F, We, "\u03B2", "\\beta", !0), O(N, F, We, "\u03B3", "\\gamma", !0), O(N, F, We, "\u03B4", "\\delta", !0), O(N, F, We, "\u03F5", "\\epsilon", !0), O(N, F, We, "\u03B6", "\\zeta", !0), O(N, F, We, "\u03B7", "\\eta", !0), O(N, F, We, "\u03B8", "\\theta", !0), O(N, F, We, "\u03B9", "\\iota", !0), O(N, F, We, "\u03BA", "\\kappa", !0), O(N, F, We, "\u03BB", "\\lambda", !0), O(N, F, We, "\u03BC", "\\mu", !0), O(N, F, We, "\u03BD", "\\nu", !0), O(N, F, We, "\u03BE", "\\xi", !0), O(N, F, We, "\u03BF", "\\omicron", !0), O(N, F, We, "\u03C0", "\\pi", !0), O(N, F, We, "\u03C1", "\\rho", !0), O(N, F, We, "\u03C3", "\\sigma", !0), O(N, F, We, "\u03C4", "\\tau", !0), O(N, F, We, "\u03C5", "\\upsilon", !0), O(N, F, We, "\u03D5", "\\phi", !0), O(N, F, We, "\u03C7", "\\chi", !0), O(N, F, We, "\u03C8", "\\psi", !0), O(N, F, We, "\u03C9", "\\omega", !0), O(N, F, We, "\u03B5", "\\varepsilon", !0), O(N, F, We, "\u03D1", "\\vartheta", !0), O(N, F, We, "\u03D6", "\\varpi", !0), O(N, F, We, "\u03F1", "\\varrho", !0), O(N, F, We, "\u03C2", "\\varsigma", !0), O(N, F, We, "\u03C6", "\\varphi", !0), O(N, F, He, "\u2217", "*", !0), O(N, F, He, "+", "+"), O(N, F, He, "\u2212", "-", !0), O(N, F, He, "\u22C5", "\\cdot", !0), O(N, F, He, "\u2218", "\\circ", !0), O(N, F, He, "\xF7", "\\div", !0), O(N, F, He, "\xB1", "\\pm", !0), O(N, F, He, "\xD7", "\\times", !0), O(N, F, He, "\u2229", "\\cap", !0), O(N, F, He, "\u222A", "\\cup", !0), O(N, F, He, "\u2216", "\\setminus", !0), O(N, F, He, "\u2227", "\\land"), O(N, F, He, "\u2228", "\\lor"), O(N, F, He, "\u2227", "\\wedge", !0), O(N, F, He, "\u2228", "\\vee", !0), O(N, F, J, "\u221A", "\\surd"), O(N, F, Yt, "\u27E8", "\\langle", !0), O(N, F, Yt, "\u2223", "\\lvert"), O(N, F, Yt, "\u2225", "\\lVert"), O(N, F, c1, "?", "?"), O(N, F, c1, "!", "!"), O(N, F, c1, "\u27E9", "\\rangle", !0), O(N, F, c1, "\u2223", "\\rvert"), O(N, F, c1, "\u2225", "\\rVert"), O(N, F, Y, "=", "="), O(N, F, Y, ":", ":"), O(N, F, Y, "\u2248", "\\approx", !0), O(N, F, Y, "\u2245", "\\cong", !0), O(N, F, Y, "\u2265", "\\ge"), O(N, F, Y, "\u2265", "\\geq", !0), O(N, F, Y, "\u2190", "\\gets"), O(N, F, Y, ">", "\\gt", !0), O(N, F, Y, "\u2208", "\\in", !0), O(N, F, Y, "\uE020", "\\@not"), O(N, F, Y, "\u2282", "\\subset", !0), O(N, F, Y, "\u2283", "\\supset", !0), O(N, F, Y, "\u2286", "\\subseteq", !0), O(N, F, Y, "\u2287", "\\supseteq", !0), O(N, K, Y, "\u2288", "\\nsubseteq", !0), O(N, K, Y, "\u2289", "\\nsupseteq", !0), O(N, F, Y, "\u22A8", "\\models"), O(N, F, Y, "\u2190", "\\leftarrow", !0), O(N, F, Y, "\u2264", "\\le"), O(N, F, Y, "\u2264", "\\leq", !0), O(N, F, Y, "<", "\\lt", !0), O(N, F, Y, "\u2192", "\\rightarrow", !0), O(N, F, Y, "\u2192", "\\to"), O(N, K, Y, "\u2271", "\\ngeq", !0), O(N, K, Y, "\u2270", "\\nleq", !0), O(N, F, Pt, "\xA0", "\\ "), O(N, F, Pt, "\xA0", "\\space"), O(N, F, Pt, "\xA0", "\\nobreakspace"), O(me, F, Pt, "\xA0", "\\ "), O(me, F, Pt, "\xA0", " "), O(me, F, Pt, "\xA0", "\\space"), O(me, F, Pt, "\xA0", "\\nobreakspace"), O(N, F, Pt, "", "\\nobreak"), O(N, F, Pt, "", "\\allowbreak"), O(N, F, mt, ",", ","), O(N, F, mt, ";", ";"), O(N, K, He, "\u22BC", "\\barwedge", !0), O(N, K, He, "\u22BB", "\\veebar", !0), O(N, F, He, "\u2299", "\\odot", !0), O(N, F, He, "\u2295", "\\oplus", !0), O(N, F, He, "\u2297", "\\otimes", !0), O(N, F, J, "\u2202", "\\partial", !0), O(N, F, He, "\u2298", "\\oslash", !0), O(N, K, He, "\u229A", "\\circledcirc", !0), O(N, K, He, "\u22A1", "\\boxdot", !0), O(N, F, He, "\u25B3", "\\bigtriangleup"), O(N, F, He, "\u25BD", "\\bigtriangledown"), O(N, F, He, "\u2020", "\\dagger"), O(N, F, He, "\u22C4", "\\diamond"), O(N, F, He, "\u22C6", "\\star"), O(N, F, He, "\u25C3", "\\triangleleft"), O(N, F, He, "\u25B9", "\\triangleright"), O(N, F, Yt, "{", "\\{"), O(me, F, J, "{", "\\{"), O(me, F, J, "{", "\\textbraceleft"), O(N, F, c1, "}", "\\}"), O(me, F, J, "}", "\\}"), O(me, F, J, "}", "\\textbraceright"), O(N, F, Yt, "{", "\\lbrace"), O(N, F, c1, "}", "\\rbrace"), O(N, F, Yt, "[", "\\lbrack", !0), O(me, F, J, "[", "\\lbrack", !0), O(N, F, c1, "]", "\\rbrack", !0), O(me, F, J, "]", "\\rbrack", !0), O(N, F, Yt, "(", "\\lparen", !0), O(N, F, c1, ")", "\\rparen", !0), O(me, F, J, "<", "\\textless", !0), O(me, F, J, ">", "\\textgreater", !0), O(N, F, Yt, "\u230A", "\\lfloor", !0), O(N, F, c1, "\u230B", "\\rfloor", !0), O(N, F, Yt, "\u2308", "\\lceil", !0), O(N, F, c1, "\u2309", "\\rceil", !0), O(N, F, J, "\\", "\\backslash"), O(N, F, J, "\u2223", "|"), O(N, F, J, "\u2223", "\\vert"), O(me, F, J, "|", "\\textbar", !0), O(N, F, J, "\u2225", "\\|"), O(N, F, J, "\u2225", "\\Vert"), O(me, F, J, "\u2225", "\\textbardbl"), O(me, F, J, "~", "\\textasciitilde"), O(me, F, J, "\\", "\\textbackslash"), O(me, F, J, "^", "\\textasciicircum"), O(N, F, Y, "\u2191", "\\uparrow", !0), O(N, F, Y, "\u21D1", "\\Uparrow", !0), O(N, F, Y, "\u2193", "\\downarrow", !0), O(N, F, Y, "\u21D3", "\\Downarrow", !0), O(N, F, Y, "\u2195", "\\updownarrow", !0), O(N, F, Y, "\u21D5", "\\Updownarrow", !0), O(N, F, jt, "\u2210", "\\coprod"), O(N, F, jt, "\u22C1", "\\bigvee"), O(N, F, jt, "\u22C0", "\\bigwedge"), O(N, F, jt, "\u2A04", "\\biguplus"), O(N, F, jt, "\u22C2", "\\bigcap"), O(N, F, jt, "\u22C3", "\\bigcup"), O(N, F, jt, "\u222B", "\\int"), O(N, F, jt, "\u222B", "\\intop"), O(N, F, jt, "\u222C", "\\iint"), O(N, F, jt, "\u222D", "\\iiint"), O(N, F, jt, "\u220F", "\\prod"), O(N, F, jt, "\u2211", "\\sum"), O(N, F, jt, "\u2A02", "\\bigotimes"), O(N, F, jt, "\u2A01", "\\bigoplus"), O(N, F, jt, "\u2A00", "\\bigodot"), O(N, F, jt, "\u222E", "\\oint"), O(N, F, jt, "\u222F", "\\oiint"), O(N, F, jt, "\u2230", "\\oiiint"), O(N, F, jt, "\u2A06", "\\bigsqcup"), O(N, F, jt, "\u222B", "\\smallint"), O(me, F, fr, "\u2026", "\\textellipsis"), O(N, F, fr, "\u2026", "\\mathellipsis"), O(me, F, fr, "\u2026", "\\ldots", !0), O(N, F, fr, "\u2026", "\\ldots", !0), O(N, F, fr, "\u22EF", "\\@cdots", !0), O(N, F, fr, "\u22F1", "\\ddots", !0), O(N, F, J, "\u22EE", "\\varvdots"), O(me, F, J, "\u22EE", "\\varvdots"), O(N, F, Ht, "\u02CA", "\\acute"), O(N, F, Ht, "\u02CB", "\\grave"), O(N, F, Ht, "\xA8", "\\ddot"), O(N, F, Ht, "~", "\\tilde"), O(N, F, Ht, "\u02C9", "\\bar"), O(N, F, Ht, "\u02D8", "\\breve"), O(N, F, Ht, "\u02C7", "\\check"), O(N, F, Ht, "^", "\\hat"), O(N, F, Ht, "\u20D7", "\\vec"), O(N, F, Ht, "\u02D9", "\\dot"), O(N, F, Ht, "\u02DA", "\\mathring"), O(N, F, We, "\uE131", "\\@imath"), O(N, F, We, "\uE237", "\\@jmath"), O(N, F, J, "\u0131", "\u0131"), O(N, F, J, "\u0237", "\u0237"), O(me, F, J, "\u0131", "\\i", !0), O(me, F, J, "\u0237", "\\j", !0), O(me, F, J, "\xDF", "\\ss", !0), O(me, F, J, "\xE6", "\\ae", !0), O(me, F, J, "\u0153", "\\oe", !0), O(me, F, J, "\xF8", "\\o", !0), O(me, F, J, "\xC6", "\\AE", !0), O(me, F, J, "\u0152", "\\OE", !0), O(me, F, J, "\xD8", "\\O", !0), O(me, F, Ht, "\u02CA", "\\'"), O(me, F, Ht, "\u02CB", "\\`"), O(me, F, Ht, "\u02C6", "\\^"), O(me, F, Ht, "\u02DC", "\\~"), O(me, F, Ht, "\u02C9", "\\="), O(me, F, Ht, "\u02D8", "\\u"), O(me, F, Ht, "\u02D9", "\\."), O(me, F, Ht, "\xB8", "\\c"), O(me, F, Ht, "\u02DA", "\\r"), O(me, F, Ht, "\u02C7", "\\v"), O(me, F, Ht, "\xA8", '\\"'), O(me, F, Ht, "\u02DD", "\\H"), O(me, F, Ht, "\u25EF", "\\textcircled");
@@ -18678,46 +18678,46 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         Q2,
         p2
       ], a3 = (m) => {
-        const p = m.charCodeAt(0), E = m.charCodeAt(1), S = (p - 55296) * 1024 + (E - 56320) + 65536;
-        if (119808 <= S && S < 120484) {
-          const A = Math.floor((S - 119808) / 26);
+        const p = m.charCodeAt(0), E = m.charCodeAt(1), L = (p - 55296) * 1024 + (E - 56320) + 65536;
+        if (119808 <= L && L < 120484) {
+          const A = Math.floor((L - 119808) / 26);
           return G1[A];
-        } else if (120782 <= S && S <= 120831) {
-          const A = Math.floor((S - 120782) / 10);
+        } else if (120782 <= L && L <= 120831) {
+          const A = Math.floor((L - 120782) / 10);
           return i3[A];
         } else {
-          if (S === 120485 || S === 120486)
+          if (L === 120485 || L === 120486)
             return G1[0];
-          if (120486 < S && S < 120782)
+          if (120486 < L && L < 120782)
             return Rr;
           throw new a("Unsupported character: " + m);
         }
       }, Nn = function(m, p, E) {
         if (Gt[E][m]) {
-          const S = Gt[E][m].replace;
-          S && (m = S);
+          const L = Gt[E][m].replace;
+          L && (m = L);
         }
         return {
           value: m,
           metrics: wr(m, p, E)
         };
-      }, Q1 = function(m, p, E, S, A) {
+      }, Q1 = function(m, p, E, L, A) {
         const I = Nn(m, p, E), k = I.metrics;
         m = I.value;
         let G;
         if (k) {
           let W = k.italic;
-          (E === "text" || S && S.font === "mathit") && (W = 0), G = new f1(m, k.height, k.depth, W, k.skew, k.width, A);
+          (E === "text" || L && L.font === "mathit") && (W = 0), G = new f1(m, k.height, k.depth, W, k.skew, k.width, A);
         } else
           typeof console < "u" && console.warn("No character metrics " + ("for '" + m + "' in style '" + p + "' and mode '" + E + "'")), G = new f1(m, 0, 0, 0, 0, 0, A);
-        if (S) {
-          G.maxFontSize = S.sizeMultiplier, S.style.isTight() && G.classes.push("mtight");
-          const W = S.getColor();
+        if (L) {
+          G.maxFontSize = L.sizeMultiplier, L.style.isTight() && G.classes.push("mtight");
+          const W = L.getColor();
           W && (G.style.color = W);
         }
         return G;
-      }, Qr = function(m, p, E, S) {
-        return S === void 0 && (S = []), E.font === "boldsymbol" && Nn(m, "Main-Bold", p).metrics ? Q1(m, "Main-Bold", p, E, S.concat(["mathbf"])) : m === "\\" || Gt[p][m].font === "main" ? Q1(m, "Main-Regular", p, E, S) : Q1(m, "AMS-Regular", p, E, S.concat(["amsrm"]));
+      }, Qr = function(m, p, E, L) {
+        return L === void 0 && (L = []), E.font === "boldsymbol" && Nn(m, "Main-Bold", p).metrics ? Q1(m, "Main-Bold", p, E, L.concat(["mathbf"])) : m === "\\" || Gt[p][m].font === "main" ? Q1(m, "Main-Regular", p, E, L) : Q1(m, "AMS-Regular", p, E, L.concat(["amsrm"]));
       }, g4 = function(m, p, E) {
         return E !== "textord" && Nn(m, "Math-BoldItalic", p).metrics ? {
           fontName: "Math-BoldItalic",
@@ -18727,48 +18727,48 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           fontClass: "mathbf"
         };
       }, nn = function(m, p) {
-        const E = m.type === "mathord" ? "mathord" : "textord", S = m.mode, A = m.text, I = ["mord"], {
+        const E = m.type === "mathord" ? "mathord" : "textord", L = m.mode, A = m.text, I = ["mord"], {
           font: k,
           fontFamily: G,
           fontWeight: W,
           fontShape: Z
-        } = p, ie = S === "math" || S === "text" && !!k, ue = ie ? k : G;
+        } = p, ie = L === "math" || L === "text" && !!k, ue = ie ? k : G;
         let ce = "", fe = "";
         if (A.charCodeAt(0) === 55349) {
           const Qe = a3(A);
-          ce = Qe.font, fe = Qe[S + "Class"];
+          ce = Qe.font, fe = Qe[L + "Class"];
         }
         if (ce)
-          return Q1(A, ce, S, p, I.concat(fe));
+          return Q1(A, ce, L, p, I.concat(fe));
         if (ue) {
           let Qe, Pe;
           if (ue === "boldsymbol") {
-            const dt = g4(A, S, E);
+            const dt = g4(A, L, E);
             Qe = dt.fontName, Pe = [dt.fontClass];
           } else
             ie ? (Qe = Qt[k].fontName, Pe = [k]) : (Qe = In(G, W, Z), Pe = [G, W, Z]);
-          if (Nn(A, Qe, S).metrics)
-            return Q1(A, Qe, S, p, I.concat(Pe));
+          if (Nn(A, Qe, L).metrics)
+            return Q1(A, Qe, L, p, I.concat(Pe));
           if (ni.hasOwnProperty(A) && Qe.slice(0, 10) === "Typewriter") {
             const dt = [];
             for (let it = 0; it < A.length; it++)
-              dt.push(Q1(A[it], Qe, S, p, I.concat(Pe)));
+              dt.push(Q1(A[it], Qe, L, p, I.concat(Pe)));
             return $1(dt);
           }
         }
         if (E === "mathord")
-          return Q1(A, "Math-Italic", S, p, I.concat(["mathnormal"]));
+          return Q1(A, "Math-Italic", L, p, I.concat(["mathnormal"]));
         if (E === "textord") {
-          const Qe = Gt[S][A] && Gt[S][A].font;
+          const Qe = Gt[L][A] && Gt[L][A].font;
           if (Qe === "ams") {
             const Pe = In("amsrm", W, Z);
-            return Q1(A, Pe, S, p, I.concat("amsrm", W, Z));
+            return Q1(A, Pe, L, p, I.concat("amsrm", W, Z));
           } else if (Qe === "main" || !Qe) {
             const Pe = In("textrm", W, Z);
-            return Q1(A, Pe, S, p, I.concat(W, Z));
+            return Q1(A, Pe, L, p, I.concat(W, Z));
           } else {
             const Pe = In(Qe, W, Z);
-            return Q1(A, Pe, S, p, I.concat(Pe, W, Z));
+            return Q1(A, Pe, L, p, I.concat(Pe, W, Z));
           }
         } else
           throw new Error("unexpected type: " + E + " in makeOrd");
@@ -18789,25 +18789,25 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         return !0;
       }, s1 = (m) => {
         for (let p = 0; p < m.length - 1; p++) {
-          const E = m[p], S = m[p + 1];
-          E instanceof f1 && S instanceof f1 && v4(E, S) && (E.text += S.text, E.height = Math.max(E.height, S.height), E.depth = Math.max(E.depth, S.depth), E.italic = S.italic, m.splice(p + 1, 1), p--);
+          const E = m[p], L = m[p + 1];
+          E instanceof f1 && L instanceof f1 && v4(E, L) && (E.text += L.text, E.height = Math.max(E.height, L.height), E.depth = Math.max(E.depth, L.depth), E.italic = L.italic, m.splice(p + 1, 1), p--);
         }
         return m;
       }, m2 = function(m) {
-        let p = 0, E = 0, S = 0;
+        let p = 0, E = 0, L = 0;
         for (let A = 0; A < m.children.length; A++) {
           const I = m.children[A];
-          I.height > p && (p = I.height), I.depth > E && (E = I.depth), I.maxFontSize > S && (S = I.maxFontSize);
+          I.height > p && (p = I.height), I.depth > E && (E = I.depth), I.maxFontSize > L && (L = I.maxFontSize);
         }
-        m.height = p, m.depth = E, m.maxFontSize = S;
-      }, ge = function(m, p, E, S) {
-        const A = new U1(m, p, E, S);
+        m.height = p, m.depth = E, m.maxFontSize = L;
+      }, ge = function(m, p, E, L) {
+        const A = new U1(m, p, E, L);
         return m2(A), A;
-      }, ar = (m, p, E, S) => new U1(m, p, E, S), Nr = function(m, p, E) {
-        const S = ge([m], [], p);
-        return S.height = Math.max(E || p.fontMetrics().defaultRuleThickness, p.minRuleThickness), S.style.borderBottomWidth = be(S.height), S.maxFontSize = 1, S;
-      }, oi = function(m, p, E, S) {
-        const A = new ir(m, p, E, S);
+      }, ar = (m, p, E, L) => new U1(m, p, E, L), Nr = function(m, p, E) {
+        const L = ge([m], [], p);
+        return L.height = Math.max(E || p.fontMetrics().defaultRuleThickness, p.minRuleThickness), L.style.borderBottomWidth = be(L.height), L.maxFontSize = 1, L;
+      }, oi = function(m, p, E, L) {
+        const A = new ir(m, p, E, L);
         return m2(A), A;
       }, $1 = function(m) {
         const p = new n1(m);
@@ -18816,25 +18816,25 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         return m instanceof n1 ? ge([], [m], p) : m;
       }, si = function(m) {
         if (m.positionType === "individualShift") {
-          const E = m.children, S = [E[0]], A = -E[0].shift - E[0].elem.depth;
+          const E = m.children, L = [E[0]], A = -E[0].shift - E[0].elem.depth;
           let I = A;
           for (let k = 1; k < E.length; k++) {
             const G = -E[k].shift - I - E[k].elem.depth, W = G - (E[k - 1].elem.height + E[k - 1].elem.depth);
-            I = I + G, S.push({
+            I = I + G, L.push({
               type: "kern",
               size: W
-            }), S.push(E[k]);
+            }), L.push(E[k]);
           }
           return {
-            children: S,
+            children: L,
             depth: A
           };
         }
         let p;
         if (m.positionType === "top") {
           let E = m.positionData;
-          for (let S = 0; S < m.children.length; S++) {
-            const A = m.children[S];
+          for (let L = 0; L < m.children.length; L++) {
+            const A = m.children[L];
             E -= A.type === "kern" ? A.size : A.elem.height + A.elem.depth;
           }
           p = E;
@@ -18858,7 +18858,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
       }, _t = function(m, p) {
         const {
           children: E,
-          depth: S
+          depth: L
         } = si(m);
         let A = 0;
         for (let fe = 0; fe < E.length; fe++) {
@@ -18872,7 +18872,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         const I = ge(["pstrut"], []);
         I.style.height = be(A);
         const k = [];
-        let G = S, W = S, Z = S;
+        let G = L, W = L, Z = L;
         for (let fe = 0; fe < E.length; fe++) {
           const Qe = E[fe];
           if (Qe.type === "kern")
@@ -18896,27 +18896,27 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         const ce = ge(["vlist-t"], ue);
         return ue.length === 2 && ce.classes.push("vlist-t2"), ce.height = W, ce.depth = -G, ce;
       }, _2 = (m, p) => {
-        const E = ge(["mspace"], [], p), S = Ct(m, p);
-        return E.style.marginRight = be(S), E;
+        const E = ge(["mspace"], [], p), L = Ct(m, p);
+        return E.style.marginRight = be(L), E;
       }, In = (m, p, E) => {
-        let S, A;
+        let L, A;
         switch (m) {
           case "amsrm":
-            S = "AMS";
+            L = "AMS";
             break;
           case "textrm":
-            S = "Main";
+            L = "Main";
             break;
           case "textsf":
-            S = "SansSerif";
+            L = "SansSerif";
             break;
           case "texttt":
-            S = "Typewriter";
+            L = "Typewriter";
             break;
           default:
-            S = m;
+            L = m;
         }
-        return p === "textbf" && E === "textit" ? A = "BoldItalic" : p === "textbf" ? A = "Bold" : E === "textit" ? A = "Italic" : A = "Regular", S + "-" + A;
+        return p === "textbf" && E === "textit" ? A = "BoldItalic" : p === "textbf" ? A = "Bold" : E === "textit" ? A = "Italic" : A = "Regular", L + "-" + A;
       }, Qt = {
         mathbf: {
           variant: "bold",
@@ -18973,14 +18973,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         oiiintSize1: ["oiiintSize1", 1.304, 0.499],
         oiiintSize2: ["oiiintSize2", 1.98, 0.659]
       }, or = function(m, p) {
-        const [E, S, A] = an[m], I = new x1(E), k = new k1([I], {
-          width: be(S),
+        const [E, L, A] = an[m], I = new x1(E), k = new k1([I], {
+          width: be(L),
           height: be(A),
-          style: "width:" + be(S),
-          viewBox: "0 0 " + 1e3 * S + " " + 1e3 * A,
+          style: "width:" + be(L),
+          viewBox: "0 0 " + 1e3 * L + " " + 1e3 * A,
           preserveAspectRatio: "xMinYMin"
         }), G = ar(["overlay"], [k], p);
-        return G.height = A, G.style.height = be(A), G.style.width = be(S), G;
+        return G.height = A, G.style.height = be(A), G.style.width = be(L), G;
       }, wt = {
         number: 3,
         unit: "mu"
@@ -19063,20 +19063,20 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         const {
           type: p,
           names: E,
-          htmlBuilder: S,
+          htmlBuilder: L,
           mathmlBuilder: A
         } = m;
         for (let I = 0; I < E.length; ++I)
           E4[E[I]] = m;
-        p && (S && (Hn[p] = S), A && (h2[p] = A));
+        p && (L && (Hn[p] = L), A && (h2[p] = A));
       }
       function kn(m) {
         let {
           type: p,
           htmlBuilder: E,
-          mathmlBuilder: S
+          mathmlBuilder: L
         } = m;
-        E && (Hn[p] = E), S && (h2[p] = S);
+        E && (Hn[p] = E), L && (h2[p] = L);
       }
       const li = function(m) {
         return m.type === "ordgroup" && m.body.length === 1 ? m.body[0] : m;
@@ -19096,8 +19096,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         mclose: "mclose",
         mpunct: "mpunct",
         minner: "minner"
-      }, zt = function(m, p, E, S) {
-        S === void 0 && (S = [null, null]);
+      }, zt = function(m, p, E, L) {
+        L === void 0 && (L = [null, null]);
         const A = [];
         for (let Z = 0; Z < m.length; Z++) {
           const ie = ht(m[Z], p);
@@ -19114,7 +19114,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           const Z = m[0];
           Z.type === "sizing" ? I = p.havingSize(Z.size) : Z.type === "styling" && (I = p.havingStyle(l6[Z.style]));
         }
-        const k = ge([S[0] || "leftmost"], [], p), G = ge([S[1] || "rightmost"], [], p), W = E === "root";
+        const k = ge([L[0] || "leftmost"], [], p), G = ge([L[1] || "rightmost"], [], p), W = E === "root";
         return b4(A, (Z, ie) => {
           const ue = ie.classes[0], ce = Z.classes[0];
           ue === "mbin" && s6.has(ce) ? ie.classes[0] = "mord" : ce === "mbin" && Bu.has(ue) && (Z.classes[0] = "mord");
@@ -19128,8 +19128,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         }, {
           node: k
         }, G, W), A;
-      }, b4 = function(m, p, E, S, A) {
-        S && m.push(S);
+      }, b4 = function(m, p, E, L, A) {
+        L && m.push(L);
         let I = 0;
         for (; I < m.length; I++) {
           const k = m[I], G = Pn(k);
@@ -19146,18 +19146,18 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             m.splice(Z + 1, 0, ie), I++;
           })(I);
         }
-        S && m.pop();
+        L && m.pop();
       }, Pn = function(m) {
         return m instanceof n1 || m instanceof ir || m instanceof U1 && m.hasClass("enclosing") ? m : null;
       }, E1 = function(m, p) {
         const E = Pn(m);
         if (E) {
-          const S = E.children;
-          if (S.length) {
+          const L = E.children;
+          if (L.length) {
             if (p === "right")
-              return E1(S[S.length - 1], "right");
+              return E1(L[L.length - 1], "right");
             if (p === "left")
-              return E1(S[0], "left");
+              return E1(L[0], "left");
           }
         }
         return m;
@@ -19174,36 +19174,36 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         if (!m)
           return ge();
         if (Hn[m.type]) {
-          let S = Hn[m.type](m, p);
+          let L = Hn[m.type](m, p);
           if (E && p.size !== E.size) {
-            S = ge(p.sizingClasses(E), [S], p);
+            L = ge(p.sizingClasses(E), [L], p);
             const A = p.sizeMultiplier / E.sizeMultiplier;
-            S.height *= A, S.depth *= A;
+            L.height *= A, L.depth *= A;
           }
-          return S;
+          return L;
         } else
           throw new a("Got group of unknown type: '" + m.type + "'");
       };
       function $e(m, p) {
-        const E = ge(["base"], m, p), S = ge(["strut"]);
-        return S.style.height = be(E.height + E.depth), E.depth && (S.style.verticalAlign = be(-E.depth)), E.children.unshift(S), E;
+        const E = ge(["base"], m, p), L = ge(["strut"]);
+        return L.style.height = be(E.height + E.depth), E.depth && (L.style.verticalAlign = be(-E.depth)), E.children.unshift(L), E;
       }
       function l1(m, p) {
         let E = null;
         m.length === 1 && m[0].type === "tag" && (E = m[0].tag, m = m[0].body);
-        const S = zt(m, p, "root");
+        const L = zt(m, p, "root");
         let A;
-        S.length === 2 && S[1].hasClass("tag") && (A = S.pop());
+        L.length === 2 && L[1].hasClass("tag") && (A = L.pop());
         const I = [];
         let k = [];
-        for (let Z = 0; Z < S.length; Z++)
-          if (k.push(S[Z]), S[Z].hasClass("mbin") || S[Z].hasClass("mrel") || S[Z].hasClass("allowbreak")) {
+        for (let Z = 0; Z < L.length; Z++)
+          if (k.push(L[Z]), L[Z].hasClass("mbin") || L[Z].hasClass("mrel") || L[Z].hasClass("allowbreak")) {
             let ie = !1;
-            for (; Z < S.length - 1 && S[Z + 1].hasClass("mspace") && !S[Z + 1].hasClass("newline"); )
-              Z++, k.push(S[Z]), S[Z].hasClass("nobreak") && (ie = !0);
+            for (; Z < L.length - 1 && L[Z + 1].hasClass("mspace") && !L[Z + 1].hasClass("newline"); )
+              Z++, k.push(L[Z]), L[Z].hasClass("nobreak") && (ie = !0);
             ie || (I.push($e(k, p)), k = []);
           } else
-            S[Z].hasClass("newline") && (k.pop(), k.length > 0 && (I.push($e(k, p)), k = []), I.push(S[Z]));
+            L[Z].hasClass("newline") && (k.pop(), k.length > 0 && (I.push($e(k, p)), k = []), I.push(L[Z]));
         k.length > 0 && I.push($e(k, p));
         let G;
         E ? (G = $e(zt(E, p, !0), p), G.classes = ["tag"], I.push(G)) : A && I.push(A);
@@ -19218,8 +19218,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         return new n1(m);
       }
       class he {
-        constructor(p, E, S) {
-          this.type = void 0, this.attributes = void 0, this.children = void 0, this.classes = void 0, this.type = p, this.attributes = {}, this.children = E || [], this.classes = S || [];
+        constructor(p, E, L) {
+          this.type = void 0, this.attributes = void 0, this.children = void 0, this.classes = void 0, this.type = p, this.attributes = {}, this.children = E || [], this.classes = L || [];
         }
         setAttribute(p, E) {
           this.attributes[p] = E;
@@ -19234,10 +19234,10 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           this.classes.length > 0 && (p.className = L1(this.classes));
           for (let E = 0; E < this.children.length; E++)
             if (this.children[E] instanceof At && this.children[E + 1] instanceof At) {
-              let S = this.children[E].toText() + this.children[++E].toText();
+              let L = this.children[E].toText() + this.children[++E].toText();
               for (; this.children[E + 1] instanceof At; )
-                S += this.children[++E].toText();
-              p.appendChild(new At(S).toNode());
+                L += this.children[++E].toText();
+              p.appendChild(new At(L).toNode());
             } else
               p.appendChild(this.children[E].toNode());
           return p;
@@ -19319,18 +19319,18 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         const E = p.font;
         if (!E || E === "mathnormal")
           return null;
-        const S = m.mode, A = ci[E];
+        const L = m.mode, A = ci[E];
         if (A)
           return typeof A == "function" ? A(m) : A;
         let I = m.text;
         if (Uu.has(I))
           return null;
-        if (Gt[S][I]) {
-          const G = Gt[S][I].replace;
+        if (Gt[L][I]) {
+          const G = Gt[L][I].replace;
           G && (I = G);
         }
         const k = Qt[E].fontName;
-        return wr(I, k, S) ? Qt[E].variant : null;
+        return wr(I, k, L) ? Qt[E].variant : null;
       };
       function sn(m) {
         if (!m)
@@ -19349,7 +19349,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           const I = Dt(m[0], p);
           return E && I instanceof he && I.type === "mo" && (I.setAttribute("lspace", "0em"), I.setAttribute("rspace", "0em")), [I];
         }
-        const S = [];
+        const L = [];
         let A;
         for (let I = 0; I < m.length; I++) {
           const k = Dt(m[I], p);
@@ -19364,21 +19364,21 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               A.children.push(...k.children);
               continue;
             } else if (k.type === "mn" && sn(A))
-              k.children = [...A.children, ...k.children], S.pop();
+              k.children = [...A.children, ...k.children], L.pop();
             else if ((k.type === "msup" || k.type === "msub") && k.children.length >= 1 && (A.type === "mn" || sn(A))) {
               const G = k.children[0];
-              G instanceof he && G.type === "mn" && (G.children = [...A.children, ...G.children], S.pop());
+              G instanceof he && G.type === "mn" && (G.children = [...A.children, ...G.children], L.pop());
             } else if (A.type === "mi" && A.children.length === 1) {
               const G = A.children[0];
               if (G instanceof At && G.text === "\u0338" && (k.type === "mo" || k.type === "mi" || k.type === "mn")) {
                 const W = k.children[0];
-                W instanceof At && W.text.length > 0 && (W.text = W.text.slice(0, 1) + "\u0338" + W.text.slice(1), S.pop());
+                W instanceof At && W.text.length > 0 && (W.text = W.text.slice(0, 1) + "\u0338" + W.text.slice(1), L.pop());
               }
             }
           }
-          S.push(k), A = k;
+          L.push(k), A = k;
         }
-        return S;
+        return L;
       }, mr = function(m, p, E) {
         return y4(P1(m, p, E));
       }, Dt = function(m, p) {
@@ -19388,14 +19388,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return h2[m.type](m, p);
         throw new a("Got group of unknown type: '" + m.type + "'");
       };
-      function S4(m, p, E, S, A) {
+      function S4(m, p, E, L, A) {
         const I = P1(m, E);
         let k;
         I.length === 1 && I[0] instanceof he && Gu.has(I[0].type) ? k = I[0] : k = new he("mrow", I);
         const G = new he("annotation", [new At(p)]);
         G.setAttribute("encoding", "application/x-tex");
         const W = new he("semantics", [k, G]), Z = new he("math", [W]);
-        return Z.setAttribute("xmlns", "http://www.w3.org/1998/Math/MathML"), S && Z.setAttribute("display", "block"), ge([A ? "katex" : "katex-mathml"], [Z]);
+        return Z.setAttribute("xmlns", "http://www.w3.org/1998/Math/MathML"), L && Z.setAttribute("display", "block"), ge([A ? "katex" : "katex-mathml"], [Z]);
       }
       const zu = [
         [1, 1, 1],
@@ -19549,20 +19549,20 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         }
         return m;
       }, $u = function(m, p, E) {
-        const S = T6(E);
+        const L = T6(E);
         let A;
         if (E.output === "mathml")
-          return S4(m, p, S, E.displayMode, !0);
+          return S4(m, p, L, E.displayMode, !0);
         if (E.output === "html") {
-          const I = l1(m, S);
+          const I = l1(m, L);
           A = ge(["katex"], [I]);
         } else {
-          const I = S4(m, p, S, E.displayMode, !1), k = l1(m, S);
+          const I = S4(m, p, L, E.displayMode, !1), k = l1(m, L);
           A = ge(["katex"], [I, k]);
         }
         return f6(A, E);
       }, ju = function(m, p, E) {
-        const S = T6(E), A = l1(m, S), I = ge(["katex"], [A]);
+        const L = T6(E), A = l1(m, L), I = ge(["katex"], [A]);
         return f6(I, E);
       }, o3 = {
         widehat: "^",
@@ -19719,14 +19719,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           }
         }
         const {
-          span: S,
+          span: L,
           minWidth: A,
           height: I
         } = E();
-        return S.height = I, S.style.height = be(I), A > 0 && (S.style.minWidth = be(A)), S;
-      }, Yu = function(m, p, E, S, A) {
+        return L.height = I, L.style.height = be(I), A > 0 && (L.style.minWidth = be(A)), L;
+      }, Yu = function(m, p, E, L, A) {
         let I;
-        const k = m.height + m.depth + E + S;
+        const k = m.height + m.depth + E + L;
         if (/fbox|color|angl/.test(p)) {
           if (I = ge(["stretchy", p], [], A), p === "fbox") {
             const G = A.color && A.getColor();
@@ -19791,18 +19791,18 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         if (Mr(m) && m.children.length === 1)
           return ln(m.children[0]);
       }, m6 = (m, p) => {
-        let E, S, A;
-        m && m.type === "supsub" ? (S = ot(m.base, "accent"), E = S.base, m.base = E, A = lt(ht(m, p)), m.base = S) : (S = ot(m, "accent"), E = S.base);
-        const I = ht(E, p.havingCrampedStyle()), k = S.isShifty && f(E);
+        let E, L, A;
+        m && m.type === "supsub" ? (L = ot(m.base, "accent"), E = L.base, m.base = E, A = lt(ht(m, p)), m.base = L) : (L = ot(m, "accent"), E = L.base);
+        const I = ht(E, p.havingCrampedStyle()), k = L.isShifty && f(E);
         let G = 0;
         if (k) {
           var W, Z;
           G = (W = (Z = ln(I)) == null ? void 0 : Z.skew) != null ? W : 0;
         }
-        const ie = S.label === "\\c";
+        const ie = L.label === "\\c";
         let ue = ie ? I.height + I.depth : Math.min(I.height, p.fontMetrics().xHeight), ce;
-        if (S.isStretchy)
-          ce = Hr(S, p), ce = _t({
+        if (L.isStretchy)
+          ce = Hr(L, p), ce = _t({
             positionType: "firstBaseline",
             children: [{
               type: "elem",
@@ -19819,15 +19819,15 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           });
         else {
           let Qe, Pe;
-          S.label === "\\vec" ? (Qe = or("vec", p), Pe = an.vec[1]) : (Qe = nn({
+          L.label === "\\vec" ? (Qe = or("vec", p), Pe = an.vec[1]) : (Qe = nn({
             type: "textord",
-            mode: S.mode,
-            text: S.label
+            mode: L.mode,
+            text: L.label
           }, p), Qe = K2(Qe), Qe.italic = 0, Pe = Qe.width, ie && (ue += Qe.depth)), ce = ge(["accent-body"], [Qe]);
-          const dt = S.label === "\\textcircled";
+          const dt = L.label === "\\textcircled";
           dt && (ce.classes.push("accent-full"), ue = I.height);
           let it = G;
-          dt || (it -= Pe / 2), ce.style.left = be(it), S.label === "\\textcircled" && (ce.style.top = ".2em"), ce = _t({
+          dt || (it -= Pe / 2), ce.style.left = be(it), L.label === "\\textcircled" && (ce.style.top = ".2em"), ce = _t({
             positionType: "firstBaseline",
             children: [{
               type: "elem",
@@ -19844,20 +19844,20 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         const fe = ge(["mord", "accent"], [ce], p);
         return A ? (A.children[0] = fe, A.height = Math.max(fe.height, A.height), A.classes[0] = "mord", A) : fe;
       }, Ku = (m, p) => {
-        const E = m.isStretchy ? di(m.label) : new he("mo", [j1(m.label, m.mode)]), S = new he("mover", [Dt(m.base, p), E]);
-        return S.setAttribute("accent", "true"), S;
+        const E = m.isStretchy ? di(m.label) : new he("mo", [j1(m.label, m.mode)]), L = new he("mover", [Dt(m.base, p), E]);
+        return L.setAttribute("accent", "true"), L;
       }, s3 = new RegExp(["\\acute", "\\grave", "\\ddot", "\\tilde", "\\bar", "\\breve", "\\check", "\\hat", "\\vec", "\\dot", "\\mathring"].map((m) => "\\" + m).join("|"));
       ke({
         type: "accent",
         names: ["\\acute", "\\grave", "\\ddot", "\\tilde", "\\bar", "\\breve", "\\check", "\\hat", "\\vec", "\\dot", "\\mathring", "\\widecheck", "\\widehat", "\\widetilde", "\\overrightarrow", "\\overleftarrow", "\\Overrightarrow", "\\overleftrightarrow", "\\overgroup", "\\overlinesegment", "\\overleftharpoon", "\\overrightharpoon"],
         numArgs: 1,
         handler: (m, p) => {
-          const E = li(p[0]), S = !s3.test(m.funcName), A = !S || m.funcName === "\\widehat" || m.funcName === "\\widetilde" || m.funcName === "\\widecheck";
+          const E = li(p[0]), L = !s3.test(m.funcName), A = !L || m.funcName === "\\widehat" || m.funcName === "\\widetilde" || m.funcName === "\\widecheck";
           return {
             type: "accent",
             mode: m.parser.mode,
             label: m.funcName,
-            isStretchy: S,
+            isStretchy: L,
             isShifty: A,
             base: E
           };
@@ -19873,10 +19873,10 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         argTypes: ["primitive"],
         handler: (m, p) => {
           const E = p[0];
-          let S = m.parser.mode;
-          return S === "math" && (m.parser.settings.reportNonstrict("mathVsTextAccents", "LaTeX's accent " + m.funcName + " works only in text mode"), S = "text"), {
+          let L = m.parser.mode;
+          return L === "math" && (m.parser.settings.reportNonstrict("mathVsTextAccents", "LaTeX's accent " + m.funcName + " works only in text mode"), L = "text"), {
             type: "accent",
-            mode: S,
+            mode: L,
             label: m.funcName,
             isStretchy: !1,
             isShifty: !0,
@@ -19890,23 +19890,23 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler: (m, p) => {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           const A = p[0];
           return {
             type: "accentUnder",
             mode: E.mode,
-            label: S,
+            label: L,
             base: A
           };
         },
         htmlBuilder: (m, p) => {
-          const E = ht(m.base, p), S = Hr(m, p), A = m.label === "\\utilde" ? 0.12 : 0, I = _t({
+          const E = ht(m.base, p), L = Hr(m, p), A = m.label === "\\utilde" ? 0.12 : 0, I = _t({
             positionType: "top",
             positionData: E.height,
             children: [{
               type: "elem",
-              elem: S,
+              elem: L,
               wrapperClasses: ["svg-align"]
             }, {
               type: "kern",
@@ -19919,8 +19919,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return ge(["mord", "accentunder"], [I], p);
         },
         mathmlBuilder: (m, p) => {
-          const E = di(m.label), S = new he("munder", [Dt(m.base, p), E]);
-          return S.setAttribute("accentunder", "true"), S;
+          const E = di(m.label), L = new he("munder", [Dt(m.base, p), E]);
+          return L.setAttribute("accentunder", "true"), L;
         }
       });
       const l3 = (m) => {
@@ -19960,12 +19960,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         numOptionalArgs: 1,
         handler(m, p, E) {
           let {
-            parser: S,
+            parser: L,
             funcName: A
           } = m;
           return {
             type: "xArrow",
-            mode: S.mode,
+            mode: L.mode,
             label: A,
             body: p[0],
             below: E[0]
@@ -19973,11 +19973,11 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         },
         htmlBuilder(m, p) {
           const E = p.style;
-          let S = p.havingStyle(E.sup());
-          const A = Ir(ht(m.body, S, p), p), I = m.label.slice(0, 2) === "\\x" ? "x" : "cd";
+          let L = p.havingStyle(E.sup());
+          const A = Ir(ht(m.body, L, p), p), I = m.label.slice(0, 2) === "\\x" ? "x" : "cd";
           A.classes.push(I + "-arrow-pad");
           let k;
-          m.below && (S = p.havingStyle(E.sub()), k = Ir(ht(m.below, S, p), p), k.classes.push(I + "-arrow-pad"));
+          m.below && (L = p.havingStyle(E.sub()), k = Ir(ht(m.below, L, p), p), k.classes.push(I + "-arrow-pad"));
           const G = Hr(m, p), W = -p.fontMetrics().axisHeight + 0.5 * G.height;
           let Z = -p.fontMetrics().axisHeight - 0.5 * G.height - 0.111;
           (A.depth > 0.25 || m.label === "\\xleftequilibrium") && (Z -= A.depth);
@@ -20020,20 +20020,20 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         mathmlBuilder(m, p) {
           const E = di(m.label);
           E.setAttribute("minsize", m.label.charAt(0) === "x" ? "1.75em" : "3.0em");
-          let S;
+          let L;
           if (m.body) {
             const A = l3(Dt(m.body, p));
             if (m.below) {
               const I = l3(Dt(m.below, p));
-              S = new he("munderover", [E, I, A]);
+              L = new he("munderover", [E, I, A]);
             } else
-              S = new he("mover", [E, A]);
+              L = new he("mover", [E, A]);
           } else if (m.below) {
             const A = l3(Dt(m.below, p));
-            S = new he("munder", [E, A]);
+            L = new he("munder", [E, A]);
           } else
-            S = l3(), S = new he("mover", [E, S]);
-          return S;
+            L = l3(), L = new he("mover", [E, L]);
+          return L;
         }
       });
       function _6(m, p) {
@@ -20042,8 +20042,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
       }
       function x4(m, p) {
         let E;
-        const S = P1(m.body, p);
-        return m.mclass === "minner" ? E = new he("mpadded", S) : m.mclass === "mord" ? m.isCharacterBox ? (E = S[0], E.type = "mi") : E = new he("mi", S) : (m.isCharacterBox ? (E = S[0], E.type = "mo") : E = new he("mo", S), m.mclass === "mbin" ? (E.attributes.lspace = "0.22em", E.attributes.rspace = "0.22em") : m.mclass === "mpunct" ? (E.attributes.lspace = "0em", E.attributes.rspace = "0.17em") : (m.mclass === "mopen" || m.mclass === "mclose") && (E.attributes.lspace = "0em", E.attributes.rspace = "0em")), E;
+        const L = P1(m.body, p);
+        return m.mclass === "minner" ? E = new he("mpadded", L) : m.mclass === "mord" ? m.isCharacterBox ? (E = L[0], E.type = "mi") : E = new he("mi", L) : (m.isCharacterBox ? (E = L[0], E.type = "mo") : E = new he("mo", L), m.mclass === "mbin" ? (E.attributes.lspace = "0.22em", E.attributes.rspace = "0.22em") : m.mclass === "mpunct" ? (E.attributes.lspace = "0em", E.attributes.rspace = "0.17em") : (m.mclass === "mopen" || m.mclass === "mclose") && (E.attributes.lspace = "0em", E.attributes.rspace = "0em")), E;
       }
       ke({
         type: "mclass",
@@ -20053,13 +20053,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           const A = p[0];
           return {
             type: "mclass",
             mode: E.mode,
-            mclass: "m" + S.slice(5),
+            mclass: "m" + L.slice(5),
             body: Jt(A),
             isCharacterBox: f(A)
           };
@@ -20094,11 +20094,11 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           const A = p[1], I = p[0];
           let k;
-          S !== "\\stackrel" ? k = Vn(A) : k = "mrel";
+          L !== "\\stackrel" ? k = Vn(A) : k = "mrel";
           const G = {
             type: "op",
             mode: A.mode,
@@ -20106,9 +20106,9 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             alwaysHandleSupSub: !0,
             parentIsSupSub: !1,
             symbol: !1,
-            suppressBaseShift: S !== "\\stackrel",
+            suppressBaseShift: L !== "\\stackrel",
             body: Jt(A)
-          }, W = S === "\\underset" ? {
+          }, W = L === "\\underset" ? {
             type: "supsub",
             mode: I.mode,
             base: G,
@@ -20144,12 +20144,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           };
         },
         htmlBuilder(m, p) {
-          const E = zt(m.body, p, !0), S = ge([m.mclass], E, p);
-          return S.style.textShadow = "0.02em 0.01em 0.04px", S;
+          const E = zt(m.body, p, !0), L = ge([m.mclass], E, p);
+          return L.style.textShadow = "0.02em 0.01em 0.04px", L;
         },
         mathmlBuilder(m, p) {
-          const E = P1(m.body, p), S = new he("mstyle", E);
-          return S.setAttribute("style", "text-shadow: 0.02em 0.01em 0.04px"), S;
+          const E = P1(m.body, p), L = new he("mstyle", E);
+          return L.setAttribute("style", "text-shadow: 0.02em 0.01em 0.04px"), L;
         }
       });
       const C4 = {
@@ -20168,16 +20168,16 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         resetFont: !0
       }), Qi = (m) => m.type === "textord" && m.text === "@", h6 = (m, p) => (m.type === "mathord" || m.type === "atom") && m.text === p;
       function Xu(m, p, E) {
-        const S = C4[m];
-        switch (S) {
+        const L = C4[m];
+        switch (L) {
           case "\\\\cdrightarrow":
           case "\\\\cdleftarrow":
-            return E.callFunction(S, [p[0]], [p[1]]);
+            return E.callFunction(L, [p[0]], [p[1]]);
           case "\\uparrow":
           case "\\downarrow": {
             const A = E.callFunction("\\\\cdleft", [p[0]], []), I = {
               type: "atom",
-              text: S,
+              text: L,
               mode: "math",
               family: "rel"
             }, k = E.callFunction("\\Big", [I], []), G = E.callFunction("\\\\cdright", [p[1]], []), W = {
@@ -20219,7 +20219,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             throw new a("Expected \\\\ or \\cr or \\end", m.nextToken);
         }
         let E = [];
-        const S = [E];
+        const L = [E];
         for (let I = 0; I < p.length; I++) {
           const k = p[I];
           let G = u3();
@@ -20264,10 +20264,10 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               };
               E.push(ce), G = u3();
             }
-          I % 2 === 0 ? E.push(G) : E.shift(), E = [], S.push(E);
+          I % 2 === 0 ? E.push(G) : E.shift(), E = [], L.push(E);
         }
         m.gullet.endGroup(), m.gullet.endGroup();
-        const A = new Array(S[0].length).fill({
+        const A = new Array(L[0].length).fill({
           type: "align",
           align: "c",
           pregap: 0.25,
@@ -20276,13 +20276,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         return {
           type: "array",
           mode: "math",
-          body: S,
+          body: L,
           arraystretch: 1,
           addJot: !0,
           rowGaps: [null],
           cols: A,
           colSeparationType: "CD",
-          hLinesBeforeRow: new Array(S.length + 1).fill([])
+          hLinesBeforeRow: new Array(L.length + 1).fill([])
         };
       }
       ke({
@@ -20292,18 +20292,18 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           return {
             type: "cdlabel",
             mode: E.mode,
-            side: S.slice(4),
+            side: L.slice(4),
             label: p[0]
           };
         },
         htmlBuilder(m, p) {
-          const E = p.havingStyle(p.style.sup()), S = Ir(ht(m.label, E, p), p);
-          return S.classes.push("cd-label-" + m.side), S.style.bottom = be(0.8 - S.depth), S.height = 0, S.depth = 0, S;
+          const E = p.havingStyle(p.style.sup()), L = Ir(ht(m.label, E, p), p);
+          return L.classes.push("cd-label-" + m.side), L.style.bottom = be(0.8 - L.depth), L.height = 0, L.depth = 0, L;
         },
         mathmlBuilder(m, p) {
           let E = new he("mrow", [Dt(m.label, p)]);
@@ -20366,11 +20366,11 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: E
           } = m;
-          const S = ot(p[0], "color-token").color, A = p[1];
+          const L = ot(p[0], "color-token").color, A = p[1];
           return {
             type: "color",
             mode: E.mode,
-            color: S,
+            color: L,
             body: Jt(A)
           };
         },
@@ -20379,8 +20379,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return $1(E);
         },
         mathmlBuilder: (m, p) => {
-          const E = P1(m.body, p.withColor(m.color)), S = new he("mstyle", E);
-          return S.setAttribute("mathcolor", m.color), S;
+          const E = P1(m.body, p.withColor(m.color)), L = new he("mstyle", E);
+          return L.setAttribute("mathcolor", m.color), L;
         }
       }), ke({
         type: "color",
@@ -20391,11 +20391,11 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             parser: E,
-            breakOnTokenText: S
+            breakOnTokenText: L
           } = m;
           const A = ot(p[0], "color-token").color;
           E.gullet.macros.set("\\current@color", A);
-          const I = E.parseExpression(!0, S);
+          const I = E.parseExpression(!0, L);
           return {
             type: "color",
             mode: E.mode,
@@ -20411,12 +20411,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         allowedInText: !0,
         handler(m, p, E) {
           let {
-            parser: S
+            parser: L
           } = m;
-          const A = S.gullet.future().text === "[" ? S.parseSizeGroup(!0) : null, I = !S.settings.displayMode || !S.settings.useStrictBehavior("newLineInDisplayMode", "In LaTeX, \\\\ or \\newline does nothing in display mode");
+          const A = L.gullet.future().text === "[" ? L.parseSizeGroup(!0) : null, I = !L.settings.displayMode || !L.settings.useStrictBehavior("newLineInDisplayMode", "In LaTeX, \\\\ or \\newline does nothing in display mode");
           return {
             type: "cr",
-            mode: S.mode,
+            mode: L.mode,
             newLine: I,
             size: A && ot(A, "size").value
           };
@@ -20448,13 +20448,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
       }, e8 = (m) => {
         let p = m.gullet.popToken();
         return p.text === "=" && (p = m.gullet.popToken(), p.text === " " && (p = m.gullet.popToken())), p;
-      }, v6 = (m, p, E, S) => {
+      }, v6 = (m, p, E, L) => {
         let A = m.gullet.macros.get(E.text);
         A == null && (E.noexpand = !0, A = {
           tokens: [E],
           numArgs: 0,
           unexpandable: !m.gullet.isExpandable(E.text)
-        }), m.gullet.macros.set(p, A, S);
+        }), m.gullet.macros.set(p, A, L);
       };
       ke({
         type: "internal",
@@ -20471,10 +20471,10 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             funcName: E
           } = m;
           p.consumeSpaces();
-          const S = p.fetch();
-          if (A4[S.text])
-            return (E === "\\global" || E === "\\\\globallong") && (S.text = A4[S.text]), ot(p.parseFunction(), "internal");
-          throw new a("Invalid token after macro prefix", S);
+          const L = p.fetch();
+          if (A4[L.text])
+            return (E === "\\global" || E === "\\\\globallong") && (L.text = A4[L.text]), ot(p.parseFunction(), "internal");
+          throw new a("Invalid token after macro prefix", L);
         }
       }), ke({
         type: "internal",
@@ -20486,27 +20486,27 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: p,
             funcName: E
-          } = m, S = p.gullet.popToken();
-          const A = S.text;
+          } = m, L = p.gullet.popToken();
+          const A = L.text;
           if (/^(?:[\\{}$&#^_]|EOF)$/.test(A))
-            throw new a("Expected a control sequence", S);
+            throw new a("Expected a control sequence", L);
           let I = 0, k;
           const G = [[]];
           for (; p.gullet.future().text !== "{"; )
-            if (S = p.gullet.popToken(), S.text === "#") {
+            if (L = p.gullet.popToken(), L.text === "#") {
               if (p.gullet.future().text === "{") {
                 k = p.gullet.future(), G[I].push("{");
                 break;
               }
-              if (S = p.gullet.popToken(), !/^[1-9]$/.test(S.text))
-                throw new a('Invalid argument number "' + S.text + '"');
-              if (parseInt(S.text) !== I + 1)
-                throw new a('Argument number "' + S.text + '" out of order');
+              if (L = p.gullet.popToken(), !/^[1-9]$/.test(L.text))
+                throw new a('Invalid argument number "' + L.text + '"');
+              if (parseInt(L.text) !== I + 1)
+                throw new a('Argument number "' + L.text + '" out of order');
               I++, G.push([]);
             } else {
-              if (S.text === "EOF")
+              if (L.text === "EOF")
                 throw new a("Expected a macro definition");
-              G[I].push(S.text);
+              G[I].push(L.text);
             }
           let {
             tokens: W
@@ -20534,10 +20534,10 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             parser: p,
             funcName: E
           } = m;
-          const S = g6(p.gullet.popToken());
+          const L = g6(p.gullet.popToken());
           p.gullet.consumeSpaces();
           const A = e8(p);
-          return v6(p, S, A, E === "\\\\globallet"), {
+          return v6(p, L, A, E === "\\\\globallet"), {
             type: "internal",
             mode: p.mode
           };
@@ -20556,54 +20556,54 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             parser: p,
             funcName: E
           } = m;
-          const S = g6(p.gullet.popToken()), A = p.gullet.popToken(), I = p.gullet.popToken();
-          return v6(p, S, I, E === "\\\\globalfuture"), p.gullet.pushToken(I), p.gullet.pushToken(A), {
+          const L = g6(p.gullet.popToken()), A = p.gullet.popToken(), I = p.gullet.popToken();
+          return v6(p, L, I, E === "\\\\globalfuture"), p.gullet.pushToken(I), p.gullet.pushToken(A), {
             type: "internal",
             mode: p.mode
           };
         }
       });
       const kr = function(m, p, E) {
-        const S = Gt.math[m] && Gt.math[m].replace, A = wr(S || m, p, E);
+        const L = Gt.math[m] && Gt.math[m].replace, A = wr(L || m, p, E);
         if (!A)
           throw new Error("Unsupported symbol " + m + " and font size " + p + ".");
         return A;
-      }, D4 = function(m, p, E, S) {
-        const A = E.havingBaseStyle(p), I = ge(S.concat(A.sizingClasses(E)), [m], E), k = A.sizeMultiplier / E.sizeMultiplier;
+      }, D4 = function(m, p, E, L) {
+        const A = E.havingBaseStyle(p), I = ge(L.concat(A.sizingClasses(E)), [m], E), k = A.sizeMultiplier / E.sizeMultiplier;
         return I.height *= k, I.depth *= k, I.maxFontSize = A.sizeMultiplier, I;
       }, E6 = function(m, p, E) {
-        const S = p.havingBaseStyle(E), A = (1 - p.sizeMultiplier / S.sizeMultiplier) * p.fontMetrics().axisHeight;
+        const L = p.havingBaseStyle(E), A = (1 - p.sizeMultiplier / L.sizeMultiplier) * p.fontMetrics().axisHeight;
         m.classes.push("delimcenter"), m.style.top = be(A), m.height -= A, m.depth += A;
-      }, t8 = function(m, p, E, S, A, I) {
-        const k = Q1(m, "Main-Regular", A, S), G = D4(k, p, S, I);
-        return E && E6(G, S, p), G;
-      }, O4 = function(m, p, E, S) {
-        return Q1(m, "Size" + p + "-Regular", E, S);
-      }, M4 = function(m, p, E, S, A, I) {
-        const k = O4(m, p, A, S), G = D4(ge(["delimsizing", "size" + p], [k], S), re.TEXT, S, I);
-        return E && E6(G, S, re.TEXT), G;
+      }, t8 = function(m, p, E, L, A, I) {
+        const k = Q1(m, "Main-Regular", A, L), G = D4(k, p, L, I);
+        return E && E6(G, L, p), G;
+      }, O4 = function(m, p, E, L) {
+        return Q1(m, "Size" + p + "-Regular", E, L);
+      }, M4 = function(m, p, E, L, A, I) {
+        const k = O4(m, p, A, L), G = D4(ge(["delimsizing", "size" + p], [k], L), re.TEXT, L, I);
+        return E && E6(G, L, re.TEXT), G;
       }, g2 = function(m, p, E) {
-        let S;
-        return p === "Size1-Regular" ? S = "delim-size1" : S = "delim-size4", {
+        let L;
+        return p === "Size1-Regular" ? L = "delim-size1" : L = "delim-size4", {
           type: "elem",
-          elem: ge(["delimsizinginner", S], [ge([], [Q1(m, p, E)])])
+          elem: ge(["delimsizinginner", L], [ge([], [Q1(m, p, E)])])
         };
       }, pi = function(m, p, E) {
-        const S = tt["Size4-Regular"][m.charCodeAt(0)] ? tt["Size4-Regular"][m.charCodeAt(0)][4] : tt["Size1-Regular"][m.charCodeAt(0)][4], A = new x1("inner", Ye(m, Math.round(1e3 * p))), I = new k1([A], {
-          width: be(S),
+        const L = tt["Size4-Regular"][m.charCodeAt(0)] ? tt["Size4-Regular"][m.charCodeAt(0)][4] : tt["Size1-Regular"][m.charCodeAt(0)][4], A = new x1("inner", Ye(m, Math.round(1e3 * p))), I = new k1([A], {
+          width: be(L),
           height: be(p),
-          style: "width:" + be(S),
-          viewBox: "0 0 " + 1e3 * S + " " + Math.round(1e3 * p),
+          style: "width:" + be(L),
+          viewBox: "0 0 " + 1e3 * L + " " + Math.round(1e3 * p),
           preserveAspectRatio: "xMinYMin"
         }), k = ar([], [I], E);
-        return k.height = p, k.style.height = be(p), k.style.width = be(S), {
+        return k.height = p, k.style.height = be(p), k.style.width = be(L), {
           type: "elem",
           elem: k
         };
       }, mi = 8e-3, _i = {
         type: "kern",
         size: -1 * mi
-      }, w4 = /* @__PURE__ */ new Set(["|", "\\lvert", "\\rvert", "\\vert"]), R4 = /* @__PURE__ */ new Set(["\\|", "\\lVert", "\\rVert", "\\Vert"]), b6 = function(m, p, E, S, A, I) {
+      }, w4 = /* @__PURE__ */ new Set(["|", "\\lvert", "\\rvert", "\\vert"]), R4 = /* @__PURE__ */ new Set(["\\|", "\\lVert", "\\rVert", "\\Vert"]), b6 = function(m, p, E, L, A, I) {
         let k, G, W, Z, ie = "", ue = 0;
         k = W = Z = m, G = null;
         let ce = "Size1-Regular";
@@ -20615,15 +20615,15 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           m1 = gr.height + gr.depth, Rt = 2;
         }
         const _1 = Qe + vt + m1, M1 = Math.max(0, Math.ceil((p - _1) / (Rt * dt))), h1 = _1 + M1 * Rt * dt;
-        let xi = S.fontMetrics().axisHeight;
-        E && (xi *= S.sizeMultiplier);
+        let xi = L.fontMetrics().axisHeight;
+        E && (xi *= L.sizeMultiplier);
         const J6 = h1 / 2 - xi, q1 = [];
         if (ie.length > 0) {
           const gr = h1 - Qe - vt, Ci = Math.round(h1 * 1e3), Ai = r1(ie, Math.round(gr * 1e3)), xt = new x1(ie, Ai), d1 = be(ue / 1e3), Wt = be(Ci / 1e3), g1 = new k1([xt], {
             width: d1,
             height: Wt,
             viewBox: "0 0 " + ue + " " + Ci
-          }), vr = ar([], [g1], S);
+          }), vr = ar([], [g1], L);
           vr.height = Ci / 1e3, vr.style.width = d1, vr.style.height = Wt, q1.push({
             type: "elem",
             elem: vr
@@ -20631,21 +20631,21 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         } else {
           if (q1.push(g2(Z, ce, A)), q1.push(_i), G === null) {
             const gr = h1 - Qe - vt + 2 * mi;
-            q1.push(pi(W, gr, S));
+            q1.push(pi(W, gr, L));
           } else {
             const gr = (h1 - Qe - vt - m1) / 2 + 2 * mi;
-            q1.push(pi(W, gr, S)), q1.push(_i), q1.push(g2(G, ce, A)), q1.push(_i), q1.push(pi(W, gr, S));
+            q1.push(pi(W, gr, L)), q1.push(_i), q1.push(g2(G, ce, A)), q1.push(_i), q1.push(pi(W, gr, L));
           }
           q1.push(_i), q1.push(g2(k, ce, A));
         }
-        const e5 = S.havingBaseStyle(re.TEXT), t5 = _t({
+        const e5 = L.havingBaseStyle(re.TEXT), t5 = _t({
           positionType: "bottom",
           positionData: J6,
           children: q1
         });
-        return D4(ge(["delimsizing", "mult"], [t5], e5), re.TEXT, S, I);
-      }, N4 = 80, hi = 0.08, gi = function(m, p, E, S, A) {
-        const I = Ge(m, S, E), k = new x1(m, I), G = new k1([k], {
+        return D4(ge(["delimsizing", "mult"], [t5], e5), re.TEXT, L, I);
+      }, N4 = 80, hi = 0.08, gi = function(m, p, E, L, A) {
+        const I = Ge(m, L, E), k = new x1(m, I), G = new k1([k], {
           width: "400em",
           height: be(p),
           viewBox: "0 0 400000 " + E,
@@ -20653,20 +20653,20 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         });
         return ar(["hide-tail"], [G], A);
       }, y6 = function(m, p) {
-        const E = p.havingBaseSizing(), S = C6("\\surd", m * E.sizeMultiplier, x6, E);
+        const E = p.havingBaseSizing(), L = C6("\\surd", m * E.sizeMultiplier, x6, E);
         let A = E.sizeMultiplier;
         const I = Math.max(0, p.minRuleThickness - p.fontMetrics().sqrtRuleThickness);
         let k, G, W, Z, ie;
-        return S.type === "small" ? (Z = 1e3 + 1e3 * I + N4, m < 1 ? A = 1 : m < 1.4 && (A = 0.7), G = (1 + I + hi) / A, W = (1 + I) / A, k = gi("sqrtMain", G, Z, I, p), k.style.minWidth = "0.853em", ie = 0.833 / A) : S.type === "large" ? (Z = (1e3 + N4) * c3[S.size], W = (c3[S.size] + I) / A, G = (c3[S.size] + I + hi) / A, k = gi("sqrtSize" + S.size, G, Z, I, p), k.style.minWidth = "1.02em", ie = 1 / A) : (G = m + I + hi, W = m + I, Z = Math.floor(1e3 * m + I) + N4, k = gi("sqrtTall", G, Z, I, p), k.style.minWidth = "0.742em", ie = 1.056), k.height = W, k.style.height = be(G), {
+        return L.type === "small" ? (Z = 1e3 + 1e3 * I + N4, m < 1 ? A = 1 : m < 1.4 && (A = 0.7), G = (1 + I + hi) / A, W = (1 + I) / A, k = gi("sqrtMain", G, Z, I, p), k.style.minWidth = "0.853em", ie = 0.833 / A) : L.type === "large" ? (Z = (1e3 + N4) * c3[L.size], W = (c3[L.size] + I) / A, G = (c3[L.size] + I + hi) / A, k = gi("sqrtSize" + L.size, G, Z, I, p), k.style.minWidth = "1.02em", ie = 1 / A) : (G = m + I + hi, W = m + I, Z = Math.floor(1e3 * m + I) + N4, k = gi("sqrtTall", G, Z, I, p), k.style.minWidth = "0.742em", ie = 1.056), k.height = W, k.style.height = be(G), {
           span: k,
           advanceWidth: ie,
           ruleWidth: (p.fontMetrics().sqrtRuleThickness + I) * A
         };
-      }, I4 = /* @__PURE__ */ new Set(["(", "\\lparen", ")", "\\rparen", "[", "\\lbrack", "]", "\\rbrack", "\\{", "\\lbrace", "\\}", "\\rbrace", "\\lfloor", "\\rfloor", "\u230A", "\u230B", "\\lceil", "\\rceil", "\u2308", "\u2309", "\\surd"]), S6 = /* @__PURE__ */ new Set(["\\uparrow", "\\downarrow", "\\updownarrow", "\\Uparrow", "\\Downarrow", "\\Updownarrow", "|", "\\|", "\\vert", "\\Vert", "\\lvert", "\\rvert", "\\lVert", "\\rVert", "\\lgroup", "\\rgroup", "\u27EE", "\u27EF", "\\lmoustache", "\\rmoustache", "\u23B0", "\u23B1"]), H4 = /* @__PURE__ */ new Set(["<", ">", "\\langle", "\\rangle", "/", "\\backslash", "\\lt", "\\gt"]), c3 = [0, 1.2, 1.8, 2.4, 3], L6 = function(m, p, E, S, A) {
+      }, I4 = /* @__PURE__ */ new Set(["(", "\\lparen", ")", "\\rparen", "[", "\\lbrack", "]", "\\rbrack", "\\{", "\\lbrace", "\\}", "\\rbrace", "\\lfloor", "\\rfloor", "\u230A", "\u230B", "\\lceil", "\\rceil", "\u2308", "\u2309", "\\surd"]), S6 = /* @__PURE__ */ new Set(["\\uparrow", "\\downarrow", "\\updownarrow", "\\Uparrow", "\\Downarrow", "\\Updownarrow", "|", "\\|", "\\vert", "\\Vert", "\\lvert", "\\rvert", "\\lVert", "\\rVert", "\\lgroup", "\\rgroup", "\u27EE", "\u27EF", "\\lmoustache", "\\rmoustache", "\u23B0", "\u23B1"]), H4 = /* @__PURE__ */ new Set(["<", ">", "\\langle", "\\rangle", "/", "\\backslash", "\\lt", "\\gt"]), c3 = [0, 1.2, 1.8, 2.4, 3], L6 = function(m, p, E, L, A) {
         if (m === "<" || m === "\\lt" || m === "\u27E8" ? m = "\\langle" : (m === ">" || m === "\\gt" || m === "\u27E9") && (m = "\\rangle"), I4.has(m) || H4.has(m))
-          return M4(m, p, !1, E, S, A);
+          return M4(m, p, !1, E, L, A);
         if (S6.has(m))
-          return b6(m, c3[p], !1, E, S, A);
+          return b6(m, c3[p], !1, E, L, A);
         throw new a("Illegal delimiter: '" + m + "'");
       }, r8 = [{
         type: "small",
@@ -20734,8 +20734,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           const p = m.type;
           throw new Error("Add support for delim type '" + p + "' here.");
         }
-      }, C6 = function(m, p, E, S) {
-        const A = Math.min(2, 3 - S.style.size);
+      }, C6 = function(m, p, E, L) {
+        const A = Math.min(2, 3 - L.style.size);
         for (let I = A; I < E.length; I++) {
           const k = E[I];
           if (k.type === "stack")
@@ -20743,25 +20743,25 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           const G = kr(m, i8(k), "math");
           let W = G.height + G.depth;
           if (k.type === "small") {
-            const Z = S.havingBaseStyle(k.style);
+            const Z = L.havingBaseStyle(k.style);
             W *= Z.sizeMultiplier;
           }
           if (W > p)
             return k;
         }
         return E[E.length - 1];
-      }, k4 = function(m, p, E, S, A, I) {
+      }, k4 = function(m, p, E, L, A, I) {
         m === "<" || m === "\\lt" || m === "\u27E8" ? m = "\\langle" : (m === ">" || m === "\\gt" || m === "\u27E9") && (m = "\\rangle");
         let k;
         H4.has(m) ? k = r8 : I4.has(m) ? k = x6 : k = n8;
-        const G = C6(m, p, k, S);
-        return G.type === "small" ? t8(m, G.style, E, S, A, I) : G.type === "large" ? M4(m, G.size, E, S, A, I) : b6(m, p, E, S, A, I);
-      }, P4 = function(m, p, E, S, A, I) {
-        const k = S.fontMetrics().axisHeight * S.sizeMultiplier, G = 901, W = 5 / S.fontMetrics().ptPerEm, Z = Math.max(p - k, E + k), ie = Math.max(
+        const G = C6(m, p, k, L);
+        return G.type === "small" ? t8(m, G.style, E, L, A, I) : G.type === "large" ? M4(m, G.size, E, L, A, I) : b6(m, p, E, L, A, I);
+      }, P4 = function(m, p, E, L, A, I) {
+        const k = L.fontMetrics().axisHeight * L.sizeMultiplier, G = 901, W = 5 / L.fontMetrics().ptPerEm, Z = Math.max(p - k, E + k), ie = Math.max(
           Z / 500 * G,
           2 * Z - W
         );
-        return k4(m, ie, !0, S, A, I);
+        return k4(m, ie, !0, L, A, I);
       }, A6 = {
         "\\bigl": {
           mclass: "mopen",
@@ -20858,8 +20858,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           m.delim !== "." && p.push(j1(m.delim, m.mode));
           const E = new he("mo", p);
           m.mclass === "mopen" || m.mclass === "mclose" ? E.setAttribute("fence", "true") : E.setAttribute("fence", "false"), E.setAttribute("stretchy", "true");
-          const S = be(c3[m.size]);
-          return E.setAttribute("minsize", S), E.setAttribute("maxsize", S), E;
+          const L = be(c3[m.size]);
+          return E.setAttribute("minsize", L), E.setAttribute("maxsize", L), E;
         }
       });
       function O6(m) {
@@ -20888,14 +20888,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         numArgs: 1,
         primitive: !0,
         handler: (m, p) => {
-          const E = vi(p[0], m), S = m.parser;
-          ++S.leftrightDepth;
-          const A = S.parseExpression(!1);
-          --S.leftrightDepth, S.expect("\\right", !1);
-          const I = ot(S.parseFunction(), "leftright-right");
+          const E = vi(p[0], m), L = m.parser;
+          ++L.leftrightDepth;
+          const A = L.parseExpression(!1);
+          --L.leftrightDepth, L.expect("\\right", !1);
+          const I = ot(L.parseFunction(), "leftright-right");
           return {
             type: "leftright",
-            mode: S.mode,
+            mode: L.mode,
             body: A,
             left: E.text,
             right: I.delim,
@@ -20905,19 +20905,19 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         htmlBuilder: (m, p) => {
           O6(m);
           const E = zt(m.body, p, !0, ["mopen", "mclose"]);
-          let S = 0, A = 0, I = !1;
+          let L = 0, A = 0, I = !1;
           for (let W = 0; W < E.length; W++) {
             const Z = E[W];
-            D6(Z) ? I = !0 : (S = Math.max(E[W].height, S), A = Math.max(E[W].depth, A));
+            D6(Z) ? I = !0 : (L = Math.max(E[W].height, L), A = Math.max(E[W].depth, A));
           }
-          S *= p.sizeMultiplier, A *= p.sizeMultiplier;
+          L *= p.sizeMultiplier, A *= p.sizeMultiplier;
           let k;
-          if (m.left === "." ? k = pr(p, ["mopen"]) : k = P4(m.left, S, A, p, m.mode, ["mopen"]), E.unshift(k), I)
+          if (m.left === "." ? k = pr(p, ["mopen"]) : k = P4(m.left, L, A, p, m.mode, ["mopen"]), E.unshift(k), I)
             for (let W = 1; W < E.length; W++) {
               const Z = E[W];
               if (D6(Z)) {
                 const ie = Z.isMiddle;
-                E[W] = P4(ie.delim, S, A, ie.options, m.mode, []);
+                E[W] = P4(ie.delim, L, A, ie.options, m.mode, []);
               }
             }
           let G;
@@ -20925,7 +20925,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             G = pr(p, ["mclose"]);
           else {
             const W = m.rightColor ? p.withColor(m.rightColor) : p;
-            G = P4(m.right, S, A, W, m.mode, ["mclose"]);
+            G = P4(m.right, L, A, W, m.mode, ["mclose"]);
           }
           return E.push(G), ge(["minner"], E, p);
         },
@@ -20933,12 +20933,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           O6(m);
           const E = P1(m.body, p);
           if (m.left !== ".") {
-            const S = new he("mo", [j1(m.left, m.mode)]);
-            S.setAttribute("fence", "true"), E.unshift(S);
+            const L = new he("mo", [j1(m.left, m.mode)]);
+            L.setAttribute("fence", "true"), E.unshift(L);
           }
           if (m.right !== ".") {
-            const S = new he("mo", [j1(m.right, m.mode)]);
-            S.setAttribute("fence", "true"), m.rightColor && S.setAttribute("mathcolor", m.rightColor), E.push(S);
+            const L = new he("mo", [j1(m.right, m.mode)]);
+            L.setAttribute("fence", "true"), m.rightColor && L.setAttribute("mathcolor", m.rightColor), E.push(L);
           }
           return y4(E);
         }
@@ -20965,8 +20965,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           }), E;
         },
         mathmlBuilder: (m, p) => {
-          const E = m.delim === "\\vert" || m.delim === "|" ? j1("|", "text") : j1(m.delim, m.mode), S = new he("mo", [E]);
-          return S.setAttribute("fence", "true"), S.setAttribute("lspace", "0.05em"), S.setAttribute("rspace", "0.05em"), S;
+          const E = m.delim === "\\vert" || m.delim === "|" ? j1("|", "text") : j1(m.delim, m.mode), L = new he("mo", [E]);
+          return L.setAttribute("fence", "true"), L.setAttribute("lspace", "0.05em"), L.setAttribute("rspace", "0.05em"), L;
         }
       }), ke({
         type: "enclose",
@@ -20976,25 +20976,25 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         argTypes: ["color", "hbox"],
         handler(m, p, E) {
           let {
-            parser: S,
+            parser: L,
             funcName: A
           } = m;
           const I = ot(p[0], "color-token").color, k = p[1];
           return {
             type: "enclose",
-            mode: S.mode,
+            mode: L.mode,
             label: A,
             backgroundColor: I,
             body: k
           };
         },
         htmlBuilder: (m, p) => {
-          const E = Ir(ht(m.body, p), p), S = m.label.slice(1);
+          const E = Ir(ht(m.body, p), p), L = m.label.slice(1);
           let A = p.sizeMultiplier, I, k;
           const G = f(m.body);
-          if (S === "sout")
+          if (L === "sout")
             I = ge(["stretchy", "sout"]), I.height = p.fontMetrics().defaultRuleThickness / A, k = -0.5 * p.fontMetrics().xHeight;
-          else if (S === "phase") {
+          else if (L === "phase") {
             const Z = Ct({
               number: 0.6,
               unit: "pt"
@@ -21013,12 +21013,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             });
             I = ar(["hide-tail"], [Pe], p), I.style.height = be(ce), k = E.depth + Z + ie;
           } else {
-            /cancel/.test(S) ? G || E.classes.push("cancel-pad") : S === "angl" ? E.classes.push("anglpad") : E.classes.push("boxpad");
+            /cancel/.test(L) ? G || E.classes.push("cancel-pad") : L === "angl" ? E.classes.push("anglpad") : E.classes.push("boxpad");
             let Z, ie, ue = 0;
-            /box/.test(S) ? (ue = Math.max(
+            /box/.test(L) ? (ue = Math.max(
               p.fontMetrics().fboxrule,
               p.minRuleThickness
-            ), Z = p.fontMetrics().fboxsep + (S === "colorbox" ? 0 : ue), ie = Z) : S === "angl" ? (ue = Math.max(p.fontMetrics().defaultRuleThickness, p.minRuleThickness), Z = 4 * ue, ie = Math.max(0, 0.25 - E.depth)) : (Z = G ? 0.2 : 0, ie = Z), I = Yu(E, S, Z, ie, p), /fbox|boxed|fcolorbox/.test(S) ? (I.style.borderStyle = "solid", I.style.borderWidth = be(ue)) : S === "angl" && ue !== 0.049 && (I.style.borderTopWidth = be(ue), I.style.borderRightWidth = be(ue)), k = E.depth + ie, m.backgroundColor && (I.style.backgroundColor = m.backgroundColor, m.borderColor && (I.style.borderColor = m.borderColor));
+            ), Z = p.fontMetrics().fboxsep + (L === "colorbox" ? 0 : ue), ie = Z) : L === "angl" ? (ue = Math.max(p.fontMetrics().defaultRuleThickness, p.minRuleThickness), Z = 4 * ue, ie = Math.max(0, 0.25 - E.depth)) : (Z = G ? 0.2 : 0, ie = Z), I = Yu(E, L, Z, ie, p), /fbox|boxed|fcolorbox/.test(L) ? (I.style.borderStyle = "solid", I.style.borderWidth = be(ue)) : L === "angl" && ue !== 0.049 && (I.style.borderTopWidth = be(ue), I.style.borderRightWidth = be(ue)), k = E.depth + ie, m.backgroundColor && (I.style.backgroundColor = m.backgroundColor, m.borderColor && (I.style.borderColor = m.borderColor));
           }
           let W;
           if (m.backgroundColor)
@@ -21038,7 +21038,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               ]
             });
           else {
-            const Z = /cancel|phase/.test(S) ? ["svg-align"] : [];
+            const Z = /cancel|phase/.test(L) ? ["svg-align"] : [];
             W = _t({
               positionType: "individualShift",
               children: [
@@ -21056,45 +21056,45 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               ]
             });
           }
-          return /cancel/.test(S) && (W.height = E.height, W.depth = E.depth), /cancel/.test(S) && !G ? ge(["mord", "cancel-lap"], [W], p) : ge(["mord"], [W], p);
+          return /cancel/.test(L) && (W.height = E.height, W.depth = E.depth), /cancel/.test(L) && !G ? ge(["mord", "cancel-lap"], [W], p) : ge(["mord"], [W], p);
         },
         mathmlBuilder: (m, p) => {
           let E;
-          const S = new he(m.label.includes("colorbox") ? "mpadded" : "menclose", [Dt(m.body, p)]);
+          const L = new he(m.label.includes("colorbox") ? "mpadded" : "menclose", [Dt(m.body, p)]);
           switch (m.label) {
             case "\\cancel":
-              S.setAttribute("notation", "updiagonalstrike");
+              L.setAttribute("notation", "updiagonalstrike");
               break;
             case "\\bcancel":
-              S.setAttribute("notation", "downdiagonalstrike");
+              L.setAttribute("notation", "downdiagonalstrike");
               break;
             case "\\phase":
-              S.setAttribute("notation", "phasorangle");
+              L.setAttribute("notation", "phasorangle");
               break;
             case "\\sout":
-              S.setAttribute("notation", "horizontalstrike");
+              L.setAttribute("notation", "horizontalstrike");
               break;
             case "\\fbox":
-              S.setAttribute("notation", "box");
+              L.setAttribute("notation", "box");
               break;
             case "\\angl":
-              S.setAttribute("notation", "actuarial");
+              L.setAttribute("notation", "actuarial");
               break;
             case "\\fcolorbox":
             case "\\colorbox":
-              if (E = p.fontMetrics().fboxsep * p.fontMetrics().ptPerEm, S.setAttribute("width", "+" + 2 * E + "pt"), S.setAttribute("height", "+" + 2 * E + "pt"), S.setAttribute("lspace", E + "pt"), S.setAttribute("voffset", E + "pt"), m.label === "\\fcolorbox") {
+              if (E = p.fontMetrics().fboxsep * p.fontMetrics().ptPerEm, L.setAttribute("width", "+" + 2 * E + "pt"), L.setAttribute("height", "+" + 2 * E + "pt"), L.setAttribute("lspace", E + "pt"), L.setAttribute("voffset", E + "pt"), m.label === "\\fcolorbox") {
                 const A = Math.max(
                   p.fontMetrics().fboxrule,
                   p.minRuleThickness
                 );
-                S.setAttribute("style", "border: " + be(A) + " solid " + m.borderColor);
+                L.setAttribute("style", "border: " + be(A) + " solid " + m.borderColor);
               }
               break;
             case "\\xcancel":
-              S.setAttribute("notation", "updiagonalstrike downdiagonalstrike");
+              L.setAttribute("notation", "updiagonalstrike downdiagonalstrike");
               break;
           }
-          return m.backgroundColor && S.setAttribute("mathbackground", m.backgroundColor), S;
+          return m.backgroundColor && L.setAttribute("mathbackground", m.backgroundColor), L;
         }
       }), ke({
         type: "enclose",
@@ -21104,13 +21104,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         argTypes: ["color", "color", "hbox"],
         handler(m, p, E) {
           let {
-            parser: S,
+            parser: L,
             funcName: A
           } = m;
           const I = ot(p[0], "color-token").color, k = ot(p[1], "color-token").color, G = p[2];
           return {
             type: "enclose",
-            mode: S.mode,
+            mode: L.mode,
             label: A,
             backgroundColor: k,
             borderColor: I,
@@ -21141,13 +21141,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           const A = p[0];
           return {
             type: "enclose",
             mode: E.mode,
-            label: S,
+            label: L,
             body: A
           };
         }
@@ -21159,14 +21159,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           E.mode === "math" && E.settings.reportNonstrict("mathVsSout", "LaTeX's \\sout works only in text mode");
           const A = p[0];
           return {
             type: "enclose",
             mode: E.mode,
-            label: S,
+            label: L,
             body: A
           };
         }
@@ -21193,14 +21193,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         let {
           type: p,
           names: E,
-          props: S,
+          props: L,
           handler: A,
           htmlBuilder: I,
           mathmlBuilder: k
         } = m;
         const G = {
           type: p,
-          numArgs: S.numArgs || 0,
+          numArgs: L.numArgs || 0,
           allowedInText: !1,
           numOptionalArgs: 0,
           handler: A
@@ -21214,8 +21214,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         R6[m] = p;
       }
       class F1 {
-        constructor(p, E, S) {
-          this.lexer = void 0, this.start = void 0, this.end = void 0, this.lexer = p, this.start = E, this.end = S;
+        constructor(p, E, L) {
+          this.lexer = void 0, this.start = void 0, this.end = void 0, this.lexer = p, this.start = E, this.end = L;
         }
         static range(p, E) {
           return E ? !p || !p.loc || !E.loc || p.loc.lexer !== E.loc.lexer ? null : new F1(p.loc.lexer, p.loc.start, E.loc.end) : p && p.loc;
@@ -21247,7 +21247,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
       }
       function Pr(m, p, E) {
         let {
-          hskipBeforeAndAfter: S,
+          hskipBeforeAndAfter: L,
           addJot: A,
           cols: I,
           arraystretch: k,
@@ -21315,7 +21315,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           body: Qe,
           cols: I,
           rowGaps: Pe,
-          hskipBeforeAndAfter: S,
+          hskipBeforeAndAfter: L,
           hLinesBeforeRow: dt,
           colSeparationType: G,
           tags: it,
@@ -21326,7 +21326,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         return m.slice(0, 1) === "d" ? "display" : "text";
       }
       const ur = function(m, p) {
-        let E, S;
+        let E, L;
         const A = m.body.length, I = m.hLinesBeforeRow;
         let k = 0;
         const G = new Array(A), W = [], Z = Math.max(
@@ -21357,9 +21357,9 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             depth: 0,
             pos: 0
           };
-          for (S = 0; S < xt.length; ++S) {
-            const Er = ht(xt[S], p);
-            Wt < Er.depth && (Wt = Er.depth), d1 < Er.height && (d1 = Er.height), g1.cells[S] = Er;
+          for (L = 0; L < xt.length; ++L) {
+            const Er = ht(xt[L], p);
+            Wt < Er.depth && (Wt = Er.depth), d1 < Er.height && (d1 = Er.height), g1.cells[L] = Er;
           }
           const vr = m.rowGaps[E];
           let Bn = 0;
@@ -21378,7 +21378,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               shift: d1
             });
           }
-        for (S = 0, h1 = 0; S < k || h1 < Rt.length; ++S, ++h1) {
+        for (L = 0, h1 = 0; L < k || h1 < Rt.length; ++L, ++h1) {
           var J6;
           let xt = Rt[h1], d1 = !0;
           for (; ((q1 = xt) == null ? void 0 : q1.type) === "separator"; ) {
@@ -21392,16 +21392,16 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               throw new a("Invalid separator type: " + xt.separator);
             h1++, xt = Rt[h1], d1 = !1;
           }
-          if (S >= k)
+          if (L >= k)
             continue;
           let Wt;
-          if (S > 0 || m.hskipBeforeAndAfter) {
+          if (L > 0 || m.hskipBeforeAndAfter) {
             var e5, t5;
             Wt = (e5 = (t5 = xt) == null ? void 0 : t5.pregap) != null ? e5 : ue, Wt !== 0 && (M1 = ge(["arraycolsep"], []), M1.style.width = be(Wt), _1.push(M1));
           }
           const g1 = [];
           for (E = 0; E < A; ++E) {
-            const Er = G[E], Fr = Er.cells[S];
+            const Er = G[E], Fr = Er.cells[L];
             if (!Fr)
               continue;
             const r5 = Er.pos - m1;
@@ -21415,7 +21415,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             positionType: "individualShift",
             children: g1
           }), Bn = ge(["col-align-" + (((J6 = xt) == null ? void 0 : J6.align) || "c")], [vr]);
-          if (_1.push(Bn), S < k - 1 || m.hskipBeforeAndAfter) {
+          if (_1.push(Bn), L < k - 1 || m.hskipBeforeAndAfter) {
             var gr, Ci;
             Wt = (gr = (Ci = xt) == null ? void 0 : Ci.postgap) != null ? gr : ue, Wt !== 0 && (M1 = ge(["arraycolsep"], []), M1.style.width = be(Wt), _1.push(M1));
           }
@@ -21458,12 +21458,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         l: "left ",
         r: "right "
       }, Y1 = function(m, p) {
-        const E = [], S = new he("mtd", [], ["mtr-glue"]), A = new he("mtd", [], ["mml-eqn-num"]);
+        const E = [], L = new he("mtd", [], ["mtr-glue"]), A = new he("mtd", [], ["mml-eqn-num"]);
         for (let ue = 0; ue < m.body.length; ue++) {
           const ce = m.body[ue], fe = [];
           for (let Qe = 0; Qe < ce.length; Qe++)
             fe.push(new he("mtd", [Dt(ce[Qe], p)]));
-          m.tags && m.tags[ue] && (fe.unshift(S), fe.push(S), m.leqno ? fe.unshift(A) : fe.push(A)), E.push(new he("mtr", fe));
+          m.tags && m.tags[ue] && (fe.unshift(L), fe.push(L), m.leqno ? fe.unshift(A) : fe.push(A)), E.push(new he("mtr", fe));
         }
         let I = new he("mtable", E);
         const k = m.arraystretch === 0.5 ? 0.1 : 0.16 + m.arraystretch - 1 + (m.addJot ? 0.09 : 0);
@@ -21495,13 +21495,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         return /[sd]/.test(Z) && I.setAttribute("rowlines", Z.trim()), G !== "" && (I = new he("menclose", [I]), I.setAttribute("notation", G.trim())), m.arraystretch && m.arraystretch < 1 && (I = new he("mstyle", [I]), I.setAttribute("scriptlevel", "1")), I;
       }, V4 = function(m, p) {
         m.envName.includes("ed") || Ei(m);
-        const E = [], S = m.envName === "split", A = Pr(m.parser, {
+        const E = [], L = m.envName === "split", A = Pr(m.parser, {
           cols: E,
           addJot: !0,
-          autoTag: S ? void 0 : bi(m.envName),
+          autoTag: L ? void 0 : bi(m.envName),
           emptySingleRow: !0,
           colSeparationType: m.envName.includes("at") ? "alignat" : "align",
-          maxNumCols: S ? 2 : void 0,
+          maxNumCols: L ? 2 : void 0,
           leqno: m.parser.settings.leqno
         }, "display");
         let I = 0, k = 0;
@@ -21593,7 +21593,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             Vmatrix: ["\\Vert", "\\Vert"]
           }[m.envName.replace("*", "")];
           let E = "c";
-          const S = {
+          const L = {
             hskipBeforeAndAfter: !1,
             cols: [{
               type: "align",
@@ -21605,13 +21605,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             if (k.consumeSpaces(), k.fetch().text === "[") {
               if (k.consume(), k.consumeSpaces(), E = k.fetch().text, !"lcr".includes(E))
                 throw new a("Expected l or c or r", k.nextToken);
-              k.consume(), k.consumeSpaces(), k.expect("]"), k.consume(), S.cols = [{
+              k.consume(), k.consumeSpaces(), k.expect("]"), k.consume(), L.cols = [{
                 type: "align",
                 align: E
               }];
             }
           }
-          const A = Pr(m.parser, S, F4(m.envName)), I = Math.max(0, ...A.body.map((k) => k.length));
+          const A = Pr(m.parser, L, F4(m.envName)), I = Math.max(0, ...A.body.map((k) => k.length));
           return A.cols = new Array(I).fill({
             type: "align",
             align: E
@@ -21791,7 +21791,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           const A = p[0];
           if (A.type !== "ordgroup")
@@ -21799,7 +21799,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let I = "";
           for (let k = 0; k < A.body.length; ++k)
             I += ot(A.body[k], "textord").text;
-          if (S === "\\begin") {
+          if (L === "\\begin") {
             if (!H6.hasOwnProperty(I))
               throw new a("No such environment: " + I, A);
             const k = H6[I], {
@@ -21825,11 +21825,11 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         }
       });
       const s8 = (m, p) => {
-        const E = m.font, S = p.withFont(E);
-        return ht(m.body, S);
+        const E = m.font, L = p.withFont(E);
+        return ht(m.body, L);
       }, l8 = (m, p) => {
-        const E = m.font, S = p.withFont(E);
-        return Dt(m.body, S);
+        const E = m.font, L = p.withFont(E);
+        return Dt(m.body, L);
       }, d3 = {
         "\\Bbb": "\\mathbb",
         "\\bold": "\\mathbf",
@@ -21858,9 +21858,9 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler: (m, p) => {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
-          const A = li(p[0]), I = S in d3 ? d3[S] : S;
+          const A = li(p[0]), I = L in d3 ? d3[L] : L;
           return {
             type: "font",
             mode: E.mode,
@@ -21878,18 +21878,18 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: E
           } = m;
-          const S = p[0];
+          const L = p[0];
           return {
             type: "mclass",
             mode: E.mode,
-            mclass: Vn(S),
+            mclass: Vn(L),
             body: [{
               type: "font",
               mode: E.mode,
               font: "boldsymbol",
-              body: S
+              body: L
             }],
-            isCharacterBox: f(S)
+            isCharacterBox: f(L)
           };
         }
       }), ke({
@@ -21900,7 +21900,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler: (m, p) => {
           let {
             parser: E,
-            funcName: S,
+            funcName: L,
             breakOnTokenText: A
           } = m;
           const {
@@ -21909,7 +21909,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return {
             type: "font",
             mode: I,
-            font: "math" + S.slice(1),
+            font: "math" + L.slice(1),
             body: {
               type: "ordgroup",
               mode: E.mode,
@@ -21919,9 +21919,9 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         }
       });
       const B4 = (m, p) => {
-        const E = p.style, S = E.fracNum(), A = E.fracDen();
+        const E = p.style, L = E.fracNum(), A = E.fracDen();
         let I;
-        I = p.havingStyle(S);
+        I = p.havingStyle(L);
         const k = ht(m.numer, I, p);
         if (m.continued) {
           const vt = 8.5 / p.fontMetrics().ptPerEm, m1 = 3.5 / p.fontMetrics().ptPerEm;
@@ -21979,20 +21979,20 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         if (!m.hasBarLine)
           E.setAttribute("linethickness", "0px");
         else if (m.barSize) {
-          const S = Ct(m.barSize, p);
-          E.setAttribute("linethickness", be(S));
+          const L = Ct(m.barSize, p);
+          E.setAttribute("linethickness", be(L));
         }
         if (m.leftDelim != null || m.rightDelim != null) {
-          const S = [];
+          const L = [];
           if (m.leftDelim != null) {
             const A = new he("mo", [new At(m.leftDelim.replace("\\", ""))]);
-            A.setAttribute("fence", "true"), S.push(A);
+            A.setAttribute("fence", "true"), L.push(A);
           }
-          if (S.push(E), m.rightDelim != null) {
+          if (L.push(E), m.rightDelim != null) {
             const A = new he("mo", [new At(m.rightDelim.replace("\\", ""))]);
-            A.setAttribute("fence", "true"), S.push(A);
+            A.setAttribute("fence", "true"), L.push(A);
           }
-          return y4(S);
+          return y4(L);
         }
         return E;
       }, k6 = (m, p) => p ? {
@@ -22020,11 +22020,11 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler: (m, p) => {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           const A = p[0], I = p[1];
           let k, G = null, W = null;
-          switch (S) {
+          switch (L) {
             case "\\cfrac":
             case "\\dfrac":
             case "\\frac":
@@ -22048,9 +22048,9 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             default:
               throw new Error("Unrecognized genfrac command");
           }
-          const Z = S === "\\cfrac";
+          const Z = L === "\\cfrac";
           let ie = null;
-          return Z || S.startsWith("\\d") ? ie = "display" : S.startsWith("\\t") && (ie = "text"), k6({
+          return Z || L.startsWith("\\d") ? ie = "display" : L.startsWith("\\t") && (ie = "text"), k6({
             type: "genfrac",
             mode: E.mode,
             numer: A,
@@ -22073,7 +22073,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: p,
             funcName: E,
-            token: S
+            token: L
           } = m, A;
           switch (E) {
             case "\\over":
@@ -22098,7 +22098,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             type: "infix",
             mode: p.mode,
             replaceWith: A,
-            token: S
+            token: L
           };
         }
       });
@@ -22116,7 +22116,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: E
           } = m;
-          const S = p[4], A = p[5], I = li(p[0]), k = I.type === "atom" && I.family === "open" ? P6(I.text) : null, G = li(p[1]), W = G.type === "atom" && G.family === "close" ? P6(G.text) : null, Z = ot(p[2], "size");
+          const L = p[4], A = p[5], I = li(p[0]), k = I.type === "atom" && I.family === "open" ? P6(I.text) : null, G = li(p[1]), W = G.type === "atom" && G.family === "close" ? P6(G.text) : null, Z = ot(p[2], "size");
           let ie, ue = null;
           Z.isBlank ? ie = !0 : (ue = Z.value, ie = ue.number > 0);
           let ce = null, fe = p[3];
@@ -22130,7 +22130,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return k6({
             type: "genfrac",
             mode: E.mode,
-            numer: S,
+            numer: L,
             denom: A,
             continued: !1,
             hasBarLine: ie,
@@ -22148,7 +22148,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             parser: E,
-            funcName: S,
+            funcName: L,
             token: A
           } = m;
           return {
@@ -22167,7 +22167,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler: (m, p) => {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           const A = p[0], I = ot(p[1], "infix").size;
           if (!I)
@@ -22188,8 +22188,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
       });
       const F6 = (m, p) => {
         const E = p.style;
-        let S, A;
-        m.type === "supsub" ? (S = m.sup ? ht(m.sup, p.havingStyle(E.sup()), p) : ht(m.sub, p.havingStyle(E.sub()), p), A = ot(m.base, "horizBrace")) : A = ot(m, "horizBrace");
+        let L, A;
+        m.type === "supsub" ? (L = m.sup ? ht(m.sup, p.havingStyle(E.sup()), p) : ht(m.sub, p.havingStyle(E.sub()), p), A = ot(m.base, "horizBrace")) : A = ot(m, "horizBrace");
         const I = ht(A.base, p.havingBaseStyle(re.DISPLAY)), k = Hr(A, p);
         let G;
         if (A.isOver ? G = _t({
@@ -22219,7 +22219,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             type: "elem",
             elem: I
           }]
-        }), S) {
+        }), L) {
           const W = ge(["minner", A.isOver ? "mover" : "munder"], [G], p);
           A.isOver ? G = _t({
             positionType: "firstBaseline",
@@ -22231,14 +22231,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               size: 0.2
             }, {
               type: "elem",
-              elem: S
+              elem: L
             }]
           }) : G = _t({
             positionType: "bottom",
-            positionData: W.depth + 0.2 + S.height + S.depth,
+            positionData: W.depth + 0.2 + L.height + L.depth,
             children: [{
               type: "elem",
-              elem: S
+              elem: L
             }, {
               type: "kern",
               size: 0.2
@@ -22257,13 +22257,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           return {
             type: "horizBrace",
             mode: E.mode,
-            label: S,
-            isOver: S.includes("\\over"),
+            label: L,
+            isOver: L.includes("\\over"),
             base: p[0]
           };
         },
@@ -22282,7 +22282,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: E
           } = m;
-          const S = p[1], A = ot(p[0], "url").url;
+          const L = p[1], A = ot(p[0], "url").url;
           return E.settings.isTrusted({
             command: "\\href",
             url: A
@@ -22290,7 +22290,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             type: "href",
             mode: E.mode,
             href: A,
-            body: Jt(S)
+            body: Jt(L)
           } : E.formatUnsupportedCmd("\\href");
         },
         htmlBuilder: (m, p) => {
@@ -22311,15 +22311,15 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: E
           } = m;
-          const S = ot(p[0], "url").url;
+          const L = ot(p[0], "url").url;
           if (!E.settings.isTrusted({
             command: "\\url",
-            url: S
+            url: L
           }))
             return E.formatUnsupportedCmd("\\url");
           const A = [];
-          for (let k = 0; k < S.length; k++) {
-            let G = S[k];
+          for (let k = 0; k < L.length; k++) {
+            let G = L[k];
             G === "~" && (G = "\\textasciitilde"), A.push({
               type: "textord",
               mode: "text",
@@ -22335,7 +22335,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return {
             type: "href",
             mode: E.mode,
-            href: S,
+            href: L,
             body: Jt(I)
           };
         }
@@ -22372,14 +22372,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler: (m, p) => {
           let {
             parser: E,
-            funcName: S,
+            funcName: L,
             token: A
           } = m;
           const I = ot(p[0], "raw").string, k = p[1];
           E.settings.strict && E.settings.reportNonstrict("htmlExtension", "HTML extension is disabled on strict mode");
           let G;
           const W = {};
-          switch (S) {
+          switch (L) {
             case "\\htmlClass":
               W.class = I, G = {
                 command: "\\htmlClass",
@@ -22421,12 +22421,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             mode: E.mode,
             attributes: W,
             body: Jt(k)
-          } : E.formatUnsupportedCmd(S);
+          } : E.formatUnsupportedCmd(L);
         },
         htmlBuilder: (m, p) => {
-          const E = zt(m.body, p, !1), S = ["enclosing"];
-          m.attributes.class && S.push(...m.attributes.class.trim().split(/\s+/));
-          const A = ge(S, E, p);
+          const E = zt(m.body, p, !1), L = ["enclosing"];
+          m.attributes.class && L.push(...m.attributes.class.trim().split(/\s+/));
+          const A = ge(L, E, p);
           for (const I in m.attributes)
             I !== "class" && m.attributes.hasOwnProperty(I) && A.setAttribute(I, m.attributes[I]);
           return A;
@@ -22483,7 +22483,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         allowedInText: !1,
         handler: (m, p, E) => {
           let {
-            parser: S
+            parser: L
           } = m, A = {
             number: 0,
             unit: "em"
@@ -22520,38 +22520,38 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             }
           }
           const W = ot(p[0], "url").url;
-          return G === "" && (G = W, G = G.replace(/^.*[\\/]/, ""), G = G.substring(0, G.lastIndexOf("."))), S.settings.isTrusted({
+          return G === "" && (G = W, G = G.replace(/^.*[\\/]/, ""), G = G.substring(0, G.lastIndexOf("."))), L.settings.isTrusted({
             command: "\\includegraphics",
             url: W
           }) ? {
             type: "includegraphics",
-            mode: S.mode,
+            mode: L.mode,
             alt: G,
             width: A,
             height: I,
             totalheight: k,
             src: W
-          } : S.formatUnsupportedCmd("\\includegraphics");
+          } : L.formatUnsupportedCmd("\\includegraphics");
         },
         htmlBuilder: (m, p) => {
           const E = Ct(m.height, p);
-          let S = 0;
-          m.totalheight.number > 0 && (S = Ct(m.totalheight, p) - E);
+          let L = 0;
+          m.totalheight.number > 0 && (L = Ct(m.totalheight, p) - E);
           let A = 0;
           m.width.number > 0 && (A = Ct(m.width, p));
           const I = {
-            height: be(E + S)
+            height: be(E + L)
           };
-          A > 0 && (I.width = be(A)), S > 0 && (I.verticalAlign = be(-S));
+          A > 0 && (I.width = be(A)), L > 0 && (I.verticalAlign = be(-L));
           const k = new c2(m.src, m.alt, I);
-          return k.height = E, k.depth = S, k;
+          return k.height = E, k.depth = L, k;
         },
         mathmlBuilder: (m, p) => {
           const E = new he("mglyph", []);
           E.setAttribute("alt", m.alt);
-          const S = Ct(m.height, p);
+          const L = Ct(m.height, p);
           let A = 0;
-          if (m.totalheight.number > 0 && (A = Ct(m.totalheight, p) - S, E.setAttribute("valign", be(-A))), E.setAttribute("height", be(S + A)), m.width.number > 0) {
+          if (m.totalheight.number > 0 && (A = Ct(m.totalheight, p) - L, E.setAttribute("valign", be(-A))), E.setAttribute("height", be(L + A)), m.width.number > 0) {
             const I = Ct(m.width, p);
             E.setAttribute("width", be(I));
           }
@@ -22567,12 +22567,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           const A = ot(p[0], "size");
           if (E.settings.strict) {
-            const I = S[1] === "m", k = A.value.unit === "mu";
-            I ? (k || E.settings.reportNonstrict("mathVsTextUnits", "LaTeX's " + S + " supports only mu units, " + ("not " + A.value.unit + " units")), E.mode !== "math" && E.settings.reportNonstrict("mathVsTextUnits", "LaTeX's " + S + " works only in math mode")) : k && E.settings.reportNonstrict("mathVsTextUnits", "LaTeX's " + S + " doesn't support mu units");
+            const I = L[1] === "m", k = A.value.unit === "mu";
+            I ? (k || E.settings.reportNonstrict("mathVsTextUnits", "LaTeX's " + L + " supports only mu units, " + ("not " + A.value.unit + " units")), E.mode !== "math" && E.settings.reportNonstrict("mathVsTextUnits", "LaTeX's " + L + " works only in math mode")) : k && E.settings.reportNonstrict("mathVsTextUnits", "LaTeX's " + L + " doesn't support mu units");
           }
           return {
             type: "kern",
@@ -22595,29 +22595,29 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler: (m, p) => {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           const A = p[0];
           return {
             type: "lap",
             mode: E.mode,
-            alignment: S.slice(5),
+            alignment: L.slice(5),
             body: A
           };
         },
         htmlBuilder: (m, p) => {
           let E;
           m.alignment === "clap" ? (E = ge([], [ht(m.body, p)]), E = ge(["inner"], [E], p)) : E = ge(["inner"], [ht(m.body, p)]);
-          const S = ge(["fix"], []);
-          let A = ge([m.alignment], [E, S], p);
+          const L = ge(["fix"], []);
+          let A = ge([m.alignment], [E, L], p);
           const I = ge(["strut"]);
           return I.style.height = be(A.height + A.depth), A.depth && (I.style.verticalAlign = be(-A.depth)), A.children.unshift(I), A = ge(["thinbox"], [A], p), ge(["mord", "vbox"], [A], p);
         },
         mathmlBuilder: (m, p) => {
           const E = new he("mpadded", [Dt(m.body, p)]);
           if (m.alignment !== "rlap") {
-            const S = m.alignment === "llap" ? "-1" : "-0.5";
-            E.setAttribute("lspace", S + "width");
+            const L = m.alignment === "llap" ? "-1" : "-0.5";
+            E.setAttribute("lspace", L + "width");
           }
           return E.setAttribute("width", "0px"), E;
         }
@@ -22630,14 +22630,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             funcName: E,
-            parser: S
+            parser: L
           } = m;
-          const A = S.mode;
-          S.switchMode("math");
-          const I = E === "\\(" ? "\\)" : "$", k = S.parseExpression(!1, I);
-          return S.expect(I), S.switchMode(A), {
+          const A = L.mode;
+          L.switchMode("math");
+          const I = E === "\\(" ? "\\)" : "$", k = L.parseExpression(!1, I);
+          return L.expect(I), L.switchMode(A), {
             type: "styling",
-            mode: S.mode,
+            mode: L.mode,
             style: "text",
             resetFont: !0,
             body: k
@@ -22686,41 +22686,41 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           };
         },
         htmlBuilder: (m, p) => {
-          const E = V6(m, p), S = zt(E, p, !1);
-          return $1(S);
+          const E = V6(m, p), L = zt(E, p, !1);
+          return $1(L);
         },
         mathmlBuilder: (m, p) => {
           const E = V6(m, p);
           return mr(E, p);
         }
       });
-      const Si = (m, p, E, S, A, I, k) => {
+      const Si = (m, p, E, L, A, I, k) => {
         m = ge([], [m]);
         const G = E && f(E);
         let W, Z;
         if (p) {
-          const ce = ht(p, S.havingStyle(A.sup()), S);
+          const ce = ht(p, L.havingStyle(A.sup()), L);
           Z = {
             elem: ce,
-            kern: Math.max(S.fontMetrics().bigOpSpacing1, S.fontMetrics().bigOpSpacing3 - ce.depth)
+            kern: Math.max(L.fontMetrics().bigOpSpacing1, L.fontMetrics().bigOpSpacing3 - ce.depth)
           };
         }
         if (E) {
-          const ce = ht(E, S.havingStyle(A.sub()), S);
+          const ce = ht(E, L.havingStyle(A.sub()), L);
           W = {
             elem: ce,
-            kern: Math.max(S.fontMetrics().bigOpSpacing2, S.fontMetrics().bigOpSpacing4 - ce.height)
+            kern: Math.max(L.fontMetrics().bigOpSpacing2, L.fontMetrics().bigOpSpacing4 - ce.height)
           };
         }
         let ie;
         if (Z && W) {
-          const ce = S.fontMetrics().bigOpSpacing5 + W.elem.height + W.elem.depth + W.kern + m.depth + k;
+          const ce = L.fontMetrics().bigOpSpacing5 + W.elem.height + W.elem.depth + W.kern + m.depth + k;
           ie = _t({
             positionType: "bottom",
             positionData: ce,
             children: [{
               type: "kern",
-              size: S.fontMetrics().bigOpSpacing5
+              size: L.fontMetrics().bigOpSpacing5
             }, {
               type: "elem",
               elem: W.elem,
@@ -22740,7 +22740,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               marginLeft: be(I)
             }, {
               type: "kern",
-              size: S.fontMetrics().bigOpSpacing5
+              size: L.fontMetrics().bigOpSpacing5
             }]
           });
         } else if (W) {
@@ -22750,7 +22750,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             positionData: ce,
             children: [{
               type: "kern",
-              size: S.fontMetrics().bigOpSpacing5
+              size: L.fontMetrics().bigOpSpacing5
             }, {
               type: "elem",
               elem: W.elem,
@@ -22780,20 +22780,20 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               marginLeft: be(I)
             }, {
               type: "kern",
-              size: S.fontMetrics().bigOpSpacing5
+              size: L.fontMetrics().bigOpSpacing5
             }]
           });
         } else
           return m;
         const ue = [ie];
         if (W && I !== 0 && !G) {
-          const ce = ge(["mspace"], [], S);
+          const ce = ge(["mspace"], [], L);
           ce.style.marginRight = be(I), ue.unshift(ce);
         }
-        return ge(["mop", "op-limits"], ue, S);
+        return ge(["mop", "op-limits"], ue, L);
       }, hr = /* @__PURE__ */ new Set(["\\smallint"]), B6 = (m, p) => {
-        let E, S, A = !1, I;
-        m.type === "supsub" ? (E = m.sup, S = m.sub, I = ot(m.base, "op"), A = !0) : I = ot(m, "op");
+        let E, L, A = !1, I;
+        m.type === "supsub" ? (E = m.sup, L = m.sub, I = ot(m.base, "op"), A = !0) : I = ot(m, "op");
         const k = p.style;
         let G = !1;
         k.size === re.DISPLAY.size && I.symbol && !hr.has(I.name) && (G = !0);
@@ -22830,7 +22830,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           var ce;
           ie = (W.height - W.depth) / 2 - p.fontMetrics().axisHeight, ue = (ce = W.italic) != null ? ce : 0;
         }
-        return A ? Si(W, E, S, p, k, ue, ie) : (ie && (W.style.position = "relative", W.style.top = be(ie)), W);
+        return A ? Si(W, E, L, p, k, ue, ie) : (ie && (W.style.position = "relative", W.style.top = be(ie)), W);
       }, d8 = (m, p) => {
         let E;
         if (m.symbol)
@@ -22839,8 +22839,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           E = new he("mo", P1(m.body, p));
         else {
           E = new he("mi", [new At(m.name.slice(1))]);
-          const S = new he("mo", [j1("\u2061", "text")]);
-          m.parentIsSupSub ? E = new he("mrow", [E, S]) : E = Fn([E, S]);
+          const L = new he("mo", [j1("\u2061", "text")]);
+          m.parentIsSupSub ? E = new he("mrow", [E, L]) : E = Fn([E, L]);
         }
         return E;
       }, U6 = {
@@ -22864,8 +22864,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler: (m, p) => {
           let {
             parser: E,
-            funcName: S
-          } = m, A = S;
+            funcName: L
+          } = m, A = L;
           return A.length === 1 && (A = U6[A]), {
             type: "op",
             mode: E.mode,
@@ -22886,14 +22886,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: E
           } = m;
-          const S = p[0];
+          const L = p[0];
           return {
             type: "op",
             mode: E.mode,
             limits: !1,
             parentIsSupSub: !1,
             symbol: !1,
-            body: Jt(S)
+            body: Jt(L)
           };
         }
       });
@@ -22950,20 +22950,20 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: p,
             funcName: E
-          } = m, S = E;
-          return S.length === 1 && (S = T8[S]), {
+          } = m, L = E;
+          return L.length === 1 && (L = T8[L]), {
             type: "op",
             mode: p.mode,
             limits: !1,
             parentIsSupSub: !1,
             symbol: !0,
-            name: S
+            name: L
           };
         }
       });
       const G6 = (m, p) => {
-        let E, S, A = !1, I;
-        m.type === "supsub" ? (E = m.sup, S = m.sub, I = ot(m.base, "operatorname"), A = !0) : I = ot(m, "operatorname");
+        let E, L, A = !1, I;
+        m.type === "supsub" ? (E = m.sup, L = m.sub, I = ot(m.base, "operatorname"), A = !0) : I = ot(m, "operatorname");
         let k;
         if (I.body.length > 0) {
           const G = I.body.map((Z) => {
@@ -22981,7 +22981,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           k = ge(["mop"], W, p);
         } else
           k = ge(["mop"], [], p);
-        return A ? Si(k, E, S, p, p.style, 0, 0) : k;
+        return A ? Si(k, E, L, p, p.style, 0, 0) : k;
       };
       ke({
         type: "operatorname",
@@ -22990,21 +22990,21 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler: (m, p) => {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           const A = p[0];
           return {
             type: "operatorname",
             mode: E.mode,
             body: Jt(A),
-            alwaysHandleSupSub: S === "\\operatornamewithlimits",
+            alwaysHandleSupSub: L === "\\operatornamewithlimits",
             limits: !1,
             parentIsSupSub: !1
           };
         },
         htmlBuilder: G6,
         mathmlBuilder: (m, p) => {
-          let E = P1(m.body, p.withFont("mathrm")), S = !0;
+          let E = P1(m.body, p.withFont("mathrm")), L = !0;
           for (let k = 0; k < E.length; k++) {
             const G = E[k];
             if (!(G instanceof on))
@@ -23017,16 +23017,16 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
                     break;
                   case "mo": {
                     const W = G.children[0];
-                    G.children.length === 1 && W instanceof At ? W.text = W.text.replace(/\u2212/, "-").replace(/\u2217/, "*") : S = !1;
+                    G.children.length === 1 && W instanceof At ? W.text = W.text.replace(/\u2212/, "-").replace(/\u2217/, "*") : L = !1;
                     break;
                   }
                   default:
-                    S = !1;
+                    L = !1;
                 }
               else
-                S = !1;
+                L = !1;
           }
-          if (S) {
+          if (L) {
             const k = E.map((G) => G.toText()).join("");
             E = [new At(k)];
           }
@@ -23051,15 +23051,15 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: E
           } = m;
-          const S = p[0];
+          const L = p[0];
           return {
             type: "overline",
             mode: E.mode,
-            body: S
+            body: L
           };
         },
         htmlBuilder(m, p) {
-          const E = ht(m.body, p.havingCrampedStyle()), S = Nr("overline-line", p), A = p.fontMetrics().defaultRuleThickness, I = _t({
+          const E = ht(m.body, p.havingCrampedStyle()), L = Nr("overline-line", p), A = p.fontMetrics().defaultRuleThickness, I = _t({
             positionType: "firstBaseline",
             children: [{
               type: "elem",
@@ -23069,7 +23069,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               size: 3 * A
             }, {
               type: "elem",
-              elem: S
+              elem: L
             }, {
               type: "kern",
               size: A
@@ -23080,8 +23080,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         mathmlBuilder(m, p) {
           const E = new he("mo", [new At("\u203E")]);
           E.setAttribute("stretchy", "true");
-          const S = new he("mover", [Dt(m.body, p), E]);
-          return S.setAttribute("accent", "true"), S;
+          const L = new he("mover", [Dt(m.body, p), E]);
+          return L.setAttribute("accent", "true"), L;
         }
       }), ke({
         type: "phantom",
@@ -23092,11 +23092,11 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: E
           } = m;
-          const S = p[0];
+          const L = p[0];
           return {
             type: "phantom",
             mode: E.mode,
-            body: Jt(S)
+            body: Jt(L)
           };
         },
         htmlBuilder: (m, p) => {
@@ -23116,19 +23116,19 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: E
           } = m;
-          const S = p[0];
+          const L = p[0];
           return {
             type: "vphantom",
             mode: E.mode,
-            body: S
+            body: L
           };
         },
         htmlBuilder: (m, p) => {
-          const E = ge(["inner"], [ht(m.body, p.withPhantom())]), S = ge(["fix"], []);
-          return ge(["mord", "rlap"], [E, S], p);
+          const E = ge(["inner"], [ht(m.body, p.withPhantom())]), L = ge(["fix"], []);
+          return ge(["mord", "rlap"], [E, L], p);
         },
         mathmlBuilder: (m, p) => {
-          const E = P1(Jt(m.body), p), S = new he("mphantom", E), A = new he("mpadded", [S]);
+          const E = P1(Jt(m.body), p), L = new he("mphantom", E), A = new he("mpadded", [L]);
           return A.setAttribute("width", "0px"), A;
         }
       }), ke({
@@ -23141,19 +23141,19 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           let {
             parser: E
           } = m;
-          const S = ot(p[0], "size").value, A = p[1];
+          const L = ot(p[0], "size").value, A = p[1];
           return {
             type: "raisebox",
             mode: E.mode,
-            dy: S,
+            dy: L,
             body: A
           };
         },
         htmlBuilder(m, p) {
-          const E = ht(m.body, p), S = Ct(m.dy, p);
+          const E = ht(m.body, p), L = Ct(m.dy, p);
           return _t({
             positionType: "shift",
-            positionData: -S,
+            positionData: -L,
             children: [{
               type: "elem",
               elem: E
@@ -23161,8 +23161,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           });
         },
         mathmlBuilder(m, p) {
-          const E = new he("mpadded", [Dt(m.body, p)]), S = m.dy.number + m.dy.unit;
-          return E.setAttribute("voffset", S), E;
+          const E = new he("mpadded", [Dt(m.body, p)]), L = m.dy.number + m.dy.unit;
+          return E.setAttribute("voffset", L), E;
         }
       }), ke({
         type: "internal",
@@ -23189,35 +23189,35 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         argTypes: ["size", "size", "size"],
         handler(m, p, E) {
           let {
-            parser: S
+            parser: L
           } = m;
           const A = E[0], I = ot(p[0], "size"), k = ot(p[1], "size");
           return {
             type: "rule",
-            mode: S.mode,
+            mode: L.mode,
             shift: A && ot(A, "size").value,
             width: I.value,
             height: k.value
           };
         },
         htmlBuilder(m, p) {
-          const E = ge(["mord", "rule"], [], p), S = Ct(m.width, p), A = Ct(m.height, p), I = m.shift ? Ct(m.shift, p) : 0;
-          return E.style.borderRightWidth = be(S), E.style.borderTopWidth = be(A), E.style.bottom = be(I), E.width = S, E.height = A + I, E.depth = -I, E.maxFontSize = A * 1.125 * p.sizeMultiplier, E;
+          const E = ge(["mord", "rule"], [], p), L = Ct(m.width, p), A = Ct(m.height, p), I = m.shift ? Ct(m.shift, p) : 0;
+          return E.style.borderRightWidth = be(L), E.style.borderTopWidth = be(A), E.style.bottom = be(I), E.width = L, E.height = A + I, E.depth = -I, E.maxFontSize = A * 1.125 * p.sizeMultiplier, E;
         },
         mathmlBuilder(m, p) {
-          const E = Ct(m.width, p), S = Ct(m.height, p), A = m.shift ? Ct(m.shift, p) : 0, I = p.color && p.getColor() || "black", k = new he("mspace");
-          k.setAttribute("mathbackground", I), k.setAttribute("width", be(E)), k.setAttribute("height", be(S));
+          const E = Ct(m.width, p), L = Ct(m.height, p), A = m.shift ? Ct(m.shift, p) : 0, I = p.color && p.getColor() || "black", k = new he("mspace");
+          k.setAttribute("mathbackground", I), k.setAttribute("width", be(E)), k.setAttribute("height", be(L));
           const G = new he("mpadded", [k]);
           return A >= 0 ? G.setAttribute("height", be(A)) : (G.setAttribute("height", be(A)), G.setAttribute("depth", be(-A))), G.setAttribute("voffset", be(A)), G;
         }
       });
       function z6(m, p, E) {
-        const S = zt(m, p, !1), A = p.sizeMultiplier / E.sizeMultiplier;
-        for (let I = 0; I < S.length; I++) {
-          const k = S[I].classes.indexOf("sizing");
-          k < 0 ? Array.prototype.push.apply(S[I].classes, p.sizingClasses(E)) : S[I].classes[k + 1] === "reset-size" + p.size && (S[I].classes[k + 1] = "reset-size" + E.size), S[I].height *= A, S[I].depth *= A;
+        const L = zt(m, p, !1), A = p.sizeMultiplier / E.sizeMultiplier;
+        for (let I = 0; I < L.length; I++) {
+          const k = L[I].classes.indexOf("sizing");
+          k < 0 ? Array.prototype.push.apply(L[I].classes, p.sizingClasses(E)) : L[I].classes[k + 1] === "reset-size" + p.size && (L[I].classes[k + 1] = "reset-size" + E.size), L[I].height *= A, L[I].depth *= A;
         }
-        return $1(S);
+        return $1(L);
       }
       const v2 = ["\\tiny", "\\sixptsize", "\\scriptsize", "\\footnotesize", "\\small", "\\normalsize", "\\large", "\\Large", "\\LARGE", "\\huge", "\\Huge"];
       ke({
@@ -23228,14 +23228,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler: (m, p) => {
           let {
             breakOnTokenText: E,
-            funcName: S,
+            funcName: L,
             parser: A
           } = m;
           const I = A.parseExpression(!1, E);
           return {
             type: "sizing",
             mode: A.mode,
-            size: v2.indexOf(S) + 1,
+            size: v2.indexOf(L) + 1,
             body: I
           };
         },
@@ -23244,7 +23244,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return z6(m.body, E, p);
         },
         mathmlBuilder: (m, p) => {
-          const E = p.havingSize(m.size), S = P1(m.body, E), A = new he("mstyle", S);
+          const E = p.havingSize(m.size), L = P1(m.body, E), A = new he("mstyle", L);
           return A.setAttribute("mathsize", be(E.sizeMultiplier)), A;
         }
       }), ke({
@@ -23255,7 +23255,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         allowedInText: !0,
         handler: (m, p, E) => {
           let {
-            parser: S
+            parser: L
           } = m, A = !1, I = !1;
           const k = E[0] && ot(E[0], "ordgroup");
           if (k) {
@@ -23276,7 +23276,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           const G = p[0];
           return {
             type: "smash",
-            mode: S.mode,
+            mode: L.mode,
             body: G,
             smashHeight: A,
             smashDepth: I
@@ -23291,14 +23291,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           if (E.children)
             for (let A = 0; A < E.children.length; A++)
               m.smashHeight && (E.children[A].height = 0), m.smashDepth && (E.children[A].depth = 0);
-          const S = _t({
+          const L = _t({
             positionType: "firstBaseline",
             children: [{
               type: "elem",
               elem: E
             }]
           });
-          return ge(["mord"], [S], p);
+          return ge(["mord"], [L], p);
         },
         mathmlBuilder: (m, p) => {
           const E = new he("mpadded", [Dt(m.body, p)]);
@@ -23311,12 +23311,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         numOptionalArgs: 1,
         handler(m, p, E) {
           let {
-            parser: S
+            parser: L
           } = m;
           const A = E[0], I = p[0];
           return {
             type: "sqrt",
-            mode: S.mode,
+            mode: L.mode,
             body: I,
             index: A
           };
@@ -23369,9 +23369,9 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         mathmlBuilder(m, p) {
           const {
             body: E,
-            index: S
+            index: L
           } = m;
-          return S ? new he("mroot", [Dt(E, p), Dt(S, p)]) : new he("msqrt", [Dt(E, p)]);
+          return L ? new he("mroot", [Dt(E, p), Dt(L, p)]) : new he("msqrt", [Dt(E, p)]);
         }
       });
       const Li = {
@@ -23392,10 +23392,10 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             breakOnTokenText: E,
-            funcName: S,
+            funcName: L,
             parser: A
           } = m;
-          const I = A.parseExpression(!0, E), k = S.slice(1, S.length - 5);
+          const I = A.parseExpression(!0, E), k = L.slice(1, L.length - 5);
           if (!q6(k))
             throw new Error("Unknown style: " + k);
           return {
@@ -23407,14 +23407,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         },
         htmlBuilder(m, p) {
           const E = Li[m.style];
-          let S = p.havingStyle(E);
-          return m.resetFont && (S = S.withFont("")), z6(m.body, S, p);
+          let L = p.havingStyle(E);
+          return m.resetFont && (L = L.withFont("")), z6(m.body, L, p);
         },
         mathmlBuilder(m, p) {
           const E = Li[m.style];
-          let S = p.havingStyle(E);
-          m.resetFont && (S = S.withFont(""));
-          const A = P1(m.body, S), I = new he("mstyle", A), G = {
+          let L = p.havingStyle(E);
+          m.resetFont && (L = L.withFont(""));
+          const A = P1(m.body, L), I = new he("mstyle", A), G = {
             display: ["0", "true"],
             text: ["0", "false"],
             script: ["1", "false"],
@@ -23434,14 +23434,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           if (E)
             return E(m, p);
           const {
-            base: S,
+            base: L,
             sup: A,
             sub: I
-          } = m, k = ht(S, p);
+          } = m, k = ht(L, p);
           let G, W;
           const Z = p.fontMetrics();
           let ie = 0, ue = 0;
-          const ce = S && f(S);
+          const ce = L && f(L);
           if (A) {
             const Rt = p.havingStyle(p.style.sup());
             G = ht(A, Rt, p), ce || (ie = k.height - Rt.fontMetrics().supDrop * Rt.sizeMultiplier / p.sizeMultiplier);
@@ -23513,13 +23513,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return ge([m1], [k, ge(["msupsub"], [vt])], p);
         },
         mathmlBuilder(m, p) {
-          let E = !1, S, A;
-          m.base && m.base.type === "horizBrace" && (A = !!m.sup, A === m.base.isOver && (E = !0, S = m.base.isOver)), m.base && (m.base.type === "op" || m.base.type === "operatorname") && (m.base.parentIsSupSub = !0);
+          let E = !1, L, A;
+          m.base && m.base.type === "horizBrace" && (A = !!m.sup, A === m.base.isOver && (E = !0, L = m.base.isOver)), m.base && (m.base.type === "op" || m.base.type === "operatorname") && (m.base.parentIsSupSub = !0);
           const I = [Dt(m.base, p)];
           m.sub && I.push(Dt(m.sub, p)), m.sup && I.push(Dt(m.sup, p));
           let k;
           if (E)
-            k = S ? "mover" : "munder";
+            k = L ? "mover" : "munder";
           else if (m.sub)
             if (m.sup) {
               const G = m.base;
@@ -23542,8 +23542,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         mathmlBuilder(m, p) {
           const E = new he("mo", [j1(m.text, m.mode)]);
           if (m.family === "bin") {
-            const S = p1(m, p);
-            S === "bold-italic" && E.setAttribute("mathvariant", S);
+            const L = p1(m, p);
+            L === "bold-italic" && E.setAttribute("mathvariant", L);
           } else
             m.family === "punct" ? E.setAttribute("separator", "true") : (m.family === "open" || m.family === "close") && E.setAttribute("stretchy", "false");
           return E;
@@ -23560,8 +23560,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return nn(m, p);
         },
         mathmlBuilder(m, p) {
-          const E = new he("mi", [j1(m.text, m.mode, p)]), S = p1(m, p) || "italic";
-          return S !== G4[E.type] && E.setAttribute("mathvariant", S), E;
+          const E = new he("mi", [j1(m.text, m.mode, p)]), L = p1(m, p) || "italic";
+          return L !== G4[E.type] && E.setAttribute("mathvariant", L), E;
         }
       }), kn({
         type: "textord",
@@ -23569,9 +23569,9 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return nn(m, p);
         },
         mathmlBuilder(m, p) {
-          const E = j1(m.text, m.mode, p), S = p1(m, p) || "normal";
+          const E = j1(m.text, m.mode, p), L = p1(m, p) || "normal";
           let A;
-          return m.mode === "text" ? A = new he("mtext", [E]) : /[0-9]/.test(m.text) ? A = new he("mn", [E]) : m.text === "\\prime" ? A = new he("mo", [E]) : A = new he("mi", [E]), S !== G4[A.type] && A.setAttribute("mathvariant", S), A;
+          return m.mode === "text" ? A = new he("mtext", [E]) : /[0-9]/.test(m.text) ? A = new he("mn", [E]) : m.text === "\\prime" ? A = new he("mo", [E]) : A = new he("mi", [E]), L !== G4[A.type] && A.setAttribute("mathvariant", L), A;
         }
       });
       const T3 = {
@@ -23594,8 +23594,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           if (z4.hasOwnProperty(m.text)) {
             const E = z4[m.text].className || "";
             if (m.mode === "text") {
-              const S = nn(m, p);
-              return S.classes.push(E), S;
+              const L = nn(m, p);
+              return L.classes.push(E), L;
             } else
               return ge(["mspace", E], [Qr(m.text, m.mode, p)], p);
           } else {
@@ -23673,19 +23673,19 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         handler(m, p) {
           let {
             parser: E,
-            funcName: S
+            funcName: L
           } = m;
           const A = p[0];
           return {
             type: "text",
             mode: E.mode,
             body: Jt(A),
-            font: S
+            font: L
           };
         },
         htmlBuilder(m, p) {
-          const E = W6(m, p), S = zt(m.body, E, !0);
-          return ge(["mord", "text"], S, E);
+          const E = W6(m, p), L = zt(m.body, E, !0);
+          return ge(["mord", "text"], L, E);
         },
         mathmlBuilder(m, p) {
           const E = W6(m, p);
@@ -23707,7 +23707,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           };
         },
         htmlBuilder(m, p) {
-          const E = ht(m.body, p), S = Nr("underline-line", p), A = p.fontMetrics().defaultRuleThickness, I = _t({
+          const E = ht(m.body, p), L = Nr("underline-line", p), A = p.fontMetrics().defaultRuleThickness, I = _t({
             positionType: "top",
             positionData: E.height,
             children: [{
@@ -23715,7 +23715,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               size: A
             }, {
               type: "elem",
-              elem: S
+              elem: L
             }, {
               type: "kern",
               size: 3 * A
@@ -23729,8 +23729,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         mathmlBuilder(m, p) {
           const E = new he("mo", [new At("\u203E")]);
           E.setAttribute("stretchy", "true");
-          const S = new he("munder", [Dt(m.body, p), E]);
-          return S.setAttribute("accentunder", "true"), S;
+          const L = new he("munder", [Dt(m.body, p), E]);
+          return L.setAttribute("accentunder", "true"), L;
         }
       }), ke({
         type: "vcenter",
@@ -23749,7 +23749,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           };
         },
         htmlBuilder(m, p) {
-          const E = ht(m.body, p), S = p.fontMetrics().axisHeight, A = 0.5 * (E.height - S - (E.depth + S));
+          const E = ht(m.body, p), L = p.fontMetrics().axisHeight, A = 0.5 * (E.height - L - (E.depth + L));
           return _t({
             positionType: "shift",
             positionData: A,
@@ -23772,16 +23772,16 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           throw new a("\\verb ended by end of line instead of matching delimiter");
         },
         htmlBuilder(m, p) {
-          const E = Z6(m), S = [], A = p.havingStyle(p.style.text());
+          const E = Z6(m), L = [], A = p.havingStyle(p.style.text());
           for (let I = 0; I < E.length; I++) {
             let k = E[I];
-            k === "~" && (k = "\\textasciitilde"), S.push(Q1(k, "Typewriter-Regular", m.mode, A, ["mord", "texttt"]));
+            k === "~" && (k = "\\textasciitilde"), L.push(Q1(k, "Typewriter-Regular", m.mode, A, ["mord", "texttt"]));
           }
-          return ge(["mord", "text"].concat(A.sizingClasses(p)), s1(S), A);
+          return ge(["mord", "text"].concat(A.sizingClasses(p)), s1(L), A);
         },
         mathmlBuilder(m, p) {
-          const E = new At(Z6(m)), S = new he("mtext", [E]);
-          return S.setAttribute("mathvariant", "monospace"), S;
+          const E = new At(Z6(m)), L = new he("mtext", [E]);
+          return L.setAttribute("mathvariant", "monospace"), L;
         }
       });
       const Z6 = (m) => m.body.replace(/ /g, m.star ? "\u2423" : "\xA0");
@@ -23804,10 +23804,10 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           const p = this.input, E = this.tokenRegex.lastIndex;
           if (E === p.length)
             return new z1("EOF", new F1(this, E, E));
-          const S = this.tokenRegex.exec(p);
-          if (S === null || S.index !== E)
+          const L = this.tokenRegex.exec(p);
+          if (L === null || L.index !== E)
             throw new a("Unexpected character: '" + p[E] + "'", new z1(p[E], new F1(this, E, E + 1)));
-          const A = S[6] || S[3] || (S[2] ? "\\ " : " ");
+          const A = L[6] || L[3] || (L[2] ? "\\ " : " ");
           if (this.catcodes[A] === 14) {
             const I = p.indexOf(`
 `, this.tokenRegex.lastIndex);
@@ -23840,8 +23840,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         get(p) {
           return this.current.hasOwnProperty(p) ? this.current[p] : this.builtins[p];
         }
-        set(p, E, S) {
-          if (S === void 0 && (S = !1), S) {
+        set(p, E, L) {
+          if (L === void 0 && (L = !1), L) {
             for (let A = 0; A < this.undefStack.length; A++)
               delete this.undefStack[A][p];
             this.undefStack.length > 0 && (this.undefStack[this.undefStack.length - 1][p] = E);
@@ -23921,31 +23921,31 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         F: 15
       };
       z("\\char", function(m) {
-        let p = m.popToken(), E, S = 0;
+        let p = m.popToken(), E, L = 0;
         if (p.text === "'")
           E = 8, p = m.popToken();
         else if (p.text === '"')
           E = 16, p = m.popToken();
         else if (p.text === "`")
           if (p = m.popToken(), p.text[0] === "\\")
-            S = p.text.charCodeAt(1);
+            L = p.text.charCodeAt(1);
           else {
             if (p.text === "EOF")
               throw new a("\\char` missing argument");
-            S = p.text.charCodeAt(0);
+            L = p.text.charCodeAt(0);
           }
         else
           E = 10;
         if (E) {
-          if (S = U[p.text], S == null || S >= E)
+          if (L = U[p.text], L == null || L >= E)
             throw new a("Invalid base-" + E + " digit " + p.text);
           let A;
           for (; (A = U[m.future().text]) != null && A < E; )
-            S *= E, S += A, m.popToken();
+            L *= E, L += A, m.popToken();
         }
-        return "\\@char{" + S + "}";
+        return "\\@char{" + L + "}";
       });
-      const j = (m, p, E, S) => {
+      const j = (m, p, E, L) => {
         let A = m.consumeArg().tokens;
         if (A.length !== 1)
           throw new a("\\newcommand's first argument must be a macro name");
@@ -23963,7 +23963,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             throw new a("Invalid number of arguments: " + W);
           G = parseInt(W), A = m.consumeArg().tokens;
         }
-        return k && S || m.macros.set(I, {
+        return k && L || m.macros.set(I, {
           tokens: A,
           numArgs: G
         }), "";
@@ -24068,13 +24068,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
       const de = be(tt["Main-Regular"]["T".charCodeAt(0)][1] - 0.7 * tt["Main-Regular"]["A".charCodeAt(0)][1]);
       z("\\LaTeX", "\\textrm{\\html@mathml{" + ("L\\kern-.36em\\raisebox{" + de + "}{\\scriptstyle A}") + "\\kern-.15em\\TeX}{LaTeX}}"), z("\\KaTeX", "\\textrm{\\html@mathml{" + ("K\\kern-.17em\\raisebox{" + de + "}{\\scriptstyle A}") + "\\kern-.15em\\TeX}{KaTeX}}"), z("\\hspace", "\\@ifstar\\@hspacer\\@hspace"), z("\\@hspace", "\\hskip #1\\relax"), z("\\@hspacer", "\\rule{0pt}{0pt}\\hskip #1\\relax"), z("\\ordinarycolon", ":"), z("\\vcentcolon", "\\mathrel{\\mathop\\ordinarycolon}"), z("\\dblcolon", '\\html@mathml{\\mathrel{\\vcentcolon\\mathrel{\\mkern-.9mu}\\vcentcolon}}{\\mathop{\\char"2237}}'), z("\\coloneqq", '\\html@mathml{\\mathrel{\\vcentcolon\\mathrel{\\mkern-1.2mu}=}}{\\mathop{\\char"2254}}'), z("\\Coloneqq", '\\html@mathml{\\mathrel{\\dblcolon\\mathrel{\\mkern-1.2mu}=}}{\\mathop{\\char"2237\\char"3d}}'), z("\\coloneq", '\\html@mathml{\\mathrel{\\vcentcolon\\mathrel{\\mkern-1.2mu}\\mathrel{-}}}{\\mathop{\\char"3a\\char"2212}}'), z("\\Coloneq", '\\html@mathml{\\mathrel{\\dblcolon\\mathrel{\\mkern-1.2mu}\\mathrel{-}}}{\\mathop{\\char"2237\\char"2212}}'), z("\\eqqcolon", '\\html@mathml{\\mathrel{=\\mathrel{\\mkern-1.2mu}\\vcentcolon}}{\\mathop{\\char"2255}}'), z("\\Eqqcolon", '\\html@mathml{\\mathrel{=\\mathrel{\\mkern-1.2mu}\\dblcolon}}{\\mathop{\\char"3d\\char"2237}}'), z("\\eqcolon", '\\html@mathml{\\mathrel{\\mathrel{-}\\mathrel{\\mkern-1.2mu}\\vcentcolon}}{\\mathop{\\char"2239}}'), z("\\Eqcolon", '\\html@mathml{\\mathrel{\\mathrel{-}\\mathrel{\\mkern-1.2mu}\\dblcolon}}{\\mathop{\\char"2212\\char"2237}}'), z("\\colonapprox", '\\html@mathml{\\mathrel{\\vcentcolon\\mathrel{\\mkern-1.2mu}\\approx}}{\\mathop{\\char"3a\\char"2248}}'), z("\\Colonapprox", '\\html@mathml{\\mathrel{\\dblcolon\\mathrel{\\mkern-1.2mu}\\approx}}{\\mathop{\\char"2237\\char"2248}}'), z("\\colonsim", '\\html@mathml{\\mathrel{\\vcentcolon\\mathrel{\\mkern-1.2mu}\\sim}}{\\mathop{\\char"3a\\char"223c}}'), z("\\Colonsim", '\\html@mathml{\\mathrel{\\dblcolon\\mathrel{\\mkern-1.2mu}\\sim}}{\\mathop{\\char"2237\\char"223c}}'), z("\u2237", "\\dblcolon"), z("\u2239", "\\eqcolon"), z("\u2254", "\\coloneqq"), z("\u2255", "\\eqqcolon"), z("\u2A74", "\\Coloneqq"), z("\\ratio", "\\vcentcolon"), z("\\coloncolon", "\\dblcolon"), z("\\colonequals", "\\coloneqq"), z("\\coloncolonequals", "\\Coloneqq"), z("\\equalscolon", "\\eqqcolon"), z("\\equalscoloncolon", "\\Eqqcolon"), z("\\colonminus", "\\coloneq"), z("\\coloncolonminus", "\\Coloneq"), z("\\minuscolon", "\\eqcolon"), z("\\minuscoloncolon", "\\Eqcolon"), z("\\coloncolonapprox", "\\Colonapprox"), z("\\coloncolonsim", "\\Colonsim"), z("\\simcolon", "\\mathrel{\\sim\\mathrel{\\mkern-1.2mu}\\vcentcolon}"), z("\\simcoloncolon", "\\mathrel{\\sim\\mathrel{\\mkern-1.2mu}\\dblcolon}"), z("\\approxcolon", "\\mathrel{\\approx\\mathrel{\\mkern-1.2mu}\\vcentcolon}"), z("\\approxcoloncolon", "\\mathrel{\\approx\\mathrel{\\mkern-1.2mu}\\dblcolon}"), z("\\notni", "\\html@mathml{\\not\\ni}{\\mathrel{\\char`\u220C}}"), z("\\limsup", "\\DOTSB\\operatorname*{lim\\,sup}"), z("\\liminf", "\\DOTSB\\operatorname*{lim\\,inf}"), z("\\injlim", "\\DOTSB\\operatorname*{inj\\,lim}"), z("\\projlim", "\\DOTSB\\operatorname*{proj\\,lim}"), z("\\varlimsup", "\\DOTSB\\operatorname*{\\overline{lim}}"), z("\\varliminf", "\\DOTSB\\operatorname*{\\underline{lim}}"), z("\\varinjlim", "\\DOTSB\\operatorname*{\\underrightarrow{lim}}"), z("\\varprojlim", "\\DOTSB\\operatorname*{\\underleftarrow{lim}}"), z("\\gvertneqq", "\\html@mathml{\\@gvertneqq}{\u2269}"), z("\\lvertneqq", "\\html@mathml{\\@lvertneqq}{\u2268}"), z("\\ngeqq", "\\html@mathml{\\@ngeqq}{\u2271}"), z("\\ngeqslant", "\\html@mathml{\\@ngeqslant}{\u2271}"), z("\\nleqq", "\\html@mathml{\\@nleqq}{\u2270}"), z("\\nleqslant", "\\html@mathml{\\@nleqslant}{\u2270}"), z("\\nshortmid", "\\html@mathml{\\@nshortmid}{\u2224}"), z("\\nshortparallel", "\\html@mathml{\\@nshortparallel}{\u2226}"), z("\\nsubseteqq", "\\html@mathml{\\@nsubseteqq}{\u2288}"), z("\\nsupseteqq", "\\html@mathml{\\@nsupseteqq}{\u2289}"), z("\\varsubsetneq", "\\html@mathml{\\@varsubsetneq}{\u228A}"), z("\\varsubsetneqq", "\\html@mathml{\\@varsubsetneqq}{\u2ACB}"), z("\\varsupsetneq", "\\html@mathml{\\@varsupsetneq}{\u228B}"), z("\\varsupsetneqq", "\\html@mathml{\\@varsupsetneqq}{\u2ACC}"), z("\\imath", "\\html@mathml{\\@imath}{\u0131}"), z("\\jmath", "\\html@mathml{\\@jmath}{\u0237}"), z("\\llbracket", "\\html@mathml{\\mathopen{[\\mkern-3.2mu[}}{\\mathopen{\\char`\u27E6}}"), z("\\rrbracket", "\\html@mathml{\\mathclose{]\\mkern-3.2mu]}}{\\mathclose{\\char`\u27E7}}"), z("\u27E6", "\\llbracket"), z("\u27E7", "\\rrbracket"), z("\\lBrace", "\\html@mathml{\\mathopen{\\{\\mkern-3.2mu[}}{\\mathopen{\\char`\u2983}}"), z("\\rBrace", "\\html@mathml{\\mathclose{]\\mkern-3.2mu\\}}}{\\mathclose{\\char`\u2984}}"), z("\u2983", "\\lBrace"), z("\u2984", "\\rBrace"), z("\\minuso", "\\mathbin{\\html@mathml{{\\mathrlap{\\mathchoice{\\kern{0.145em}}{\\kern{0.145em}}{\\kern{0.1015em}}{\\kern{0.0725em}}\\circ}{-}}}{\\char`\u29B5}}"), z("\u29B5", "\\minuso"), z("\\darr", "\\downarrow"), z("\\dArr", "\\Downarrow"), z("\\Darr", "\\Downarrow"), z("\\lang", "\\langle"), z("\\rang", "\\rangle"), z("\\uarr", "\\uparrow"), z("\\uArr", "\\Uparrow"), z("\\Uarr", "\\Uparrow"), z("\\N", "\\mathbb{N}"), z("\\R", "\\mathbb{R}"), z("\\Z", "\\mathbb{Z}"), z("\\alef", "\\aleph"), z("\\alefsym", "\\aleph"), z("\\Alpha", "\\mathrm{A}"), z("\\Beta", "\\mathrm{B}"), z("\\bull", "\\bullet"), z("\\Chi", "\\mathrm{X}"), z("\\clubs", "\\clubsuit"), z("\\cnums", "\\mathbb{C}"), z("\\Complex", "\\mathbb{C}"), z("\\Dagger", "\\ddagger"), z("\\diamonds", "\\diamondsuit"), z("\\empty", "\\emptyset"), z("\\Epsilon", "\\mathrm{E}"), z("\\Eta", "\\mathrm{H}"), z("\\exist", "\\exists"), z("\\harr", "\\leftrightarrow"), z("\\hArr", "\\Leftrightarrow"), z("\\Harr", "\\Leftrightarrow"), z("\\hearts", "\\heartsuit"), z("\\image", "\\Im"), z("\\infin", "\\infty"), z("\\Iota", "\\mathrm{I}"), z("\\isin", "\\in"), z("\\Kappa", "\\mathrm{K}"), z("\\larr", "\\leftarrow"), z("\\lArr", "\\Leftarrow"), z("\\Larr", "\\Leftarrow"), z("\\lrarr", "\\leftrightarrow"), z("\\lrArr", "\\Leftrightarrow"), z("\\Lrarr", "\\Leftrightarrow"), z("\\Mu", "\\mathrm{M}"), z("\\natnums", "\\mathbb{N}"), z("\\Nu", "\\mathrm{N}"), z("\\Omicron", "\\mathrm{O}"), z("\\plusmn", "\\pm"), z("\\rarr", "\\rightarrow"), z("\\rArr", "\\Rightarrow"), z("\\Rarr", "\\Rightarrow"), z("\\real", "\\Re"), z("\\reals", "\\mathbb{R}"), z("\\Reals", "\\mathbb{R}"), z("\\Rho", "\\mathrm{P}"), z("\\sdot", "\\cdot"), z("\\sect", "\\S"), z("\\spades", "\\spadesuit"), z("\\sub", "\\subset"), z("\\sube", "\\subseteq"), z("\\supe", "\\supseteq"), z("\\Tau", "\\mathrm{T}"), z("\\thetasym", "\\vartheta"), z("\\weierp", "\\wp"), z("\\Zeta", "\\mathrm{Z}"), z("\\argmin", "\\DOTSB\\operatorname*{arg\\,min}"), z("\\argmax", "\\DOTSB\\operatorname*{arg\\,max}"), z("\\plim", "\\DOTSB\\mathop{\\operatorname{plim}}\\limits"), z("\\bra", "\\mathinner{\\langle{#1}|}"), z("\\ket", "\\mathinner{|{#1}\\rangle}"), z("\\braket", "\\mathinner{\\langle{#1}\\rangle}"), z("\\Bra", "\\left\\langle#1\\right|"), z("\\Ket", "\\left|#1\\right\\rangle");
       const Te = (m) => (p) => {
-        const E = p.consumeArg().tokens, S = p.consumeArg().tokens, A = p.consumeArg().tokens, I = p.consumeArg().tokens, k = p.macros.get("|"), G = p.macros.get("\\|");
+        const E = p.consumeArg().tokens, L = p.consumeArg().tokens, A = p.consumeArg().tokens, I = p.consumeArg().tokens, k = p.macros.get("|"), G = p.macros.get("\\|");
         p.macros.beginGroup();
         const W = (ue) => (ce) => {
           m && (ce.macros.set("|", k), A.length && ce.macros.set("\\|", G));
           let fe = ue;
           return !ue && A.length && ce.future().text === "|" && (ce.popToken(), fe = !0), {
-            tokens: fe ? A : S,
+            tokens: fe ? A : L,
             numArgs: 0
           };
         };
@@ -24097,8 +24097,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         "\\nolimits": !0
       };
       class je {
-        constructor(p, E, S) {
-          this.settings = void 0, this.expansionCount = void 0, this.lexer = void 0, this.macros = void 0, this.stack = void 0, this.mode = void 0, this.settings = E, this.expansionCount = 0, this.feed(p), this.macros = new D(P, E.macros), this.mode = S, this.stack = [];
+        constructor(p, E, L) {
+          this.settings = void 0, this.expansionCount = void 0, this.lexer = void 0, this.macros = void 0, this.stack = void 0, this.mode = void 0, this.settings = E, this.expansionCount = 0, this.feed(p), this.macros = new D(P, E.macros), this.mode = L, this.stack = [];
         }
         feed(p) {
           this.lexer = new _(p, this.settings);
@@ -24128,29 +24128,29 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           this.stack.push(...p);
         }
         scanArgument(p) {
-          let E, S, A;
+          let E, L, A;
           if (p) {
             if (this.consumeSpaces(), this.future().text !== "[")
               return null;
             E = this.popToken(), {
               tokens: A,
-              end: S
+              end: L
             } = this.consumeArg(["]"]);
           } else
             ({
               tokens: A,
               start: E,
-              end: S
+              end: L
             } = this.consumeArg());
-          return this.pushToken(new z1("EOF", S.loc)), this.pushTokens(A), new z1("", F1.range(E, S));
+          return this.pushToken(new z1("EOF", L.loc)), this.pushTokens(A), new z1("", F1.range(E, L));
         }
         consumeSpaces() {
           for (; this.future().text === " "; )
             this.stack.pop();
         }
         consumeArg(p) {
-          const E = [], S = p && p.length > 0;
-          S || this.consumeSpaces();
+          const E = [], L = p && p.length > 0;
+          L || this.consumeSpaces();
           const A = this.future();
           let I, k = 0, G = 0;
           do {
@@ -24160,8 +24160,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               if (--k, k === -1)
                 throw new a("Extra }", I);
             } else if (I.text === "EOF")
-              throw new a("Unexpected end of input in a macro argument, expected '" + (p && S ? p[G] : "}") + "'", I);
-            if (p && S)
+              throw new a("Unexpected end of input in a macro argument, expected '" + (p && L ? p[G] : "}") + "'", I);
+            if (p && L)
               if ((k === 0 || k === 1 && p[G] === "{") && I.text === p[G]) {
                 if (++G, G === p.length) {
                   E.splice(-G, G);
@@ -24169,7 +24169,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
                 }
               } else
                 G = 0;
-          } while (k !== 0 || S);
+          } while (k !== 0 || L);
           return A.text === "{" && E[E.length - 1].text === "}" && (E.pop(), E.shift()), E.reverse(), {
             tokens: E,
             start: A,
@@ -24187,20 +24187,20 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
                 throw new a("Use of the macro doesn't match its definition", k);
             }
           }
-          const S = [];
+          const L = [];
           for (let A = 0; A < p; A++)
-            S.push(this.consumeArg(E && E[A + 1]).tokens);
-          return S;
+            L.push(this.consumeArg(E && E[A + 1]).tokens);
+          return L;
         }
         countExpansion(p) {
           if (this.expansionCount += p, this.expansionCount > this.settings.maxExpand)
             throw new a("Too many expansions: infinite loop or need to increase maxExpand setting");
         }
         expandOnce(p) {
-          const E = this.popToken(), S = E.text, A = E.noexpand ? null : this._getExpansion(S);
+          const E = this.popToken(), L = E.text, A = E.noexpand ? null : this._getExpansion(L);
           if (A == null || p && A.unexpandable) {
-            if (p && A == null && S[0] === "\\" && !this.isDefined(S))
-              throw new a("Undefined control sequence: " + S);
+            if (p && A == null && L[0] === "\\" && !this.isDefined(L))
+              throw new a("Undefined control sequence: " + L);
             return this.pushToken(E), !1;
           }
           this.countExpansion(1);
@@ -24238,8 +24238,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           return this.macros.has(p) ? this.expandTokens([new z1(p)]) : void 0;
         }
         expandTokens(p) {
-          const E = [], S = this.stack.length;
-          for (this.pushTokens(p); this.stack.length > S; )
+          const E = [], L = this.stack.length;
+          for (this.pushTokens(p); this.stack.length > L; )
             if (this.expandOnce(!0) === !1) {
               const A = this.stack.pop();
               A.treatAsRelax && (A.noexpand = !1, A.treatAsRelax = !1), E.push(A);
@@ -24248,7 +24248,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         }
         expandMacroAsText(p) {
           const E = this.expandMacro(p);
-          return E && E.map((S) => S.text).join("");
+          return E && E.map((L) => L.text).join("");
         }
         _getExpansion(p) {
           const E = this.macros.get(p);
@@ -24259,15 +24259,15 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             if (A != null && A !== 13)
               return;
           }
-          const S = typeof E == "function" ? E(this) : E;
-          if (typeof S == "string") {
+          const L = typeof E == "function" ? E(this) : E;
+          if (typeof L == "string") {
             let A = 0;
-            if (S.includes("#")) {
-              const Z = S.replace(/##/g, "");
+            if (L.includes("#")) {
+              const Z = L.replace(/##/g, "");
               for (; Z.includes("#" + (A + 1)); )
                 ++A;
             }
-            const I = new _(S, this.settings), k = [];
+            const I = new _(L, this.settings), k = [];
             let G = I.lex();
             for (; G.text !== "EOF"; )
               k.push(G), G = I.lex();
@@ -24276,7 +24276,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               numArgs: A
             };
           }
-          return S;
+          return L;
         }
         isDefined(p) {
           return this.macros.has(p) || un.hasOwnProperty(p) || Gt.math.hasOwnProperty(p) || Gt.text.hasOwnProperty(p) || Oe.hasOwnProperty(p);
@@ -24812,11 +24812,11 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         subparse(p) {
           const E = this.nextToken;
           this.consume(), this.gullet.pushToken(new z1("}")), this.gullet.pushTokens(p);
-          const S = this.parseExpression(!1);
-          return this.expect("}"), this.nextToken = E, S;
+          const L = this.parseExpression(!1);
+          return this.expect("}"), this.nextToken = E, L;
         }
         parseExpression(p, E) {
-          const S = [];
+          const L = [];
           for (; ; ) {
             this.mode === "math" && this.consumeSpaces();
             const A = this.fetch();
@@ -24828,21 +24828,21 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
                 continue;
             } else
               break;
-            S.push(I);
+            L.push(I);
           }
-          return this.mode === "text" && this.formLigatures(S), this.handleInfixNodes(S);
+          return this.mode === "text" && this.formLigatures(L), this.handleInfixNodes(L);
         }
         handleInfixNodes(p) {
-          let E = -1, S;
+          let E = -1, L;
           for (let A = 0; A < p.length; A++) {
             const I = p[A];
             if (I.type === "infix") {
               if (E !== -1)
                 throw new a("only one infix operator per group", I.token);
-              E = A, S = I.replaceWith;
+              E = A, L = I.replaceWith;
             }
           }
-          if (E !== -1 && S) {
+          if (E !== -1 && L) {
             let A, I;
             const k = p.slice(0, E), G = p.slice(E + 1);
             k.length === 1 && k[0].type === "ordgroup" ? A = k[0] : A = {
@@ -24855,12 +24855,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               body: G
             };
             let W;
-            return S === "\\\\abovefrac" ? W = this.callFunction(S, [A, p[E], I], []) : W = this.callFunction(S, [A, I], []), [W];
+            return L === "\\\\abovefrac" ? W = this.callFunction(L, [A, p[E], I], []) : W = this.callFunction(L, [A, I], []), [W];
           } else
             return p;
         }
         handleSupSubscript(p) {
-          const E = this.fetch(), S = E.text;
+          const E = this.fetch(), L = E.text;
           this.consume(), this.consumeSpaces();
           let A;
           do {
@@ -24868,7 +24868,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             A = this.parseGroup(p);
           } while (((I = A) == null ? void 0 : I.type) === "internal");
           if (!A)
-            throw new a("Expected group after '" + S + "'", E);
+            throw new a("Expected group after '" + L + "'", E);
           return A;
         }
         formatUnsupportedCmd(p) {
@@ -24879,7 +24879,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               mode: "text",
               text: p[I]
             });
-          const S = {
+          const L = {
             type: "text",
             mode: this.mode,
             body: E
@@ -24888,14 +24888,14 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             type: "color",
             mode: this.mode,
             color: this.settings.errorColor,
-            body: [S]
+            body: [L]
           };
         }
         parseAtom(p) {
           const E = this.parseGroup("atom", p);
           if ((E == null ? void 0 : E.type) === "internal" || this.mode === "text")
             return E;
-          let S, A;
+          let L, A;
           for (; ; ) {
             this.consumeSpaces();
             const I = this.fetch();
@@ -24908,15 +24908,15 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
                 throw new a("Limit controls must follow a math operator", I);
               this.consume();
             } else if (I.text === "^") {
-              if (S)
+              if (L)
                 throw new a("Double superscript", I);
-              S = this.handleSupSubscript("superscript");
+              L = this.handleSupSubscript("superscript");
             } else if (I.text === "_") {
               if (A)
                 throw new a("Double subscript", I);
               A = this.handleSupSubscript("subscript");
             } else if (I.text === "'") {
-              if (S)
+              if (L)
                 throw new a("Double superscript", I);
               const k = {
                 type: "textord",
@@ -24925,7 +24925,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               }, G = [k];
               for (this.consume(); this.fetch().text === "'"; )
                 G.push(k), this.consume();
-              this.fetch().text === "^" && G.push(this.handleSupSubscript("superscript")), S = {
+              this.fetch().text === "^" && G.push(this.handleSupSubscript("superscript")), L = {
                 type: "ordgroup",
                 mode: this.mode,
                 body: G
@@ -24943,7 +24943,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
                 type: "ordgroup",
                 mode: "math",
                 body: W
-              } : S = {
+              } : L = {
                 type: "ordgroup",
                 mode: "math",
                 body: W
@@ -24951,17 +24951,17 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             } else
               break;
           }
-          return S && A ? {
+          return L && A ? {
             type: "supsub",
             mode: this.mode,
             base: E,
-            sup: S,
+            sup: L,
             sub: A
-          } : S ? {
+          } : L ? {
             type: "supsub",
             mode: this.mode,
             base: E,
-            sup: S
+            sup: L
           } : A ? {
             type: "supsub",
             mode: this.mode,
@@ -24970,22 +24970,22 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           } : E;
         }
         parseFunction(p, E) {
-          const S = this.fetch(), A = S.text, I = un[A];
+          const L = this.fetch(), A = L.text, I = un[A];
           if (!I)
             return null;
           if (this.consume(), E && E !== "atom" && !I.allowedInArgument)
-            throw new a("Got function '" + A + "' with no arguments" + (E ? " as " + E : ""), S);
+            throw new a("Got function '" + A + "' with no arguments" + (E ? " as " + E : ""), L);
           if (this.mode === "text" && !I.allowedInText)
-            throw new a("Can't use function '" + A + "' in text mode", S);
+            throw new a("Can't use function '" + A + "' in text mode", L);
           if (this.mode === "math" && I.allowedInMath === !1)
-            throw new a("Can't use function '" + A + "' in math mode", S);
+            throw new a("Can't use function '" + A + "' in math mode", L);
           const {
             args: k,
             optArgs: G
           } = this.parseArguments(A, I);
-          return this.callFunction(A, k, G, S, p);
+          return this.callFunction(A, k, G, L, p);
         }
-        callFunction(p, E, S, A, I) {
+        callFunction(p, E, L, A, I) {
           const k = {
             funcName: p,
             parser: this,
@@ -24993,12 +24993,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             breakOnTokenText: I
           }, G = un[p];
           if (G && G.handler)
-            return G.handler(k, E, S);
+            return G.handler(k, E, L);
           throw new a("No function handler for " + p);
         }
         parseArguments(p, E) {
-          var S;
-          const A = (S = E.numOptionalArgs) != null ? S : 0, I = E.numArgs + A;
+          var L;
+          const A = (L = E.numOptionalArgs) != null ? L : 0, I = E.numArgs + A;
           if (I === 0)
             return {
               args: [],
@@ -25023,19 +25023,19 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             optArgs: G
           };
         }
-        parseGroupOfType(p, E, S) {
+        parseGroupOfType(p, E, L) {
           switch (E) {
             case "color":
-              return this.parseColorGroup(S);
+              return this.parseColorGroup(L);
             case "size":
-              return this.parseSizeGroup(S);
+              return this.parseSizeGroup(L);
             case "url":
-              return this.parseUrlGroup(S);
+              return this.parseUrlGroup(L);
             case "math":
             case "text":
-              return this.parseArgumentGroup(S, E);
+              return this.parseArgumentGroup(L, E);
             case "hbox": {
-              const A = this.parseArgumentGroup(S, "text");
+              const A = this.parseArgumentGroup(L, "text");
               return A != null ? {
                 type: "styling",
                 mode: A.mode,
@@ -25045,7 +25045,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               } : null;
             }
             case "raw": {
-              const A = this.parseStringGroup(S);
+              const A = this.parseStringGroup(L);
               return A != null ? {
                 type: "raw",
                 mode: "text",
@@ -25053,7 +25053,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
               } : null;
             }
             case "primitive": {
-              if (S)
+              if (L)
                 throw new a("A primitive argument cannot be optional");
               const A = this.parseGroup(p);
               if (A == null)
@@ -25062,7 +25062,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             }
             case "original":
             case void 0:
-              return this.parseArgumentGroup(S);
+              return this.parseArgumentGroup(L);
             default:
               throw new a("Unknown group type as " + p, this.fetch());
           }
@@ -25075,28 +25075,28 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           const E = this.gullet.scanArgument(p);
           if (E == null)
             return null;
-          let S = "", A;
+          let L = "", A;
           for (; (A = this.fetch()).text !== "EOF"; )
-            S += A.text, this.consume();
-          return this.consume(), E.text = S, E;
+            L += A.text, this.consume();
+          return this.consume(), E.text = L, E;
         }
         parseRegexGroup(p, E) {
-          const S = this.fetch();
-          let A = S, I = "", k;
+          const L = this.fetch();
+          let A = L, I = "", k;
           for (; (k = this.fetch()).text !== "EOF" && p.test(I + k.text); )
             A = k, I += A.text, this.consume();
           if (I === "")
-            throw new a("Invalid " + E + ": '" + S.text + "'", S);
-          return S.range(A, I);
+            throw new a("Invalid " + E + ": '" + L.text + "'", L);
+          return L.range(A, I);
         }
         parseColorGroup(p) {
           const E = this.parseStringGroup(p);
           if (E == null)
             return null;
-          const S = /^(#[a-f0-9]{3,4}|#[a-f0-9]{6}|#[a-f0-9]{8}|[a-f0-9]{6}|[a-z]+)$/i.exec(E.text);
-          if (!S)
+          const L = /^(#[a-f0-9]{3,4}|#[a-f0-9]{6}|#[a-f0-9]{8}|[a-f0-9]{6}|[a-z]+)$/i.exec(E.text);
+          if (!L)
             throw new a("Invalid color: '" + E.text + "'", E);
-          let A = S[0];
+          let A = L[0];
           return /^[0-9a-f]{6}$/i.test(A) && (A = "#" + A), {
             type: "color-token",
             mode: this.mode,
@@ -25104,10 +25104,10 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           };
         }
         parseSizeGroup(p) {
-          let E, S = !1;
+          let E, L = !1;
           if (this.gullet.consumeSpaces(), !p && this.gullet.future().text !== "{" ? E = this.parseRegexGroup(/^[-+]? *(?:$|\d+|\d+\.\d*|\.\d*) *[a-z]{0,2} *$/, "size") : E = this.parseStringGroup(p), !E)
             return null;
-          !p && E.text.length === 0 && (E.text = "0pt", S = !0);
+          !p && E.text.length === 0 && (E.text = "0pt", L = !0);
           const A = /([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/.exec(E.text);
           if (!A)
             throw new a("Invalid size: '" + E.text + "'", E);
@@ -25121,7 +25121,7 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             type: "size",
             mode: this.mode,
             value: I,
-            isBlank: S
+            isBlank: L
           };
         }
         parseUrlGroup(p) {
@@ -25129,16 +25129,16 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           const E = this.parseStringGroup(p);
           if (this.gullet.lexer.setCatcode("%", 14), this.gullet.lexer.setCatcode("~", 13), E == null)
             return null;
-          const S = E.text.replace(/\\([#$%&~_^{}])/g, "$1");
+          const L = E.text.replace(/\\([#$%&~_^{}])/g, "$1");
           return {
             type: "url",
             mode: this.mode,
-            url: S
+            url: L
           };
         }
         parseArgumentGroup(p, E) {
-          const S = this.gullet.scanArgument(p);
-          if (S == null)
+          const L = this.gullet.scanArgument(p);
+          if (L == null)
             return null;
           const A = this.mode;
           E && this.switchMode(E), this.gullet.beginGroup();
@@ -25147,13 +25147,13 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           const k = {
             type: "ordgroup",
             mode: this.mode,
-            loc: S.loc,
+            loc: L.loc,
             body: I
           };
           return E && this.switchMode(A), k;
         }
         parseGroup(p, E) {
-          const S = this.fetch(), A = S.text;
+          const L = this.fetch(), A = L.text;
           let I;
           if (A === "{" || A === "\\begingroup") {
             this.consume();
@@ -25163,40 +25163,40 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             this.expect(k), this.gullet.endGroup(), I = {
               type: "ordgroup",
               mode: this.mode,
-              loc: F1.range(S, W),
+              loc: F1.range(L, W),
               body: G,
               semisimple: A === "\\begingroup" || void 0
             };
           } else if (I = this.parseFunction(E, p) || this.parseSymbol(), I == null && A[0] === "\\" && !Oe.hasOwnProperty(A)) {
             if (this.settings.throwOnError)
-              throw new a("Undefined control sequence: " + A, S);
+              throw new a("Undefined control sequence: " + A, L);
             I = this.formatUnsupportedCmd(A), this.consume();
           }
           return I;
         }
         formLigatures(p) {
           let E = p.length - 1;
-          for (let S = 0; S < E; ++S) {
-            const A = p[S];
+          for (let L = 0; L < E; ++L) {
+            const A = p[L];
             if (A.type !== "textord")
               continue;
-            const I = A.text, k = p[S + 1];
+            const I = A.text, k = p[L + 1];
             if (!(!k || k.type !== "textord")) {
               if (I === "-" && k.text === "-") {
-                const G = p[S + 2];
-                S + 1 < E && G && G.type === "textord" && G.text === "-" ? (p.splice(S, 3, {
+                const G = p[L + 2];
+                L + 1 < E && G && G.type === "textord" && G.text === "-" ? (p.splice(L, 3, {
                   type: "textord",
                   mode: "text",
                   loc: F1.range(A, G),
                   text: "---"
-                }), E -= 2) : (p.splice(S, 2, {
+                }), E -= 2) : (p.splice(L, 2, {
                   type: "textord",
                   mode: "text",
                   loc: F1.range(A, k),
                   text: "--"
                 }), E -= 1);
               }
-              (I === "'" || I === "`") && k.text === I && (p.splice(S, 2, {
+              (I === "'" || I === "`") && k.text === I && (p.splice(L, 2, {
                 type: "textord",
                 mode: "text",
                 loc: F1.range(A, k),
@@ -25223,8 +25223,8 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             };
           }
           gt.hasOwnProperty(E[0]) && !Gt[this.mode][E[0]] && (this.settings.strict && this.mode === "math" && this.settings.reportNonstrict("unicodeTextInMathMode", 'Accented Unicode text character "' + E[0] + '" used in math mode', p), E = gt[E[0]] + E.slice(1));
-          const S = g8.exec(E);
-          S && (E = E.substring(0, S.index), E === "i" ? E = "\u0131" : E === "j" && (E = "\u0237"));
+          const L = g8.exec(E);
+          L && (E = E.substring(0, L.index), E === "i" ? E = "\u0131" : E === "j" && (E = "\u0237"));
           let A;
           if (Gt[this.mode][E]) {
             this.settings.strict && this.mode === "math" && e3.includes(E) && this.settings.reportNonstrict("unicodeTextInMathMode", 'Latin-1/Unicode text character "' + E[0] + '" used in math mode', p);
@@ -25251,9 +25251,9 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
             };
           else
             return null;
-          if (this.consume(), S)
-            for (let I = 0; I < S[0].length; I++) {
-              const k = S[0][I];
+          if (this.consume(), L)
+            for (let I = 0; I < L[0].length; I++) {
+              const k = L[0][I];
               if (!Ot[k])
                 throw new a("Unknown accent ' " + k + "'", p);
               const G = Ot[k][this.mode] || Ot[k].text;
@@ -25278,23 +25278,23 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
           throw new TypeError("KaTeX can only parse string typed expression");
         const E = new b1(m, p);
         delete E.gullet.macros.current["\\df@tag"];
-        let S = E.parse();
+        let L = E.parse();
         if (delete E.gullet.macros.current["\\current@color"], delete E.gullet.macros.current["\\color"], E.gullet.macros.get("\\df@tag")) {
           if (!p.displayMode)
             throw new a("\\tag works only in display equations");
-          S = [{
+          L = [{
             type: "tag",
             mode: "text",
-            body: S,
+            body: L,
             tag: E.subparse([new z1("\\df@tag")])
           }];
         }
-        return S;
+        return L;
       };
       let X6 = function(m, p, E) {
         p.textContent = "";
-        const S = E8(m, E).toNode();
-        p.appendChild(S);
+        const L = E8(m, E).toNode();
+        p.appendChild(L);
       };
       typeof document < "u" && document.compatMode !== "CSS1Compat" && (typeof console < "u" && console.warn("Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype."), X6 = function() {
         throw new a("KaTeX doesn't work in quirks mode.");
@@ -25302,20 +25302,20 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
       const sD = function(m, p) {
         return E8(m, p).toMarkup();
       }, lD = function(m, p) {
-        const E = new L(p);
+        const E = new S(p);
         return cn(m, E);
       }, gm = function(m, p, E) {
         if (E.throwOnError || !(m instanceof a))
           throw m;
-        const S = ge(["katex-error"], [new f1(p)]);
-        return S.setAttribute("title", m.toString()), S.setAttribute("style", "color:" + E.errorColor), S;
+        const L = ge(["katex-error"], [new f1(p)]);
+        return L.setAttribute("title", m.toString()), L.setAttribute("style", "color:" + E.errorColor), L;
       }, E8 = function(m, p) {
-        const E = new L(p);
+        const E = new S(p);
         try {
-          const S = cn(m, E);
-          return $u(S, m, E);
-        } catch (S) {
-          return gm(S, m, E);
+          const L = cn(m, E);
+          return $u(L, m, E);
+        } catch (L) {
+          return gm(L, m, E);
         }
       };
       var uD = {
@@ -25327,12 +25327,12 @@ l0,-` + (p + 144) + `c-2,-159.3,-10,-310.7,-24,-454c-53.3,-528,-210,-949.7,
         __parse: lD,
         __renderToDomTree: E8,
         __renderToHTMLTree: function(m, p) {
-          const E = new L(p);
+          const E = new S(p);
           try {
-            const S = cn(m, E);
-            return ju(S, m, E);
-          } catch (S) {
-            return gm(S, m, E);
+            const L = cn(m, E);
+            return ju(L, m, E);
+          } catch (L) {
+            return gm(L, m, E);
           }
         },
         __setFontMetrics: m4,
@@ -25653,7 +25653,7 @@ Dl.AbstractDOMAdaptor = ez;
 var SC = {}, S1 = {};
 (function(e) {
   var t = b && b.__values || function(y) {
-    var L = typeof Symbol == "function" && Symbol.iterator, x = L && y[L], C = 0;
+    var S = typeof Symbol == "function" && Symbol.iterator, x = S && y[S], C = 0;
     if (x)
       return x.call(y);
     if (y && typeof y.length == "number")
@@ -25662,14 +25662,14 @@ var SC = {}, S1 = {};
           return y && C >= y.length && (y = void 0), { value: y && y[C++], done: !y };
         }
       };
-    throw new TypeError(L ? "Object is not iterable." : "Symbol.iterator is not defined.");
-  }, r = b && b.__read || function(y, L) {
+    throw new TypeError(S ? "Object is not iterable." : "Symbol.iterator is not defined.");
+  }, r = b && b.__read || function(y, S) {
     var x = typeof Symbol == "function" && y[Symbol.iterator];
     if (!x)
       return y;
     var C = x.call(y), M, w = [], H;
     try {
-      for (; (L === void 0 || L-- > 0) && !(M = C.next()).done; )
+      for (; (S === void 0 || S-- > 0) && !(M = C.next()).done; )
         w.push(M.value);
     } catch (V) {
       H = { error: V };
@@ -25682,11 +25682,11 @@ var SC = {}, S1 = {};
       }
     }
     return w;
-  }, n = b && b.__spreadArray || function(y, L, x) {
+  }, n = b && b.__spreadArray || function(y, S, x) {
     if (x || arguments.length === 2)
-      for (var C = 0, M = L.length, w; C < M; C++)
-        (w || !(C in L)) && (w || (w = Array.prototype.slice.call(L, 0, C)), w[C] = L[C]);
-    return y.concat(w || Array.prototype.slice.call(L));
+      for (var C = 0, M = S.length, w; C < M; C++)
+        (w || !(C in S)) && (w || (w = Array.prototype.slice.call(S, 0, C)), w[C] = S[C]);
+    return y.concat(w || Array.prototype.slice.call(S));
   };
   Object.defineProperty(e, "__esModule", { value: !0 }), e.lookup = e.separateOptions = e.selectOptionsFromKeys = e.selectOptions = e.userOptions = e.defaultOptions = e.insert = e.copy = e.keys = e.makeArray = e.expandable = e.Expandable = e.OPTIONS = e.REMOVE = e.APPEND = e.isObject = void 0;
   var i = {}.constructor;
@@ -25695,7 +25695,7 @@ var SC = {}, S1 = {};
   }
   e.isObject = a, e.APPEND = "[+]", e.REMOVE = "[-]", e.OPTIONS = {
     invalidOption: "warn",
-    optionError: function(y, L) {
+    optionError: function(y, S) {
       if (e.OPTIONS.invalidOption === "fatal")
         throw new Error(y);
       console.warn("MathJax: " + y);
@@ -25720,32 +25720,32 @@ var SC = {}, S1 = {};
   }
   e.keys = u;
   function c(y) {
-    var L, x, C = {};
+    var S, x, C = {};
     try {
       for (var M = t(u(y)), w = M.next(); !w.done; w = M.next()) {
         var H = w.value, V = Object.getOwnPropertyDescriptor(y, H), q = V.value;
         Array.isArray(q) ? V.value = d([], q, !1) : a(q) && (V.value = c(q)), V.enumerable && (C[H] = V);
       }
     } catch (B) {
-      L = { error: B };
+      S = { error: B };
     } finally {
       try {
         w && !w.done && (x = M.return) && x.call(M);
       } finally {
-        if (L)
-          throw L.error;
+        if (S)
+          throw S.error;
       }
     }
     return Object.defineProperties(y.constructor === o ? s({}) : {}, C);
   }
   e.copy = c;
-  function d(y, L, x) {
+  function d(y, S, x) {
     var C, M;
     x === void 0 && (x = !0);
     var w = function(B) {
       if (x && y[B] === void 0 && y.constructor !== o)
         return typeof B == "symbol" && (B = B.toString()), e.OPTIONS.optionError('Invalid option "'.concat(B, '" (no default value).'), B), "continue";
-      var $ = L[B], X = y[B];
+      var $ = S[B], X = y[B];
       if (a($) && X !== null && (typeof X == "object" || typeof X == "function")) {
         var ae = u($);
         Array.isArray(X) && (ae.length === 1 && (ae[0] === e.APPEND || ae[0] === e.REMOVE) && Array.isArray($[ae[0]]) || ae.length === 2 && ae.sort().join(",") === e.APPEND + "," + e.REMOVE && Array.isArray($[e.APPEND]) && Array.isArray($[e.REMOVE])) ? ($[e.REMOVE] && (X = y[B] = X.filter(function(oe) {
@@ -25755,7 +25755,7 @@ var SC = {}, S1 = {};
         Array.isArray($) ? (y[B] = [], d(y[B], $, !1)) : a($) ? y[B] = c($) : y[B] = $;
     };
     try {
-      for (var H = t(u(L)), V = H.next(); !V.done; V = H.next()) {
+      for (var H = t(u(S)), V = H.next(); !V.done; V = H.next()) {
         var q = V.value;
         w(q);
       }
@@ -25773,23 +25773,23 @@ var SC = {}, S1 = {};
   }
   e.insert = d;
   function T(y) {
-    for (var L = [], x = 1; x < arguments.length; x++)
-      L[x - 1] = arguments[x];
-    return L.forEach(function(C) {
+    for (var S = [], x = 1; x < arguments.length; x++)
+      S[x - 1] = arguments[x];
+    return S.forEach(function(C) {
       return d(y, C, !1);
     }), y;
   }
   e.defaultOptions = T;
   function f(y) {
-    for (var L = [], x = 1; x < arguments.length; x++)
-      L[x - 1] = arguments[x];
-    return L.forEach(function(C) {
+    for (var S = [], x = 1; x < arguments.length; x++)
+      S[x - 1] = arguments[x];
+    return S.forEach(function(C) {
       return d(y, C, !0);
     }), y;
   }
   e.userOptions = f;
   function Q(y) {
-    for (var L, x, C = [], M = 1; M < arguments.length; M++)
+    for (var S, x, C = [], M = 1; M < arguments.length; M++)
       C[M - 1] = arguments[M];
     var w = {};
     try {
@@ -25798,24 +25798,24 @@ var SC = {}, S1 = {};
         y.hasOwnProperty(q) && (w[q] = y[q]);
       }
     } catch (B) {
-      L = { error: B };
+      S = { error: B };
     } finally {
       try {
         V && !V.done && (x = H.return) && x.call(H);
       } finally {
-        if (L)
-          throw L.error;
+        if (S)
+          throw S.error;
       }
     }
     return w;
   }
   e.selectOptions = Q;
-  function h(y, L) {
-    return Q.apply(void 0, n([y], r(Object.keys(L)), !1));
+  function h(y, S) {
+    return Q.apply(void 0, n([y], r(Object.keys(S)), !1));
   }
   e.selectOptionsFromKeys = h;
   function v(y) {
-    for (var L, x, C, M, w = [], H = 1; H < arguments.length; H++)
+    for (var S, x, C, M, w = [], H = 1; H < arguments.length; H++)
       w[H - 1] = arguments[H];
     var V = [];
     try {
@@ -25839,20 +25839,20 @@ var SC = {}, S1 = {};
         V.push(X), y = ae;
       }
     } catch (Ve) {
-      L = { error: Ve };
+      S = { error: Ve };
     } finally {
       try {
         B && !B.done && (x = q.return) && x.call(q);
       } finally {
-        if (L)
-          throw L.error;
+        if (S)
+          throw S.error;
       }
     }
     return V.unshift(y), V;
   }
   e.separateOptions = v;
-  function g(y, L, x) {
-    return x === void 0 && (x = null), L.hasOwnProperty(y) ? L[y] : x;
+  function g(y, S, x) {
+    return x === void 0 && (x = null), S.hasOwnProperty(y) ? S[y] : x;
   }
   e.lookup = g;
 })(S1);
@@ -26782,8 +26782,8 @@ wl.asyncLoad = hz;
     return d.prototype.parseFromString = function(T, f, Q) {
       Q === void 0 && (Q = null);
       for (var h = Q.createDocument(), v = Q.body(h), g = T.replace(/<\?.*?\?>/g, "").split(u.tag); g.length; ) {
-        var y = g.shift(), L = g.shift();
-        y && this.addText(Q, v, y), L && L.charAt(L.length - 1) === ">" && (L.charAt(1) === "!" ? this.addComment(Q, v, L) : L.charAt(1) === "/" ? v = this.closeTag(Q, v, L) : v = this.openTag(Q, v, L, g));
+        var y = g.shift(), S = g.shift();
+        y && this.addText(Q, v, y), S && S.charAt(S.length - 1) === ">" && (S.charAt(1) === "!" ? this.addComment(Q, v, S) : S.charAt(1) === "/" ? v = this.closeTag(Q, v, S) : v = this.openTag(Q, v, S, g));
       }
       return this.checkDocument(Q, h), h;
     }, d.prototype.addText = function(T, f, Q) {
@@ -26795,11 +26795,11 @@ wl.asyncLoad = hz;
         f = T.parent(f);
       return T.parent(f);
     }, d.prototype.openTag = function(T, f, Q, h) {
-      var v = this.constructor.PCDATA, g = this.constructor.SELF_CLOSING, y = Q.match(/<(.*?)[\s\n>\/]/)[1].toLowerCase(), L = T.node(y), x = Q.replace(/^<.*?[\s\n>]/, "").split(u.attrsplit);
-      return (x.pop().match(/>$/) || x.length < 5) && (this.addAttributes(T, L, x), T.append(f, L), !g[y] && !Q.match(/\/>$/) && (v[y] ? this.handlePCDATA(T, L, y, h) : f = L)), f;
+      var v = this.constructor.PCDATA, g = this.constructor.SELF_CLOSING, y = Q.match(/<(.*?)[\s\n>\/]/)[1].toLowerCase(), S = T.node(y), x = Q.replace(/^<.*?[\s\n>]/, "").split(u.attrsplit);
+      return (x.pop().match(/>$/) || x.length < 5) && (this.addAttributes(T, S, x), T.append(f, S), !g[y] && !Q.match(/\/>$/) && (v[y] ? this.handlePCDATA(T, S, y, h) : f = S)), f;
     }, d.prototype.addAttributes = function(T, f, Q) {
       for (var h = this.constructor.CDATA_ATTR; Q.length; ) {
-        var v = i(Q.splice(0, 5), 5), g = v[1], y = v[2], L = v[3], x = v[4], C = y || L || x || "";
+        var v = i(Q.splice(0, 5), 5), g = v[1], y = v[2], S = v[3], x = v[4], C = y || S || x || "";
         h[g] || (C = o.translate(C)), T.setAttribute(f, g, C);
       }
     }, d.prototype.handlePCDATA = function(T, f, Q, h) {
@@ -26810,7 +26810,7 @@ wl.asyncLoad = hz;
       var Q, h, v, g, y = this.getOnlyChild(T, T.body(f));
       if (!!y) {
         try {
-          for (var L = a(T.childNodes(T.body(f))), x = L.next(); !x.done; x = L.next()) {
+          for (var S = a(T.childNodes(T.body(f))), x = S.next(); !x.done; x = S.next()) {
             var C = x.value;
             if (C === y)
               break;
@@ -26820,7 +26820,7 @@ wl.asyncLoad = hz;
           Q = { error: H };
         } finally {
           try {
-            x && !x.done && (h = L.return) && h.call(L);
+            x && !x.done && (h = S.return) && h.call(S);
           } finally {
             if (Q)
               throw Q.error;
@@ -26864,11 +26864,11 @@ wl.asyncLoad = hz;
       var Q, h, v = null;
       try {
         for (var g = a(T.childNodes(f)), y = g.next(); !y.done; y = g.next()) {
-          var L = y.value;
-          if (L instanceof s.LiteElement) {
+          var S = y.value;
+          if (S instanceof s.LiteElement) {
             if (v)
               return null;
-            v = L;
+            v = S;
           }
         }
       } catch (x) {
@@ -26885,9 +26885,9 @@ wl.asyncLoad = hz;
     }, d.prototype.serialize = function(T, f, Q) {
       var h = this;
       Q === void 0 && (Q = !1);
-      var v = this.constructor.SELF_CLOSING, g = this.constructor.CDATA_ATTR, y = T.kind(f), L = T.allAttributes(f).map(function(M) {
+      var v = this.constructor.SELF_CLOSING, g = this.constructor.CDATA_ATTR, y = T.kind(f), S = T.allAttributes(f).map(function(M) {
         return M.name + '="' + (g[M.name] ? M.value : h.protectAttribute(M.value)) + '"';
-      }).join(" "), x = this.serializeInner(T, f, Q), C = "<" + y + (L ? " " + L : "") + ((!Q || x) && !v[y] ? ">".concat(x, "</").concat(y, ">") : Q ? "/>" : ">");
+      }).join(" "), x = this.serializeInner(T, f, Q), C = "<" + y + (S ? " " + S : "") + ((!Q || x) && !v[y] ? ">".concat(x, "</").concat(y, ">") : Q ? "/>" : ">");
       return C;
     }, d.prototype.serializeInner = function(T, f, Q) {
       var h = this;
@@ -28575,25 +28575,25 @@ Va.AbstractEmptyNode = Jz;
 (function(e) {
   var t = b && b.__extends || function() {
     var v = function(g, y) {
-      return v = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(L, x) {
-        L.__proto__ = x;
-      } || function(L, x) {
+      return v = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(S, x) {
+        S.__proto__ = x;
+      } || function(S, x) {
         for (var C in x)
-          Object.prototype.hasOwnProperty.call(x, C) && (L[C] = x[C]);
+          Object.prototype.hasOwnProperty.call(x, C) && (S[C] = x[C]);
       }, v(g, y);
     };
     return function(g, y) {
       if (typeof y != "function" && y !== null)
         throw new TypeError("Class extends value " + String(y) + " is not a constructor or null");
       v(g, y);
-      function L() {
+      function S() {
         this.constructor = g;
       }
-      g.prototype = y === null ? Object.create(y) : (L.prototype = y.prototype, new L());
+      g.prototype = y === null ? Object.create(y) : (S.prototype = y.prototype, new S());
     };
   }(), r = b && b.__assign || function() {
     return r = Object.assign || function(v) {
-      for (var g, y = 1, L = arguments.length; y < L; y++) {
+      for (var g, y = 1, S = arguments.length; y < S; y++) {
         g = arguments[y];
         for (var x in g)
           Object.prototype.hasOwnProperty.call(g, x) && (v[x] = g[x]);
@@ -28601,13 +28601,13 @@ Va.AbstractEmptyNode = Jz;
       return v;
     }, r.apply(this, arguments);
   }, n = b && b.__values || function(v) {
-    var g = typeof Symbol == "function" && Symbol.iterator, y = g && v[g], L = 0;
+    var g = typeof Symbol == "function" && Symbol.iterator, y = g && v[g], S = 0;
     if (y)
       return y.call(v);
     if (v && typeof v.length == "number")
       return {
         next: function() {
-          return v && L >= v.length && (v = void 0), { value: v && v[L++], done: !v };
+          return v && S >= v.length && (v = void 0), { value: v && v[S++], done: !v };
         }
       };
     throw new TypeError(g ? "Object is not iterable." : "Symbol.iterator is not defined.");
@@ -28615,15 +28615,15 @@ Va.AbstractEmptyNode = Jz;
     var y = typeof Symbol == "function" && v[Symbol.iterator];
     if (!y)
       return v;
-    var L = y.call(v), x, C = [], M;
+    var S = y.call(v), x, C = [], M;
     try {
-      for (; (g === void 0 || g-- > 0) && !(x = L.next()).done; )
+      for (; (g === void 0 || g-- > 0) && !(x = S.next()).done; )
         C.push(x.value);
     } catch (w) {
       M = { error: w };
     } finally {
       try {
-        x && !x.done && (y = L.return) && y.call(L);
+        x && !x.done && (y = S.return) && y.call(S);
       } finally {
         if (M)
           throw M.error;
@@ -28663,13 +28663,13 @@ Va.AbstractEmptyNode = Jz;
   ];
   var u = function(v) {
     t(g, v);
-    function g(y, L, x) {
-      L === void 0 && (L = {}), x === void 0 && (x = []);
+    function g(y, S, x) {
+      S === void 0 && (S = {}), x === void 0 && (x = []);
       var C = v.call(this, y) || this;
-      return C.prevClass = null, C.prevLevel = null, C.texclass = null, C.arity < 0 && (C.childNodes = [y.create("inferredMrow")], C.childNodes[0].parent = C), C.setChildren(x), C.attributes = new a.Attributes(y.getNodeClass(C.kind).defaults, y.getNodeClass("math").defaults), C.attributes.setList(L), C;
+      return C.prevClass = null, C.prevLevel = null, C.texclass = null, C.arity < 0 && (C.childNodes = [y.create("inferredMrow")], C.childNodes[0].parent = C), C.setChildren(x), C.attributes = new a.Attributes(y.getNodeClass(C.kind).defaults, y.getNodeClass("math").defaults), C.attributes.setList(S), C;
     }
     return g.prototype.copy = function(y) {
-      var L, x, C, M;
+      var S, x, C, M;
       y === void 0 && (y = !1);
       var w = this.factory.create(this.kind);
       if (w.properties = r({}, this.properties), this.attributes) {
@@ -28680,13 +28680,13 @@ Va.AbstractEmptyNode = Jz;
             (B !== "id" || y) && w.attributes.set(B, H[B]);
           }
         } catch (pe) {
-          L = { error: pe };
+          S = { error: pe };
         } finally {
           try {
             q && !q.done && (x = V.return) && x.call(V);
           } finally {
-            if (L)
-              throw L.error;
+            if (S)
+              throw S.error;
           }
         }
       }
@@ -28778,7 +28778,7 @@ Va.AbstractEmptyNode = Jz;
     }), g.prototype.setChildren = function(y) {
       return this.arity < 0 ? this.childNodes[0].setChildren(y) : v.prototype.setChildren.call(this, y);
     }, g.prototype.appendChild = function(y) {
-      var L, x, C = this;
+      var S, x, C = this;
       if (this.arity < 0)
         return this.childNodes[0].appendChild(y), y;
       if (y.isInferred) {
@@ -28794,19 +28794,19 @@ Va.AbstractEmptyNode = Jz;
             y.setProperty(V, M.getProperty(V));
           }
         } catch (q) {
-          L = { error: q };
+          S = { error: q };
         } finally {
           try {
             H && !H.done && (x = w.return) && x.call(w);
           } finally {
-            if (L)
-              throw L.error;
+            if (S)
+              throw S.error;
           }
         }
       }
       return v.prototype.appendChild.call(this, y);
-    }, g.prototype.replaceChild = function(y, L) {
-      return this.arity < 0 ? (this.childNodes[0].replaceChild(y, L), y) : v.prototype.replaceChild.call(this, y, L);
+    }, g.prototype.replaceChild = function(y, S) {
+      return this.arity < 0 ? (this.childNodes[0].replaceChild(y, S), y) : v.prototype.replaceChild.call(this, y, S);
     }, g.prototype.core = function() {
       return this;
     }, g.prototype.coreMO = function() {
@@ -28814,7 +28814,7 @@ Va.AbstractEmptyNode = Jz;
     }, g.prototype.coreIndex = function() {
       return 0;
     }, g.prototype.childPosition = function() {
-      for (var y, L, x = this, C = x.parent; C && C.notParent; )
+      for (var y, S, x = this, C = x.parent; C && C.notParent; )
         x = C, C = C.parent;
       if (C) {
         var M = 0;
@@ -28829,7 +28829,7 @@ Va.AbstractEmptyNode = Jz;
           y = { error: q };
         } finally {
           try {
-            H && !H.done && (L = w.return) && L.call(w);
+            H && !H.done && (S = w.return) && S.call(w);
           } finally {
             if (y)
               throw y.error;
@@ -28844,17 +28844,17 @@ Va.AbstractEmptyNode = Jz;
     }, g.prototype.getPrevClass = function(y) {
       y && (this.prevClass = y.texClass, this.prevLevel = y.attributes.get("scriptlevel"));
     }, g.prototype.texSpacing = function() {
-      var y = this.prevClass != null ? this.prevClass : e.TEXCLASS.NONE, L = this.texClass || e.TEXCLASS.ORD;
-      if (y === e.TEXCLASS.NONE || L === e.TEXCLASS.NONE)
+      var y = this.prevClass != null ? this.prevClass : e.TEXCLASS.NONE, S = this.texClass || e.TEXCLASS.ORD;
+      if (y === e.TEXCLASS.NONE || S === e.TEXCLASS.NONE)
         return "";
-      y === e.TEXCLASS.VCENTER && (y = e.TEXCLASS.ORD), L === e.TEXCLASS.VCENTER && (L = e.TEXCLASS.ORD);
-      var x = l[y][L];
+      y === e.TEXCLASS.VCENTER && (y = e.TEXCLASS.ORD), S === e.TEXCLASS.VCENTER && (S = e.TEXCLASS.ORD);
+      var x = l[y][S];
       return (this.prevLevel > 0 || this.attributes.get("scriptlevel") > 0) && x >= 0 ? "" : s[Math.abs(x)];
     }, g.prototype.hasSpacingAttributes = function() {
       return this.isEmbellished && this.coreMO().hasSpacingAttributes();
-    }, g.prototype.setInheritedAttributes = function(y, L, x, C) {
+    }, g.prototype.setInheritedAttributes = function(y, S, x, C) {
       var M, w;
-      y === void 0 && (y = {}), L === void 0 && (L = !1), x === void 0 && (x = 0), C === void 0 && (C = !1);
+      y === void 0 && (y = {}), S === void 0 && (S = !1), x === void 0 && (x = 0), C === void 0 && (C = !1);
       var H = this.attributes.getAllDefaults();
       try {
         for (var V = n(Object.keys(y)), q = V.next(); !q.done; q = V.next()) {
@@ -28875,7 +28875,7 @@ Va.AbstractEmptyNode = Jz;
         }
       }
       var pe = this.attributes.getExplicit("displaystyle");
-      pe === void 0 && this.attributes.setInherited("displaystyle", L);
+      pe === void 0 && this.attributes.setInherited("displaystyle", S);
       var Se = this.attributes.getExplicit("scriptlevel");
       Se === void 0 && this.attributes.setInherited("scriptlevel", x), C && this.setProperty("texprimestyle", C);
       var Ve = this.arity;
@@ -28885,13 +28885,13 @@ Va.AbstractEmptyNode = Jz;
         else
           for (; this.childNodes.length < Ve; )
             this.appendChild(this.factory.create("mrow"));
-      this.setChildInheritedAttributes(y, L, x, C);
-    }, g.prototype.setChildInheritedAttributes = function(y, L, x, C) {
+      this.setChildInheritedAttributes(y, S, x, C);
+    }, g.prototype.setChildInheritedAttributes = function(y, S, x, C) {
       var M, w;
       try {
         for (var H = n(this.childNodes), V = H.next(); !V.done; V = H.next()) {
           var q = V.value;
-          q.setInheritedAttributes(y, L, x, C);
+          q.setInheritedAttributes(y, S, x, C);
         }
       } catch (B) {
         M = { error: B };
@@ -28903,12 +28903,12 @@ Va.AbstractEmptyNode = Jz;
             throw M.error;
         }
       }
-    }, g.prototype.addInheritedAttributes = function(y, L) {
+    }, g.prototype.addInheritedAttributes = function(y, S) {
       var x, C, M = r({}, y);
       try {
-        for (var w = n(Object.keys(L)), H = w.next(); !H.done; H = w.next()) {
+        for (var w = n(Object.keys(S)), H = w.next(); !H.done; H = w.next()) {
           var V = H.value;
-          V !== "displaystyle" && V !== "scriptlevel" && V !== "style" && (M[V] = [this.kind, L[V]]);
+          V !== "displaystyle" && V !== "scriptlevel" && V !== "style" && (M[V] = [this.kind, S[V]]);
         }
       } catch (q) {
         x = { error: q };
@@ -28922,18 +28922,18 @@ Va.AbstractEmptyNode = Jz;
       }
       return M;
     }, g.prototype.inheritAttributesFrom = function(y) {
-      var L = y.attributes, x = L.get("displaystyle"), C = L.get("scriptlevel"), M = L.isSet("mathsize") ? {
-        mathsize: ["math", L.get("mathsize")]
+      var S = y.attributes, x = S.get("displaystyle"), C = S.get("scriptlevel"), M = S.isSet("mathsize") ? {
+        mathsize: ["math", S.get("mathsize")]
       } : {}, w = y.getProperty("texprimestyle") || !1;
       this.setInheritedAttributes(M, x, C, w);
     }, g.prototype.verifyTree = function(y) {
       if (y === void 0 && (y = null), y !== null) {
         this.verifyAttributes(y);
-        var L = this.arity;
-        y.checkArity && L >= 0 && L !== 1 / 0 && (L === 1 && this.childNodes.length === 0 || L !== 1 && this.childNodes.length !== L) && this.mError('Wrong number of children for "' + this.kind + '" node', y, !0), this.verifyChildren(y);
+        var S = this.arity;
+        y.checkArity && S >= 0 && S !== 1 / 0 && (S === 1 && this.childNodes.length === 0 || S !== 1 && this.childNodes.length !== S) && this.mError('Wrong number of children for "' + this.kind + '" node', y, !0), this.verifyChildren(y);
       }
     }, g.prototype.verifyAttributes = function(y) {
-      var L, x;
+      var S, x;
       if (y.checkAttributes) {
         var C = this.attributes, M = [];
         try {
@@ -28942,41 +28942,41 @@ Va.AbstractEmptyNode = Jz;
             V.substr(0, 5) !== "data-" && C.getDefault(V) === void 0 && !V.match(/^(?:class|style|id|(?:xlink:)?href)$/) && M.push(V);
           }
         } catch (q) {
-          L = { error: q };
+          S = { error: q };
         } finally {
           try {
             H && !H.done && (x = w.return) && x.call(w);
           } finally {
-            if (L)
-              throw L.error;
+            if (S)
+              throw S.error;
           }
         }
         M.length && this.mError("Unknown attributes for " + this.kind + " node: " + M.join(", "), y);
       }
     }, g.prototype.verifyChildren = function(y) {
-      var L, x;
+      var S, x;
       try {
         for (var C = n(this.childNodes), M = C.next(); !M.done; M = C.next()) {
           var w = M.value;
           w.verifyTree(y);
         }
       } catch (H) {
-        L = { error: H };
+        S = { error: H };
       } finally {
         try {
           M && !M.done && (x = C.return) && x.call(C);
         } finally {
-          if (L)
-            throw L.error;
+          if (S)
+            throw S.error;
         }
       }
-    }, g.prototype.mError = function(y, L, x) {
+    }, g.prototype.mError = function(y, S, x) {
       if (x === void 0 && (x = !1), this.parent && this.parent.isKind("merror"))
         return null;
       var C = this.factory.create("merror");
-      if (C.attributes.set("data-mjx-message", y), L.fullErrors || x) {
+      if (C.attributes.set("data-mjx-message", y), S.fullErrors || x) {
         var M = this.factory.create("mtext"), w = this.factory.create("text");
-        w.setText(L.fullErrors ? y : this.kind), M.appendChild(w), C.appendChild(M), this.parent.replaceChild(C, this);
+        w.setText(S.fullErrors ? y : this.kind), M.appendChild(w), C.appendChild(M), this.parent.replaceChild(C, this);
       } else
         this.parent.replaceChild(C, this), C.appendChild(this);
       return C;
@@ -29018,7 +29018,7 @@ Va.AbstractEmptyNode = Jz;
       enumerable: !1,
       configurable: !0
     }), g.prototype.getText = function() {
-      var y, L, x = "";
+      var y, S, x = "";
       try {
         for (var C = n(this.childNodes), M = C.next(); !M.done; M = C.next()) {
           var w = M.value;
@@ -29028,19 +29028,19 @@ Va.AbstractEmptyNode = Jz;
         y = { error: H };
       } finally {
         try {
-          M && !M.done && (L = C.return) && L.call(C);
+          M && !M.done && (S = C.return) && S.call(C);
         } finally {
           if (y)
             throw y.error;
         }
       }
       return x;
-    }, g.prototype.setChildInheritedAttributes = function(y, L, x, C) {
+    }, g.prototype.setChildInheritedAttributes = function(y, S, x, C) {
       var M, w;
       try {
         for (var H = n(this.childNodes), V = H.next(); !V.done; V = H.next()) {
           var q = V.value;
-          q instanceof u && q.setInheritedAttributes(y, L, x, C);
+          q instanceof u && q.setInheritedAttributes(y, S, x, C);
         }
       } catch (B) {
         M = { error: B };
@@ -29052,13 +29052,13 @@ Va.AbstractEmptyNode = Jz;
             throw M.error;
         }
       }
-    }, g.prototype.walkTree = function(y, L) {
+    }, g.prototype.walkTree = function(y, S) {
       var x, C;
-      y(this, L);
+      y(this, S);
       try {
         for (var M = n(this.childNodes), w = M.next(); !w.done; w = M.next()) {
           var H = w.value;
-          H instanceof u && H.walkTree(y, L);
+          H instanceof u && H.walkTree(y, S);
         }
       } catch (V) {
         x = { error: V };
@@ -29070,7 +29070,7 @@ Va.AbstractEmptyNode = Jz;
             throw x.error;
         }
       }
-      return L;
+      return S;
     }, g.defaults = r(r({}, u.defaults), { mathvariant: "normal", mathsize: a.INHERIT }), g;
   }(u);
   e.AbstractMmlTokenNode = c;
@@ -29122,7 +29122,7 @@ Va.AbstractEmptyNode = Jz;
     }, g.prototype.coreMO = function() {
       return this.childNodes[0].coreMO();
     }, g.prototype.setTeXclass = function(y) {
-      var L, x;
+      var S, x;
       this.getPrevClass(y), this.texClass = e.TEXCLASS.ORD;
       var C = this.childNodes[0];
       C ? this.isEmbellished || C.isKind("mi") ? (y = C.setTeXclass(y), this.updateTeXclass(this.core())) : (C.setTeXclass(null), y = this) : y = this;
@@ -29132,13 +29132,13 @@ Va.AbstractEmptyNode = Jz;
           H && H.setTeXclass(null);
         }
       } catch (V) {
-        L = { error: V };
+        S = { error: V };
       } finally {
         try {
           w && !w.done && (x = M.return) && x.call(M);
         } finally {
-          if (L)
-            throw L.error;
+          if (S)
+            throw S.error;
         }
       }
       return y;
@@ -29242,10 +29242,10 @@ Va.AbstractEmptyNode = Jz;
       return y;
     }, g.prototype.texSpacing = function() {
       return "";
-    }, g.prototype.setInheritedAttributes = function(y, L, x, C) {
+    }, g.prototype.setInheritedAttributes = function(y, S, x, C) {
     }, g.prototype.inheritAttributesFrom = function(y) {
     }, g.prototype.verifyTree = function(y) {
-    }, g.prototype.mError = function(y, L, x) {
+    }, g.prototype.mError = function(y, S, x) {
       return null;
     }, g;
   }(o.AbstractEmptyNode);
@@ -29287,8 +29287,8 @@ Va.AbstractEmptyNode = Jz;
       configurable: !0
     }), g.prototype.getXML = function() {
       return this.xml;
-    }, g.prototype.setXML = function(y, L) {
-      return L === void 0 && (L = null), this.xml = y, this.adaptor = L, this;
+    }, g.prototype.setXML = function(y, S) {
+      return S === void 0 && (S = null), this.xml = y, this.adaptor = S, this;
     }, g.prototype.getSerializedXML = function() {
       return this.adaptor.serializeXML(this.xml);
     }, g.prototype.copy = function() {
@@ -33377,39 +33377,39 @@ function x$() {
 Ga.BitFieldClass = x$;
 (function(e) {
   var t = b && b.__extends || function() {
-    var L = function(x, C) {
-      return L = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(M, w) {
+    var S = function(x, C) {
+      return S = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(M, w) {
         M.__proto__ = w;
       } || function(M, w) {
         for (var H in w)
           Object.prototype.hasOwnProperty.call(w, H) && (M[H] = w[H]);
-      }, L(x, C);
+      }, S(x, C);
     };
     return function(x, C) {
       if (typeof C != "function" && C !== null)
         throw new TypeError("Class extends value " + String(C) + " is not a constructor or null");
-      L(x, C);
+      S(x, C);
       function M() {
         this.constructor = x;
       }
       x.prototype = C === null ? Object.create(C) : (M.prototype = C.prototype, new M());
     };
-  }(), r = b && b.__values || function(L) {
-    var x = typeof Symbol == "function" && Symbol.iterator, C = x && L[x], M = 0;
+  }(), r = b && b.__values || function(S) {
+    var x = typeof Symbol == "function" && Symbol.iterator, C = x && S[x], M = 0;
     if (C)
-      return C.call(L);
-    if (L && typeof L.length == "number")
+      return C.call(S);
+    if (S && typeof S.length == "number")
       return {
         next: function() {
-          return L && M >= L.length && (L = void 0), { value: L && L[M++], done: !L };
+          return S && M >= S.length && (S = void 0), { value: S && S[M++], done: !S };
         }
       };
     throw new TypeError(x ? "Object is not iterable." : "Symbol.iterator is not defined.");
-  }, n = b && b.__read || function(L, x) {
-    var C = typeof Symbol == "function" && L[Symbol.iterator];
+  }, n = b && b.__read || function(S, x) {
+    var C = typeof Symbol == "function" && S[Symbol.iterator];
     if (!C)
-      return L;
-    var M = C.call(L), w, H = [], V;
+      return S;
+    var M = C.call(S), w, H = [], V;
     try {
       for (; (x === void 0 || x-- > 0) && !(w = M.next()).done; )
         H.push(w.value);
@@ -33424,17 +33424,17 @@ Ga.BitFieldClass = x$;
       }
     }
     return H;
-  }, i = b && b.__spreadArray || function(L, x, C) {
+  }, i = b && b.__spreadArray || function(S, x, C) {
     if (C || arguments.length === 2)
       for (var M = 0, w = x.length, H; M < w; M++)
         (H || !(M in x)) && (H || (H = Array.prototype.slice.call(x, 0, M)), H[M] = x[M]);
-    return L.concat(H || Array.prototype.slice.call(x));
+    return S.concat(H || Array.prototype.slice.call(x));
   };
   Object.defineProperty(e, "__esModule", { value: !0 }), e.AbstractMathDocument = e.resetAllOptions = e.resetOptions = e.RenderList = void 0;
-  var a = S1, o = Do, s = Oo, l = Mo, u = o4, c = Fl, d = Ga, T = Y2, f = function(L) {
-    t(x, L);
+  var a = S1, o = Do, s = Oo, l = Mo, u = o4, c = Fl, d = Ga, T = Y2, f = function(S) {
+    t(x, S);
     function x() {
-      return L !== null && L.apply(this, arguments) || this;
+      return S !== null && S.apply(this, arguments) || this;
     }
     return x.create = function(C) {
       var M, w, H = new this();
@@ -33566,40 +33566,40 @@ Ga.BitFieldClass = x$;
     inputJax: [],
     outputJax: []
   };
-  var Q = function(L) {
-    t(x, L);
+  var Q = function(S) {
+    t(x, S);
     function x() {
-      return L !== null && L.apply(this, arguments) || this;
+      return S !== null && S.apply(this, arguments) || this;
     }
     return x.prototype.compile = function(C) {
       return null;
     }, x;
-  }(o.AbstractInputJax), h = function(L) {
-    t(x, L);
+  }(o.AbstractInputJax), h = function(S) {
+    t(x, S);
     function x() {
-      return L !== null && L.apply(this, arguments) || this;
+      return S !== null && S.apply(this, arguments) || this;
     }
     return x.prototype.typeset = function(C, M) {
       return null;
     }, x.prototype.escaped = function(C, M) {
       return null;
     }, x;
-  }(s.AbstractOutputJax), v = function(L) {
-    t(x, L);
+  }(s.AbstractOutputJax), v = function(S) {
+    t(x, S);
     function x() {
-      return L !== null && L.apply(this, arguments) || this;
+      return S !== null && S.apply(this, arguments) || this;
     }
     return x;
-  }(l.AbstractMathList), g = function(L) {
-    t(x, L);
+  }(l.AbstractMathList), g = function(S) {
+    t(x, S);
     function x() {
-      return L !== null && L.apply(this, arguments) || this;
+      return S !== null && S.apply(this, arguments) || this;
     }
     return x;
   }(u.AbstractMathItem), y = function() {
-    function L(x, C, M) {
+    function S(x, C, M) {
       var w = this, H = this.constructor;
-      this.document = x, this.options = (0, a.userOptions)((0, a.defaultOptions)({}, H.OPTIONS), M), this.math = new (this.options.MathList || v)(), this.renderActions = f.create(this.options.renderActions), this.processed = new L.ProcessBits(), this.outputJax = this.options.OutputJax || new h();
+      this.document = x, this.options = (0, a.userOptions)((0, a.defaultOptions)({}, H.OPTIONS), M), this.math = new (this.options.MathList || v)(), this.renderActions = f.create(this.options.renderActions), this.processed = new S.ProcessBits(), this.outputJax = this.options.OutputJax || new h();
       var V = this.options.InputJax || [new Q()];
       Array.isArray(V) || (V = [V]), this.inputJax = V, this.adaptor = C, this.outputJax.setAdaptor(C), this.inputJax.map(function(q) {
         return q.setAdaptor(C);
@@ -33609,25 +33609,25 @@ Ga.BitFieldClass = x$;
         return q.initialize();
       });
     }
-    return Object.defineProperty(L.prototype, "kind", {
+    return Object.defineProperty(S.prototype, "kind", {
       get: function() {
         return this.constructor.KIND;
       },
       enumerable: !1,
       configurable: !0
-    }), L.prototype.addRenderAction = function(x) {
+    }), S.prototype.addRenderAction = function(x) {
       for (var C = [], M = 1; M < arguments.length; M++)
         C[M - 1] = arguments[M];
       var w = n(f.action(x, C), 2), H = w[0], V = w[1];
       this.renderActions.add(H, V);
-    }, L.prototype.removeRenderAction = function(x) {
+    }, S.prototype.removeRenderAction = function(x) {
       var C = this.renderActions.findID(x);
       C && this.renderActions.remove(C);
-    }, L.prototype.render = function() {
+    }, S.prototype.render = function() {
       return this.renderActions.renderDoc(this), this;
-    }, L.prototype.rerender = function(x) {
+    }, S.prototype.rerender = function(x) {
       return x === void 0 && (x = u.STATE.RERENDER), this.state(x - 1), this.render(), this;
-    }, L.prototype.convert = function(x, C) {
+    }, S.prototype.convert = function(x, C) {
       C === void 0 && (C = {});
       var M = (0, a.userOptions)({
         format: this.inputJax[0].name,
@@ -33645,9 +33645,9 @@ Ga.BitFieldClass = x$;
         return ct.name === w ? ct : Ve;
       }, null), Se = new this.options.MathItem(x, pe, H);
       return Se.start.node = this.adaptor.body(this.document), Se.setMetrics(B, q, $, X, ae), this.outputJax.options.mtextInheritFont && (Se.outputData.mtextFamily = oe), this.outputJax.options.merrorInheritFont && (Se.outputData.merrorFamily = oe), Se.convert(this, V), Se.typesetRoot || Se.root;
-    }, L.prototype.findMath = function(x) {
+    }, S.prototype.findMath = function(x) {
       return this.processed.set("findMath"), this;
-    }, L.prototype.compile = function() {
+    }, S.prototype.compile = function() {
       var x, C, M, w;
       if (!this.processed.isSet("compile")) {
         var H = [];
@@ -33684,7 +33684,7 @@ Ga.BitFieldClass = x$;
         this.processed.set("compile");
       }
       return this;
-    }, L.prototype.compileMath = function(x) {
+    }, S.prototype.compileMath = function(x) {
       try {
         x.compile(this);
       } catch (C) {
@@ -33692,7 +33692,7 @@ Ga.BitFieldClass = x$;
           throw C;
         this.options.compileError(this, x, C), x.inputData.error = C;
       }
-    }, L.prototype.compileError = function(x, C) {
+    }, S.prototype.compileError = function(x, C) {
       x.root = this.mmlFactory.create("math", null, [
         this.mmlFactory.create("merror", { "data-mjx-error": C.message, title: C.message }, [
           this.mmlFactory.create("mtext", null, [
@@ -33700,7 +33700,7 @@ Ga.BitFieldClass = x$;
           ])
         ])
       ]), x.display && x.root.attributes.set("display", "block"), x.inputData.error = C.message;
-    }, L.prototype.typeset = function() {
+    }, S.prototype.typeset = function() {
       var x, C;
       if (!this.processed.isSet("typeset")) {
         try {
@@ -33727,7 +33727,7 @@ Ga.BitFieldClass = x$;
         this.processed.set("typeset");
       }
       return this;
-    }, L.prototype.typesetError = function(x, C) {
+    }, S.prototype.typesetError = function(x, C) {
       x.typesetRoot = this.adaptor.node("mjx-container", {
         class: "MathJax mjx-output-error",
         jax: this.outputJax.name
@@ -33750,9 +33750,9 @@ Ga.BitFieldClass = x$;
           "text-align": "center"
         }
       }), x.outputData.error = C.message;
-    }, L.prototype.getMetrics = function() {
+    }, S.prototype.getMetrics = function() {
       return this.processed.isSet("getMetrics") || (this.outputJax.getMetrics(this), this.processed.set("getMetrics")), this;
-    }, L.prototype.updateDocument = function() {
+    }, S.prototype.updateDocument = function() {
       var x, C;
       if (!this.processed.isSet("updateDocument")) {
         try {
@@ -33773,9 +33773,9 @@ Ga.BitFieldClass = x$;
         this.processed.set("updateDocument");
       }
       return this;
-    }, L.prototype.removeFromDocument = function(x) {
+    }, S.prototype.removeFromDocument = function(x) {
       return this;
-    }, L.prototype.state = function(x, C) {
+    }, S.prototype.state = function(x, C) {
       var M, w;
       C === void 0 && (C = !1);
       try {
@@ -33794,19 +33794,19 @@ Ga.BitFieldClass = x$;
         }
       }
       return x < u.STATE.INSERTED && this.processed.clear("updateDocument"), x < u.STATE.TYPESET && (this.processed.clear("typeset"), this.processed.clear("getMetrics")), x < u.STATE.COMPILED && this.processed.clear("compile"), this;
-    }, L.prototype.reset = function(x) {
+    }, S.prototype.reset = function(x) {
       var C;
       return x === void 0 && (x = { processed: !0 }), x = (0, a.userOptions)(Object.assign({}, e.resetOptions), x), x.all && Object.assign(x, e.resetAllOptions), x.processed && this.processed.reset(), x.inputJax && this.inputJax.forEach(function(M) {
         return M.reset.apply(M, i([], n(x.inputJax), !1));
       }), x.outputJax && (C = this.outputJax).reset.apply(C, i([], n(x.outputJax), !1)), this;
-    }, L.prototype.clear = function() {
+    }, S.prototype.clear = function() {
       return this.reset(), this.math.clear(), this;
-    }, L.prototype.concat = function(x) {
+    }, S.prototype.concat = function(x) {
       return this.math.merge(x), this;
-    }, L.prototype.clearMathItemsWithin = function(x) {
+    }, S.prototype.clearMathItemsWithin = function(x) {
       var C, M = this.getMathItemsWithin(x);
       return (C = this.math).remove.apply(C, i([], n(M), !1)), M;
-    }, L.prototype.getMathItemsWithin = function(x) {
+    }, S.prototype.getMathItemsWithin = function(x) {
       var C, M, w, H;
       Array.isArray(x) || (x = [x]);
       var V = this.adaptor, q = [], B = V.getElements(x, this.document);
@@ -33844,7 +33844,7 @@ Ga.BitFieldClass = x$;
         }
       }
       return q;
-    }, L.KIND = "MathDocument", L.OPTIONS = {
+    }, S.KIND = "MathDocument", S.OPTIONS = {
       OutputJax: null,
       InputJax: null,
       MmlFactory: null,
@@ -33863,7 +33863,7 @@ Ga.BitFieldClass = x$;
         typeset: [u.STATE.TYPESET],
         update: [u.STATE.INSERTED, "updateDocument", !1]
       })
-    }, L.ProcessBits = (0, d.BitFieldClass)("findMath", "compile", "getMetrics", "typeset", "updateDocument"), L;
+    }, S.ProcessBits = (0, d.BitFieldClass)("findMath", "compile", "getMetrics", "typeset", "updateDocument"), S;
   }();
   e.AbstractMathDocument = y;
 })(Qp);
@@ -34175,8 +34175,8 @@ var cc = Qp, dc = S1, P$ = jl, F$ = Yl, vg = Wl, Tc = o4, V$ = function(e) {
         for (var T = _3(this.adaptor.getElements(r.elements, this.document)), f = T.next(); !f.done; f = T.next()) {
           var Q = f.value, h = H5([null, null], 2), v = h[0], g = h[1];
           try {
-            for (var y = (a = void 0, _3(this.inputJax)), L = y.next(); !L.done; L = y.next()) {
-              var x = L.value, C = new this.options.MathList();
+            for (var y = (a = void 0, _3(this.inputJax)), S = y.next(); !S.done; S = y.next()) {
+              var x = S.value, C = new this.options.MathList();
               if (x.processStrings) {
                 v === null && (s = H5(this.domStrings.find(Q), 2), v = s[0], g = s[1]);
                 try {
@@ -34216,7 +34216,7 @@ var cc = Qp, dc = S1, P$ = jl, F$ = Yl, vg = Wl, Tc = o4, V$ = function(e) {
             a = { error: $ };
           } finally {
             try {
-              L && !L.done && (o = y.return) && o.call(y);
+              S && !S.done && (o = y.return) && o.call(y);
             } finally {
               if (a)
                 throw a.error;
@@ -34617,10 +34617,10 @@ var yg = Ke, ej = J3, nQ;
     return w.texClass;
   }
   e.getTexClass = y;
-  function L(w) {
+  function S(w) {
     return w.coreMO();
   }
-  e.getCoreMO = L;
+  e.getCoreMO = S;
   function x(w) {
     return w instanceof yg.AbstractMmlNode || w instanceof yg.AbstractMmlEmptyNode;
   }
@@ -34732,7 +34732,7 @@ var Sg = Ke, w1 = tj(Bt), iQ;
             if (y === w1.default.getProperty(h, "variantForm") && r(f, h)) {
               w1.default.appendChildren(f, w1.default.getChildren(h)), t(["stretchy", "rspace"], f, h);
               try {
-                for (var L = (l = void 0, h3(h.getPropertyNames())), x = L.next(); !x.done; x = L.next()) {
+                for (var S = (l = void 0, h3(h.getPropertyNames())), x = S.next(); !x.done; x = S.next()) {
                   var C = x.value;
                   f.setProperty(C, h.getProperty(C));
                 }
@@ -34740,7 +34740,7 @@ var Sg = Ke, w1 = tj(Bt), iQ;
                 l = { error: M };
               } finally {
                 try {
-                  x && !x.done && (u = L.return) && u.call(L);
+                  x && !x.done && (u = S.return) && u.call(S);
                 } finally {
                   if (l)
                     throw l.error;
@@ -34774,8 +34774,8 @@ var Sg = Ke, w1 = tj(Bt), iQ;
     });
   }, r = function(a, o) {
     var s, l, u = function(g, y) {
-      var L = g.getExplicitNames();
-      return L.filter(function(x) {
+      var S = g.getExplicitNames();
+      return S.filter(function(x) {
         return x !== y && (x !== "stretchy" || g.getExplicit("stretchy"));
       });
     }, c = a.attributes, d = o.attributes, T = u(c, "lspace"), f = u(d, "rspace");
@@ -34966,11 +34966,11 @@ function Ut() {
       var Be = x(T[De](parseFloat(ye || "1")));
       return [Be.slice(0, -2), "em", Le];
     }
-    function L(ne) {
+    function S(ne) {
       var se = e(g(ne), 2), ye = se[0], De = se[1], Le = parseFloat(ye || "1"), Be = T[De];
       return Be ? Be(Le) : 0;
     }
-    u.dimen2em = L;
+    u.dimen2em = S;
     function x(ne) {
       return Math.abs(ne) < 6e-4 ? "0em" : ne.toFixed(3).replace(/\.?0+$/, "") + "em";
     }
@@ -35369,15 +35369,15 @@ function B1() {
       if (d) {
         g = {};
         try {
-          for (var y = e(Object.keys(d)), L = y.next(); !L.done; L = y.next()) {
-            var x = L.value;
+          for (var y = e(Object.keys(d)), S = y.next(); !S.done; S = y.next()) {
+            var x = S.value;
             g[x] = d[x];
           }
         } catch (C) {
           f = { error: C };
         } finally {
           try {
-            L && !L.done && (Q = y.return) && Q.call(y);
+            S && !S.done && (Q = y.return) && Q.call(y);
           } finally {
             if (f)
               throw f.error;
@@ -36180,8 +36180,8 @@ var a2 = {};
           var y = g.value;
           c.add(y, f[y]);
         }
-      } catch (L) {
-        Q = { error: L };
+      } catch (S) {
+        Q = { error: S };
       } finally {
         try {
           g && !g.done && (h = v.return) && h.call(v);
@@ -36280,8 +36280,8 @@ var Et = {}, Ko = {};
           if (h)
             return h;
         }
-      } catch (L) {
-        c = { error: L };
+      } catch (S) {
+        c = { error: S };
       } finally {
         try {
           f && !f.done && (d = T.return) && d.call(T);
@@ -36370,8 +36370,8 @@ var Et = {}, Ko = {};
           var v = h.value, g = v, y = this.get(g);
           y || (y = new o(), this.set(g, y)), y.add(u[g], c[g], d);
         }
-      } catch (L) {
-        T = { error: L };
+      } catch (S) {
+        T = { error: S };
       } finally {
         try {
           h && !h.done && (f = Q.return) && f.call(Q);
@@ -36443,8 +36443,8 @@ var Et = {}, Ko = {};
   };
   Object.defineProperty(e, "__esModule", { value: !0 }), e.ParserConfiguration = e.ConfigurationHandler = e.Configuration = void 0;
   var n = S1, i = Ko, a = X3, o = Y2, s = a2, l = function() {
-    function d(T, f, Q, h, v, g, y, L, x, C, M, w, H) {
-      f === void 0 && (f = {}), Q === void 0 && (Q = {}), h === void 0 && (h = {}), v === void 0 && (v = {}), g === void 0 && (g = {}), y === void 0 && (y = {}), L === void 0 && (L = []), x === void 0 && (x = []), C === void 0 && (C = null), M === void 0 && (M = null), this.name = T, this.handler = f, this.fallback = Q, this.items = h, this.tags = v, this.options = g, this.nodes = y, this.preprocessors = L, this.postprocessors = x, this.initMethod = C, this.configMethod = M, this.priority = w, this.parser = H, this.handler = Object.assign({ character: [], delimiter: [], macro: [], environment: [] }, f);
+    function d(T, f, Q, h, v, g, y, S, x, C, M, w, H) {
+      f === void 0 && (f = {}), Q === void 0 && (Q = {}), h === void 0 && (h = {}), v === void 0 && (v = {}), g === void 0 && (g = {}), y === void 0 && (y = {}), S === void 0 && (S = []), x === void 0 && (x = []), C === void 0 && (C = null), M === void 0 && (M = null), this.name = T, this.handler = f, this.fallback = Q, this.items = h, this.tags = v, this.options = g, this.nodes = y, this.preprocessors = S, this.postprocessors = x, this.initMethod = C, this.configMethod = M, this.priority = w, this.parser = H, this.handler = Object.assign({ character: [], delimiter: [], macro: [], environment: [] }, f);
     }
     return d.makeProcessor = function(T, f) {
       return Array.isArray(T) ? T : [T, f];
@@ -36453,10 +36453,10 @@ var Et = {}, Ko = {};
       f === void 0 && (f = {});
       var h = f.priority || o.PrioritizedList.DEFAULTPRIORITY, v = f.init ? this.makeProcessor(f.init, h) : null, g = f.config ? this.makeProcessor(f.config, h) : null, y = (f.preprocessors || []).map(function(C) {
         return Q.makeProcessor(C, h);
-      }), L = (f.postprocessors || []).map(function(C) {
+      }), S = (f.postprocessors || []).map(function(C) {
         return Q.makeProcessor(C, h);
       }), x = f.parser || "tex";
-      return new d(T, f.handler || {}, f.fallback || {}, f.items || {}, f.tags || {}, f.options || {}, f.nodes || {}, y, L, v, g, h, x);
+      return new d(T, f.handler || {}, f.fallback || {}, f.items || {}, f.tags || {}, f.options || {}, f.nodes || {}, y, S, v, g, h, x);
     }, d.create = function(T, f) {
       f === void 0 && (f = {});
       var Q = d._create(T, f);
@@ -36494,15 +36494,15 @@ var Et = {}, Ko = {};
       var Q, h, v, g;
       f === void 0 && (f = ["tex"]), this.initMethod = new a.FunctionList(), this.configMethod = new a.FunctionList(), this.configurations = new o.PrioritizedList(), this.parsers = [], this.handlers = new i.SubHandlers(), this.items = {}, this.tags = {}, this.options = {}, this.nodes = {}, this.parsers = f;
       try {
-        for (var y = t(T.slice().reverse()), L = y.next(); !L.done; L = y.next()) {
-          var x = L.value;
+        for (var y = t(T.slice().reverse()), S = y.next(); !S.done; S = y.next()) {
+          var x = S.value;
           this.addPackage(x);
         }
       } catch (q) {
         Q = { error: q };
       } finally {
         try {
-          L && !L.done && (h = y.return) && h.call(y);
+          S && !S.done && (h = y.return) && h.call(y);
         } finally {
           if (Q)
             throw Q.error;
@@ -36555,7 +36555,7 @@ var Et = {}, Ko = {};
       var y = f.parseOptions;
       y.nodeFactory.setCreators(g.nodes);
       try {
-        for (var L = t(Object.keys(g.items)), x = L.next(); !x.done; x = L.next()) {
+        for (var S = t(Object.keys(g.items)), x = S.next(); !x.done; x = S.next()) {
           var C = x.value;
           y.itemFactory.setNodeClass(C, g.items[C]);
         }
@@ -36563,7 +36563,7 @@ var Et = {}, Ko = {};
         h = { error: M };
       } finally {
         try {
-          x && !x.done && (v = L.return) && v.call(L);
+          x && !x.done && (v = S.return) && v.call(S);
         } finally {
           if (h)
             throw h.error;
@@ -36580,15 +36580,15 @@ var Et = {}, Ko = {};
     }, d.prototype.addFilters = function(T, f) {
       var Q, h, v, g;
       try {
-        for (var y = t(f.preprocessors), L = y.next(); !L.done; L = y.next()) {
-          var x = r(L.value, 2), C = x[0], M = x[1];
+        for (var y = t(f.preprocessors), S = y.next(); !S.done; S = y.next()) {
+          var x = r(S.value, 2), C = x[0], M = x[1];
           T.preFilters.add(C, M);
         }
       } catch (B) {
         Q = { error: B };
       } finally {
         try {
-          L && !L.done && (h = y.return) && h.call(y);
+          S && !S.done && (h = y.return) && h.call(y);
         } finally {
           if (Q)
             throw Q.error;
@@ -39461,8 +39461,8 @@ var d4 = {};
     return t = Object.assign || function(h) {
       for (var v, g = 1, y = arguments.length; g < y; g++) {
         v = arguments[g];
-        for (var L in v)
-          Object.prototype.hasOwnProperty.call(v, L) && (h[L] = v[L]);
+        for (var S in v)
+          Object.prototype.hasOwnProperty.call(v, S) && (h[S] = v[S]);
       }
       return h;
     }, t.apply(this, arguments);
@@ -39470,15 +39470,15 @@ var d4 = {};
     var g = typeof Symbol == "function" && h[Symbol.iterator];
     if (!g)
       return h;
-    var y = g.call(h), L, x = [], C;
+    var y = g.call(h), S, x = [], C;
     try {
-      for (; (v === void 0 || v-- > 0) && !(L = y.next()).done; )
-        x.push(L.value);
+      for (; (v === void 0 || v-- > 0) && !(S = y.next()).done; )
+        x.push(S.value);
     } catch (M) {
       C = { error: M };
     } finally {
       try {
-        L && !L.done && (g = y.return) && g.call(y);
+        S && !S.done && (g = y.return) && g.call(y);
       } finally {
         if (C)
           throw C.error;
@@ -39490,13 +39490,13 @@ var d4 = {};
   };
   Object.defineProperty(e, "__esModule", { value: !0 }), e.NEW_OPS = e.AmsMethods = void 0;
   var i = n(Ut()), a = n(Zr), o = n(Bt), s = N1, l = n(B1()), u = n(Lt), c = jr, d = n(rr), T = Ke;
-  e.AmsMethods = {}, e.AmsMethods.AmsEqnArray = function(h, v, g, y, L, x, C) {
-    var M = h.GetBrackets("\\begin{" + v.getName() + "}"), w = d.default.EqnArray(h, v, g, y, L, x, C);
+  e.AmsMethods = {}, e.AmsMethods.AmsEqnArray = function(h, v, g, y, S, x, C) {
+    var M = h.GetBrackets("\\begin{" + v.getName() + "}"), w = d.default.EqnArray(h, v, g, y, S, x, C);
     return i.default.setArrayAlign(w, M);
   }, e.AmsMethods.AlignAt = function(h, v, g, y) {
-    var L = v.getName(), x, C, M = "", w = [];
-    if (y || (C = h.GetBrackets("\\begin{" + L + "}")), x = h.GetArgument("\\begin{" + L + "}"), x.match(/[^0-9]/))
-      throw new u.default("PositiveIntegerArg", "Argument to %1 must me a positive integer", "\\begin{" + L + "}");
+    var S = v.getName(), x, C, M = "", w = [];
+    if (y || (C = h.GetBrackets("\\begin{" + S + "}")), x = h.GetArgument("\\begin{" + S + "}"), x.match(/[^0-9]/))
+      throw new u.default("PositiveIntegerArg", "Argument to %1 must me a positive integer", "\\begin{" + S + "}");
     for (var H = parseInt(x, 10); H > 0; )
       M += "rl", w.push("0em 0em"), H--;
     var V = w.join(" ");
@@ -39519,14 +39519,14 @@ var d4 = {};
       "data-width-includes-label": !0
     }, y;
   }, e.AmsMethods.XalignAt = function(h, v, g, y) {
-    var L = h.GetArgument("\\begin{" + v.getName() + "}");
-    if (L.match(/[^0-9]/))
+    var S = h.GetArgument("\\begin{" + v.getName() + "}");
+    if (S.match(/[^0-9]/))
       throw new u.default("PositiveIntegerArg", "Argument to %1 must me a positive integer", "\\begin{" + v.getName() + "}");
     var x = y ? "crl" : "rlc", C = y ? "fit auto auto" : "auto auto fit", M = e.AmsMethods.FlalignArray(h, v, g, y, !1, x, C, !0);
-    return M.setProperty("xalignat", 2 * parseInt(L)), M;
-  }, e.AmsMethods.FlalignArray = function(h, v, g, y, L, x, C, M) {
+    return M.setProperty("xalignat", 2 * parseInt(S)), M;
+  }, e.AmsMethods.FlalignArray = function(h, v, g, y, S, x, C, M) {
     M === void 0 && (M = !1), h.Push(v), i.default.checkEqnEnv(h), x = x.split("").join(" ").replace(/r/g, "right").replace(/l/g, "left").replace(/c/g, "center");
-    var w = h.itemFactory.create("flalign", v.getName(), g, y, L, h.stack);
+    var w = h.itemFactory.create("flalign", v.getName(), g, y, S, h.stack);
     return w.arraydef = {
       width: "100%",
       displaystyle: !0,
@@ -39541,18 +39541,18 @@ var d4 = {};
   }, e.NEW_OPS = "ams-declare-ops", e.AmsMethods.HandleDeclareOp = function(h, v) {
     var g = h.GetStar() ? "*" : "", y = i.default.trimSpaces(h.GetArgument(v));
     y.charAt(0) === "\\" && (y = y.substr(1));
-    var L = h.GetArgument(v);
-    h.configuration.handlers.retrieve(e.NEW_OPS).add(y, new c.Macro(y, e.AmsMethods.Macro, ["\\operatorname".concat(g, "{").concat(L, "}")]));
+    var S = h.GetArgument(v);
+    h.configuration.handlers.retrieve(e.NEW_OPS).add(y, new c.Macro(y, e.AmsMethods.Macro, ["\\operatorname".concat(g, "{").concat(S, "}")]));
   }, e.AmsMethods.HandleOperatorName = function(h, v) {
-    var g = h.GetStar(), y = i.default.trimSpaces(h.GetArgument(v)), L = new l.default(y, t(t({}, h.stack.env), { font: s.TexConstant.Variant.NORMAL, multiLetterIdentifiers: /^[-*a-z]+/i, operatorLetters: !0 }), h.configuration).mml();
-    if (L.isKind("mi") || (L = h.create("node", "TeXAtom", [L])), o.default.setProperties(L, { movesupsub: g, movablelimits: !0, texClass: T.TEXCLASS.OP }), !g) {
+    var g = h.GetStar(), y = i.default.trimSpaces(h.GetArgument(v)), S = new l.default(y, t(t({}, h.stack.env), { font: s.TexConstant.Variant.NORMAL, multiLetterIdentifiers: /^[-*a-z]+/i, operatorLetters: !0 }), h.configuration).mml();
+    if (S.isKind("mi") || (S = h.create("node", "TeXAtom", [S])), o.default.setProperties(S, { movesupsub: g, movablelimits: !0, texClass: T.TEXCLASS.OP }), !g) {
       var x = h.GetNext(), C = h.i;
       x === "\\" && ++h.i && h.GetCS() !== "limits" && (h.i = C);
     }
-    h.Push(L);
+    h.Push(S);
   }, e.AmsMethods.SideSet = function(h, v) {
-    var g = r(f(h.ParseArg(v)), 2), y = g[0], L = g[1], x = r(f(h.ParseArg(v)), 2), C = x[0], M = x[1], w = h.ParseArg(v), H = w;
-    y && (L ? y.replaceChild(h.create("node", "mphantom", [
+    var g = r(f(h.ParseArg(v)), 2), y = g[0], S = g[1], x = r(f(h.ParseArg(v)), 2), C = x[0], M = x[1], w = h.ParseArg(v), H = w;
+    y && (S ? y.replaceChild(h.create("node", "mphantom", [
       h.create("node", "mpadded", [i.default.copyNode(w, h)], { width: 0 })
     ]), o.default.getChildAt(y, 0)) : (H = h.create("node", "mmultiscripts", [w]), C && o.default.appendChildren(H, [
       o.default.getChildAt(C, 1) || h.create("node", "none"),
@@ -39563,7 +39563,7 @@ var d4 = {};
       o.default.getChildAt(y, 2) || h.create("node", "none")
     ]))), C && H === w && (C.replaceChild(w, o.default.getChildAt(C, 0)), H = C);
     var V = h.create("node", "TeXAtom", [], { texClass: T.TEXCLASS.OP, movesupsub: !0, movablelimits: !0 });
-    L && (y && V.appendChild(y), V.appendChild(L)), V.appendChild(H), M && V.appendChild(M), h.Push(V);
+    S && (y && V.appendChild(y), V.appendChild(S)), V.appendChild(H), M && V.appendChild(M), h.Push(V);
   };
   function f(h) {
     if (!h || h.isInferred && h.childNodes.length === 0)
@@ -39582,12 +39582,12 @@ var d4 = {};
   }, e.AmsMethods.MultiIntegral = function(h, v, g) {
     var y = h.GetNext();
     if (y === "\\") {
-      var L = h.i;
-      y = h.GetArgument(v), h.i = L, y === "\\limits" && (v === "\\idotsint" ? g = "\\!\\!\\mathop{\\,\\," + g + "}" : g = "\\!\\!\\!\\mathop{\\,\\,\\," + g + "}");
+      var S = h.i;
+      y = h.GetArgument(v), h.i = S, y === "\\limits" && (v === "\\idotsint" ? g = "\\!\\!\\mathop{\\,\\," + g + "}" : g = "\\!\\!\\!\\mathop{\\,\\,\\," + g + "}");
     }
     h.string = g + " " + h.string.slice(h.i), h.i = 0;
-  }, e.AmsMethods.xArrow = function(h, v, g, y, L) {
-    var x = { width: "+" + i.default.Em((y + L) / 18), lspace: i.default.Em(y / 18) }, C = h.GetBrackets(v), M = h.ParseArg(v), w = h.create("node", "mspace", [], { depth: ".25em" }), H = h.create("token", "mo", { stretchy: !0, texClass: T.TEXCLASS.REL }, String.fromCodePoint(g));
+  }, e.AmsMethods.xArrow = function(h, v, g, y, S) {
+    var x = { width: "+" + i.default.Em((y + S) / 18), lspace: i.default.Em(y / 18) }, C = h.GetBrackets(v), M = h.ParseArg(v), w = h.create("node", "mspace", [], { depth: ".25em" }), H = h.create("token", "mo", { stretchy: !0, texClass: T.TEXCLASS.REL }, String.fromCodePoint(g));
     H = h.create("node", "mstyle", [H], { scriptlevel: 0 });
     var V = h.create("node", "munderover", [H]), q = h.create("node", "mpadded", [M, w], x);
     if (o.default.setAttribute(q, "voffset", "-.2em"), o.default.setAttribute(q, "height", "-.2em"), o.default.setChild(V, V.over, q), C) {
@@ -39603,18 +39603,18 @@ var d4 = {};
       throw new u.default("CommandAtTheBeginingOfLine", "%1 must come at the beginning of the line", h.currentCS);
     y.setProperty("shove", g);
   }, e.AmsMethods.CFrac = function(h, v) {
-    var g = i.default.trimSpaces(h.GetBrackets(v, "")), y = h.GetArgument(v), L = h.GetArgument(v), x = {
+    var g = i.default.trimSpaces(h.GetBrackets(v, "")), y = h.GetArgument(v), S = h.GetArgument(v), x = {
       l: s.TexConstant.Align.LEFT,
       r: s.TexConstant.Align.RIGHT,
       "": ""
-    }, C = new l.default("\\strut\\textstyle{" + y + "}", h.stack.env, h.configuration).mml(), M = new l.default("\\strut\\textstyle{" + L + "}", h.stack.env, h.configuration).mml(), w = h.create("node", "mfrac", [C, M]);
+    }, C = new l.default("\\strut\\textstyle{" + y + "}", h.stack.env, h.configuration).mml(), M = new l.default("\\strut\\textstyle{" + S + "}", h.stack.env, h.configuration).mml(), w = h.create("node", "mfrac", [C, M]);
     if (g = x[g], g == null)
       throw new u.default("IllegalAlign", "Illegal alignment specified in %1", h.currentCS);
     g && o.default.setProperties(w, { numalign: g, denomalign: g }), h.Push(w);
-  }, e.AmsMethods.Genfrac = function(h, v, g, y, L, x) {
-    g == null && (g = h.GetDelimiterArg(v)), y == null && (y = h.GetDelimiterArg(v)), L == null && (L = h.GetArgument(v)), x == null && (x = i.default.trimSpaces(h.GetArgument(v)));
+  }, e.AmsMethods.Genfrac = function(h, v, g, y, S, x) {
+    g == null && (g = h.GetDelimiterArg(v)), y == null && (y = h.GetDelimiterArg(v)), S == null && (S = h.GetArgument(v)), x == null && (x = i.default.trimSpaces(h.GetArgument(v)));
     var C = h.ParseArg(v), M = h.ParseArg(v), w = h.create("node", "mfrac", [C, M]);
-    if (L !== "" && o.default.setAttribute(w, "linethickness", L), (g || y) && (o.default.setProperty(w, "withDelims", !0), w = i.default.fixedFence(h.configuration, g, w, y)), x !== "") {
+    if (S !== "" && o.default.setAttribute(w, "linethickness", S), (g || y) && (o.default.setProperty(w, "withDelims", !0), w = i.default.fixedFence(h.configuration, g, w, y)), x !== "") {
       var H = parseInt(x, 10), V = ["D", "T", "S", "SS"][H];
       if (V == null)
         throw new u.default("BadMathStyleFor", "Bad math style for %1", h.currentCS);
@@ -40208,11 +40208,11 @@ var eW = {};
       if (y) {
         if (T)
           throw new i.default("MultipleBBoxProperty", "%1 specified twice in %2", "Padding", l);
-        var L = o(y[1] + y[3]);
-        L && (T = {
-          height: "+" + L,
-          depth: "+" + L,
-          lspace: L,
+        var S = o(y[1] + y[3]);
+        S && (T = {
+          height: "+" + S,
+          depth: "+" + S,
+          lspace: S,
           width: "+" + 2 * parseInt(y[1], 10) + y[3]
         });
       } else if (g.match(/^([a-z0-9]+|\#[0-9a-f]{6}|\#[0-9a-f]{3})$/i)) {
@@ -40483,7 +40483,7 @@ var Pp = {}, s7 = {}, l7 = {};
     for (; re && (0, e.getProperty)(re, "inference") == null; )
       re = re.parent;
     return re;
-  }, L = function(re, ve, qe) {
+  }, S = function(re, ve, qe) {
     qe === void 0 && (qe = !1);
     var Ae = 0;
     if (re === ve)
@@ -40498,7 +40498,7 @@ var Pp = {}, s7 = {}, l7 = {};
     return Ie[ne] !== ve && (Ae += u(Ie[ne])), Ae;
   }, x = function(re, ve) {
     ve === void 0 && (ve = !1);
-    var qe = c(re), Ae = h(qe, (0, e.getProperty)(qe, "inferenceRule")), Ue = L(re, qe, ve), Ce = u(qe), Ie = u(Ae);
+    var qe = c(re), Ae = h(qe, (0, e.getProperty)(qe, "inferenceRule")), Ue = S(re, qe, ve), Ce = u(qe), Ie = u(Ae);
     return Ue + (Ce - Ie) / 2;
   }, C = function(re, ve, qe, Ae) {
     if (Ae === void 0 && (Ae = !1), (0, e.getProperty)(ve, "inferenceRule") || (0, e.getProperty)(ve, "labelledRule")) {
@@ -40568,7 +40568,7 @@ var Pp = {}, s7 = {}, l7 = {};
           var Be = x(Le);
           if (Be) {
             C(Ae, Le, -Be);
-            var Ne = L(ne, ye, !1);
+            var Ne = S(ne, ye, !1);
             C(Ae, ne, Be - Ne);
           }
         }
@@ -40576,7 +40576,7 @@ var Pp = {}, s7 = {}, l7 = {};
         if ((0, e.getProperty)(Ge, "inference") != null) {
           var Ye = x(Ge, !0);
           C(Ae, Ge, -Ye, !0);
-          var pt = L(ne, ye, !0), r1 = (0, e.getProperty)(ne, "maxAdjust");
+          var pt = S(ne, ye, !0), r1 = (0, e.getProperty)(ne, "maxAdjust");
           r1 != null && (Ye = Math.max(Ye, r1));
           var bt = void 0;
           if (se || !(bt = v(ne))) {
@@ -41048,8 +41048,8 @@ var SW = {}, Bp = {};
           var y = g.value;
           f.appendChild(y);
         }
-      } catch (L) {
-        d = { error: L };
+      } catch (S) {
+        d = { error: S };
       } finally {
         try {
           g && !g.done && (T = v.return) && T.call(v);
@@ -41126,8 +41126,8 @@ var SW = {}, Bp = {};
       return Q = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(g, y) {
         g.__proto__ = y;
       } || function(g, y) {
-        for (var L in y)
-          Object.prototype.hasOwnProperty.call(y, L) && (g[L] = y[L]);
+        for (var S in y)
+          Object.prototype.hasOwnProperty.call(y, S) && (g[S] = y[S]);
       }, Q(h, v);
     };
     return function(h, v) {
@@ -41177,11 +41177,11 @@ var SW = {}, Bp = {};
     NumCases: function(Q, h) {
       if (Q.stack.env.closing === h.getName()) {
         delete Q.stack.env.closing, Q.Push(Q.itemFactory.create("end").setProperty("name", h.getName()));
-        var v = Q.stack.Top(), g = v.Last, y = o.default.copyNode(g, Q), L = v.getProperty("left");
-        return d.EmpheqUtil.left(g, y, L + "\\empheqlbrace\\,", Q, "numcases-left"), Q.Push(Q.itemFactory.create("end").setProperty("name", h.getName())), null;
+        var v = Q.stack.Top(), g = v.Last, y = o.default.copyNode(g, Q), S = v.getProperty("left");
+        return d.EmpheqUtil.left(g, y, S + "\\empheqlbrace\\,", Q, "numcases-left"), Q.Push(Q.itemFactory.create("end").setProperty("name", h.getName())), null;
       } else {
-        var L = Q.GetArgument("\\begin{" + h.getName() + "}");
-        h.setProperty("left", L);
+        var S = Q.GetArgument("\\begin{" + h.getName() + "}");
+        h.setProperty("left", S);
         var x = s.default.EqnArray(Q, h, !0, !0, "ll");
         return x.arraydef.displaystyle = !1, x.arraydef.rowspacing = ".2em", x.setProperty("numCases", !0), Q.Push(h), x;
       }
@@ -41190,7 +41190,7 @@ var SW = {}, Bp = {};
       if (!Q.stack.Top().getProperty("numCases"))
         return s.default.Entry(Q, h);
       Q.Push(Q.itemFactory.create("cell").setProperties({ isEntry: !0, name: h }));
-      for (var v = Q.string, g = 0, y = Q.i, L = v.length; y < L; ) {
+      for (var v = Q.string, g = 0, y = Q.i, S = v.length; y < S; ) {
         var x = v.charAt(y);
         if (x === "{")
           g++, y++;
@@ -41679,8 +41679,8 @@ var Sc = bA(Ut()), v3 = bA(Lt), q5 = jr, TQ;
           return g && (h++, v -= 2), T.string.substr(h, v);
         if (y === "\\") {
           T.i++, v++, g = 0;
-          var L = T.string.substr(T.i).match(/[a-z]+|./i);
-          L && (T.i += L[0].length, v = T.i - h);
+          var S = T.string.substr(T.i).match(/[a-z]+|./i);
+          S && (T.i += S[0].length, v = T.i - h);
         } else
           T.i++, v++, g = 0;
       }
@@ -41972,8 +41972,8 @@ var nZ = {};
     try {
       for (; (f === void 0 || f-- > 0) && !(v = h.next()).done; )
         g.push(v.value);
-    } catch (L) {
-      y = { error: L };
+    } catch (S) {
+      y = { error: S };
     } finally {
       try {
         v && !v.done && (Q = h.return) && Q.call(h);
@@ -42309,18 +42309,18 @@ function DA() {
   return tv || (tv = 1, function(e) {
     var t = b && b.__assign || function() {
       return t = Object.assign || function(g) {
-        for (var y, L = 1, x = arguments.length; L < x; L++) {
-          y = arguments[L];
+        for (var y, S = 1, x = arguments.length; S < x; S++) {
+          y = arguments[S];
           for (var C in y)
             Object.prototype.hasOwnProperty.call(y, C) && (g[C] = y[C]);
         }
         return g;
       }, t.apply(this, arguments);
     }, r = b && b.__read || function(g, y) {
-      var L = typeof Symbol == "function" && g[Symbol.iterator];
-      if (!L)
+      var S = typeof Symbol == "function" && g[Symbol.iterator];
+      if (!S)
         return g;
-      var x = L.call(g), C, M = [], w;
+      var x = S.call(g), C, M = [], w;
       try {
         for (; (y === void 0 || y-- > 0) && !(C = x.next()).done; )
           M.push(C.value);
@@ -42328,7 +42328,7 @@ function DA() {
         w = { error: H };
       } finally {
         try {
-          C && !C.done && (L = x.return) && L.call(x);
+          C && !C.done && (S = x.return) && S.call(x);
         } finally {
           if (w)
             throw w.error;
@@ -42336,9 +42336,9 @@ function DA() {
       }
       return M;
     }, n = b && b.__values || function(g) {
-      var y = typeof Symbol == "function" && Symbol.iterator, L = y && g[y], x = 0;
-      if (L)
-        return L.call(g);
+      var y = typeof Symbol == "function" && Symbol.iterator, S = y && g[y], x = 0;
+      if (S)
+        return S.call(g);
       if (g && typeof g.length == "number")
         return {
           next: function() {
@@ -42352,16 +42352,16 @@ function DA() {
     Object.defineProperty(e, "__esModule", { value: !0 }), e.MathtoolsMethods = void 0;
     var a = i(Ut()), o = d4, s = i(rr), l = i(B1()), u = i(Lt), c = i(Bt), d = Ke, T = Cn, f = S1, Q = i(f4), h = i(e6), v = AA();
     e.MathtoolsMethods = {
-      MtMatrix: function(g, y, L, x) {
+      MtMatrix: function(g, y, S, x) {
         var C = g.GetBrackets("\\begin{".concat(y.getName(), "}"), "c");
-        return e.MathtoolsMethods.Array(g, y, L, x, C);
+        return e.MathtoolsMethods.Array(g, y, S, x, C);
       },
-      MtSmallMatrix: function(g, y, L, x, C) {
-        return C || (C = g.GetBrackets("\\begin{".concat(y.getName(), "}"), g.options.mathtools["smallmatrix-align"])), e.MathtoolsMethods.Array(g, y, L, x, C, a.default.Em(1 / 3), ".2em", "S", 1);
+      MtSmallMatrix: function(g, y, S, x, C) {
+        return C || (C = g.GetBrackets("\\begin{".concat(y.getName(), "}"), g.options.mathtools["smallmatrix-align"])), e.MathtoolsMethods.Array(g, y, S, x, C, a.default.Em(1 / 3), ".2em", "S", 1);
       },
       MtMultlined: function(g, y) {
-        var L, x = "\\begin{".concat(y.getName(), "}"), C = g.GetBrackets(x, g.options.mathtools["multlined-pos"] || "c"), M = C ? g.GetBrackets(x, "") : "";
-        C && !C.match(/^[cbt]$/) && (L = r([C, M], 2), M = L[0], C = L[1]), g.Push(y);
+        var S, x = "\\begin{".concat(y.getName(), "}"), C = g.GetBrackets(x, g.options.mathtools["multlined-pos"] || "c"), M = C ? g.GetBrackets(x, "") : "";
+        C && !C.match(/^[cbt]$/) && (S = r([C, M], 2), M = S[0], C = S[1]), g.Push(y);
         var w = g.itemFactory.create("multlined", g, y);
         return w.arraydef = {
           displaystyle: !0,
@@ -42370,22 +42370,22 @@ function DA() {
           columnwidth: "100%"
         }, a.default.setArrayAlign(w, C || "c");
       },
-      HandleShove: function(g, y, L) {
+      HandleShove: function(g, y, S) {
         var x = g.stack.Top();
         if (x.kind !== "multline" && x.kind !== "multlined")
           throw new u.default("CommandInMultlined", "%1 can only appear within the multline or multlined environments", y);
         if (x.Size())
           throw new u.default("CommandAtTheBeginingOfLine", "%1 must come at the beginning of the line", y);
-        x.setProperty("shove", L);
+        x.setProperty("shove", S);
         var C = g.GetBrackets(y), M = g.ParseArg(y);
         if (C) {
           var w = g.create("node", "mrow", []), H = g.create("node", "mspace", [], { width: C });
-          L === "left" ? (w.appendChild(H), w.appendChild(M)) : (w.appendChild(M), w.appendChild(H)), M = w;
+          S === "left" ? (w.appendChild(H), w.appendChild(M)) : (w.appendChild(M), w.appendChild(H)), M = w;
         }
         g.Push(M);
       },
       SpreadLines: function(g, y) {
-        var L, x;
+        var S, x;
         if (g.stack.env.closing === y.getName()) {
           delete g.stack.env.closing;
           var C = g.stack.Pop(), M = C.toMml(), w = C.getProperty("spread");
@@ -42396,13 +42396,13 @@ function DA() {
                 v.MathtoolsUtil.spreadLines(q, w);
               }
             } catch (B) {
-              L = { error: B };
+              S = { error: B };
             } finally {
               try {
                 V && !V.done && (x = H.return) && x.call(H);
               } finally {
-                if (L)
-                  throw L.error;
+                if (S)
+                  throw S.error;
               }
             }
           else
@@ -42413,31 +42413,31 @@ function DA() {
           y.setProperty("spread", w), g.Push(y);
         }
       },
-      Cases: function(g, y, L, x, C) {
+      Cases: function(g, y, S, x, C) {
         var M = g.itemFactory.create("array").setProperty("casesEnv", y.getName());
         return M.arraydef = {
           rowspacing: ".2em",
           columnspacing: "1em",
           columnalign: "left"
-        }, C === "D" && (M.arraydef.displaystyle = !0), M.setProperties({ open: L, close: x }), g.Push(y), M;
+        }, C === "D" && (M.arraydef.displaystyle = !0), M.setProperties({ open: S, close: x }), g.Push(y), M;
       },
-      MathLap: function(g, y, L, x) {
+      MathLap: function(g, y, S, x) {
         var C = g.GetBrackets(y, "").trim(), M = g.create("node", "mstyle", [
-          g.create("node", "mpadded", [g.ParseArg(y)], t({ width: 0 }, L === "r" ? {} : { lspace: L === "l" ? "-1width" : "-.5width" }))
+          g.create("node", "mpadded", [g.ParseArg(y)], t({ width: 0 }, S === "r" ? {} : { lspace: S === "l" ? "-1width" : "-.5width" }))
         ], { "data-cramped": x });
         v.MathtoolsUtil.setDisplayLevel(M, C), g.Push(g.create("node", "TeXAtom", [M]));
       },
       Cramped: function(g, y) {
-        var L = g.GetBrackets(y, "").trim(), x = g.ParseArg(y), C = g.create("node", "mstyle", [x], { "data-cramped": !0 });
-        v.MathtoolsUtil.setDisplayLevel(C, L), g.Push(C);
+        var S = g.GetBrackets(y, "").trim(), x = g.ParseArg(y), C = g.create("node", "mstyle", [x], { "data-cramped": !0 });
+        v.MathtoolsUtil.setDisplayLevel(C, S), g.Push(C);
       },
-      MtLap: function(g, y, L) {
+      MtLap: function(g, y, S) {
         var x = a.default.internalMath(g, g.GetArgument(y), 0), C = g.create("node", "mpadded", x, { width: 0 });
-        L !== "r" && c.default.setAttribute(C, "lspace", L === "l" ? "-1width" : "-.5width"), g.Push(C);
+        S !== "r" && c.default.setAttribute(C, "lspace", S === "l" ? "-1width" : "-.5width"), g.Push(C);
       },
       MathMakeBox: function(g, y) {
-        var L = g.GetBrackets(y), x = g.GetBrackets(y, "c"), C = g.create("node", "mpadded", [g.ParseArg(y)]);
-        L && c.default.setAttribute(C, "width", L);
+        var S = g.GetBrackets(y), x = g.GetBrackets(y, "c"), C = g.create("node", "mpadded", [g.ParseArg(y)]);
+        S && c.default.setAttribute(C, "width", S);
         var M = (0, f.lookup)(x, { c: "center", r: "right" }, "");
         M && c.default.setAttribute(C, "data-align", M), g.Push(C);
       },
@@ -42445,7 +42445,7 @@ function DA() {
         g.Push(g.create("node", "mrow", [g.ParseArg(y)]));
       },
       UnderOverBracket: function(g, y) {
-        var L = (0, T.length2em)(g.GetBrackets(y, ".1em"), 0.1), x = g.GetBrackets(y, ".2em"), C = g.GetArgument(y), M = r(y.charAt(1) === "o" ? ["over", "accent", "bottom"] : ["under", "accentunder", "top"], 3), w = M[0], H = M[1], V = M[2], q = (0, T.em)(L), B = new l.default(C, g.stack.env, g.configuration).mml(), $ = new l.default(C, g.stack.env, g.configuration).mml(), X = g.create("node", "mpadded", [
+        var S = (0, T.length2em)(g.GetBrackets(y, ".1em"), 0.1), x = g.GetBrackets(y, ".2em"), C = g.GetArgument(y), M = r(y.charAt(1) === "o" ? ["over", "accent", "bottom"] : ["under", "accentunder", "top"], 3), w = M[0], H = M[1], V = M[2], q = (0, T.em)(S), B = new l.default(C, g.stack.env, g.configuration).mml(), $ = new l.default(C, g.stack.env, g.configuration).mml(), X = g.create("node", "mpadded", [
           g.create("node", "mphantom", [$])
         ], {
           style: "border: ".concat(q, " solid; border-").concat(V, ": none"),
@@ -42455,8 +42455,8 @@ function DA() {
         c.default.setAttribute(oe, H, !0), g.Push(ae);
       },
       Aboxed: function(g, y) {
-        var L = v.MathtoolsUtil.checkAlignment(g, y);
-        L.row.length % 2 === 1 && L.row.push(g.create("node", "mtd", []));
+        var S = v.MathtoolsUtil.checkAlignment(g, y);
+        S.row.length % 2 === 1 && S.row.push(g.create("node", "mtd", []));
         var x = g.GetArgument(y), C = g.string.substr(g.i);
         g.string = x + "&&\\endAboxed", g.i = 0;
         var M = g.GetUpTo(y, "&"), w = g.GetUpTo(y, "&");
@@ -42465,16 +42465,16 @@ function DA() {
         g.string = H + C, g.i = 0;
       },
       ArrowBetweenLines: function(g, y) {
-        var L = v.MathtoolsUtil.checkAlignment(g, y);
-        if (L.Size() || L.row.length)
+        var S = v.MathtoolsUtil.checkAlignment(g, y);
+        if (S.Size() || S.row.length)
           throw new u.default("BetweenLines", "%1 must be on a row by itself", y);
         var x = g.GetStar(), C = g.GetBrackets(y, "\\Updownarrow");
-        x && (L.EndEntry(), L.EndEntry());
+        x && (S.EndEntry(), S.EndEntry());
         var M = x ? "\\quad" + C : C + "\\quad", w = new l.default(M, g.stack.env, g.configuration).mml();
-        g.Push(w), L.EndEntry(), L.EndRow();
+        g.Push(w), S.EndEntry(), S.EndRow();
       },
       VDotsWithin: function(g, y) {
-        var L = g.stack.Top(), x = L.getProperty("flushspaceabove") === L.table.length, C = "\\mmlToken{mi}{}" + g.GetArgument(y) + "\\mmlToken{mi}{}", M = new l.default(C, g.stack.env, g.configuration).mml(), w = g.create("node", "mpadded", [
+        var S = g.stack.Top(), x = S.getProperty("flushspaceabove") === S.table.length, C = "\\mmlToken{mi}{}" + g.GetArgument(y) + "\\mmlToken{mi}{}", M = new l.default(C, g.stack.env, g.configuration).mml(), w = g.create("node", "mpadded", [
           g.create("node", "mpadded", [
             g.create("node", "mo", [
               g.create("text", "\u22EE")
@@ -42487,18 +42487,18 @@ function DA() {
         g.Push(w);
       },
       ShortVDotsWithin: function(g, y) {
-        var L = g.stack.Top(), x = g.GetStar();
-        e.MathtoolsMethods.FlushSpaceAbove(g, "\\MTFlushSpaceAbove"), !x && L.EndEntry(), e.MathtoolsMethods.VDotsWithin(g, "\\vdotswithin"), x && L.EndEntry(), e.MathtoolsMethods.FlushSpaceBelow(g, "\\MTFlushSpaceBelow");
+        var S = g.stack.Top(), x = g.GetStar();
+        e.MathtoolsMethods.FlushSpaceAbove(g, "\\MTFlushSpaceAbove"), !x && S.EndEntry(), e.MathtoolsMethods.VDotsWithin(g, "\\vdotswithin"), x && S.EndEntry(), e.MathtoolsMethods.FlushSpaceBelow(g, "\\MTFlushSpaceBelow");
       },
       FlushSpaceAbove: function(g, y) {
-        var L = v.MathtoolsUtil.checkAlignment(g, y);
-        L.setProperty("flushspaceabove", L.table.length), L.addRowSpacing("-" + g.options.mathtools.shortvdotsadjustabove);
+        var S = v.MathtoolsUtil.checkAlignment(g, y);
+        S.setProperty("flushspaceabove", S.table.length), S.addRowSpacing("-" + g.options.mathtools.shortvdotsadjustabove);
       },
       FlushSpaceBelow: function(g, y) {
-        var L = v.MathtoolsUtil.checkAlignment(g, y);
-        L.Size() && L.EndEntry(), L.EndRow(), L.addRowSpacing("-" + g.options.mathtools.shortvdotsadjustbelow);
+        var S = v.MathtoolsUtil.checkAlignment(g, y);
+        S.Size() && S.EndEntry(), S.EndRow(), S.addRowSpacing("-" + g.options.mathtools.shortvdotsadjustbelow);
       },
-      PairedDelimiters: function(g, y, L, x, C, M, w, H) {
+      PairedDelimiters: function(g, y, S, x, C, M, w, H) {
         C === void 0 && (C = "#1"), M === void 0 && (M = 1), w === void 0 && (w = ""), H === void 0 && (H = "");
         var V = g.GetStar(), q = V ? "" : g.GetBrackets(y), B = r(V ? ["\\left", "\\right"] : q ? [q + "l", q + "r"] : ["", ""], 2), $ = B[0], X = B[1], ae = V ? "\\middle" : q || "";
         if (M) {
@@ -42506,38 +42506,38 @@ function DA() {
             oe.push(g.GetArgument(y));
           w = a.default.substituteArgs(g, oe, w), C = a.default.substituteArgs(g, oe, C), H = a.default.substituteArgs(g, oe, H);
         }
-        C = C.replace(/\\delimsize/g, ae), g.string = [w, $, L, C, X, x, H, g.string.substr(g.i)].reduce(function(Se, Ve) {
+        C = C.replace(/\\delimsize/g, ae), g.string = [w, $, S, C, X, x, H, g.string.substr(g.i)].reduce(function(Se, Ve) {
           return a.default.addArgs(g, Se, Ve);
         }, ""), g.i = 0, a.default.checkMaxMacros(g);
       },
       DeclarePairedDelimiter: function(g, y) {
-        var L = Q.default.GetCsNameArgument(g, y), x = g.GetArgument(y), C = g.GetArgument(y);
-        v.MathtoolsUtil.addPairedDelims(g.configuration, L, [x, C]);
+        var S = Q.default.GetCsNameArgument(g, y), x = g.GetArgument(y), C = g.GetArgument(y);
+        v.MathtoolsUtil.addPairedDelims(g.configuration, S, [x, C]);
       },
       DeclarePairedDelimiterX: function(g, y) {
-        var L = Q.default.GetCsNameArgument(g, y), x = Q.default.GetArgCount(g, y), C = g.GetArgument(y), M = g.GetArgument(y), w = g.GetArgument(y);
-        v.MathtoolsUtil.addPairedDelims(g.configuration, L, [C, M, w, x]);
+        var S = Q.default.GetCsNameArgument(g, y), x = Q.default.GetArgCount(g, y), C = g.GetArgument(y), M = g.GetArgument(y), w = g.GetArgument(y);
+        v.MathtoolsUtil.addPairedDelims(g.configuration, S, [C, M, w, x]);
       },
       DeclarePairedDelimiterXPP: function(g, y) {
-        var L = Q.default.GetCsNameArgument(g, y), x = Q.default.GetArgCount(g, y), C = g.GetArgument(y), M = g.GetArgument(y), w = g.GetArgument(y), H = g.GetArgument(y), V = g.GetArgument(y);
-        v.MathtoolsUtil.addPairedDelims(g.configuration, L, [M, w, V, x, C, H]);
+        var S = Q.default.GetCsNameArgument(g, y), x = Q.default.GetArgCount(g, y), C = g.GetArgument(y), M = g.GetArgument(y), w = g.GetArgument(y), H = g.GetArgument(y), V = g.GetArgument(y);
+        v.MathtoolsUtil.addPairedDelims(g.configuration, S, [M, w, V, x, C, H]);
       },
-      CenterColon: function(g, y, L, x, C) {
+      CenterColon: function(g, y, S, x, C) {
         x === void 0 && (x = !1), C === void 0 && (C = !1);
         var M = g.options.mathtools, w = g.create("token", "mo", {}, ":");
-        if (L && (M.centercolon || x)) {
+        if (S && (M.centercolon || x)) {
           var H = M["centercolon-offset"];
           w = g.create("node", "mpadded", [w], t({ voffset: H, height: "+".concat(H), depth: "-".concat(H) }, C ? { width: M["thincolon-dw"], lspace: M["thincolon-dx"] } : {}));
         }
         g.Push(w);
       },
-      Relation: function(g, y, L, x) {
+      Relation: function(g, y, S, x) {
         var C = g.options.mathtools;
-        C["use-unicode"] && x ? g.Push(g.create("token", "mo", { texClass: d.TEXCLASS.REL }, x)) : (L = "\\mathrel{" + L.replace(/:/g, "\\MTThinColon").replace(/-/g, "\\mathrel{-}") + "}", g.string = a.default.addArgs(g, L, g.string.substr(g.i)), g.i = 0);
+        C["use-unicode"] && x ? g.Push(g.create("token", "mo", { texClass: d.TEXCLASS.REL }, x)) : (S = "\\mathrel{" + S.replace(/:/g, "\\MTThinColon").replace(/-/g, "\\mathrel{-}") + "}", g.string = a.default.addArgs(g, S, g.string.substr(g.i)), g.i = 0);
       },
-      NArrow: function(g, y, L, x) {
+      NArrow: function(g, y, S, x) {
         g.Push(g.create("node", "TeXAtom", [
-          g.create("token", "mtext", {}, L),
+          g.create("token", "mtext", {}, S),
           g.create("node", "mpadded", [
             g.create("node", "mpadded", [
               g.create("node", "menclose", [
@@ -42545,12 +42545,12 @@ function DA() {
               ], { notation: "updiagonalstrike", "data-thickness": ".05em", "data-padding": 0 })
             ], { width: 0, lspace: "-.5width", voffset: x }),
             g.create("node", "mphantom", [
-              g.create("token", "mtext", {}, L)
+              g.create("token", "mtext", {}, S)
             ])
           ], { width: 0, lspace: "-.5width" })
         ], { texClass: d.TEXCLASS.REL }));
       },
-      SplitFrac: function(g, y, L) {
+      SplitFrac: function(g, y, S) {
         var x = g.ParseArg(y), C = g.ParseArg(y);
         g.Push(g.create("node", "mstyle", [
           g.create("node", "mfrac", [
@@ -42565,29 +42565,29 @@ function DA() {
               C
             ], { scriptlevel: 0 })
           ], { linethickness: 0, numalign: "left", denomalign: "right" })
-        ], { displaystyle: L, scriptlevel: 0 }));
+        ], { displaystyle: S, scriptlevel: 0 }));
       },
       XMathStrut: function(g, y) {
-        var L = g.GetBrackets(y), x = g.GetArgument(y);
-        x = v.MathtoolsUtil.plusOrMinus(y, x), L = v.MathtoolsUtil.plusOrMinus(y, L || x), g.Push(g.create("node", "TeXAtom", [
+        var S = g.GetBrackets(y), x = g.GetArgument(y);
+        x = v.MathtoolsUtil.plusOrMinus(y, x), S = v.MathtoolsUtil.plusOrMinus(y, S || x), g.Push(g.create("node", "TeXAtom", [
           g.create("node", "mpadded", [
             g.create("node", "mphantom", [
               g.create("token", "mo", { stretchy: !1 }, "(")
             ])
-          ], { width: 0, height: x + "height", depth: L + "depth" })
+          ], { width: 0, height: x + "height", depth: S + "depth" })
         ], { texClass: d.TEXCLASS.ORD }));
       },
       Prescript: function(g, y) {
-        var L = v.MathtoolsUtil.getScript(g, y, "sup"), x = v.MathtoolsUtil.getScript(g, y, "sub"), C = v.MathtoolsUtil.getScript(g, y, "arg");
-        if (c.default.isType(L, "none") && c.default.isType(x, "none")) {
+        var S = v.MathtoolsUtil.getScript(g, y, "sup"), x = v.MathtoolsUtil.getScript(g, y, "sub"), C = v.MathtoolsUtil.getScript(g, y, "arg");
+        if (c.default.isType(S, "none") && c.default.isType(x, "none")) {
           g.Push(C);
           return;
         }
         var M = g.create("node", "mmultiscripts", [C]);
-        c.default.getChildren(M).push(null, null), c.default.appendChildren(M, [g.create("node", "mprescripts"), x, L]), M.setProperty("fixPrescript", !0), g.Push(M);
+        c.default.getChildren(M).push(null, null), c.default.appendChildren(M, [g.create("node", "mprescripts"), x, S]), M.setProperty("fixPrescript", !0), g.Push(M);
       },
-      NewTagForm: function(g, y, L) {
-        L === void 0 && (L = !1);
+      NewTagForm: function(g, y, S) {
+        S === void 0 && (S = !1);
         var x = g.tags;
         if (!("mtFormats" in x))
           throw new u.default("TagsNotMT", "%1 can only be used with ams or mathtools tags", y);
@@ -42595,25 +42595,25 @@ function DA() {
         if (!C)
           throw new u.default("InvalidTagFormID", "Tag form name can't be empty");
         var M = g.GetBrackets(y, ""), w = g.GetArgument(y), H = g.GetArgument(y);
-        if (!L && x.mtFormats.has(C))
+        if (!S && x.mtFormats.has(C))
           throw new u.default("DuplicateTagForm", "Duplicate tag form: %1", C);
         x.mtFormats.set(C, [w, H, M]);
       },
       UseTagForm: function(g, y) {
-        var L = g.tags;
-        if (!("mtFormats" in L))
+        var S = g.tags;
+        if (!("mtFormats" in S))
           throw new u.default("TagsNotMT", "%1 can only be used with ams or mathtools tags", y);
         var x = g.GetArgument(y).trim();
         if (!x) {
-          L.mtCurrent = null;
+          S.mtCurrent = null;
           return;
         }
-        if (!L.mtFormats.has(x))
+        if (!S.mtFormats.has(x))
           throw new u.default("UndefinedTagForm", "Undefined tag form: %1", x);
-        L.mtCurrent = L.mtFormats.get(x);
+        S.mtCurrent = S.mtFormats.get(x);
       },
       SetOptions: function(g, y) {
-        var L, x, C = g.options.mathtools;
+        var S, x, C = g.options.mathtools;
         if (!C["allow-mathtoolsset"])
           throw new u.default("ForbiddenMathtoolsSet", "%1 is disabled", y);
         var M = {};
@@ -42627,13 +42627,13 @@ function DA() {
             C[B] = H[B];
           }
         } catch ($) {
-          L = { error: $ };
+          S = { error: $ };
         } finally {
           try {
             q && !q.done && (x = V.return) && x.call(V);
           } finally {
-            if (L)
-              throw L.error;
+            if (S)
+              throw S.error;
           }
         }
       },
@@ -42946,11 +42946,11 @@ function OA() {
       new a.CommandMap(e.PAIREDDELIMS, {}, {}), Q.append(i.Configuration.local({ handler: { macro: [e.PAIREDDELIMS] }, priority: -5 }));
     }
     function T(Q, h) {
-      var v, g, y = h.parseOptions, L = y.options.mathtools.pairedDelimiters;
+      var v, g, y = h.parseOptions, S = y.options.mathtools.pairedDelimiters;
       try {
-        for (var x = t(Object.keys(L)), C = x.next(); !C.done; C = x.next()) {
+        for (var x = t(Object.keys(S)), C = x.next(); !C.done; C = x.next()) {
           var M = C.value;
-          l.MathtoolsUtil.addPairedDelims(y, M, L[M]);
+          l.MathtoolsUtil.addPairedDelims(y, M, S[M]);
         }
       } catch (w) {
         v = { error: w };
@@ -42965,7 +42965,7 @@ function OA() {
       (0, u.MathtoolsTagFormat)(Q, h);
     }
     function f(Q) {
-      var h, v, g, y, L, x, C = Q.data;
+      var h, v, g, y, S, x, C = Q.data;
       try {
         for (var M = t(C.getList("mmultiscripts")), w = M.next(); !w.done; w = M.next()) {
           var H = w.value;
@@ -42987,18 +42987,18 @@ function OA() {
               }
             }
             try {
-              for (var ae = (L = void 0, t([4, 5])), oe = ae.next(); !oe.done; oe = ae.next()) {
+              for (var ae = (S = void 0, t([4, 5])), oe = ae.next(); !oe.done; oe = ae.next()) {
                 var X = oe.value;
                 o.default.isType(V[X], "mrow") && o.default.getChildren(V[X]).length === 0 && o.default.setChild(H, X, C.nodeFactory.create("node", "none"));
               }
             } catch (pe) {
-              L = { error: pe };
+              S = { error: pe };
             } finally {
               try {
                 oe && !oe.done && (x = ae.return) && x.call(ae);
               } finally {
-                if (L)
-                  throw L.error;
+                if (S)
+                  throw S.error;
               }
             }
             q === 2 && V.splice(1, 2);
@@ -43331,11 +43331,11 @@ var Ee = {
       var c = function(g, y) {
         if (typeof y == "string")
           return g.indexOf(y) !== 0 ? null : y;
-        var L = g.match(y);
-        return L ? L[0] : null;
-      }, d = function(g, y, L) {
+        var S = g.match(y);
+        return S ? S[0] : null;
+      }, d = function(g, y, S) {
         for (var x = 0; y < g.length; ) {
-          var C = g.charAt(y), M = c(g.substr(y), L);
+          var C = g.charAt(y), M = c(g.substr(y), S);
           if (M !== null && x === 0)
             return { endMatchBegin: y, endMatchEnd: y + M.length };
           if (C === "{")
@@ -45390,7 +45390,7 @@ var oK = {};
       var Q, h, v = T.GetBrackets(f) || "tex", g = o.default.keyvalOptions(T.GetArgument(f)), y = T.options.setoptions;
       if (!!y.filterPackage(T, v))
         try {
-          for (var L = t(Object.keys(g)), x = L.next(); !x.done; x = L.next()) {
+          for (var S = t(Object.keys(g)), x = S.next(); !x.done; x = S.next()) {
             var C = x.value;
             y.filterOption(T, v, C) && ((v === "tex" ? T.options : T.options[v])[C] = y.filterValue(T, v, C, g[C]));
           }
@@ -45398,7 +45398,7 @@ var oK = {};
           Q = { error: M };
         } finally {
           try {
-            x && !x.done && (h = L.return) && h.call(L);
+            x && !x.done && (h = S.return) && h.call(S);
           } finally {
             if (Q)
               throw Q.error;
@@ -46374,8 +46374,8 @@ var pv = Oo, Hc = o4, HK = S1, kK = Cn, PK = a4, FK = E7, VK = function(e) {
           u.setMetrics(f, Q, h, v, g), this.options.mtextInheritFont && (u.outputData.mtextFamily = y), this.options.merrorInheritFont && (u.outputData.merrorFamily = y), u.state(Hc.STATE.METRICS);
         }
       }
-    } catch (L) {
-      n = { error: L };
+    } catch (S) {
+      n = { error: S };
     } finally {
       try {
         l && !l.done && (i = s.return) && i.call(s);
@@ -46393,8 +46393,8 @@ var pv = Oo, Hc = o4, HK = S1, kK = Cn, PK = a4, FK = E7, VK = function(e) {
       for (var h = L2(r.math), v = h.next(); !v.done; v = h.next()) {
         var g = v.value, y = f.parent(g.start.node);
         if (y && g.state() < Hc.STATE.METRICS) {
-          var L = Q[g.display ? 1 : 0];
-          L.has(y) || L.set(y, this.getTestElement(y, g.display));
+          var S = Q[g.display ? 1 : 0];
+          S.has(y) || S.set(y, this.getTestElement(y, g.display));
         }
       }
     } catch (oe) {
@@ -46872,9 +46872,9 @@ var KK = function() {
               }
             if (u[f])
               try {
-                for (var L = (a = void 0, Gi(Object.keys(u[f]).map(function(C) {
+                for (var S = (a = void 0, Gi(Object.keys(u[f]).map(function(C) {
                   return parseInt(C);
-                }))), x = L.next(); !x.done; x = L.next()) {
+                }))), x = S.next(); !x.done; x = S.next()) {
                   var g = x.value;
                   t[g] = this.smpChar(v + u[f][g]);
                 }
@@ -46882,7 +46882,7 @@ var KK = function() {
                 a = { error: C };
               } finally {
                 try {
-                  x && !x.done && (o = L.return) && o.call(L);
+                  x && !x.done && (o = S.return) && o.call(S);
                 } finally {
                   if (a)
                     throw a.error;
@@ -47618,12 +47618,12 @@ function Xt() {
     }, l.prototype.handleColor = function() {
       var u, c = this.adaptor, d = this.node.attributes, T = d.getExplicit("mathcolor"), f = d.getExplicit("color"), Q = d.getExplicit("mathbackground"), h = d.getExplicit("background"), v = ((u = this.styles) === null || u === void 0 ? void 0 : u.get("background-color")) || "";
       if ((T || f) && (c.setAttribute(this.element, "fill", T || f), c.setAttribute(this.element, "stroke", T || f)), Q || h || v) {
-        var g = this.getOuterBBox(), y = g.h, L = g.d, x = g.w, C = this.svg("rect", {
+        var g = this.getOuterBBox(), y = g.h, S = g.d, x = g.w, C = this.svg("rect", {
           fill: Q || h || v,
           x: this.fixed(-this.dx),
-          y: this.fixed(-L),
+          y: this.fixed(-S),
           width: this.fixed(x),
-          height: this.fixed(y + L),
+          height: this.fixed(y + S),
           "data-bgcolor": !0
         }), M = c.firstChild(this.element);
         M ? c.insert(C, M) : c.append(this.element, C);
@@ -47634,7 +47634,7 @@ function Xt() {
         var f = Array(4).fill(0), Q = Array(4), h = Array(4);
         try {
           for (var v = t([["Top", 0], ["Right", 1], ["Bottom", 2], ["Left", 3]]), g = v.next(); !g.done; g = v.next()) {
-            var y = r(g.value, 2), L = y[0], x = y[1], C = "border" + L, M = this.styles.get(C + "Width");
+            var y = r(g.value, 2), S = y[0], x = y[1], C = "border" + S, M = this.styles.get(C + "Width");
             !M || (f[x] = Math.max(0, this.length2em(M, 1, this.bbox.rscale)), Q[x] = this.styles.get(C + "Style") || "solid", h[x] = this.styles.get(C + "Color") || "currentColor");
           }
         } catch (ne) {
@@ -47683,7 +47683,7 @@ function Xt() {
       });
       d ? this.adaptor.insert(f, d) : this.adaptor.append(this.element, f);
     }, l.prototype.addBorderBroken = function(u, c, d, T, f) {
-      var Q = d === "dotted", h = T / 2, v = r([[h, -h, -h, -h], [-h, h, -h, -h], [h, h, -h, h], [h, h, h, -h]][f], 4), g = v[0], y = v[1], L = v[2], x = v[3], C = r(u, 2), M = C[0], w = C[1], H = M[0] + g - this.dx, V = M[1] + y, q = w[0] + L - this.dx, B = w[1] + x, $ = Math.abs(f % 2 ? B - V : q - H), X = Math.ceil(Q ? $ / (2 * T) : ($ - T) / (4 * T)), ae = $ / (4 * X + 1), oe = this.svg("line", {
+      var Q = d === "dotted", h = T / 2, v = r([[h, -h, -h, -h], [-h, h, -h, -h], [h, h, -h, h], [h, h, h, -h]][f], 4), g = v[0], y = v[1], S = v[2], x = v[3], C = r(u, 2), M = C[0], w = C[1], H = M[0] + g - this.dx, V = M[1] + y, q = w[0] + S - this.dx, B = w[1] + x, $ = Math.abs(f % 2 ? B - V : q - H), X = Math.ceil(Q ? $ / (2 * T) : ($ - T) / (4 * T)), ae = $ / (4 * X + 1), oe = this.svg("line", {
         x1: this.fixed(H),
         y1: this.fixed(V),
         x2: this.fixed(q),
@@ -47712,9 +47712,9 @@ function Xt() {
         }
       }
       if (f.get("class")) {
-        var L = f.get("class").trim().split(/ +/);
+        var S = f.get("class").trim().split(/ +/);
         try {
-          for (var x = t(L), C = x.next(); !C.done; C = x.next()) {
+          for (var x = t(S), C = x.next(); !C.done; C = x.next()) {
             var M = C.value;
             this.adaptor.addClass(this.element, M);
           }
@@ -47750,15 +47750,15 @@ function Xt() {
     }, l.prototype.placeChar = function(u, c, d, T, f) {
       var Q, h;
       f === void 0 && (f = null), f === null && (f = this.variant);
-      var v = u.toString(16).toUpperCase(), g = r(this.getVariantChar(f, u), 4), y = g[2], L = g[3];
-      if ("p" in L) {
-        var x = L.p ? "M" + L.p + "Z" : "";
+      var v = u.toString(16).toUpperCase(), g = r(this.getVariantChar(f, u), 4), y = g[2], S = g[3];
+      if ("p" in S) {
+        var x = S.p ? "M" + S.p + "Z" : "";
         this.place(c, d, this.adaptor.append(T, this.charNode(f, v, x)));
-      } else if ("c" in L) {
+      } else if ("c" in S) {
         var C = this.adaptor.append(T, this.svg("g", { "data-c": v }));
         this.place(c, d, C), c = 0;
         try {
-          for (var M = t(this.unicodeChars(L.c, f)), w = M.next(); !w.done; w = M.next()) {
+          for (var M = t(this.unicodeChars(S.c, f)), w = M.next(); !w.done; w = M.next()) {
             var H = w.value;
             c += this.placeChar(H, c, d, C, f);
           }
@@ -47772,7 +47772,7 @@ function Xt() {
               throw Q.error;
           }
         }
-      } else if (L.unknown) {
+      } else if (S.unknown) {
         var V = String.fromCodePoint(u), q = this.adaptor.append(T, this.jax.unknownText(V, f));
         return this.place(c, d, q), this.jax.measureTextNodeWithCache(q, V, f).w;
       }
@@ -47927,8 +47927,8 @@ function lX() {
         T.insert(v, T.firstChild(this.element)), T.setAttribute(this.element, "aria-labeledby", h), T.removeAttribute(this.element, "aria-label");
         try {
           for (var g = r(this.childNodes[0].childNodes), y = g.next(); !y.done; y = g.next()) {
-            var L = y.value;
-            T.setAttribute(L.element, "aria-hidden", "true");
+            var S = y.value;
+            T.setAttribute(S.element, "aria-hidden", "true");
           }
         } catch (x) {
           c = { error: x };
@@ -48076,8 +48076,8 @@ function TX(e) {
       if (f && Q > 1) {
         var h = 0, v = 0, g = f > 1 && f === Q;
         try {
-          for (var y = Y5(this.childNodes), L = y.next(); !L.done; L = y.next()) {
-            var T = L.value, x = T.stretch.dir === 0;
+          for (var y = Y5(this.childNodes), S = y.next(); !S.done; S = y.next()) {
+            var T = S.value, x = T.stretch.dir === 0;
             if (g || x) {
               var C = T.getOuterBBox(x), M = C.h, w = C.d, H = C.rscale;
               M *= H, w *= H, M > h && (h = M), w > v && (v = w);
@@ -48087,7 +48087,7 @@ function TX(e) {
           a = { error: B };
         } finally {
           try {
-            L && !L.done && (o = y.return) && o.call(y);
+            S && !S.done && (o = y.return) && o.call(y);
           } finally {
             if (a)
               throw a.error;
@@ -48357,8 +48357,8 @@ function yX(e) {
         if (Q.sizes)
           try {
             for (var g = vX(Q.sizes), y = g.next(); !y.done; y = g.next()) {
-              var L = y.value;
-              if (L >= f) {
+              var S = y.value;
+              if (S >= f) {
                 c && v && v--, this.variant = this.font.getSizeVariant(h, v), this.size = v, Q.schar && Q.schar[v] && (this.stretch = Gs(Gs({}, this.stretch), { c: Q.schar[v] }));
                 return;
               }
@@ -48516,15 +48516,15 @@ function SX() {
     }, c.prototype.stretchVertical = function(d, T, f) {
       var Q = f.h, h = f.d, v = f.w, g = this.addTop(d[0], T[0], Q, v), y = this.addBot(d[2], T[2], h, v);
       if (d.length === 4) {
-        var L = r(this.addMidV(d[3], T[3], v), 2), x = L[0], C = L[1];
+        var S = r(this.addMidV(d[3], T[3], v), 2), x = S[0], C = S[1];
         this.addExtV(d[1], T[1], Q, 0, g, x, v), this.addExtV(d[1], T[1], 0, h, C, y, v);
       } else
         this.addExtV(d[1], T[1], Q, h, g, y, v);
     }, c.prototype.stretchHorizontal = function(d, T, f) {
       var Q = f.w, h = this.addLeft(d[0], T[0]), v = this.addRight(d[2], T[2], Q);
       if (d.length === 4) {
-        var g = r(this.addMidH(d[3], T[3], Q), 2), y = g[0], L = g[1], x = Q / 2;
-        this.addExtH(d[1], T[1], x, h, x - y), this.addExtH(d[1], T[1], x, L - x, v, x);
+        var g = r(this.addMidH(d[3], T[3], Q), 2), y = g[0], S = g[1], x = Q / 2;
+        this.addExtH(d[1], T[1], x, h, x - y), this.addExtH(d[1], T[1], x, S - x, v, x);
       } else
         this.addExtH(d[1], T[1], Q, h, v);
     }, c.prototype.getChar = function(d, T) {
@@ -48541,7 +48541,7 @@ function SX() {
       var y = this;
       if (!!d) {
         h = Math.max(0, h - o), v = Math.max(0, v - o);
-        var L = this.adaptor, x = r(this.getChar(d, T), 3), C = x[0], M = x[1], w = x[2], H = f + Q - h - v, V = 1.5 * H / (C + M), q = (V * (C - M) - H) / 2;
+        var S = this.adaptor, x = r(this.getChar(d, T), 3), C = x[0], M = x[1], w = x[2], H = f + Q - h - v, V = 1.5 * H / (C + M), q = (V * (C - M) - H) / 2;
         if (!(H <= 0)) {
           var B = this.svg("svg", {
             width: this.fixed(w),
@@ -48553,8 +48553,8 @@ function SX() {
             }).join(" ")
           });
           this.addGlyph(d, T, 0, 0, B);
-          var $ = L.lastChild(B);
-          L.setAttribute($, "transform", "scale(1,".concat(this.jax.fixed(V), ")")), L.append(this.element, B);
+          var $ = S.lastChild(B);
+          S.setAttribute($, "transform", "scale(1,".concat(this.jax.fixed(V), ")")), S.append(this.element, B);
         }
       }
     }, c.prototype.addBot = function(d, T, f, Q) {
@@ -48573,7 +48573,7 @@ function SX() {
       var g = this;
       if (v === void 0 && (v = 0), !!d) {
         h = Math.max(0, h - s), Q = Math.max(0, Q - s);
-        var y = this.adaptor, L = r(this.getChar(d, T), 3), x = L[0], C = L[1], M = L[2], w = f - Q - h, H = x + C + 2 * o, V = 1.5 * (w / M), q = -(C + o);
+        var y = this.adaptor, S = r(this.getChar(d, T), 3), x = S[0], C = S[1], M = S[2], w = f - Q - h, H = x + C + 2 * o, V = 1.5 * (w / M), q = -(C + o);
         if (!(w <= 0)) {
           var B = this.svg("svg", {
             width: this.fixed(w),
@@ -49299,7 +49299,7 @@ function YX() {
         f === 0 ? this.makeAtop(T) : this.makeFraction(T, f);
       }
     }, s.prototype.makeFraction = function(l, u) {
-      var c = this.element, d = this.node.attributes.getList("numalign", "denomalign"), T = d.numalign, f = d.denomalign, Q = t(this.childNodes, 2), h = Q[0], v = Q[1], g = h.getOuterBBox(), y = v.getOuterBBox(), L = this.font.params, x = L.axis_height, C = 0.1, M = this.node.getProperty("withDelims") ? 0 : L.nulldelimiterspace, w = Math.max((g.L + g.w + g.R) * g.rscale, (y.L + y.w + y.R) * y.rscale), H = this.getAlignX(w, g, T) + C + M, V = this.getAlignX(w, y, f) + C + M, q = this.getTUV(l, u), B = q.T, $ = q.u, X = q.v;
+      var c = this.element, d = this.node.attributes.getList("numalign", "denomalign"), T = d.numalign, f = d.denomalign, Q = t(this.childNodes, 2), h = Q[0], v = Q[1], g = h.getOuterBBox(), y = v.getOuterBBox(), S = this.font.params, x = S.axis_height, C = 0.1, M = this.node.getProperty("withDelims") ? 0 : S.nulldelimiterspace, w = Math.max((g.L + g.w + g.R) * g.rscale, (y.L + y.w + y.R) * y.rscale), H = this.getAlignX(w, g, T) + C + M, V = this.getAlignX(w, y, f) + C + M, q = this.getTUV(l, u), B = q.T, $ = q.u, X = q.v;
       h.toSVG(c), h.place(H, x + B + Math.max(g.d * g.rscale, $)), v.toSVG(c), v.place(V, x - B - Math.max(y.h * y.rscale, X)), this.adaptor.append(c, this.svg("rect", {
         width: this.fixed(w + 2 * C),
         height: this.fixed(u),
@@ -49307,11 +49307,11 @@ function YX() {
         y: this.fixed(x - u / 2)
       }));
     }, s.prototype.makeAtop = function(l) {
-      var u = this.element, c = this.node.attributes.getList("numalign", "denomalign"), d = c.numalign, T = c.denomalign, f = t(this.childNodes, 2), Q = f[0], h = f[1], v = Q.getOuterBBox(), g = h.getOuterBBox(), y = this.font.params, L = this.node.getProperty("withDelims") ? 0 : y.nulldelimiterspace, x = Math.max((v.L + v.w + v.R) * v.rscale, (g.L + g.w + g.R) * g.rscale), C = this.getAlignX(x, v, d) + L, M = this.getAlignX(x, g, T) + L, w = this.getUVQ(l), H = w.u, V = w.v;
+      var u = this.element, c = this.node.attributes.getList("numalign", "denomalign"), d = c.numalign, T = c.denomalign, f = t(this.childNodes, 2), Q = f[0], h = f[1], v = Q.getOuterBBox(), g = h.getOuterBBox(), y = this.font.params, S = this.node.getProperty("withDelims") ? 0 : y.nulldelimiterspace, x = Math.max((v.L + v.w + v.R) * v.rscale, (g.L + g.w + g.R) * g.rscale), C = this.getAlignX(x, v, d) + S, M = this.getAlignX(x, g, T) + S, w = this.getUVQ(l), H = w.u, V = w.v;
       Q.toSVG(u), Q.place(C, H), h.toSVG(u), h.place(M, -V);
     }, s.prototype.makeBevelled = function(l) {
-      var u = this.element, c = t(this.childNodes, 2), d = c[0], T = c[1], f = this.getBevelData(l), Q = f.u, h = f.v, v = f.delta, g = f.nbox, y = f.dbox, L = (g.L + g.w + g.R) * g.rscale;
-      d.toSVG(u), this.bevel.toSVG(u), T.toSVG(u), d.place(g.L * g.rscale, Q), this.bevel.place(L - v / 2, 0), T.place(L + this.bevel.getOuterBBox().w + y.L * y.rscale - v, h);
+      var u = this.element, c = t(this.childNodes, 2), d = c[0], T = c[1], f = this.getBevelData(l), Q = f.u, h = f.v, v = f.delta, g = f.nbox, y = f.dbox, S = (g.L + g.w + g.R) * g.rscale;
+      d.toSVG(u), this.bevel.toSVG(u), T.toSVG(u), d.place(g.L * g.rscale, Q), this.bevel.place(S - v / 2, 0), T.place(S + this.bevel.getOuterBBox().w + y.L * y.rscale - v, h);
     }, s.kind = i.MmlMfrac.prototype.kind, s;
   }((0, n.CommonMfracMixin)(r.SVGWrapper));
   return y0.SVGmfrac = a, y0;
@@ -49917,15 +49917,15 @@ function cJ(e) {
       }
       if (Q)
         try {
-          for (var y = zi(f.keys()), L = y.next(); !L.done; L = y.next()) {
-            var g = L.value;
+          for (var y = zi(f.keys()), S = y.next(); !S.done; S = y.next()) {
+            var g = S.value;
             f[g] += Q;
           }
         } catch (x) {
           l = { error: x };
         } finally {
           try {
-            L && !L.done && (u = y.return) && u.call(y);
+            S && !S.done && (u = y.return) && u.call(y);
           } finally {
             if (l)
               throw l.error;
@@ -49959,8 +49959,8 @@ function cJ(e) {
       if (Q && h > 1) {
         var v = 0, g = Q > 1 && Q === h;
         try {
-          for (var y = zi(this.childNodes), L = y.next(); !L.done; L = y.next()) {
-            var f = L.value, x = f.stretch.dir === 0;
+          for (var y = zi(this.childNodes), S = y.next(); !S.done; S = y.next()) {
+            var f = S.value, x = f.stretch.dir === 0;
             if (g || x) {
               var C = f.getOuterBBox(x), M = C.w, w = C.rscale;
               M * w > v && (v = M * w);
@@ -49970,7 +49970,7 @@ function cJ(e) {
           o = { error: q };
         } finally {
           try {
-            L && !L.done && (s = y.return) && s.call(y);
+            S && !S.done && (s = y.return) && s.call(y);
           } finally {
             if (o)
               throw o.error;
@@ -50238,8 +50238,8 @@ function sm() {
       return c !== null && c.apply(this, arguments) || this;
     }
     return d.prototype.toSVG = function(T) {
-      var f = this.standardSVGnode(T), Q = t([this.baseChild, this.supChild, this.subChild], 3), h = Q[0], v = Q[1], g = Q[2], y = this.getBaseWidth(), L = this.getAdjustedIc(), x = t(this.getUVQ(), 2), C = x[0], M = x[1];
-      h.toSVG(f), v.toSVG(f), g.toSVG(f), g.place(y, M), v.place(y + L, C);
+      var f = this.standardSVGnode(T), Q = t([this.baseChild, this.supChild, this.subChild], 3), h = Q[0], v = Q[1], g = Q[2], y = this.getBaseWidth(), S = this.getAdjustedIc(), x = t(this.getUVQ(), 2), C = x[0], M = x[1];
+      h.toSVG(f), v.toSVG(f), g.toSVG(f), g.place(y, M), v.place(y + S, C);
     }, d.kind = o.MmlMsubsup.prototype.kind, d;
   }((0, a.CommonMsubsupMixin)(r.SVGscriptbase));
   return zn.SVGmsubsup = u, zn;
@@ -50448,9 +50448,9 @@ function hJ() {
         c.prototype.toSVG.call(this, T);
         return;
       }
-      var f = this.standardSVGnode(T), Q = t([this.baseChild, this.scriptChild], 2), h = Q[0], v = Q[1], g = t([h.getOuterBBox(), v.getOuterBBox()], 2), y = g[0], L = g[1];
+      var f = this.standardSVGnode(T), Q = t([this.baseChild, this.scriptChild], 2), h = Q[0], v = Q[1], g = t([h.getOuterBBox(), v.getOuterBBox()], 2), y = g[0], S = g[1];
       h.toSVG(f), v.toSVG(f);
-      var x = this.isLineBelow ? 0 : this.getDelta(!0), C = this.getUnderKV(y, L)[1], M = t(this.getDeltaW([y, L], [0, -x]), 2), w = M[0], H = M[1];
+      var x = this.isLineBelow ? 0 : this.getDelta(!0), C = this.getUnderKV(y, S)[1], M = t(this.getDeltaW([y, S], [0, -x]), 2), w = M[0], H = M[1];
       h.place(w, 0), v.place(H, C);
     }, d.kind = o.MmlMunder.prototype.kind, d;
   }((0, n.CommonMunderMixin)(r.SVGmsub));
@@ -50465,9 +50465,9 @@ function hJ() {
         c.prototype.toSVG.call(this, T);
         return;
       }
-      var f = this.standardSVGnode(T), Q = t([this.baseChild, this.scriptChild], 2), h = Q[0], v = Q[1], g = t([h.getOuterBBox(), v.getOuterBBox()], 2), y = g[0], L = g[1];
+      var f = this.standardSVGnode(T), Q = t([this.baseChild, this.scriptChild], 2), h = Q[0], v = Q[1], g = t([h.getOuterBBox(), v.getOuterBBox()], 2), y = g[0], S = g[1];
       h.toSVG(f), v.toSVG(f);
-      var x = this.isLineAbove ? 0 : this.getDelta(), C = this.getOverKU(y, L)[1], M = t(this.getDeltaW([y, L], [0, x]), 2), w = M[0], H = M[1];
+      var x = this.isLineAbove ? 0 : this.getDelta(), C = this.getOverKU(y, S)[1], M = t(this.getDeltaW([y, S], [0, x]), 2), w = M[0], H = M[1];
       h.place(w, 0), v.place(H, C);
     }, d.kind = o.MmlMover.prototype.kind, d;
   }((0, i.CommonMoverMixin)(r.SVGmsup));
@@ -50482,9 +50482,9 @@ function hJ() {
         c.prototype.toSVG.call(this, T);
         return;
       }
-      var f = this.standardSVGnode(T), Q = t([this.baseChild, this.overChild, this.underChild], 3), h = Q[0], v = Q[1], g = Q[2], y = t([h.getOuterBBox(), v.getOuterBBox(), g.getOuterBBox()], 3), L = y[0], x = y[1], C = y[2];
+      var f = this.standardSVGnode(T), Q = t([this.baseChild, this.overChild, this.underChild], 3), h = Q[0], v = Q[1], g = Q[2], y = t([h.getOuterBBox(), v.getOuterBBox(), g.getOuterBBox()], 3), S = y[0], x = y[1], C = y[2];
       h.toSVG(f), g.toSVG(f), v.toSVG(f);
-      var M = this.getDelta(), w = this.getOverKU(L, x)[1], H = this.getUnderKV(L, C)[1], V = t(this.getDeltaW([L, C, x], [0, this.isLineBelow ? 0 : -M, this.isLineAbove ? 0 : M]), 3), q = V[0], B = V[1], $ = V[2];
+      var M = this.getDelta(), w = this.getOverKU(S, x)[1], H = this.getUnderKV(S, C)[1], V = t(this.getDeltaW([S, C, x], [0, this.isLineBelow ? 0 : -M, this.isLineAbove ? 0 : M]), 3), q = V[0], B = V[1], $ = V[2];
       h.place(q, 0), g.place(B, H), v.place($, w);
     }, d.kind = o.MmlMunderover.prototype.kind, d;
   }((0, a.CommonMunderoverMixin)(r.SVGmsubsup));
@@ -50571,8 +50571,8 @@ var S3 = {}, GA = {};
         d === void 0 && (d = !1);
         var T = this.font.params.scriptspace, f = this.scriptData, Q = this.combinePrePost(f.sub, f.psub), h = this.combinePrePost(f.sup, f.psup), v = r(this.getUVQ(Q, h), 2), g = v[0], y = v[1];
         if (c.empty(), f.numPrescripts && (c.combine(f.psup, T, g), c.combine(f.psub, T, y)), c.append(f.base), f.numScripts) {
-          var L = c.w;
-          c.combine(f.sup, L, g), c.combine(f.sub, L, y), c.w += T;
+          var S = c.w;
+          c.combine(f.sup, S, g), c.combine(f.sub, S, y), c.w += T;
         }
         c.clean(), this.setChildPWidths(d);
       }, u.prototype.getScriptData = function() {
@@ -50614,7 +50614,7 @@ var S3 = {}, GA = {};
         c.length > d.length && d.push(a.BBox.empty());
       }, u.prototype.combineBBoxLists = function(c, d, T, f) {
         for (var Q = 0; Q < T.length; Q++) {
-          var h = r(this.getScaledWHD(T[Q]), 3), v = h[0], g = h[1], y = h[2], L = r(this.getScaledWHD(f[Q]), 3), x = L[0], C = L[1], M = L[2], w = Math.max(v, x);
+          var h = r(this.getScaledWHD(T[Q]), 3), v = h[0], g = h[1], y = h[2], S = r(this.getScaledWHD(f[Q]), 3), x = S[0], C = S[1], M = S[2], w = Math.max(v, x);
           c.w += w, d.w += w, g > c.h && (c.h = g), y > c.d && (c.d = y), C > d.h && (d.h = C), M > d.d && (d.d = M);
         }
       }, u.prototype.getScaledWHD = function(c) {
@@ -50699,16 +50699,16 @@ function gJ() {
       return l !== null && l.apply(this, arguments) || this;
     }
     return u.prototype.toSVG = function(c) {
-      var d = this.standardSVGnode(c), T = this.scriptData, f = this.node.getProperty("scriptalign") || "right left", Q = t((0, a.split)(f + " " + f), 2), h = Q[0], v = Q[1], g = this.combinePrePost(T.sub, T.psub), y = this.combinePrePost(T.sup, T.psup), L = t(this.getUVQ(g, y), 2), x = L[0], C = L[1], M = 0;
+      var d = this.standardSVGnode(c), T = this.scriptData, f = this.node.getProperty("scriptalign") || "right left", Q = t((0, a.split)(f + " " + f), 2), h = Q[0], v = Q[1], g = this.combinePrePost(T.sub, T.psub), y = this.combinePrePost(T.sup, T.psup), S = t(this.getUVQ(g, y), 2), x = S[0], C = S[1], M = 0;
       T.numPrescripts && (M = this.addScripts(0.05, x, C, this.firstPrescript, T.numPrescripts, h));
       var w = this.baseChild;
       w.toSVG(d), w.place(M, 0), M += w.getOuterBBox().w, T.numScripts && this.addScripts(M, x, C, 1, T.numScripts, v);
     }, u.prototype.addScripts = function(c, d, T, f, Q, h) {
-      var v = this.adaptor, g = o(h), y = v.append(this.element, this.svg("g")), L = v.append(this.element, this.svg("g"));
-      this.place(c, d, y), this.place(c, T, L);
+      var v = this.adaptor, g = o(h), y = v.append(this.element, this.svg("g")), S = v.append(this.element, this.svg("g"));
+      this.place(c, d, y), this.place(c, T, S);
       for (var x = f + 2 * Q, C = 0; f < x; ) {
         var M = t([this.childNodes[f++], this.childNodes[f++]], 2), w = M[0], H = M[1], V = t([w.getOuterBBox(), H.getOuterBBox()], 2), q = V[0], B = V[1], $ = t([q.rscale, B.rscale], 2), X = $[0], ae = $[1], oe = Math.max(q.w * X, B.w * ae);
-        w.toSVG(L), H.toSVG(y), w.place(C + g(q.w * X, oe), 0), H.place(C + g(B.w * ae, oe), 0), C += oe;
+        w.toSVG(S), H.toSVG(y), w.place(C + g(q.w * X, oe), 0), H.place(C + g(B.w * ae, oe), 0), C += oe;
       }
       return c + C;
     }, u.kind = i.MmlMmultiscripts.prototype.kind, u;
@@ -50857,13 +50857,13 @@ function LJ(e) {
       if (g && y > 1) {
         if (i === null) {
           i = 0;
-          var L = g > 1 && g === y;
+          var S = g > 1 && g === y;
           try {
             for (var x = Z5(this.tableRows), C = x.next(); !C.done; C = x.next()) {
               var Q = C.value, h = Q.getChild(n);
               if (h) {
                 var v = h.childNodes[0], M = v.stretch.dir === 0;
-                if (L || M) {
+                if (S || M) {
                   var w = v.getBBox(M).w;
                   w > i && (i = w);
                 }
@@ -51170,9 +51170,9 @@ function xJ() {
       var T = this.handlePWidth(d);
       this.handleLabels(d, c, T);
     }, u.prototype.placeRows = function(c) {
-      for (var d, T, f, Q = this.node.attributes.get("equalrows"), h = this.getTableData(), v = h.H, g = h.D, y = this.getEqualRowHeight(), L = this.getRowHalfSpacing(), x = r(r([this.fLine], t(this.rLines), !1), [this.fLine], !1), C = this.getBBox().h - x[0], M = 0; M < this.numRows; M++) {
+      for (var d, T, f, Q = this.node.attributes.get("equalrows"), h = this.getTableData(), v = h.H, g = h.D, y = this.getEqualRowHeight(), S = this.getRowHalfSpacing(), x = r(r([this.fLine], t(this.rLines), !1), [this.fLine], !1), C = this.getBBox().h - x[0], M = 0; M < this.numRows; M++) {
         var w = this.childNodes[M];
-        d = t(this.getRowHD(Q, y, v[M], g[M]), 2), w.H = d[0], w.D = d[1], T = t([L[M], L[M + 1]], 2), w.tSpace = T[0], w.bSpace = T[1], f = t([x[M], x[M + 1]], 2), w.tLine = f[0], w.bLine = f[1], w.toSVG(c), w.place(0, C - L[M] - w.H), C -= L[M] + w.H + w.D + L[M + 1] + x[M + 1];
+        d = t(this.getRowHD(Q, y, v[M], g[M]), 2), w.H = d[0], w.D = d[1], T = t([S[M], S[M + 1]], 2), w.tSpace = T[0], w.bSpace = T[1], f = t([x[M], x[M + 1]], 2), w.tLine = f[0], w.bLine = f[1], w.toSVG(c), w.place(0, C - S[M] - w.H), C -= S[M] + w.H + w.D + S[M + 1] + x[M + 1];
       }
     }, u.prototype.getRowHD = function(c, d, T, f) {
       return c ? [(d + T - f) / 2, (d - T + f) / 2] : [T, f];
@@ -51191,9 +51191,9 @@ function xJ() {
       if (this.node.attributes.get("rowlines") !== "none") {
         var d = this.getRowAttributes("rowlines");
         if (!!d)
-          for (var T = this.node.attributes.get("equalrows"), f = this.getTableData(), Q = f.H, h = f.D, v = this.getEqualRowHeight(), g = this.getRowHalfSpacing(), y = this.rLines, L = this.getBBox().h - this.fLine, x = 0; x < d.length; x++) {
+          for (var T = this.node.attributes.get("equalrows"), f = this.getTableData(), Q = f.H, h = f.D, v = this.getEqualRowHeight(), g = this.getRowHalfSpacing(), y = this.rLines, S = this.getBBox().h - this.fLine, x = 0; x < d.length; x++) {
             var C = t(this.getRowHD(T, v, Q[x], h[x]), 2), M = C[0], w = C[1];
-            L -= g[x] + M + w + g[x + 1], d[x] !== "none" && this.adaptor.append(c, this.makeHLine(L, d[x], y[x])), L -= y[x];
+            S -= g[x] + M + w + g[x + 1], d[x] !== "none" && this.adaptor.append(c, this.makeHLine(S, d[x], y[x])), S -= y[x];
           }
       }
     }, u.prototype.handleFrame = function(c) {
@@ -51204,12 +51204,12 @@ function xJ() {
     }, u.prototype.handlePWidth = function(c) {
       if (!this.pWidth)
         return 0;
-      var d = this.getBBox(), T = d.w, f = d.L, Q = d.R, h = f + this.pWidth + Q, v = this.getAlignShift()[0], g = Math.max(this.isTop ? h : 0, this.container.getWrapWidth(this.containerI)) - f - Q, y = T - (this.pWidth > g ? g : this.pWidth), L = v === "left" ? 0 : v === "right" ? y : y / 2;
-      if (L) {
+      var d = this.getBBox(), T = d.w, f = d.L, Q = d.R, h = f + this.pWidth + Q, v = this.getAlignShift()[0], g = Math.max(this.isTop ? h : 0, this.container.getWrapWidth(this.containerI)) - f - Q, y = T - (this.pWidth > g ? g : this.pWidth), S = v === "left" ? 0 : v === "right" ? y : y / 2;
+      if (S) {
         var x = this.svg("g", {}, this.adaptor.childNodes(c));
-        this.place(L, 0, x), this.adaptor.append(c, x);
+        this.place(S, 0, x), this.adaptor.append(c, x);
       }
-      return L;
+      return S;
     }, u.prototype.lineClass = function(c) {
       return o + c;
     }, u.prototype.makeFrame = function(c, d, T, f) {
@@ -51259,7 +51259,7 @@ function xJ() {
           Q -= f[v] + g.H + g.D + f[v + 1] + this.rLines[v];
       }
     }, u.prototype.topTable = function(c, d, T) {
-      var f = this.adaptor, Q = this.getBBox(), h = Q.h, v = Q.d, g = Q.w, y = Q.L, L = Q.R, x = y + (this.pWidth || g) + L, C = this.getTableData().L, M = t(this.getPadAlignShift(T), 3), w = M[1], H = M[2], V = H + (w === "right" ? -x : w === "center" ? -x / 2 : 0) + y, q = "matrix(1 0 0 -1 0 0)", B = "scale(".concat(this.jax.fixed(this.font.params.x_height * 1e3 / this.metrics.ex, 2), ")"), $ = "translate(0 ".concat(this.fixed(h), ") ").concat(q, " ").concat(B), X = this.svg("svg", {
+      var f = this.adaptor, Q = this.getBBox(), h = Q.h, v = Q.d, g = Q.w, y = Q.L, S = Q.R, x = y + (this.pWidth || g) + S, C = this.getTableData().L, M = t(this.getPadAlignShift(T), 3), w = M[1], H = M[2], V = H + (w === "right" ? -x : w === "center" ? -x / 2 : 0) + y, q = "matrix(1 0 0 -1 0 0)", B = "scale(".concat(this.jax.fixed(this.font.params.x_height * 1e3 / this.metrics.ex, 2), ")"), $ = "translate(0 ".concat(this.fixed(h), ") ").concat(q, " ").concat(B), X = this.svg("svg", {
         "data-table": !0,
         preserveAspectRatio: w === "left" ? "xMinYMid" : w === "right" ? "xMaxYMid" : "xMidYMid",
         viewBox: [this.fixed(-V), this.fixed(-h), 1, this.fixed(h + v)].join(" ")
@@ -51272,8 +51272,8 @@ function xJ() {
         viewBox: [T === "left" ? 0 : this.fixed(C), this.fixed(-h), 1, this.fixed(h + v)].join(" ")
       }, [d]), f.append(c, this.svg("g", { transform: $ }, [X, d])), this.place(-y, 0, c);
     }, u.prototype.subTable = function(c, d, T, f) {
-      var Q = this.adaptor, h = this.getBBox(), v = h.w, g = h.L, y = h.R, L = g + (this.pWidth || v) + y, x = this.getTableData().L, C = this.getAlignShift()[0], M = Math.max(L, this.container.getWrapWidth(this.containerI));
-      this.place(T === "left" ? (C === "left" ? 0 : C === "right" ? L - M + f : (L - M) / 2 + f) - g : (C === "left" ? M : C === "right" ? L + f : (M + L) / 2 + f) - g - x, 0, d), Q.append(c, d);
+      var Q = this.adaptor, h = this.getBBox(), v = h.w, g = h.L, y = h.R, S = g + (this.pWidth || v) + y, x = this.getTableData().L, C = this.getAlignShift()[0], M = Math.max(S, this.container.getWrapWidth(this.containerI));
+      this.place(T === "left" ? (C === "left" ? 0 : C === "right" ? S - M + f : (S - M) / 2 + f) - g : (C === "left" ? M : C === "right" ? S + f : (M + S) / 2 + f) - g - x, 0, d), Q.append(c, d);
     }, u.kind = a.MmlMtable.prototype.kind, u.styles = {
       'g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line]': {
         "stroke-width": "70px",
@@ -51387,13 +51387,13 @@ function CJ(e) {
       var v = c.length, g = this.childNodes.length;
       if (v && g > 1) {
         if (n === null) {
-          var y = 0, L = 0, x = v > 1 && v === g;
+          var y = 0, S = 0, x = v > 1 && v === g;
           try {
             for (var C = Vc(d), M = C.next(); !M.done; M = C.next()) {
               var Q = M.value, h = Q.childNodes[0], w = h.stretch.dir === 0;
               if (x || w) {
                 var H = h.getBBox(w), V = H.h, q = H.d;
-                V > y && (y = V), q > L && (L = q);
+                V > y && (y = V), q > S && (S = q);
               }
             }
           } catch (X) {
@@ -51406,7 +51406,7 @@ function CJ(e) {
                 throw o.error;
             }
           }
-          n = [y, L];
+          n = [y, S];
         }
         try {
           for (var B = Vc(c), $ = B.next(); !$.done; $ = B.next()) {
@@ -51533,13 +51533,13 @@ function DJ() {
         });
       }
     }, c.prototype.placeCell = function(d, T) {
-      var f = T.x, Q = T.y, h = T.lSpace, v = T.w, g = T.rSpace, y = T.lLine, L = T.rLine, x = 1 / this.getBBox().rscale, C = t([this.H * x, this.D * x], 2), M = C[0], w = C[1], H = t([this.tSpace * x, this.bSpace * x], 2), V = H[0], q = H[1], B = t(d.placeCell(f + h, Q, v, M, w), 2), $ = B[0], X = B[1], ae = h + v + g;
-      return d.placeColor(-($ + h + y / 2), -(w + q + X), ae + (y + L) / 2, M + w + V + q), ae + L;
+      var f = T.x, Q = T.y, h = T.lSpace, v = T.w, g = T.rSpace, y = T.lLine, S = T.rLine, x = 1 / this.getBBox().rscale, C = t([this.H * x, this.D * x], 2), M = C[0], w = C[1], H = t([this.tSpace * x, this.bSpace * x], 2), V = H[0], q = H[1], B = t(d.placeCell(f + h, Q, v, M, w), 2), $ = B[0], X = B[1], ae = h + v + g;
+      return d.placeColor(-($ + h + y / 2), -(w + q + X), ae + (y + S) / 2, M + w + V + q), ae + S;
     }, c.prototype.placeColor = function() {
       var d = 1 / this.getBBox().rscale, T = this.adaptor, f = this.firstChild();
       if (f && T.kind(f) === "rect" && T.getAttribute(f, "data-bgcolor")) {
-        var Q = t([this.tLine / 2 * d, this.bLine / 2 * d], 2), h = Q[0], v = Q[1], g = t([this.tSpace * d, this.bSpace * d], 2), y = g[0], L = g[1], x = t([this.H * d, this.D * d], 2), C = x[0], M = x[1];
-        T.setAttribute(f, "y", this.fixed(-(M + L + v))), T.setAttribute(f, "width", this.fixed(this.parent.getWidth() * d)), T.setAttribute(f, "height", this.fixed(h + y + C + M + L + v));
+        var Q = t([this.tLine / 2 * d, this.bLine / 2 * d], 2), h = Q[0], v = Q[1], g = t([this.tSpace * d, this.bSpace * d], 2), y = g[0], S = g[1], x = t([this.H * d, this.D * d], 2), C = x[0], M = x[1];
+        T.setAttribute(f, "y", this.fixed(-(M + S + v))), T.setAttribute(f, "width", this.fixed(this.parent.getWidth() * d)), T.setAttribute(f, "height", this.fixed(h + y + C + M + S + v));
       }
     }, c.kind = o.MmlMtr.prototype.kind, c;
   }((0, i.CommonMtrMixin)(n.SVGWrapper));
@@ -51825,15 +51825,15 @@ function RJ() {
             l.jax.processMath(h, f.firstChild(v)), l.childNodes[1].node.parent = l.node, l.setEventHandler("mouseover", function(y) {
               u.stopTimers(l, u), u.hoverTimer.set(l, setTimeout(function() {
                 f.setStyle(v, "left", "0"), f.setStyle(v, "top", "0"), f.append(Q, v);
-                var L = f.nodeBBox(v), x = f.nodeBBox(l.element), C = (x.right - L.left) / l.metrics.em + l.dx, M = (x.bottom - L.bottom) / l.metrics.em + l.dy;
+                var S = f.nodeBBox(v), x = f.nodeBBox(l.element), C = (x.right - S.left) / l.metrics.em + l.dx, M = (x.bottom - S.bottom) / l.metrics.em + l.dy;
                 f.setStyle(v, "left", l.px(C)), f.setStyle(v, "top", l.px(M));
               }, u.postDelay)), y.stopPropagation();
             }), l.setEventHandler("mouseout", function(y) {
               u.stopTimers(l, u);
-              var L = setTimeout(function() {
+              var S = setTimeout(function() {
                 return f.append(g, v);
               }, u.clearDelay);
-              u.clearTimer.set(l, L), y.stopPropagation();
+              u.clearTimer.set(l, S), y.stopPropagation();
             });
           }
         }
@@ -51992,11 +51992,11 @@ var M0 = {}, V7 = {}, zs = {};
       var T = t(e.diagonalArrowDef[d], 4), f = T[0], Q = T[1], h = T[2], v = T[3];
       return [d + "arrow", {
         renderer: function(g, y) {
-          var L = t(g.arrowAW(), 2), x = L[0], C = L[1], M = g.arrow(C, f * (x - Q), h);
+          var S = t(g.arrowAW(), 2), x = S[0], C = S[1], M = g.arrow(C, f * (x - Q), h);
           c(g, M);
         },
         bbox: function(g) {
-          var y = g.arrowData(), L = y.a, x = y.x, C = y.y, M = t([g.arrowhead.x, g.arrowhead.y, g.arrowhead.dx], 3), w = M[0], H = M[1], V = M[2], q = t(g.getArgMod(w + V, H), 2), B = q[0], $ = q[1], X = C + (B > L ? g.thickness * $ * Math.sin(B - L) : 0), ae = x + (B > Math.PI / 2 - L ? g.thickness * $ * Math.sin(B + L - Math.PI / 2) : 0);
+          var y = g.arrowData(), S = y.a, x = y.x, C = y.y, M = t([g.arrowhead.x, g.arrowhead.y, g.arrowhead.dx], 3), w = M[0], H = M[1], V = M[2], q = t(g.getArgMod(w + V, H), 2), B = q[0], $ = q[1], X = C + (B > S ? g.thickness * $ * Math.sin(B - S) : 0), ae = x + (B > Math.PI / 2 - S ? g.thickness * $ * Math.sin(B + S - Math.PI / 2) : 0);
           return [X, ae, X, ae];
         },
         remove: v
@@ -52009,7 +52009,7 @@ var M0 = {}, V7 = {}, zs = {};
       var T = t(e.arrowDef[d], 4), f = T[0], Q = T[1], h = T[2], v = T[3];
       return [d + "arrow", {
         renderer: function(g, y) {
-          var L = g.getBBox(), x = L.w, C = L.h, M = L.d, w = t(h ? [C + M, "X"] : [x, "Y"], 2), H = w[0], V = w[1], q = g.getOffset(V), B = g.arrow(H, f, Q, V, q);
+          var S = g.getBBox(), x = S.w, C = S.h, M = S.d, w = t(h ? [C + M, "X"] : [x, "Y"], 2), H = w[0], V = w[1], q = g.getOffset(V), B = g.arrow(H, f, Q, V, q);
           c(g, B);
         },
         bbox: e.arrowBBox[d],
@@ -52313,8 +52313,8 @@ var qA = {};
   };
   var o = function(Q, h, v) {
     v === void 0 && (v = "");
-    var g = Q.getBBox(), y = g.h, L = g.d, x = g.w, C = Q.thickness / 2;
-    return (0, e.lineOffset)(e.computeLineData[h](y, L, x, C), Q, v);
+    var g = Q.getBBox(), y = g.h, S = g.d, x = g.w, C = Q.thickness / 2;
+    return (0, e.lineOffset)(e.computeLineData[h](y, S, x, C), Q, v);
   };
   e.lineData = o;
   var s = function(Q, h, v) {
@@ -52448,8 +52448,8 @@ function VJ() {
     return T.prototype.toSVG = function(f) {
       var Q, h, v = this.standardSVGnode(f), g = this.getBBoxExtenders()[3], y = {};
       g > 0 && (y.transform = "translate(" + this.fixed(g) + ", 0)");
-      var L = this.adaptor.append(v, this.svg("g", y));
-      this.renderChild ? this.renderChild(this, L) : this.childNodes[0].toSVG(L);
+      var S = this.adaptor.append(v, this.svg("g", y));
+      this.renderChild ? this.renderChild(this, S) : this.childNodes[0].toSVG(S);
       try {
         for (var x = i(Object.keys(this.notations)), C = x.next(); !C.done; C = x.next()) {
           var M = C.value, w = this.notations[M];
@@ -52467,10 +52467,10 @@ function VJ() {
       }
     }, T.prototype.arrow = function(f, Q, h, v, g) {
       v === void 0 && (v = ""), g === void 0 && (g = 0);
-      var y = this.getBBox(), L = y.w, x = y.h, C = y.d, M = (f - L) / 2, w = (x - C) / 2, H = this.thickness, V = H / 2, q = a([H * this.arrowhead.x, H * this.arrowhead.y, H * this.arrowhead.dx], 3), B = q[0], $ = q[1], X = q[2], ae = h ? this.fill("M", L + M, w, "l", -(B + X), $, "l", X, V - $, "L", B - M, w + V, "l", X, $ - V, "l", -(B + X), -$, "l", B + X, -$, "l", -X, $ - V, "L", L + M - B, w - V, "l", -X, V - $, "Z") : this.fill("M", L + M, w, "l", -(B + X), $, "l", X, V - $, "L", -M, w + V, "l", 0, -H, "L", L + M - B, w - V, "l", -X, V - $, "Z"), oe = [];
+      var y = this.getBBox(), S = y.w, x = y.h, C = y.d, M = (f - S) / 2, w = (x - C) / 2, H = this.thickness, V = H / 2, q = a([H * this.arrowhead.x, H * this.arrowhead.y, H * this.arrowhead.dx], 3), B = q[0], $ = q[1], X = q[2], ae = h ? this.fill("M", S + M, w, "l", -(B + X), $, "l", X, V - $, "L", B - M, w + V, "l", X, $ - V, "l", -(B + X), -$, "l", B + X, -$, "l", -X, $ - V, "L", S + M - B, w - V, "l", -X, V - $, "Z") : this.fill("M", S + M, w, "l", -(B + X), $, "l", X, V - $, "L", -M, w + V, "l", 0, -H, "L", S + M - B, w - V, "l", -X, V - $, "Z"), oe = [];
       if (g && oe.push(v === "X" ? "translate(".concat(this.fixed(-g), " 0)") : "translate(0 ".concat(this.fixed(g), ")")), Q) {
         var pe = this.jax.fixed(-Q * 180 / Math.PI);
-        oe.push("rotate(".concat(pe, " ").concat(this.fixed(L / 2), " ").concat(this.fixed(w), ")"));
+        oe.push("rotate(".concat(pe, " ").concat(this.fixed(S / 2), " ").concat(this.fixed(w), ")"));
       }
       return oe.length && this.adaptor.setAttribute(ae, "transform", oe.join(" ")), ae;
     }, T.prototype.line = function(f) {
@@ -52555,8 +52555,8 @@ function VJ() {
       }],
       ["roundedbox", {
         renderer: function(f, Q) {
-          var h = f.getBBox(), v = h.w, g = h.h, y = h.d, L = f.thickness + f.padding;
-          f.adaptor.append(f.element, f.box(v, g, y, L));
+          var h = f.getBBox(), v = h.w, g = h.h, y = h.d, S = f.thickness + f.padding;
+          f.adaptor.append(f.element, f.box(v, g, y, S));
         },
         bbox: l.fullBBox
       }],
@@ -52569,7 +52569,7 @@ function VJ() {
       }],
       ["phasorangle", {
         renderer: function(f, Q) {
-          var h = f.getBBox(), v = h.w, g = h.h, y = h.d, L = f.getArgMod(1.75 * f.padding, g + y)[0], x = f.thickness / 2, C = g + y, M = Math.cos(L);
+          var h = f.getBBox(), v = h.w, g = h.h, y = h.d, S = f.getArgMod(1.75 * f.padding, g + y)[0], x = f.thickness / 2, C = g + y, M = Math.cos(S);
           f.adaptor.append(f.element, f.path("mitre", "M", v, x - y, "L", x + M * x, x - y, "L", M * C + x, C - y - x));
         },
         bbox: function(f) {
@@ -52596,8 +52596,8 @@ function VJ() {
       l.DiagonalArrow("northwestsoutheast"),
       ["longdiv", {
         renderer: function(f, Q) {
-          var h = f.getBBox(), v = h.w, g = h.h, y = h.d, L = f.thickness / 2, x = f.padding;
-          f.adaptor.append(f.element, f.path("round", "M", L, L - y, "a", x - L / 2, (g + y) / 2 - 4 * L, 0, "0,1", 0, g + y - 2 * L, "L", v - L, g - L));
+          var h = f.getBBox(), v = h.w, g = h.h, y = h.d, S = f.thickness / 2, x = f.padding;
+          f.adaptor.append(f.element, f.path("round", "M", S, S - y, "a", x - S / 2, (g + y) / 2 - 4 * S, 0, "0,1", 0, g + y - 2 * S, "L", v - S, g - S));
         },
         bbox: function(f) {
           var Q = f.padding, h = f.thickness;
@@ -53004,12 +53004,12 @@ function ree(e) {
         n.empty();
         try {
           for (var h = eee(Q), v = h.next(); !v.done; v = h.next()) {
-            var g = v.value, y = tee(this.getVariantChar(s, g), 4), T = y[0], f = y[1], d = y[2], L = y[3];
-            if (L.unknown) {
+            var g = v.value, y = tee(this.getVariantChar(s, g), 4), T = y[0], f = y[1], d = y[2], S = y[3];
+            if (S.unknown) {
               var x = this.jax.measureText(String.fromCodePoint(g), s);
               d = x.w, T = x.h, f = x.d;
             }
-            n.w += d, T > n.h && (n.h = T), f > n.d && (n.d = f), n.ic = L.ic || 0, n.sk = L.sk || 0, n.dx = L.dx || 0;
+            n.w += d, T > n.h && (n.h = T), f > n.d && (n.d = f), n.ic = S.ic || 0, n.sk = S.sk || 0, n.dx = S.dx || 0;
           }
         } catch (C) {
           a = { error: C };
@@ -53115,8 +53115,8 @@ function iee() {
   iE = 1;
   var e;
   Object.defineProperty(u0, "__esModule", { value: !0 }), u0.SVGWrappers = void 0;
-  var t = Xt(), r = lX(), n = QX(), i = _X(), a = SX(), o = CX(), s = wX(), l = IX(), u = HX(), c = FX(), d = GX(), T = zX(), f = YX(), Q = UA(), h = tJ(), v = sJ(), g = sm(), y = hJ(), L = gJ(), x = xJ(), C = DJ(), M = wJ(), w = RJ(), H = VJ(), V = GJ(), q = YJ(), B = XJ(), $ = nee();
-  return u0.SVGWrappers = (e = {}, e[r.SVGmath.kind] = r.SVGmath, e[n.SVGmrow.kind] = n.SVGmrow, e[n.SVGinferredMrow.kind] = n.SVGinferredMrow, e[i.SVGmi.kind] = i.SVGmi, e[a.SVGmo.kind] = a.SVGmo, e[o.SVGmn.kind] = o.SVGmn, e[s.SVGms.kind] = s.SVGms, e[l.SVGmtext.kind] = l.SVGmtext, e[u.SVGmerror.kind] = u.SVGmerror, e[c.SVGmspace.kind] = c.SVGmspace, e[d.SVGmpadded.kind] = d.SVGmpadded, e[T.SVGmphantom.kind] = T.SVGmphantom, e[f.SVGmfrac.kind] = f.SVGmfrac, e[Q.SVGmsqrt.kind] = Q.SVGmsqrt, e[h.SVGmroot.kind] = h.SVGmroot, e[v.SVGmfenced.kind] = v.SVGmfenced, e[g.SVGmsub.kind] = g.SVGmsub, e[g.SVGmsup.kind] = g.SVGmsup, e[g.SVGmsubsup.kind] = g.SVGmsubsup, e[y.SVGmunder.kind] = y.SVGmunder, e[y.SVGmover.kind] = y.SVGmover, e[y.SVGmunderover.kind] = y.SVGmunderover, e[L.SVGmmultiscripts.kind] = L.SVGmmultiscripts, e[x.SVGmtable.kind] = x.SVGmtable, e[C.SVGmtr.kind] = C.SVGmtr, e[C.SVGmlabeledtr.kind] = C.SVGmlabeledtr, e[M.SVGmtd.kind] = M.SVGmtd, e[w.SVGmaction.kind] = w.SVGmaction, e[H.SVGmenclose.kind] = H.SVGmenclose, e[V.SVGsemantics.kind] = V.SVGsemantics, e[V.SVGannotation.kind] = V.SVGannotation, e[V.SVGannotationXML.kind] = V.SVGannotationXML, e[V.SVGxml.kind] = V.SVGxml, e[q.SVGmglyph.kind] = q.SVGmglyph, e[B.SVGTeXAtom.kind] = B.SVGTeXAtom, e[$.SVGTextNode.kind] = $.SVGTextNode, e[t.SVGWrapper.kind] = t.SVGWrapper, e), u0;
+  var t = Xt(), r = lX(), n = QX(), i = _X(), a = SX(), o = CX(), s = wX(), l = IX(), u = HX(), c = FX(), d = GX(), T = zX(), f = YX(), Q = UA(), h = tJ(), v = sJ(), g = sm(), y = hJ(), S = gJ(), x = xJ(), C = DJ(), M = wJ(), w = RJ(), H = VJ(), V = GJ(), q = YJ(), B = XJ(), $ = nee();
+  return u0.SVGWrappers = (e = {}, e[r.SVGmath.kind] = r.SVGmath, e[n.SVGmrow.kind] = n.SVGmrow, e[n.SVGinferredMrow.kind] = n.SVGinferredMrow, e[i.SVGmi.kind] = i.SVGmi, e[a.SVGmo.kind] = a.SVGmo, e[o.SVGmn.kind] = o.SVGmn, e[s.SVGms.kind] = s.SVGms, e[l.SVGmtext.kind] = l.SVGmtext, e[u.SVGmerror.kind] = u.SVGmerror, e[c.SVGmspace.kind] = c.SVGmspace, e[d.SVGmpadded.kind] = d.SVGmpadded, e[T.SVGmphantom.kind] = T.SVGmphantom, e[f.SVGmfrac.kind] = f.SVGmfrac, e[Q.SVGmsqrt.kind] = Q.SVGmsqrt, e[h.SVGmroot.kind] = h.SVGmroot, e[v.SVGmfenced.kind] = v.SVGmfenced, e[g.SVGmsub.kind] = g.SVGmsub, e[g.SVGmsup.kind] = g.SVGmsup, e[g.SVGmsubsup.kind] = g.SVGmsubsup, e[y.SVGmunder.kind] = y.SVGmunder, e[y.SVGmover.kind] = y.SVGmover, e[y.SVGmunderover.kind] = y.SVGmunderover, e[S.SVGmmultiscripts.kind] = S.SVGmmultiscripts, e[x.SVGmtable.kind] = x.SVGmtable, e[C.SVGmtr.kind] = C.SVGmtr, e[C.SVGmlabeledtr.kind] = C.SVGmlabeledtr, e[M.SVGmtd.kind] = M.SVGmtd, e[w.SVGmaction.kind] = w.SVGmaction, e[H.SVGmenclose.kind] = H.SVGmenclose, e[V.SVGsemantics.kind] = V.SVGsemantics, e[V.SVGannotation.kind] = V.SVGannotation, e[V.SVGannotationXML.kind] = V.SVGannotationXML, e[V.SVGxml.kind] = V.SVGxml, e[q.SVGmglyph.kind] = q.SVGmglyph, e[B.SVGTeXAtom.kind] = B.SVGTeXAtom, e[$.SVGTextNode.kind] = $.SVGTextNode, e[t.SVGWrapper.kind] = t.SVGWrapper, e), u0;
 }
 var aE;
 function aee() {
@@ -53222,8 +53222,8 @@ var q7 = {}, o1 = {};
     var T, f, Q, h;
     try {
       for (var v = a(Object.keys(c)), g = v.next(); !g.done; g = v.next()) {
-        var y = g.value, L = parseInt(y);
-        s.charOptions(u, L).p = c[L];
+        var y = g.value, S = parseInt(y);
+        s.charOptions(u, S).p = c[S];
       }
     } catch (M) {
       T = { error: M };
@@ -53237,8 +53237,8 @@ var q7 = {}, o1 = {};
     }
     try {
       for (var x = a(Object.keys(d)), C = x.next(); !C.done; C = x.next()) {
-        var y = C.value, L = parseInt(y);
-        s.charOptions(u, L).c = d[L];
+        var y = C.value, S = parseInt(y);
+        s.charOptions(u, S).c = d[S];
       }
     } catch (M) {
       Q = { error: M };
@@ -58348,7 +58348,7 @@ var WA = {};
     variants: [5, 0],
     stretch: [57682, 57684, 57683],
     HDW: [0.32, 0.2, 0.5]
-  }, L = { c: 9182, dir: t.H, stretch: [57680, 57684, 57681, 57685], HDW: [0.32, 0.2, 0.5], min: 1.8 }, x = { c: 9183, dir: t.H, stretch: [57682, 57684, 57683, 57686], HDW: [0.32, 0.2, 0.5], min: 1.8 }, C = { c: 10216, dir: t.V, sizes: e.VSIZES }, M = { c: 10217, dir: t.V, sizes: e.VSIZES }, w = { c: 10502, dir: t.H, stretch: [8656, 61, 8739], HDW: e.HDW3, min: 1.278 }, H = { c: 10503, dir: t.H, stretch: [8872, 61, 8658], HDW: e.HDW3, min: 1.278 };
+  }, S = { c: 9182, dir: t.H, stretch: [57680, 57684, 57681, 57685], HDW: [0.32, 0.2, 0.5], min: 1.8 }, x = { c: 9183, dir: t.H, stretch: [57682, 57684, 57683, 57686], HDW: [0.32, 0.2, 0.5], min: 1.8 }, C = { c: 10216, dir: t.V, sizes: e.VSIZES }, M = { c: 10217, dir: t.V, sizes: e.VSIZES }, w = { c: 10502, dir: t.H, stretch: [8656, 61, 8739], HDW: e.HDW3, min: 1.278 }, H = { c: 10503, dir: t.H, stretch: [8872, 61, 8658], HDW: e.HDW3, min: 1.278 };
   e.delimiters = {
     40: { dir: t.V, sizes: e.VSIZES, stretch: [9115, 9116, 9117], HDW: [0.85, 0.349, 0.875] },
     41: { dir: t.V, sizes: e.VSIZES, stretch: [9118, 9119, 9120], HDW: [0.85, 0.349, 0.875] },
@@ -58431,7 +58431,7 @@ var WA = {};
     9168: { dir: t.V, sizes: [0.602, 1], schar: [0, 8739], variants: [1, 0], stretch: [0, 8739], HDW: [0.602, 0, 0.333] },
     9180: g,
     9181: y,
-    9182: L,
+    9182: S,
     9183: x,
     9184: { dir: t.H, stretch: [714, 713, 715], HDW: [0.59, -0.544, 0.5], min: 1 },
     9185: { dir: t.H, stretch: [715, 713, 714], HDW: [0.59, -0.544, 0.5], min: 1 },
@@ -58467,7 +58467,7 @@ var WA = {};
     10593: { dir: t.V, stretch: [8868, 9168, 8643], HDW: e.HDW1, min: 1.776 },
     12296: C,
     12297: M,
-    65079: L,
+    65079: S,
     65080: x
   };
 })(WA);
@@ -58685,10 +58685,10 @@ function ZA() {
       }, T.prototype.processMath = function(f, Q) {
         var h = this.container;
         this.container = Q;
-        var v = this.factory.wrap(f), g = n(this.createRoot(v), 2), y = g[0], L = g[1];
-        this.typesetSVG(v, y, L), this.container = h;
+        var v = this.factory.wrap(f), g = n(this.createRoot(v), 2), y = g[0], S = g[1];
+        this.typesetSVG(v, y, S), this.container = h;
       }, T.prototype.createRoot = function(f) {
-        var Q = f.getOuterBBox(), h = Q.w, v = Q.h, g = Q.d, y = Q.pwidth, L = f.metrics.em / 1e3, x = Math.max(h, L), C = Math.max(v + g, L), M = this.svg("g", {
+        var Q = f.getOuterBBox(), h = Q.w, v = Q.h, g = Q.d, y = Q.pwidth, S = f.metrics.em / 1e3, x = Math.max(h, S), C = Math.max(v + g, S), M = this.svg("g", {
           stroke: "currentColor",
           fill: "currentColor",
           "stroke-width": 0,
@@ -58729,8 +58729,8 @@ function ZA() {
           "font-size": this.fixed(v, 1) + "px"
         }, [this.text(f)]), y = this.adaptor;
         if (Q !== "-explicitFont") {
-          var L = (0, l.unicodeChars)(f);
-          if (L.length !== 1 || L[0] < 119808 || L[0] > 120831) {
+          var S = (0, l.unicodeChars)(f);
+          if (S.length !== 1 || S[0] < 119808 || S[0] > 120831) {
             var x = n(this.font.getCssFont(Q), 3), C = x[0], M = x[1], w = x[2];
             y.setAttribute(g, "font-family", C), M && y.setAttribute(g, "font-style", "italic"), w && y.setAttribute(g, "font-weight", "bold");
           }
@@ -58773,7 +58773,7 @@ function Ate() {
     return Bc;
   lE = 1;
   function e(t) {
-    const r = "[A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_][A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_0-9]+", a = "\u0434\u0430\u043B\u0435\u0435 " + "\u0432\u043E\u0437\u0432\u0440\u0430\u0442 \u0432\u044B\u0437\u0432\u0430\u0442\u044C\u0438\u0441\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u0432\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u0434\u043B\u044F \u0435\u0441\u043B\u0438 \u0438 \u0438\u0437 \u0438\u043B\u0438 \u0438\u043D\u0430\u0447\u0435 \u0438\u043D\u0430\u0447\u0435\u0435\u0441\u043B\u0438 \u0438\u0441\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u043A\u043E\u043D\u0435\u0446\u0435\u0441\u043B\u0438 \u043A\u043E\u043D\u0435\u0446\u043F\u043E\u043F\u044B\u0442\u043A\u0438 \u043A\u043E\u043D\u0435\u0446\u0446\u0438\u043A\u043B\u0430 \u043D\u0435 \u043D\u043E\u0432\u044B\u0439 \u043F\u0435\u0440\u0435\u0439\u0442\u0438 \u043F\u0435\u0440\u0435\u043C \u043F\u043E \u043F\u043E\u043A\u0430 \u043F\u043E\u043F\u044B\u0442\u043A\u0430 \u043F\u0440\u0435\u0440\u0432\u0430\u0442\u044C \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C \u0442\u043E\u0433\u0434\u0430 \u0446\u0438\u043A\u043B \u044D\u043A\u0441\u043F\u043E\u0440\u0442 ", l = "\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C\u0438\u0437\u0444\u0430\u0439\u043B\u0430 " + "\u0432\u0435\u0431\u043A\u043B\u0438\u0435\u043D\u0442 \u0432\u043C\u0435\u0441\u0442\u043E \u0432\u043D\u0435\u0448\u043D\u0435\u0435\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u043A\u043B\u0438\u0435\u043D\u0442 \u043A\u043E\u043D\u0435\u0446\u043E\u0431\u043B\u0430\u0441\u0442\u0438 \u043C\u043E\u0431\u0438\u043B\u044C\u043D\u043E\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043A\u043B\u0438\u0435\u043D\u0442 \u043C\u043E\u0431\u0438\u043B\u044C\u043D\u043E\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0441\u0435\u0440\u0432\u0435\u0440 \u043D\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0435 \u043D\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0435\u043D\u0430\u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u043D\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0435\u043D\u0430\u0441\u0435\u0440\u0432\u0435\u0440\u0435\u0431\u0435\u0437\u043A\u043E\u043D\u0442\u0435\u043A\u0441\u0442\u0430 \u043D\u0430\u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u043D\u0430\u0441\u0435\u0440\u0432\u0435\u0440\u0435\u0431\u0435\u0437\u043A\u043E\u043D\u0442\u0435\u043A\u0441\u0442\u0430 \u043E\u0431\u043B\u0430\u0441\u0442\u044C \u043F\u0435\u0440\u0435\u0434 \u043F\u043E\u0441\u043B\u0435 \u0441\u0435\u0440\u0432\u0435\u0440 \u0442\u043E\u043B\u0441\u0442\u044B\u0439\u043A\u043B\u0438\u0435\u043D\u0442\u043E\u0431\u044B\u0447\u043D\u043E\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0442\u043E\u043B\u0441\u0442\u044B\u0439\u043A\u043B\u0438\u0435\u043D\u0442\u0443\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u043C\u043E\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0442\u043E\u043D\u043A\u0438\u0439\u043A\u043B\u0438\u0435\u043D\u0442 ", u = "\u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C\u0441\u0442\u0440\u0430\u043D\u0438\u0446 \u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C\u0441\u0442\u0440\u043E\u043A \u0441\u0438\u043C\u0432\u043E\u043B\u0442\u0430\u0431\u0443\u043B\u044F\u0446\u0438\u0438 ", c = "ansitooem oemtoansi \u0432\u0432\u0435\u0441\u0442\u0438\u0432\u0438\u0434\u0441\u0443\u0431\u043A\u043E\u043D\u0442\u043E \u0432\u0432\u0435\u0441\u0442\u0438\u043F\u0435\u0440\u0435\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u0435 \u0432\u0432\u0435\u0441\u0442\u0438\u043F\u0435\u0440\u0438\u043E\u0434 \u0432\u0432\u0435\u0441\u0442\u0438\u043F\u043B\u0430\u043D\u0441\u0447\u0435\u0442\u043E\u0432 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0439\u043F\u043B\u0430\u043D\u0441\u0447\u0435\u0442\u043E\u0432 \u0434\u0430\u0442\u0430\u0433\u043E\u0434 \u0434\u0430\u0442\u0430\u043C\u0435\u0441\u044F\u0446 \u0434\u0430\u0442\u0430\u0447\u0438\u0441\u043B\u043E \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0432\u0441\u0442\u0440\u043E\u043A\u0443 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0438\u0437\u0441\u0442\u0440\u043E\u043A\u0438 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0438\u0431 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043A\u043E\u0434\u0441\u0438\u043C\u0432 \u043A\u043E\u043D\u0433\u043E\u0434\u0430 \u043A\u043E\u043D\u0435\u0446\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u0431\u0438 \u043A\u043E\u043D\u0435\u0446\u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u043D\u043D\u043E\u0433\u043E\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u0431\u0438 \u043A\u043E\u043D\u0435\u0446\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u0430 \u043A\u043E\u043D\u043A\u0432\u0430\u0440\u0442\u0430\u043B\u0430 \u043A\u043E\u043D\u043C\u0435\u0441\u044F\u0446\u0430 \u043A\u043E\u043D\u043D\u0435\u0434\u0435\u043B\u0438 \u043B\u043E\u0433 \u043B\u043E\u043310 \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\u0441\u0443\u0431\u043A\u043E\u043D\u0442\u043E \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435\u043D\u0430\u0431\u043E\u0440\u0430\u043F\u0440\u0430\u0432 \u043D\u0430\u0437\u043D\u0430\u0447\u0438\u0442\u044C\u0432\u0438\u0434 \u043D\u0430\u0437\u043D\u0430\u0447\u0438\u0442\u044C\u0441\u0447\u0435\u0442 \u043D\u0430\u0439\u0442\u0438\u0441\u0441\u044B\u043B\u043A\u0438 \u043D\u0430\u0447\u0430\u043B\u043E\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u0431\u0438 \u043D\u0430\u0447\u0430\u043B\u043E\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u0430 \u043D\u0430\u0447\u0433\u043E\u0434\u0430 \u043D\u0430\u0447\u043A\u0432\u0430\u0440\u0442\u0430\u043B\u0430 \u043D\u0430\u0447\u043C\u0435\u0441\u044F\u0446\u0430 \u043D\u0430\u0447\u043D\u0435\u0434\u0435\u043B\u0438 \u043D\u043E\u043C\u0435\u0440\u0434\u043D\u044F\u0433\u043E\u0434\u0430 \u043D\u043E\u043C\u0435\u0440\u0434\u043D\u044F\u043D\u0435\u0434\u0435\u043B\u0438 \u043D\u043E\u043C\u0435\u0440\u043D\u0435\u0434\u0435\u043B\u0438\u0433\u043E\u0434\u0430 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0439\u0436\u0443\u0440\u043D\u0430\u043B\u0440\u0430\u0441\u0447\u0435\u0442\u043E\u0432 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0439\u043F\u043B\u0430\u043D\u0441\u0447\u0435\u0442\u043E\u0432 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0439\u044F\u0437\u044B\u043A \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u044C\u043E\u043A\u043D\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0439 \u043F\u0435\u0440\u0438\u043E\u0434\u0441\u0442\u0440 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u0430\u0442\u0443\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043E\u0442\u0431\u043E\u0440\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u043E\u0437\u0438\u0446\u0438\u044E\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u0443\u0441\u0442\u043E\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0442\u0430 \u043F\u0440\u0435\u0444\u0438\u043A\u0441\u0430\u0432\u0442\u043E\u043D\u0443\u043C\u0435\u0440\u0430\u0446\u0438\u0438 \u043F\u0440\u043E\u043F\u0438\u0441\u044C \u043F\u0443\u0441\u0442\u043E\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0440\u0430\u0437\u043C \u0440\u0430\u0437\u043E\u0431\u0440\u0430\u0442\u044C\u043F\u043E\u0437\u0438\u0446\u0438\u044E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u043D\u0430 \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u043F\u043E \u0441\u0438\u043C\u0432 \u0441\u043E\u0437\u0434\u0430\u0442\u044C\u043E\u0431\u044A\u0435\u043A\u0442 \u0441\u0442\u0430\u0442\u0443\u0441\u0432\u043E\u0437\u0432\u0440\u0430\u0442\u0430 \u0441\u0442\u0440\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\u0441\u0442\u0440\u043E\u043A \u0441\u0444\u043E\u0440\u043C\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u043F\u043E\u0437\u0438\u0446\u0438\u044E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0441\u0447\u0435\u0442\u043F\u043E\u043A\u043E\u0434\u0443 \u0442\u0435\u043A\u0443\u0449\u0435\u0435\u0432\u0440\u0435\u043C\u044F \u0442\u0438\u043F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0442\u0438\u043F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0441\u0442\u0440 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0442\u0430\u043D\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0442\u0430\u043F\u043E \u0444\u0438\u043A\u0441\u0448\u0430\u0431\u043B\u043E\u043D \u0448\u0430\u0431\u043B\u043E\u043D ", d = "acos asin atan base64\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 base64\u0441\u0442\u0440\u043E\u043A\u0430 cos exp log log10 pow sin sqrt tan xml\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 xml\u0441\u0442\u0440\u043E\u043A\u0430 xml\u0442\u0438\u043F xml\u0442\u0438\u043F\u0437\u043D\u0447 \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0435\u043E\u043A\u043D\u043E \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C\u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0434\u0430\u043D\u043D\u044B\u0445 \u0431\u0443\u043B\u0435\u0432\u043E \u0432\u0432\u0435\u0441\u0442\u0438\u0434\u0430\u0442\u0443 \u0432\u0432\u0435\u0441\u0442\u0438\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0432\u0432\u0435\u0441\u0442\u0438\u0441\u0442\u0440\u043E\u043A\u0443 \u0432\u0432\u0435\u0441\u0442\u0438\u0447\u0438\u0441\u043B\u043E \u0432\u043E\u0437\u043C\u043E\u0436\u043D\u043E\u0441\u0442\u044C\u0447\u0442\u0435\u043D\u0438\u044Fxml \u0432\u043E\u043F\u0440\u043E\u0441 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0432\u0440\u0435\u0433 \u0432\u044B\u0433\u0440\u0443\u0437\u0438\u0442\u044C\u0436\u0443\u0440\u043D\u0430\u043B\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0432\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u044F \u0432\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C\u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0443\u043F\u0440\u0430\u0432\u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u0432\u044B\u0447\u0438\u0441\u043B\u0438\u0442\u044C \u0433\u043E\u0434 \u0434\u0430\u043D\u043D\u044B\u0435\u0444\u043E\u0440\u043C\u044B\u0432\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0434\u0430\u0442\u0430 \u0434\u0435\u043D\u044C \u0434\u0435\u043D\u044C\u0433\u043E\u0434\u0430 \u0434\u0435\u043D\u044C\u043D\u0435\u0434\u0435\u043B\u0438 \u0434\u043E\u0431\u0430\u0432\u0438\u0442\u044C\u043C\u0435\u0441\u044F\u0446 \u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0434\u0430\u043D\u043D\u044B\u0435\u0434\u043B\u044F\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0440\u0430\u0431\u043E\u0442\u0443\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044C\u0440\u0430\u0431\u043E\u0442\u0443\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C\u0432\u043D\u0435\u0448\u043D\u044E\u044E\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u0443 \u0437\u0430\u043A\u0440\u044B\u0442\u044C\u0441\u043F\u0440\u0430\u0432\u043A\u0443 \u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044Cjson \u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044Cxml \u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044C\u0434\u0430\u0442\u0443json \u0437\u0430\u043F\u0438\u0441\u044C\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0437\u0430\u043F\u043E\u043B\u043D\u0438\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0441\u0432\u043E\u0439\u0441\u0442\u0432 \u0437\u0430\u043F\u0440\u043E\u0441\u0438\u0442\u044C\u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C\u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u0437\u0430\u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u044E \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0432\u0434\u0430\u043D\u043D\u044B\u0435\u0444\u043E\u0440\u043C\u044B \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0432\u0441\u0442\u0440\u043E\u043A\u0443\u0432\u043D\u0443\u0442\u0440 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0432\u0444\u0430\u0439\u043B \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u043E \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0438\u0437\u0441\u0442\u0440\u043E\u043A\u0438\u0432\u043D\u0443\u0442\u0440 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0438\u0437\u0444\u0430\u0439\u043B\u0430 \u0438\u0437xml\u0442\u0438\u043F\u0430 \u0438\u043C\u043F\u043E\u0440\u0442\u043C\u043E\u0434\u0435\u043B\u0438xdto \u0438\u043C\u044F\u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430 \u0438\u043C\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0438\u043D\u0438\u0446\u0438\u0430\u043B\u0438\u0437\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u044B\u0435\u0434\u0430\u043D\u043D\u044B\u0435 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F\u043E\u0431\u043E\u0448\u0438\u0431\u043A\u0435 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438\u043C\u043E\u0431\u0438\u043B\u044C\u043D\u043E\u0433\u043E\u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0430 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0445\u0444\u0430\u0439\u043B\u043E\u0432 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u044B \u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0441\u0442\u0440\u043E\u043A\u0443 \u043A\u043E\u0434\u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043A\u043E\u0434\u0441\u0438\u043C\u0432\u043E\u043B\u0430 \u043A\u043E\u043C\u0430\u043D\u0434\u0430\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u043A\u043E\u043D\u0435\u0446\u0433\u043E\u0434\u0430 \u043A\u043E\u043D\u0435\u0446\u0434\u043D\u044F \u043A\u043E\u043D\u0435\u0446\u043A\u0432\u0430\u0440\u0442\u0430\u043B\u0430 \u043A\u043E\u043D\u0435\u0446\u043C\u0435\u0441\u044F\u0446\u0430 \u043A\u043E\u043D\u0435\u0446\u043C\u0438\u043D\u0443\u0442\u044B \u043A\u043E\u043D\u0435\u0446\u043D\u0435\u0434\u0435\u043B\u0438 \u043A\u043E\u043D\u0435\u0446\u0447\u0430\u0441\u0430 \u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u044F\u0431\u0430\u0437\u044B\u0434\u0430\u043D\u043D\u044B\u0445\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0430\u0434\u0438\u043D\u0430\u043C\u0438\u0447\u0435\u0441\u043A\u0438 \u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u044F\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0430 \u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0434\u0430\u043D\u043D\u044B\u0435\u0444\u043E\u0440\u043C\u044B \u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0444\u0430\u0439\u043B \u043A\u0440\u0430\u0442\u043A\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043E\u0448\u0438\u0431\u043A\u0438 \u043B\u0435\u0432 \u043C\u0430\u043A\u0441 \u043C\u0435\u0441\u0442\u043D\u043E\u0435\u0432\u0440\u0435\u043C\u044F \u043C\u0435\u0441\u044F\u0446 \u043C\u0438\u043D \u043C\u0438\u043D\u0443\u0442\u0430 \u043C\u043E\u043D\u043E\u043F\u043E\u043B\u044C\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u043D\u0430\u0439\u0442\u0438 \u043D\u0430\u0439\u0442\u0438\u043D\u0435\u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0435\u0441\u0438\u043C\u0432\u043E\u043B\u044Bxml \u043D\u0430\u0439\u0442\u0438\u043E\u043A\u043D\u043E\u043F\u043E\u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0441\u0441\u044B\u043B\u043A\u0435 \u043D\u0430\u0439\u0442\u0438\u043F\u043E\u043C\u0435\u0447\u0435\u043D\u043D\u044B\u0435\u043D\u0430\u0443\u0434\u0430\u043B\u0435\u043D\u0438\u0435 \u043D\u0430\u0439\u0442\u0438\u043F\u043E\u0441\u0441\u044B\u043B\u043A\u0430\u043C \u043D\u0430\u0439\u0442\u0438\u0444\u0430\u0439\u043B\u044B \u043D\u0430\u0447\u0430\u043B\u043E\u0433\u043E\u0434\u0430 \u043D\u0430\u0447\u0430\u043B\u043E\u0434\u043D\u044F \u043D\u0430\u0447\u0430\u043B\u043E\u043A\u0432\u0430\u0440\u0442\u0430\u043B\u0430 \u043D\u0430\u0447\u0430\u043B\u043E\u043C\u0435\u0441\u044F\u0446\u0430 \u043D\u0430\u0447\u0430\u043B\u043E\u043C\u0438\u043D\u0443\u0442\u044B \u043D\u0430\u0447\u0430\u043B\u043E\u043D\u0435\u0434\u0435\u043B\u0438 \u043D\u0430\u0447\u0430\u043B\u043E\u0447\u0430\u0441\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u0437\u0430\u043F\u0440\u043E\u0441\u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043D\u0430\u0447\u0430\u0442\u044C\u0437\u0430\u043F\u0443\u0441\u043A\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043D\u0430\u0447\u0430\u0442\u044C\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435\u0432\u043D\u0435\u0448\u043D\u0435\u0439\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0435\u0439 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u0444\u0430\u0439\u043B\u0430\u043C\u0438 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u0438\u0441\u043A\u0444\u0430\u0439\u043B\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0430\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0445\u0444\u0430\u0439\u043B\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0430\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0447\u0435\u0433\u043E\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u0441\u043E\u0437\u0434\u0430\u043D\u0438\u0435\u0434\u0432\u043E\u0438\u0447\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445\u0438\u0437\u0444\u0430\u0439\u043B\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u0441\u043E\u0437\u0434\u0430\u043D\u0438\u0435\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u044E \u043D\u0430\u0447\u0430\u0442\u044C\u0443\u0434\u0430\u043B\u0435\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0443\u0432\u043D\u0435\u0448\u043D\u0435\u0439\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B \u043D\u0430\u0447\u0430\u0442\u044C\u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0443\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0435\u0439 \u043D\u0430\u0447\u0430\u0442\u044C\u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0443\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u0444\u0430\u0439\u043B\u0430\u043C\u0438 \u043D\u0435\u0434\u0435\u043B\u044F\u0433\u043E\u0434\u0430 \u043D\u0435\u043E\u0431\u0445\u043E\u0434\u0438\u043C\u043E\u0441\u0442\u044C\u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0438\u044F\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F \u043D\u043E\u043C\u0435\u0440\u0441\u0435\u0430\u043D\u0441\u0430\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043D\u043E\u043C\u0435\u0440\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043D\u0440\u0435\u0433 \u043D\u0441\u0442\u0440 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u044C\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u044C\u043D\u0443\u043C\u0435\u0440\u0430\u0446\u0438\u044E\u043E\u0431\u044A\u0435\u043A\u0442\u043E\u0432 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u044C\u043F\u043E\u0432\u0442\u043E\u0440\u043D\u043E\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u043C\u044B\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u043F\u0440\u0435\u0440\u044B\u0432\u0430\u043D\u0438\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043E\u0431\u044A\u0435\u0434\u0438\u043D\u0438\u0442\u044C\u0444\u0430\u0439\u043B\u044B \u043E\u043A\u0440 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u043E\u0448\u0438\u0431\u043A\u0438 \u043E\u043F\u043E\u0432\u0435\u0441\u0442\u0438\u0442\u044C \u043E\u043F\u043E\u0432\u0435\u0441\u0442\u0438\u0442\u044C\u043E\u0431\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0438 \u043E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0437\u0430\u043F\u0440\u043E\u0441\u0430\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u043B\u0438\u0446\u0435\u043D\u0437\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u043E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u044F \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0438\u043D\u0434\u0435\u043A\u0441\u0441\u043F\u0440\u0430\u0432\u043A\u0438 \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0441\u043E\u0434\u0435\u0440\u0436\u0430\u043D\u0438\u0435\u0441\u043F\u0440\u0430\u0432\u043A\u0438 \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0441\u043F\u0440\u0430\u0432\u043A\u0443 \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0444\u043E\u0440\u043C\u0443 \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0444\u043E\u0440\u043C\u0443\u043C\u043E\u0434\u0430\u043B\u044C\u043D\u043E \u043E\u0442\u043C\u0435\u043D\u0438\u0442\u044C\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u044E \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u044C\u0436\u0443\u0440\u043D\u0430\u043B\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u044C\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u044C\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043F\u0435\u0440\u0435\u0439\u0442\u0438\u043F\u043E\u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0441\u0441\u044B\u043B\u043A\u0435 \u043F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C\u0444\u0430\u0439\u043B \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0432\u043D\u0435\u0448\u043D\u044E\u044E\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u0443 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0437\u0430\u043F\u0440\u043E\u0441\u0430\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u043B\u0438\u0446\u0435\u043D\u0437\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u044F \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0435\u0439 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u0444\u0430\u0439\u043B\u0430\u043C\u0438 \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043E\u0448\u0438\u0431\u043A\u0438 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0432\u0432\u043E\u0434\u0434\u0430\u0442\u044B \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0432\u0432\u043E\u0434\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0432\u0432\u043E\u0434\u0441\u0442\u0440\u043E\u043A\u0438 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0432\u0432\u043E\u0434\u0447\u0438\u0441\u043B\u0430 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0432\u043E\u043F\u0440\u043E\u0441 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044E\u043E\u0431\u043E\u0448\u0438\u0431\u043A\u0435 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u043D\u0430\u043A\u0430\u0440\u0442\u0435 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u0435\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u0435 \u043F\u043E\u043B\u043D\u043E\u0435\u0438\u043C\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044Ccom\u043E\u0431\u044A\u0435\u043A\u0442 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044Cxml\u0442\u0438\u043F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0430\u0434\u0440\u0435\u0441\u043F\u043E\u043C\u0435\u0441\u0442\u043E\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u044E \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0443\u0441\u0435\u0430\u043D\u0441\u043E\u0432 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0438\u044F\u0441\u043F\u044F\u0449\u0435\u0433\u043E\u0441\u0435\u0430\u043D\u0441\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u0437\u0430\u0441\u044B\u043F\u0430\u043D\u0438\u044F\u043F\u0430\u0441\u0441\u0438\u0432\u043D\u043E\u0433\u043E\u0441\u0435\u0430\u043D\u0441\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u0430\u043D\u043D\u044B\u0435\u0432\u044B\u0431\u043E\u0440\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u043B\u0438\u0446\u0435\u043D\u0437\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0435\u043A\u043E\u0434\u044B\u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0435\u0447\u0430\u0441\u043E\u0432\u044B\u0435\u043F\u043E\u044F\u0441\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043E\u0442\u0431\u043E\u0440\u0430\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u0434\u0435\u043D\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u0437\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0433\u043E\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u043C\u044F\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0433\u043E\u0444\u0430\u0439\u043B\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u043C\u044F\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u043B\u0438\u0446\u0435\u043D\u0437\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044E\u044D\u043A\u0440\u0430\u043D\u043E\u0432\u043A\u043B\u0438\u0435\u043D\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043A\u0440\u0430\u0442\u043A\u0438\u0439\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0430\u043A\u0435\u0442\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0430\u0441\u043A\u0443\u0432\u0441\u0435\u0444\u0430\u0439\u043B\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0430\u0441\u043A\u0443\u0432\u0441\u0435\u0444\u0430\u0439\u043B\u044B\u043A\u043B\u0438\u0435\u043D\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0430\u0441\u043A\u0443\u0432\u0441\u0435\u0444\u0430\u0439\u043B\u044B\u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0435\u0441\u0442\u043E\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u0430\u0434\u0440\u0435\u0441\u0443 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E\u0434\u043B\u0438\u043D\u0443\u043F\u0430\u0440\u043E\u043B\u0435\u0439\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0435\u0439 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u043E\u043D\u043D\u0443\u044E\u0441\u0441\u044B\u043B\u043A\u0443 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u043E\u043D\u043D\u0443\u044E\u0441\u0441\u044B\u043B\u043A\u0443\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438\u0431\u0430\u0437\u044B\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u0431\u0449\u0438\u0439\u043C\u0430\u043A\u0435\u0442 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u0431\u0449\u0443\u044E\u0444\u043E\u0440\u043C\u0443 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u043A\u043D\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u043F\u0435\u0440\u0430\u0442\u0438\u0432\u043D\u0443\u044E\u043E\u0442\u043C\u0435\u0442\u043A\u0443\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u0442\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435\u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0433\u043E\u0440\u0435\u0436\u0438\u043C\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0444\u0443\u043D\u043A\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0445\u043E\u043F\u0446\u0438\u0439\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u043E\u043B\u043D\u043E\u0435\u0438\u043C\u044F\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u043E\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u043E\u043D\u043D\u044B\u0445\u0441\u0441\u044B\u043B\u043E\u043A \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0443\u0441\u043B\u043E\u0436\u043D\u043E\u0441\u0442\u0438\u043F\u0430\u0440\u043E\u043B\u0435\u0439\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0435\u0439 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C\u043F\u0443\u0442\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C\u043F\u0443\u0442\u0438\u043A\u043B\u0438\u0435\u043D\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C\u043F\u0443\u0442\u0438\u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u0435\u0430\u043D\u0441\u044B\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044E \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435\u043E\u0431\u044A\u0435\u043A\u0442\u0430\u0438\u0444\u043E\u0440\u043C\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u043E\u0441\u0442\u0430\u0432\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430odata \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0443\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F\u0431\u0430\u0437\u044B\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0442\u0435\u043A\u0443\u0449\u0438\u0439\u0441\u0435\u0430\u043D\u0441\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0444\u0430\u0439\u043B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0444\u0430\u0439\u043B\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0444\u043E\u0440\u043C\u0443 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0444\u0443\u043D\u043A\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u0443\u044E\u043E\u043F\u0446\u0438\u044E \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0444\u0443\u043D\u043A\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u0443\u044E\u043E\u043F\u0446\u0438\u044E\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0447\u0430\u0441\u043E\u0432\u043E\u0439\u043F\u043E\u044F\u0441\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0438\u043E\u0441 \u043F\u043E\u043C\u0435\u0441\u0442\u0438\u0442\u044C\u0432\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0435\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435 \u043F\u043E\u043C\u0435\u0441\u0442\u0438\u0442\u044C\u0444\u0430\u0439\u043B \u043F\u043E\u043C\u0435\u0441\u0442\u0438\u0442\u044C\u0444\u0430\u0439\u043B\u044B \u043F\u0440\u0430\u0432 \u043F\u0440\u0430\u0432\u043E\u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u043E\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043A\u043E\u0434\u0430\u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438 \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0435\u0440\u0438\u043E\u0434\u0430 \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0430\u0432\u0430 \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0447\u0430\u0441\u043E\u0432\u043E\u0433\u043E\u043F\u043E\u044F\u0441\u0430 \u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u043A\u0440\u0430\u0442\u0438\u0442\u044C\u0440\u0430\u0431\u043E\u0442\u0443\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u043F\u0440\u0438\u0432\u0438\u043B\u0435\u0433\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C\u0432\u044B\u0437\u043E\u0432 \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044Cjson \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044Cxml \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C\u0434\u0430\u0442\u0443json \u043F\u0443\u0441\u0442\u0430\u044F\u0441\u0442\u0440\u043E\u043A\u0430 \u0440\u0430\u0431\u043E\u0447\u0438\u0439\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0440\u0430\u0437\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0434\u0430\u043D\u043D\u044B\u0435\u0434\u043B\u044F\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u044C\u0444\u0430\u0439\u043B \u0440\u0430\u0437\u043E\u0440\u0432\u0430\u0442\u044C\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435\u0441\u0432\u043D\u0435\u0448\u043D\u0438\u043C\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u043E\u043C\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0441\u0442\u0440\u043E\u043A\u0443 \u0440\u043E\u043B\u044C\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u0441\u0438\u0433\u043D\u0430\u043B \u0441\u0438\u043C\u0432\u043E\u043B \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0436\u0443\u0440\u043D\u0430\u043B\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0441\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u043B\u0435\u0442\u043D\u0435\u0433\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u0441\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u0441\u043E\u0435\u0434\u0438\u043D\u0438\u0442\u044C\u0431\u0443\u0444\u0435\u0440\u044B\u0434\u0432\u043E\u0438\u0447\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u043E\u0437\u0434\u0430\u0442\u044C\u043A\u0430\u0442\u0430\u043B\u043E\u0433 \u0441\u043E\u0437\u0434\u0430\u0442\u044C\u0444\u0430\u0431\u0440\u0438\u043A\u0443xdto \u0441\u043E\u043A\u0440\u043B \u0441\u043E\u043A\u0440\u043B\u043F \u0441\u043E\u043A\u0440\u043F \u0441\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0441\u0440\u0435\u0434 \u0441\u0442\u0440\u0434\u043B\u0438\u043D\u0430 \u0441\u0442\u0440\u0437\u0430\u043A\u0430\u043D\u0447\u0438\u0432\u0430\u0435\u0442\u0441\u044F\u043D\u0430 \u0441\u0442\u0440\u0437\u0430\u043C\u0435\u043D\u0438\u0442\u044C \u0441\u0442\u0440\u043D\u0430\u0439\u0442\u0438 \u0441\u0442\u0440\u043D\u0430\u0447\u0438\u043D\u0430\u0435\u0442\u0441\u044F\u0441 \u0441\u0442\u0440\u043E\u043A\u0430 \u0441\u0442\u0440\u043E\u043A\u0430\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u0441\u0442\u0440\u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u0442\u0440\u043E\u043A\u0443 \u0441\u0442\u0440\u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u044C \u0441\u0442\u0440\u0441\u043E\u0435\u0434\u0438\u043D\u0438\u0442\u044C \u0441\u0442\u0440\u0441\u0440\u0430\u0432\u043D\u0438\u0442\u044C \u0441\u0442\u0440\u0447\u0438\u0441\u043B\u043E\u0432\u0445\u043E\u0436\u0434\u0435\u043D\u0438\u0439 \u0441\u0442\u0440\u0447\u0438\u0441\u043B\u043E\u0441\u0442\u0440\u043E\u043A \u0441\u0442\u0440\u0448\u0430\u0431\u043B\u043E\u043D \u0442\u0435\u043A\u0443\u0449\u0430\u044F\u0434\u0430\u0442\u0430 \u0442\u0435\u043A\u0443\u0449\u0430\u044F\u0434\u0430\u0442\u0430\u0441\u0435\u0430\u043D\u0441\u0430 \u0442\u0435\u043A\u0443\u0449\u0430\u044F\u0443\u043D\u0438\u0432\u0435\u0440\u0441\u0430\u043B\u044C\u043D\u0430\u044F\u0434\u0430\u0442\u0430 \u0442\u0435\u043A\u0443\u0449\u0430\u044F\u0443\u043D\u0438\u0432\u0435\u0440\u0441\u0430\u043B\u044C\u043D\u0430\u044F\u0434\u0430\u0442\u0430\u0432\u043C\u0438\u043B\u043B\u0438\u0441\u0435\u043A\u0443\u043D\u0434\u0430\u0445 \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0433\u043E\u0448\u0440\u0438\u0444\u0442\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u043A\u043E\u0434\u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438 \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u0440\u0435\u0436\u0438\u043C\u0437\u0430\u043F\u0443\u0441\u043A\u0430 \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u044F\u0437\u044B\u043A \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u044F\u0437\u044B\u043A\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u0442\u0438\u043F \u0442\u0438\u043F\u0437\u043D\u0447 \u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u044F\u0430\u043A\u0442\u0438\u0432\u043D\u0430 \u0442\u0440\u0435\u0433 \u0443\u0434\u0430\u043B\u0438\u0442\u044C\u0434\u0430\u043D\u043D\u044B\u0435\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u0443\u0434\u0430\u043B\u0438\u0442\u044C\u0438\u0437\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0433\u043E\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430 \u0443\u0434\u0430\u043B\u0438\u0442\u044C\u043E\u0431\u044A\u0435\u043A\u0442\u044B \u0443\u0434\u0430\u043B\u0438\u0442\u044C\u0444\u0430\u0439\u043B\u044B \u0443\u043D\u0438\u0432\u0435\u0440\u0441\u0430\u043B\u044C\u043D\u043E\u0435\u0432\u0440\u0435\u043C\u044F \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C\u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0434\u0430\u043D\u043D\u044B\u0445 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0443\u0441\u0435\u0430\u043D\u0441\u043E\u0432 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0432\u043D\u0435\u0448\u043D\u044E\u044E\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u0443 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0438\u044F\u0441\u043F\u044F\u0449\u0435\u0433\u043E\u0441\u0435\u0430\u043D\u0441\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u0437\u0430\u0441\u044B\u043F\u0430\u043D\u0438\u044F\u043F\u0430\u0441\u0441\u0438\u0432\u043D\u043E\u0433\u043E\u0441\u0435\u0430\u043D\u0441\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043A\u0440\u0430\u0442\u043A\u0438\u0439\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E\u0434\u043B\u0438\u043D\u0443\u043F\u0430\u0440\u043E\u043B\u0435\u0439\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0435\u0439 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043C\u043E\u043D\u043E\u043F\u043E\u043B\u044C\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u043B\u0438\u0446\u0435\u043D\u0437\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043E\u0442\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435\u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0433\u043E\u0440\u0435\u0436\u0438\u043C\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0444\u0443\u043D\u043A\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0445\u043E\u043F\u0446\u0438\u0439\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043F\u0440\u0438\u0432\u0438\u043B\u0435\u0433\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0443\u0441\u043B\u043E\u0436\u043D\u043E\u0441\u0442\u0438\u043F\u0430\u0440\u043E\u043B\u0435\u0439\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0435\u0439 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0435\u0439 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u0444\u0430\u0439\u043B\u0430\u043C\u0438 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435\u0441\u0432\u043D\u0435\u0448\u043D\u0438\u043C\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u043E\u043C\u0434\u0430\u043D\u043D\u044B\u0445 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435\u043E\u0431\u044A\u0435\u043A\u0442\u0430\u0438\u0444\u043E\u0440\u043C\u044B \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0441\u043E\u0441\u0442\u0430\u0432\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430odata \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0447\u0430\u0441\u043E\u0432\u043E\u0439\u043F\u043E\u044F\u0441\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0447\u0430\u0441\u043E\u0432\u043E\u0439\u043F\u043E\u044F\u0441\u0441\u0435\u0430\u043D\u0441\u0430 \u0444\u043E\u0440\u043C\u0430\u0442 \u0446\u0435\u043B \u0447\u0430\u0441 \u0447\u0430\u0441\u043E\u0432\u043E\u0439\u043F\u043E\u044F\u0441 \u0447\u0430\u0441\u043E\u0432\u043E\u0439\u043F\u043E\u044F\u0441\u0441\u0435\u0430\u043D\u0441\u0430 \u0447\u0438\u0441\u043B\u043E \u0447\u0438\u0441\u043B\u043E\u043F\u0440\u043E\u043F\u0438\u0441\u044C\u044E \u044D\u0442\u043E\u0430\u0434\u0440\u0435\u0441\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0433\u043E\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430 ", T = "ws\u0441\u0441\u044B\u043B\u043A\u0438 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430\u043A\u0430\u0440\u0442\u0438\u043D\u043E\u043A \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430\u043C\u0430\u043A\u0435\u0442\u043E\u0432\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430\u0441\u0442\u0438\u043B\u0435\u0439 \u0431\u0438\u0437\u043D\u0435\u0441\u043F\u0440\u043E\u0446\u0435\u0441\u0441\u044B \u0432\u043D\u0435\u0448\u043D\u0438\u0435\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0432\u043D\u0435\u0448\u043D\u0438\u0435\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u0432\u043D\u0435\u0448\u043D\u0438\u0435\u043E\u0442\u0447\u0435\u0442\u044B \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u044B\u0435\u043F\u043E\u043A\u0443\u043F\u043A\u0438 \u0433\u043B\u0430\u0432\u043D\u044B\u0439\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 \u0433\u043B\u0430\u0432\u043D\u044B\u0439\u0441\u0442\u0438\u043B\u044C \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u044B \u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u043C\u044B\u0435\u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F \u0436\u0443\u0440\u043D\u0430\u043B\u044B\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u0437\u0430\u0434\u0430\u0447\u0438 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F\u043E\u0431\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0438 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0447\u0435\u0439\u0434\u0430\u0442\u044B \u0438\u0441\u0442\u043E\u0440\u0438\u044F\u0440\u0430\u0431\u043E\u0442\u044B\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043A\u043E\u043D\u0441\u0442\u0430\u043D\u0442\u044B \u043A\u0440\u0438\u0442\u0435\u0440\u0438\u0438\u043E\u0442\u0431\u043E\u0440\u0430 \u043C\u0435\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0435 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0440\u0435\u043A\u043B\u0430\u043C\u044B \u043E\u0442\u043F\u0440\u0430\u0432\u043A\u0430\u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u043C\u044B\u0445\u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u0439 \u043E\u0442\u0447\u0435\u0442\u044B \u043F\u0430\u043D\u0435\u043B\u044C\u0437\u0430\u0434\u0430\u0447\u043E\u0441 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0437\u0430\u043F\u0443\u0441\u043A\u0430 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0441\u0435\u0430\u043D\u0441\u0430 \u043F\u0435\u0440\u0435\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u044F \u043F\u043B\u0430\u043D\u044B\u0432\u0438\u0434\u043E\u0432\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u043F\u043B\u0430\u043D\u044B\u0432\u0438\u0434\u043E\u0432\u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043A \u043F\u043B\u0430\u043D\u044B\u043E\u0431\u043C\u0435\u043D\u0430 \u043F\u043B\u0430\u043D\u044B\u0441\u0447\u0435\u0442\u043E\u0432 \u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0439\u043F\u043E\u0438\u0441\u043A \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0438\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0438 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430\u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u044B\u0445\u043F\u043E\u043A\u0443\u043F\u043E\u043A \u0440\u0430\u0431\u043E\u0447\u0430\u044F\u0434\u0430\u0442\u0430 \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u0431\u0443\u0445\u0433\u0430\u043B\u0442\u0435\u0440\u0438\u0438 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u043D\u0430\u043A\u043E\u043F\u043B\u0435\u043D\u0438\u044F \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u0441\u0432\u0435\u0434\u0435\u043D\u0438\u0439 \u0440\u0435\u0433\u043B\u0430\u043C\u0435\u043D\u0442\u043D\u044B\u0435\u0437\u0430\u0434\u0430\u043D\u0438\u044F \u0441\u0435\u0440\u0438\u0430\u043B\u0438\u0437\u0430\u0442\u043E\u0440xdto \u0441\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A\u0438 \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u0433\u0435\u043E\u043F\u043E\u0437\u0438\u0446\u0438\u043E\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u043C\u0443\u043B\u044C\u0442\u0438\u043C\u0435\u0434\u0438\u0430 \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0440\u0435\u043A\u043B\u0430\u043C\u044B \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u043F\u043E\u0447\u0442\u044B \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0438\u0438 \u0444\u0430\u0431\u0440\u0438\u043A\u0430xdto \u0444\u0430\u0439\u043B\u043E\u0432\u044B\u0435\u043F\u043E\u0442\u043E\u043A\u0438 \u0444\u043E\u043D\u043E\u0432\u044B\u0435\u0437\u0430\u0434\u0430\u043D\u0438\u044F \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043E\u0432\u043E\u0442\u0447\u0435\u0442\u043E\u0432 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u0434\u0430\u043D\u043D\u044B\u0445\u0444\u043E\u0440\u043C \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u043E\u0431\u0449\u0438\u0445\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0445\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u0434\u0438\u043D\u0430\u043C\u0438\u0447\u0435\u0441\u043A\u0438\u0445\u0441\u043F\u0438\u0441\u043A\u043E\u0432 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0445\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043E\u0442\u0447\u0435\u0442\u043E\u0432 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u0441\u0438\u0441\u0442\u0435\u043C\u043D\u044B\u0445\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A ", f = u + c + d + T, Q = "web\u0446\u0432\u0435\u0442\u0430 windows\u0446\u0432\u0435\u0442\u0430 windows\u0448\u0440\u0438\u0444\u0442\u044B \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430\u043A\u0430\u0440\u0442\u0438\u043D\u043E\u043A \u0440\u0430\u043C\u043A\u0438\u0441\u0442\u0438\u043B\u044F \u0441\u0438\u043C\u0432\u043E\u043B\u044B \u0446\u0432\u0435\u0442\u0430\u0441\u0442\u0438\u043B\u044F \u0448\u0440\u0438\u0444\u0442\u044B\u0441\u0442\u0438\u043B\u044F ", h = "\u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0435\u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445\u0444\u043E\u0440\u043C\u044B\u0432\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445 \u0430\u0432\u0442\u043E\u043D\u0443\u043C\u0435\u0440\u0430\u0446\u0438\u044F\u0432\u0444\u043E\u0440\u043C\u0435 \u0430\u0432\u0442\u043E\u0440\u0430\u0437\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435\u0441\u0435\u0440\u0438\u0439 \u0430\u043D\u0438\u043C\u0430\u0446\u0438\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0432\u044B\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u043D\u0438\u044F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u0438\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u043E\u0432 \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u0432\u044B\u0441\u043E\u0442\u043E\u0439\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u0430\u044F\u043F\u0440\u043E\u043A\u0440\u0443\u0442\u043A\u0430\u0444\u043E\u0440\u043C\u044B \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u043E\u0435\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u043E\u0435\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u0432\u0438\u0434\u0433\u0440\u0443\u043F\u043F\u044B\u0444\u043E\u0440\u043C\u044B \u0432\u0438\u0434\u0434\u0435\u043A\u043E\u0440\u0430\u0446\u0438\u0438\u0444\u043E\u0440\u043C\u044B \u0432\u0438\u0434\u0434\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0444\u043E\u0440\u043C\u044B \u0432\u0438\u0434\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F\u0434\u0430\u043D\u043D\u044B\u0445 \u0432\u0438\u0434\u043A\u043D\u043E\u043F\u043A\u0438\u0444\u043E\u0440\u043C\u044B \u0432\u0438\u0434\u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0430\u0442\u0435\u043B\u044F \u0432\u0438\u0434\u043F\u043E\u0434\u043F\u0438\u0441\u0435\u0439\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0435 \u0432\u0438\u0434\u043F\u043E\u043B\u044F\u0444\u043E\u0440\u043C\u044B \u0432\u0438\u0434\u0444\u043B\u0430\u0436\u043A\u0430 \u0432\u043B\u0438\u044F\u043D\u0438\u0435\u0440\u0430\u0437\u043C\u0435\u0440\u0430\u043D\u0430\u043F\u0443\u0437\u044B\u0440\u0435\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u044C\u043D\u043E\u0435\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u044C\u043D\u043E\u0435\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0430\u043A\u043E\u043B\u043E\u043D\u043E\u043A \u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0430\u043F\u043E\u0434\u0447\u0438\u043D\u0435\u043D\u043D\u044B\u0445\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u0444\u043E\u0440\u043C\u044B \u0433\u0440\u0443\u043F\u043F\u044B\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043F\u0435\u0440\u0435\u0442\u0430\u0441\u043A\u0438\u0432\u0430\u043D\u0438\u044F \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0435\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F\u043F\u0435\u0440\u0435\u0442\u0430\u0441\u043A\u0438\u0432\u0430\u043D\u0438\u044F \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u043C\u0435\u0436\u0434\u0443\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u043C\u0438\u0444\u043E\u0440\u043C\u044B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0432\u044B\u0432\u043E\u0434\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043F\u043E\u043B\u043E\u0441\u044B\u043F\u0440\u043E\u043A\u0440\u0443\u0442\u043A\u0438 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u043C\u043E\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0442\u043E\u0447\u043A\u0438\u0431\u0438\u0440\u0436\u0435\u0432\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0438\u0441\u0442\u043E\u0440\u0438\u044F\u0432\u044B\u0431\u043E\u0440\u0430\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u043E\u0441\u0438\u0442\u043E\u0447\u0435\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0440\u0430\u0437\u043C\u0435\u0440\u0430\u043F\u0443\u0437\u044B\u0440\u044C\u043A\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F\u0433\u0440\u0443\u043F\u043F\u044B\u043A\u043E\u043C\u0430\u043D\u0434 \u043C\u0430\u043A\u0441\u0438\u043C\u0443\u043C\u0441\u0435\u0440\u0438\u0439 \u043D\u0430\u0447\u0430\u043B\u044C\u043D\u043E\u0435\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0434\u0435\u0440\u0435\u0432\u0430 \u043D\u0430\u0447\u0430\u043B\u044C\u043D\u043E\u0435\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0441\u043F\u0438\u0441\u043A\u0430 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u0434\u0435\u043D\u0434\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u043C\u0435\u0442\u043E\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u043C\u0435\u0442\u043E\u043A\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0444\u043E\u0440\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0432\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0435 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0432\u043B\u0435\u0433\u0435\u043D\u0434\u0435\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0433\u0440\u0443\u043F\u043F\u044B\u043A\u043D\u043E\u043F\u043E\u043A \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u0448\u043A\u0430\u043B\u044B\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0438\u0437\u043C\u0435\u0440\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u0433\u0430\u043D\u0442\u0430 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043A\u043D\u043E\u043F\u043A\u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043A\u043D\u043E\u043F\u043A\u0438\u0432\u044B\u0431\u043E\u0440\u0430 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043E\u0431\u0441\u0443\u0436\u0434\u0435\u043D\u0438\u0439\u0444\u043E\u0440\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043E\u0431\u044B\u0447\u043D\u043E\u0439\u0433\u0440\u0443\u043F\u043F\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043E\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043B\u044C\u043D\u044B\u0445\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u043F\u0443\u0437\u044B\u0440\u044C\u043A\u043E\u0432\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043F\u0430\u043D\u0435\u043B\u0438\u043F\u043E\u0438\u0441\u043A\u0430 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F\u043F\u0440\u0438\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0440\u0430\u0437\u043C\u0435\u0442\u043A\u0438\u043F\u043E\u043B\u043E\u0441\u044B\u0440\u0435\u0433\u0443\u043B\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0444\u043E\u0440\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u0433\u0430\u043D\u0442\u0430 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u043E\u0431\u044B\u0447\u043D\u043E\u0439\u0433\u0440\u0443\u043F\u043F\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0444\u0438\u0433\u0443\u0440\u044B\u043A\u043D\u043E\u043F\u043A\u0438 \u043F\u0430\u043B\u0438\u0442\u0440\u0430\u0446\u0432\u0435\u0442\u043E\u0432\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043F\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435\u043E\u0431\u044B\u0447\u043D\u043E\u0439\u0433\u0440\u0443\u043F\u043F\u044B \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0430\u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0430\u0434\u0435\u043D\u0434\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u044B \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0430\u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u0433\u0430\u043D\u0442\u0430 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0430\u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0430\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043F\u043E\u0438\u0441\u043A\u0432\u0442\u0430\u0431\u043B\u0438\u0446\u0435\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0444\u043E\u0440\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438\u043A\u043D\u043E\u043F\u043A\u0438\u0444\u043E\u0440\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043A\u043E\u043C\u0430\u043D\u0434\u043D\u043E\u0439\u043F\u0430\u043D\u0435\u043B\u0438\u0444\u043E\u0440\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043A\u043E\u043C\u0430\u043D\u0434\u043D\u043E\u0439\u043F\u0430\u043D\u0435\u043B\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0444\u043E\u0440\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043E\u043F\u043E\u0440\u043D\u043E\u0439\u0442\u043E\u0447\u043A\u0438\u043E\u0442\u0440\u0438\u0441\u043E\u0432\u043A\u0438 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u0434\u043F\u0438\u0441\u0435\u0439\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0435 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u0434\u043F\u0438\u0441\u0435\u0439\u0448\u043A\u0430\u043B\u044B\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u0438\u0437\u043C\u0435\u0440\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0441\u0442\u0440\u043E\u043A\u0438\u043F\u043E\u0438\u0441\u043A\u0430 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430\u0441\u043E\u0435\u0434\u0438\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0439\u043B\u0438\u043D\u0438\u0438 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u043F\u043E\u0438\u0441\u043A\u043E\u043C \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0448\u043A\u0430\u043B\u044B\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u043F\u043E\u0440\u044F\u0434\u043E\u043A\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0442\u043E\u0447\u0435\u043A\u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u044C\u043D\u043E\u0439\u0433\u0438\u0441\u0442\u043E\u0433\u0440\u0430\u043C\u043C\u044B \u043F\u043E\u0440\u044F\u0434\u043E\u043A\u0441\u0435\u0440\u0438\u0439\u0432\u043B\u0435\u0433\u0435\u043D\u0434\u0435\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0440\u0430\u0437\u043C\u0435\u0440\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u0448\u043A\u0430\u043B\u044B\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0440\u0430\u0441\u0442\u044F\u0433\u0438\u0432\u0430\u043D\u0438\u0435\u043F\u043E\u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u0438\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u0433\u0430\u043D\u0442\u0430 \u0440\u0435\u0436\u0438\u043C\u0430\u0432\u0442\u043E\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u0432\u0432\u043E\u0434\u0430\u0441\u0442\u0440\u043E\u043A\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u0440\u0435\u0436\u0438\u043C\u0432\u044B\u0431\u043E\u0440\u0430\u043D\u0435\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u043D\u043E\u0433\u043E \u0440\u0435\u0436\u0438\u043C\u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0434\u0430\u0442\u044B \u0440\u0435\u0436\u0438\u043C\u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0441\u0442\u0440\u043E\u043A\u0438\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u0440\u0435\u0436\u0438\u043C\u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u0440\u0435\u0436\u0438\u043C\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F\u0440\u0430\u0437\u043C\u0435\u0440\u0430 \u0440\u0435\u0436\u0438\u043C\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F\u0441\u0432\u044F\u0437\u0430\u043D\u043D\u043E\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0434\u0438\u0430\u043B\u043E\u0433\u0430\u043F\u0435\u0447\u0430\u0442\u0438 \u0440\u0435\u0436\u0438\u043C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0430\u043A\u043E\u043C\u0430\u043D\u0434\u044B \u0440\u0435\u0436\u0438\u043C\u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 \u0440\u0435\u0436\u0438\u043C\u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0433\u043E\u043E\u043A\u043D\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F\u043E\u043A\u043D\u0430\u0444\u043E\u0440\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u0441\u0435\u0440\u0438\u0438 \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u0440\u0438\u0441\u043E\u0432\u043A\u0438\u0441\u0435\u0442\u043A\u0438\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u043F\u043E\u043B\u0443\u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u043E\u0441\u0442\u0438\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u043F\u0440\u043E\u0431\u0435\u043B\u043E\u0432\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u043D\u0430\u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0440\u0435\u0436\u0438\u043C\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u043A\u043E\u043B\u043E\u043D\u043A\u0438 \u0440\u0435\u0436\u0438\u043C\u0441\u0433\u043B\u0430\u0436\u0438\u0432\u0430\u043D\u0438\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u0441\u0433\u043B\u0430\u0436\u0438\u0432\u0430\u043D\u0438\u044F\u0438\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440\u0430 \u0440\u0435\u0436\u0438\u043C\u0441\u043F\u0438\u0441\u043A\u0430\u0437\u0430\u0434\u0430\u0447 \u0441\u043A\u0432\u043E\u0437\u043D\u043E\u0435\u0432\u044B\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u043D\u0438\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445\u0444\u043E\u0440\u043C\u044B\u0432\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445 \u0441\u043F\u043E\u0441\u043E\u0431\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u0442\u0435\u043A\u0441\u0442\u0430\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u0448\u043A\u0430\u043B\u044B\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0441\u043F\u043E\u0441\u043E\u0431\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0438\u0432\u0430\u044E\u0449\u0435\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u0430\u044F\u0433\u0440\u0443\u043F\u043F\u0430\u043A\u043E\u043C\u0430\u043D\u0434 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0435\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u0435 \u0441\u0442\u0430\u0442\u0443\u0441\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0441\u0442\u0438\u043B\u044C\u0441\u0442\u0440\u0435\u043B\u043A\u0438 \u0442\u0438\u043F\u0430\u043F\u043F\u0440\u043E\u043A\u0441\u0438\u043C\u0430\u0446\u0438\u0438\u043B\u0438\u043D\u0438\u0438\u0442\u0440\u0435\u043D\u0434\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u0435\u0434\u0438\u043D\u0438\u0446\u044B\u0448\u043A\u0430\u043B\u044B\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u0442\u0438\u043F\u0438\u043C\u043F\u043E\u0440\u0442\u0430\u0441\u0435\u0440\u0438\u0439\u0441\u043B\u043E\u044F\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043B\u0438\u043D\u0438\u0438\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043B\u0438\u043D\u0438\u0438\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u043C\u0430\u0440\u043A\u0435\u0440\u0430\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043C\u0430\u0440\u043A\u0435\u0440\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u043E\u0431\u043B\u0430\u0441\u0442\u0438\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F \u0442\u0438\u043F\u043E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0446\u0438\u0438\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0441\u0435\u0440\u0438\u0438\u0441\u043B\u043E\u044F\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0442\u043E\u0447\u0435\u0447\u043D\u043E\u0433\u043E\u043E\u0431\u044A\u0435\u043A\u0442\u0430\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0448\u043A\u0430\u043B\u044B\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u043B\u0435\u0433\u0435\u043D\u0434\u044B\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043F\u043E\u0438\u0441\u043A\u0430\u043E\u0431\u044A\u0435\u043A\u0442\u043E\u0432\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043F\u0440\u043E\u0435\u043A\u0446\u0438\u0438\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u0439 \u0442\u0438\u043F\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u043E\u0432\u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u0439 \u0442\u0438\u043F\u0440\u0430\u043C\u043A\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F \u0442\u0438\u043F\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u0441\u0432\u044F\u0437\u0438\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u0433\u0430\u043D\u0442\u0430 \u0442\u0438\u043F\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u043F\u043E\u0441\u0435\u0440\u0438\u044F\u043C\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0442\u043E\u0447\u0435\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u0441\u043E\u0435\u0434\u0438\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0439\u043B\u0438\u043D\u0438\u0438 \u0442\u0438\u043F\u0441\u0442\u043E\u0440\u043E\u043D\u044B\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u0444\u043E\u0440\u043C\u044B\u043E\u0442\u0447\u0435\u0442\u0430 \u0442\u0438\u043F\u0448\u043A\u0430\u043B\u044B\u0440\u0430\u0434\u0430\u0440\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0444\u0430\u043A\u0442\u043E\u0440\u043B\u0438\u043D\u0438\u0438\u0442\u0440\u0435\u043D\u0434\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0444\u0438\u0433\u0443\u0440\u0430\u043A\u043D\u043E\u043F\u043A\u0438 \u0444\u0438\u0433\u0443\u0440\u044B\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0444\u0438\u043A\u0441\u0430\u0446\u0438\u044F\u0432\u0442\u0430\u0431\u043B\u0438\u0446\u0435 \u0444\u043E\u0440\u043C\u0430\u0442\u0434\u043D\u044F\u0448\u043A\u0430\u043B\u044B\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u0444\u043E\u0440\u043C\u0430\u0442\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438 \u0448\u0438\u0440\u0438\u043D\u0430\u043F\u043E\u0434\u0447\u0438\u043D\u0435\u043D\u043D\u044B\u0445\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u0444\u043E\u0440\u043C\u044B ", v = "\u0432\u0438\u0434\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F\u0431\u0443\u0445\u0433\u0430\u043B\u0442\u0435\u0440\u0438\u0438 \u0432\u0438\u0434\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F\u043D\u0430\u043A\u043E\u043F\u043B\u0435\u043D\u0438\u044F \u0432\u0438\u0434\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u0432\u0438\u0434\u0441\u0447\u0435\u0442\u0430 \u0432\u0438\u0434\u0442\u043E\u0447\u043A\u0438\u043C\u0430\u0440\u0448\u0440\u0443\u0442\u0430\u0431\u0438\u0437\u043D\u0435\u0441\u043F\u0440\u043E\u0446\u0435\u0441\u0441\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0430\u0433\u0440\u0435\u0433\u0430\u0442\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u043D\u0430\u043A\u043E\u043F\u043B\u0435\u043D\u0438\u044F \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0433\u0440\u0443\u043F\u043F\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0435\u0436\u0438\u043C\u0430\u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u044F \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0441\u0440\u0435\u0437\u0430 \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u043D\u043E\u0441\u0442\u044C\u0430\u0433\u0440\u0435\u0433\u0430\u0442\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u043D\u0430\u043A\u043E\u043F\u043B\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u0430\u0432\u0442\u043E\u0432\u0440\u0435\u043C\u044F \u0440\u0435\u0436\u0438\u043C\u0437\u0430\u043F\u0438\u0441\u0438\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0440\u0435\u0436\u0438\u043C\u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u044F\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 ", g = "\u0430\u0432\u0442\u043E\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044F\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439 \u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0439\u043D\u043E\u043C\u0435\u0440\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u043E\u0442\u043F\u0440\u0430\u0432\u043A\u0430\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0445 ", y = "\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0438\u0442\u043E\u0433\u043E\u0432\u043A\u043E\u043B\u043E\u043D\u043E\u043A\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0438\u0442\u043E\u0433\u043E\u0432\u0441\u0442\u0440\u043E\u043A\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430\u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0441\u043F\u043E\u0441\u043E\u0431\u0447\u0442\u0435\u043D\u0438\u044F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u0434\u0432\u0443\u0441\u0442\u043E\u0440\u043E\u043D\u043D\u0435\u0439\u043F\u0435\u0447\u0430\u0442\u0438 \u0442\u0438\u043F\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u043E\u0431\u043B\u0430\u0441\u0442\u0438\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043A\u0443\u0440\u0441\u043E\u0440\u043E\u0432\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043B\u0438\u043D\u0438\u0438\u0440\u0438\u0441\u0443\u043D\u043A\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043B\u0438\u043D\u0438\u0438\u044F\u0447\u0435\u0439\u043A\u0438\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u043B\u0438\u043D\u0438\u0439\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u0442\u0438\u043F\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0442\u0435\u043A\u0441\u0442\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u0440\u0438\u0441\u0443\u043D\u043A\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u0441\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u0443\u0437\u043E\u0440\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u0444\u0430\u0439\u043B\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C\u043F\u0435\u0447\u0430\u0442\u0438 \u0447\u0435\u0440\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u044F\u0441\u0442\u0440\u0430\u043D\u0438\u0446 ", L = "\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0432\u0440\u0435\u043C\u0435\u043D\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0449\u0438\u043A\u0430 ", x = "\u0442\u0438\u043F\u0444\u0430\u0439\u043B\u0430\u0444\u043E\u0440\u043C\u0430\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 ", C = "\u043E\u0431\u0445\u043E\u0434\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u0437\u0430\u043F\u0438\u0441\u0438\u0437\u0430\u043F\u0440\u043E\u0441\u0430 ", M = "\u0432\u0438\u0434\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044F\u043E\u0442\u0447\u0435\u0442\u0430 \u0442\u0438\u043F\u0434\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0439 \u0442\u0438\u043F\u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u044F\u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044F\u043E\u0442\u0447\u0435\u0442\u0430 \u0442\u0438\u043F\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0438\u0442\u043E\u0433\u043E\u0432 ", w = "\u0434\u043E\u0441\u0442\u0443\u043F\u043A\u0444\u0430\u0439\u043B\u0443 \u0440\u0435\u0436\u0438\u043C\u0434\u0438\u0430\u043B\u043E\u0433\u0430\u0432\u044B\u0431\u043E\u0440\u0430\u0444\u0430\u0439\u043B\u0430 \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F\u0444\u0430\u0439\u043B\u0430 ", H = "\u0442\u0438\u043F\u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u044F\u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044F\u0437\u0430\u043F\u0440\u043E\u0441\u0430 ", V = "\u0432\u0438\u0434\u0434\u0430\u043D\u043D\u044B\u0445\u0430\u043D\u0430\u043B\u0438\u0437\u0430 \u043C\u0435\u0442\u043E\u0434\u043A\u043B\u0430\u0441\u0442\u0435\u0440\u0438\u0437\u0430\u0446\u0438\u0438 \u0442\u0438\u043F\u0435\u0434\u0438\u043D\u0438\u0446\u044B\u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u0430\u0432\u0440\u0435\u043C\u0435\u043D\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u0442\u0430\u0431\u043B\u0438\u0446\u044B\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0447\u0438\u0441\u043B\u043E\u0432\u044B\u0445\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u0438\u0441\u043A\u0430\u0430\u0441\u0441\u043E\u0446\u0438\u0430\u0446\u0438\u0439 \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u0434\u0435\u0440\u0435\u0432\u043E\u0440\u0435\u0448\u0435\u043D\u0438\u0439 \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043A\u043B\u0430\u0441\u0442\u0435\u0440\u0438\u0437\u0430\u0446\u0438\u044F \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043E\u0431\u0449\u0430\u044F\u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u0438\u0441\u043A\u0430\u0441\u0441\u043E\u0446\u0438\u0430\u0446\u0438\u0439 \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u0438\u0441\u043A\u043F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0435\u0439 \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u043C\u043E\u0434\u0435\u043B\u0438\u043F\u0440\u043E\u0433\u043D\u043E\u0437\u0430 \u0442\u0438\u043F\u043C\u0435\u0440\u044B\u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u044F\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043E\u0442\u0441\u0435\u0447\u0435\u043D\u0438\u044F\u043F\u0440\u0430\u0432\u0438\u043B\u0430\u0441\u0441\u043E\u0446\u0438\u0430\u0446\u0438\u0438 \u0442\u0438\u043F\u043F\u043E\u043B\u044F\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u0438\u0437\u0430\u0446\u0438\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0443\u043F\u043E\u0440\u044F\u0434\u043E\u0447\u0438\u0432\u0430\u043D\u0438\u044F\u043F\u0440\u0430\u0432\u0438\u043B\u0430\u0441\u0441\u043E\u0446\u0438\u0430\u0446\u0438\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0443\u043F\u043E\u0440\u044F\u0434\u043E\u0447\u0438\u0432\u0430\u043D\u0438\u044F\u0448\u0430\u0431\u043B\u043E\u043D\u043E\u0432\u043F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0435\u0439\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0443\u043F\u0440\u043E\u0449\u0435\u043D\u0438\u044F\u0434\u0435\u0440\u0435\u0432\u0430\u0440\u0435\u0448\u0435\u043D\u0438\u0439 ", q = "ws\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0430 \u0432\u0430\u0440\u0438\u0430\u043D\u0442xpathxs \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0437\u0430\u043F\u0438\u0441\u0438\u0434\u0430\u0442\u044Bjson \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043F\u0440\u043E\u0441\u0442\u043E\u0433\u043E\u0442\u0438\u043F\u0430xs \u0432\u0438\u0434\u0433\u0440\u0443\u043F\u043F\u044B\u043C\u043E\u0434\u0435\u043B\u0438xs \u0432\u0438\u0434\u0444\u0430\u0441\u0435\u0442\u0430xdto \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044Fdom \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u043D\u043E\u0441\u0442\u044C\u043F\u0440\u043E\u0441\u0442\u043E\u0433\u043E\u0442\u0438\u043F\u0430xs \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u043D\u043E\u0441\u0442\u044C\u0441\u043E\u0441\u0442\u0430\u0432\u043D\u043E\u0433\u043E\u0442\u0438\u043F\u0430xs \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u043D\u043E\u0441\u0442\u044C\u0441\u0445\u0435\u043C\u044Bxs \u0437\u0430\u043F\u0440\u0435\u0449\u0435\u043D\u043D\u044B\u0435\u043F\u043E\u0434\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438xs \u0438\u0441\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F\u0433\u0440\u0443\u043F\u043F\u043F\u043E\u0434\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438xs \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0430\u0442\u0440\u0438\u0431\u0443\u0442\u0430xs \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u044F\u0438\u0434\u0435\u043D\u0442\u0438\u0447\u043D\u043E\u0441\u0442\u0438xs \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u044F\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0438\u043C\u0435\u043Dxs \u043C\u0435\u0442\u043E\u0434\u043D\u0430\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044Fxs \u043C\u043E\u0434\u0435\u043B\u044C\u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0433\u043Exs \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0442\u0438\u043F\u0430xml \u043D\u0435\u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0435\u043F\u043E\u0434\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438xs \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u043F\u0440\u043E\u0431\u0435\u043B\u044C\u043D\u044B\u0445\u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432xs \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0433\u043Exs \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fxs \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u043E\u0442\u0431\u043E\u0440\u0430\u0443\u0437\u043B\u043E\u0432dom \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0441\u0442\u0440\u043E\u043Ajson \u043F\u043E\u0437\u0438\u0446\u0438\u044F\u0432\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0435dom \u043F\u0440\u043E\u0431\u0435\u043B\u044C\u043D\u044B\u0435\u0441\u0438\u043C\u0432\u043E\u043B\u044Bxml \u0442\u0438\u043F\u0430\u0442\u0440\u0438\u0431\u0443\u0442\u0430xml \u0442\u0438\u043F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fjson \u0442\u0438\u043F\u043A\u0430\u043D\u043E\u043D\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043Exml \u0442\u0438\u043F\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044Bxs \u0442\u0438\u043F\u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438xml \u0442\u0438\u043F\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430domxpath \u0442\u0438\u043F\u0443\u0437\u043B\u0430dom \u0442\u0438\u043F\u0443\u0437\u043B\u0430xml \u0444\u043E\u0440\u043C\u0430xml \u0444\u043E\u0440\u043C\u0430\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u044Fxs \u0444\u043E\u0440\u043C\u0430\u0442\u0434\u0430\u0442\u044Bjson \u044D\u043A\u0440\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435\u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432json ", B = "\u0432\u0438\u0434\u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0441\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0432\u043B\u043E\u0436\u0435\u043D\u043D\u044B\u0445\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0438\u0442\u043E\u0433\u043E\u0432\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u043B\u0435\u0439\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u043B\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u043E\u0432\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0440\u0435\u0441\u0443\u0440\u0441\u043E\u0432\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0431\u0443\u0445\u0433\u0430\u043B\u0442\u0435\u0440\u0441\u043A\u043E\u0433\u043E\u043E\u0441\u0442\u0430\u0442\u043A\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0432\u044B\u0432\u043E\u0434\u0430\u0442\u0435\u043A\u0441\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0433\u0440\u0443\u043F\u043F\u044B\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u043E\u0442\u0431\u043E\u0440\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0434\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u043F\u043E\u043B\u0435\u0439\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043C\u0430\u043A\u0435\u0442\u0430\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043C\u0430\u043A\u0435\u0442\u0430\u043E\u0431\u043B\u0430\u0441\u0442\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043E\u0441\u0442\u0430\u0442\u043A\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0442\u0435\u043A\u0441\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0441\u0432\u044F\u0437\u0438\u043D\u0430\u0431\u043E\u0440\u043E\u0432\u0434\u0430\u043D\u043D\u044B\u0445\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043B\u0435\u0433\u0435\u043D\u0434\u044B\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u044F\u043E\u0442\u0431\u043E\u0440\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u043F\u043E\u0441\u043E\u0431\u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0435\u0436\u0438\u043C\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0430\u0432\u0442\u043E\u043F\u043E\u0437\u0438\u0446\u0438\u044F\u0440\u0435\u0441\u0443\u0440\u0441\u043E\u0432\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0440\u0435\u0441\u0443\u0440\u0441\u043E\u0432\u0432\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0435\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0444\u0438\u043A\u0441\u0430\u0446\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0443\u0441\u043B\u043E\u0432\u043D\u043E\u0433\u043E\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 ", $ = "\u0432\u0430\u0436\u043D\u043E\u0441\u0442\u044C\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u0442\u0435\u043A\u0441\u0442\u0430\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0441\u043F\u043E\u0441\u043E\u0431\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0432\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0441\u043F\u043E\u0441\u043E\u0431\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u043D\u0435ascii\u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0442\u0438\u043F\u0442\u0435\u043A\u0441\u0442\u0430\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u043F\u0440\u043E\u0442\u043E\u043A\u043E\u043B\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u044B \u0441\u0442\u0430\u0442\u0443\u0441\u0440\u0430\u0437\u0431\u043E\u0440\u0430\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F ", X = "\u0440\u0435\u0436\u0438\u043C\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u0438\u0437\u0430\u043F\u0438\u0441\u0438\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0441\u0442\u0430\u0442\u0443\u0441\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u0438\u0437\u0430\u043F\u0438\u0441\u0438\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0443\u0440\u043E\u0432\u0435\u043D\u044C\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 ", ae = "\u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0432\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0440\u0435\u0436\u0438\u043C\u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0432\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0440\u0435\u0436\u0438\u043C\u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u0430\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0442\u0438\u043F\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0432\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 ", oe = "\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u043A\u0430\u0438\u043C\u0435\u043D\u0444\u0430\u0439\u043B\u043E\u0432\u0432zip\u0444\u0430\u0439\u043B\u0435 \u043C\u0435\u0442\u043E\u0434\u0441\u0436\u0430\u0442\u0438\u044Fzip \u043C\u0435\u0442\u043E\u0434\u0448\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u044Fzip \u0440\u0435\u0436\u0438\u043C\u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F\u043F\u0443\u0442\u0435\u0439\u0444\u0430\u0439\u043B\u043E\u0432zip \u0440\u0435\u0436\u0438\u043C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438\u043F\u043E\u0434\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u043E\u0432zip \u0440\u0435\u0436\u0438\u043C\u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F\u043F\u0443\u0442\u0435\u0439zip \u0443\u0440\u043E\u0432\u0435\u043D\u044C\u0441\u0436\u0430\u0442\u0438\u044Fzip ", pe = "\u0437\u0432\u0443\u043A\u043E\u0432\u043E\u0435\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u0435 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u0430\u043A\u0441\u0442\u0440\u043E\u043A\u0435 \u043F\u043E\u0437\u0438\u0446\u0438\u044F\u0432\u043F\u043E\u0442\u043E\u043A\u0435 \u043F\u043E\u0440\u044F\u0434\u043E\u043A\u0431\u0430\u0439\u0442\u043E\u0432 \u0440\u0435\u0436\u0438\u043C\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0435\u0436\u0438\u043C\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u043E\u0439\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u0435\u0440\u0432\u0438\u0441\u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u044B\u0445\u043F\u043E\u043A\u0443\u043F\u043E\u043A \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435\u0444\u043E\u043D\u043E\u0432\u043E\u0433\u043E\u0437\u0430\u0434\u0430\u043D\u0438\u044F \u0442\u0438\u043F\u043F\u043E\u0434\u043F\u0438\u0441\u0447\u0438\u043A\u0430\u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u043C\u044B\u0445\u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0437\u0430\u0449\u0438\u0449\u0435\u043D\u043D\u043E\u0433\u043E\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044Fftp ", Se = "\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u043E\u0440\u044F\u0434\u043A\u0430\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u0434\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u043C\u0438\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u043A\u043E\u043D\u0442\u0440\u043E\u043B\u044C\u043D\u043E\u0439\u0442\u043E\u0447\u043A\u0438\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u043E\u0431\u044A\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0430\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E\u0439\u0442\u0430\u0431\u043B\u0438\u0446\u044B\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 ", Ve = "http\u043C\u0435\u0442\u043E\u0434 \u0430\u0432\u0442\u043E\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0430\u0432\u0442\u043E\u043F\u0440\u0435\u0444\u0438\u043A\u0441\u043D\u043E\u043C\u0435\u0440\u0430\u0437\u0430\u0434\u0430\u0447\u0438 \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u043E\u0433\u043E\u044F\u0437\u044B\u043A\u0430 \u0432\u0438\u0434\u0438\u0435\u0440\u0430\u0440\u0445\u0438\u0438 \u0432\u0438\u0434\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u043D\u0430\u043A\u043E\u043F\u043B\u0435\u043D\u0438\u044F \u0432\u0438\u0434\u0442\u0430\u0431\u043B\u0438\u0446\u044B\u0432\u043D\u0435\u0448\u043D\u0435\u0433\u043E\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0437\u0430\u043F\u0438\u0441\u044C\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0439\u043F\u0440\u0438\u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0438 \u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435\u043F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0435\u0439 \u0438\u043D\u0434\u0435\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0431\u0430\u0437\u044B\u043F\u043B\u0430\u043D\u0430\u0432\u0438\u0434\u043E\u0432\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E\u0432\u044B\u0431\u043E\u0440\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043F\u043E\u0434\u0447\u0438\u043D\u0435\u043D\u0438\u044F \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u043E\u0433\u043E\u043F\u043E\u0438\u0441\u043A\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0430\u0437\u0434\u0435\u043B\u044F\u0435\u043C\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0435\u0440\u0435\u0434\u0430\u0447\u0438 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u043F\u0435\u0440\u0430\u0442\u0438\u0432\u043D\u043E\u0435\u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0432\u0438\u0434\u0430\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0432\u0438\u0434\u0430\u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043A\u0438 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0437\u0430\u0434\u0430\u0447\u0438 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u043B\u0430\u043D\u0430\u043E\u0431\u043C\u0435\u043D\u0430 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0441\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A\u0430 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0441\u0447\u0435\u0442\u0430 \u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u0433\u0440\u0430\u043D\u0438\u0446\u044B\u043F\u0440\u0438\u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0438 \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u043D\u043E\u0441\u0442\u044C\u043D\u043E\u043C\u0435\u0440\u0430\u0431\u0438\u0437\u043D\u0435\u0441\u043F\u0440\u043E\u0446\u0435\u0441\u0441\u0430 \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u043D\u043E\u0441\u0442\u044C\u043D\u043E\u043C\u0435\u0440\u0430\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u043D\u043E\u0441\u0442\u044C\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u043D\u043E\u0441\u0442\u044C\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0441\u0432\u0435\u0434\u0435\u043D\u0438\u0439 \u043F\u043E\u0432\u0442\u043E\u0440\u043D\u043E\u0435\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u043C\u044B\u0445\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0439\u043F\u043E\u0438\u0441\u043A\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435\u043F\u043E\u0441\u0442\u0440\u043E\u043A\u0435 \u043F\u0440\u0438\u043D\u0430\u0434\u043B\u0435\u0436\u043D\u043E\u0441\u0442\u044C\u043E\u0431\u044A\u0435\u043A\u0442\u0430 \u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435 \u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0430\u0443\u0442\u0435\u043D\u0442\u0438\u0444\u0438\u043A\u0430\u0446\u0438\u0438\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0439\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0440\u0435\u0436\u0438\u043C\u0430\u0432\u0442\u043E\u043D\u0443\u043C\u0435\u0440\u0430\u0446\u0438\u0438\u043E\u0431\u044A\u0435\u043A\u0442\u043E\u0432 \u0440\u0435\u0436\u0438\u043C\u0437\u0430\u043F\u0438\u0441\u0438\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430 \u0440\u0435\u0436\u0438\u043C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u043C\u043E\u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u0438 \u0440\u0435\u0436\u0438\u043C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u0438\u043D\u0445\u0440\u043E\u043D\u043D\u044B\u0445\u0432\u044B\u0437\u043E\u0432\u043E\u0432\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0439\u043F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u044B\u0438\u0432\u043D\u0435\u0448\u043D\u0438\u0445\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442 \u0440\u0435\u0436\u0438\u043C\u043F\u043E\u0432\u0442\u043E\u0440\u043D\u043E\u0433\u043E\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u0435\u0430\u043D\u0441\u043E\u0432 \u0440\u0435\u0436\u0438\u043C\u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u044F\u0434\u0430\u043D\u043D\u044B\u0445\u0432\u044B\u0431\u043E\u0440\u0430\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435\u043F\u043E\u0441\u0442\u0440\u043E\u043A\u0435 \u0440\u0435\u0436\u0438\u043C\u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u0438 \u0440\u0435\u0436\u0438\u043C\u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u0438\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430 \u0440\u0435\u0436\u0438\u043C\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u043E\u0439\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E \u0441\u0435\u0440\u0438\u0438\u043A\u043E\u0434\u043E\u0432\u043F\u043B\u0430\u043D\u0430\u0432\u0438\u0434\u043E\u0432\u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043A \u0441\u0435\u0440\u0438\u0438\u043A\u043E\u0434\u043E\u0432\u043F\u043B\u0430\u043D\u0430\u0441\u0447\u0435\u0442\u043E\u0432 \u0441\u0435\u0440\u0438\u0438\u043A\u043E\u0434\u043E\u0432\u0441\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A\u0430 \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u0435\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435 \u0441\u043F\u043E\u0441\u043E\u0431\u0432\u044B\u0431\u043E\u0440\u0430 \u0441\u043F\u043E\u0441\u043E\u0431\u043F\u043E\u0438\u0441\u043A\u0430\u0441\u0442\u0440\u043E\u043A\u0438\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435\u043F\u043E\u0441\u0442\u0440\u043E\u043A\u0435 \u0441\u043F\u043E\u0441\u043E\u0431\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u0442\u0438\u043F\u0434\u0430\u043D\u043D\u044B\u0445\u0442\u0430\u0431\u043B\u0438\u0446\u044B\u0432\u043D\u0435\u0448\u043D\u0435\u0433\u043E\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043A\u043E\u0434\u0430\u043F\u043B\u0430\u043D\u0430\u0432\u0438\u0434\u043E\u0432\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u0442\u0438\u043F\u043A\u043E\u0434\u0430\u0441\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A\u0430 \u0442\u0438\u043F\u043C\u0430\u043A\u0435\u0442\u0430 \u0442\u0438\u043F\u043D\u043E\u043C\u0435\u0440\u0430\u0431\u0438\u0437\u043D\u0435\u0441\u043F\u0440\u043E\u0446\u0435\u0441\u0441\u0430 \u0442\u0438\u043F\u043D\u043E\u043C\u0435\u0440\u0430\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043D\u043E\u043C\u0435\u0440\u0430\u0437\u0430\u0434\u0430\u0447\u0438 \u0442\u0438\u043F\u0444\u043E\u0440\u043C\u044B \u0443\u0434\u0430\u043B\u0435\u043D\u0438\u0435\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0439 ", ct = "\u0432\u0430\u0436\u043D\u043E\u0441\u0442\u044C\u043F\u0440\u043E\u0431\u043B\u0435\u043C\u044B\u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u044F\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438 \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0430\u0444\u043E\u0440\u043C\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0433\u043E\u0448\u0440\u0438\u0444\u0442\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u043F\u0435\u0440\u0438\u043E\u0434\u0430 \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0439\u0434\u0430\u0442\u044B\u043D\u0430\u0447\u0430\u043B\u0430 \u0432\u0438\u0434\u0433\u0440\u0430\u043D\u0438\u0446\u044B \u0432\u0438\u0434\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438 \u0432\u0438\u0434\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u043E\u0433\u043E\u043F\u043E\u0438\u0441\u043A\u0430 \u0432\u0438\u0434\u0440\u0430\u043C\u043A\u0438 \u0432\u0438\u0434\u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u044F \u0432\u0438\u0434\u0446\u0432\u0435\u0442\u0430 \u0432\u0438\u0434\u0447\u0438\u0441\u043B\u043E\u0432\u043E\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0432\u0438\u0434\u0448\u0440\u0438\u0444\u0442\u0430 \u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u0430\u044F\u0434\u043B\u0438\u043D\u0430 \u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0439\u0437\u043D\u0430\u043A \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435byteordermark \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043C\u0435\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u043E\u0433\u043E\u043F\u043E\u0438\u0441\u043A\u0430 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0439\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438 \u043A\u043B\u0430\u0432\u0438\u0448\u0430 \u043A\u043E\u0434\u0432\u043E\u0437\u0432\u0440\u0430\u0442\u0430\u0434\u0438\u0430\u043B\u043E\u0433\u0430 \u043A\u043E\u0434\u0438\u0440\u043E\u0432\u043A\u0430xbase \u043A\u043E\u0434\u0438\u0440\u043E\u0432\u043A\u0430\u0442\u0435\u043A\u0441\u0442\u0430 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u043E\u0438\u0441\u043A\u0430 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0441\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u043A\u0438 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0438\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043F\u0430\u043D\u0435\u043B\u0438\u0440\u0430\u0437\u0434\u0435\u043B\u043E\u0432 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u0434\u0438\u0430\u043B\u043E\u0433\u0430\u0432\u043E\u043F\u0440\u043E\u0441 \u0440\u0435\u0436\u0438\u043C\u0437\u0430\u043F\u0443\u0441\u043A\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F\u0444\u043E\u0440\u043C\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u043E\u0433\u043E\u043F\u043E\u0438\u0441\u043A\u0430 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435\u0432\u043D\u0435\u0448\u043D\u0435\u0433\u043E\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438\u0431\u0430\u0437\u044B\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u043F\u043E\u0441\u043E\u0431\u0432\u044B\u0431\u043E\u0440\u0430\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u0430windows \u0441\u043F\u043E\u0441\u043E\u0431\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u0442\u0440\u043E\u043A\u0438 \u0441\u0442\u0430\u0442\u0443\u0441\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0442\u0438\u043F\u0432\u043D\u0435\u0448\u043D\u0435\u0439\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B \u0442\u0438\u043F\u043F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u044B \u0442\u0438\u043F\u043F\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u044F\u043A\u043B\u0430\u0432\u0438\u0448\u0438enter \u0442\u0438\u043F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u0438\u043E\u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438\u0431\u0430\u0437\u044B\u0434\u0430\u043D\u043D\u044B\u0445 \u0443\u0440\u043E\u0432\u0435\u043D\u044C\u0438\u0437\u043E\u043B\u044F\u0446\u0438\u0438\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u0439 \u0445\u0435\u0448\u0444\u0443\u043D\u043A\u0446\u0438\u044F \u0447\u0430\u0441\u0442\u0438\u0434\u0430\u0442\u044B", re = Q + h + v + g + y + L + x + C + M + w + H + V + q + B + $ + X + ae + oe + pe + Se + Ve + ct, Ae = "com\u043E\u0431\u044A\u0435\u043A\u0442 ftp\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 http\u0437\u0430\u043F\u0440\u043E\u0441 http\u0441\u0435\u0440\u0432\u0438\u0441\u043E\u0442\u0432\u0435\u0442 http\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 ws\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044F ws\u043F\u0440\u043E\u043A\u0441\u0438 xbase \u0430\u043D\u0430\u043B\u0438\u0437\u0434\u0430\u043D\u043D\u044B\u0445 \u0430\u043D\u043D\u043E\u0442\u0430\u0446\u0438\u044Fxs \u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0431\u0443\u0444\u0435\u0440\u0434\u0432\u043E\u0438\u0447\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435xs \u0432\u044B\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0433\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440\u0441\u043B\u0443\u0447\u0430\u0439\u043D\u044B\u0445\u0447\u0438\u0441\u0435\u043B \u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u0430\u044F\u0441\u0445\u0435\u043C\u0430 \u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u0438\u0435\u043A\u043E\u043E\u0440\u0434\u0438\u043D\u0430\u0442\u044B \u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u0430\u044F\u0441\u0445\u0435\u043C\u0430 \u0433\u0440\u0443\u043F\u043F\u0430\u043C\u043E\u0434\u0435\u043B\u0438xs \u0434\u0430\u043D\u043D\u044B\u0435\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0434\u0432\u043E\u0438\u0447\u043D\u044B\u0435\u0434\u0430\u043D\u043D\u044B\u0435 \u0434\u0435\u043D\u0434\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0430 \u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0430 \u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0430\u0433\u0430\u043D\u0442\u0430 \u0434\u0438\u0430\u043B\u043E\u0433\u0432\u044B\u0431\u043E\u0440\u0430\u0444\u0430\u0439\u043B\u0430 \u0434\u0438\u0430\u043B\u043E\u0433\u0432\u044B\u0431\u043E\u0440\u0430\u0446\u0432\u0435\u0442\u0430 \u0434\u0438\u0430\u043B\u043E\u0433\u0432\u044B\u0431\u043E\u0440\u0430\u0448\u0440\u0438\u0444\u0442\u0430 \u0434\u0438\u0430\u043B\u043E\u0433\u0440\u0430\u0441\u043F\u0438\u0441\u0430\u043D\u0438\u044F\u0440\u0435\u0433\u043B\u0430\u043C\u0435\u043D\u0442\u043D\u043E\u0433\u043E\u0437\u0430\u0434\u0430\u043D\u0438\u044F \u0434\u0438\u0430\u043B\u043E\u0433\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u043F\u0435\u0440\u0438\u043E\u0434\u0430 \u0434\u0438\u0430\u043F\u0430\u0437\u043E\u043D \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442dom \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442html \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430\u0446\u0438\u044Fxs \u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u043C\u043E\u0435\u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u0435 \u0437\u0430\u043F\u0438\u0441\u044Cdom \u0437\u0430\u043F\u0438\u0441\u044Cfastinfoset \u0437\u0430\u043F\u0438\u0441\u044Chtml \u0437\u0430\u043F\u0438\u0441\u044Cjson \u0437\u0430\u043F\u0438\u0441\u044Cxml \u0437\u0430\u043F\u0438\u0441\u044Czip\u0444\u0430\u0439\u043B\u0430 \u0437\u0430\u043F\u0438\u0441\u044C\u0434\u0430\u043D\u043D\u044B\u0445 \u0437\u0430\u043F\u0438\u0441\u044C\u0442\u0435\u043A\u0441\u0442\u0430 \u0437\u0430\u043F\u0438\u0441\u044C\u0443\u0437\u043B\u043E\u0432dom \u0437\u0430\u043F\u0440\u043E\u0441 \u0437\u0430\u0449\u0438\u0449\u0435\u043D\u043D\u043E\u0435\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435openssl \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043F\u043E\u043B\u0435\u0439\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0438\u0437\u0432\u043B\u0435\u0447\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430 \u0438\u043C\u043F\u043E\u0440\u0442xs \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u0430 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0435\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u044B\u0439\u043F\u0440\u043E\u0444\u0438\u043B\u044C \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u0440\u043E\u043A\u0441\u0438 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F\u0434\u043B\u044F\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044Fxs \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0430\u0442\u0440\u0438\u0431\u0443\u0442\u0430xs \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0445\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0438\u0442\u0435\u0440\u0430\u0442\u043E\u0440\u0443\u0437\u043B\u043E\u0432dom \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 \u043A\u0432\u0430\u043B\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440\u044B\u0434\u0430\u0442\u044B \u043A\u0432\u0430\u043B\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440\u044B\u0434\u0432\u043E\u0438\u0447\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445 \u043A\u0432\u0430\u043B\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440\u044B\u0441\u0442\u0440\u043E\u043A\u0438 \u043A\u0432\u0430\u043B\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440\u044B\u0447\u0438\u0441\u043B\u0430 \u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u0449\u0438\u043A\u043C\u0430\u043A\u0435\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u0449\u0438\u043A\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440\u043C\u0430\u043A\u0435\u0442\u0430\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440\u0444\u043E\u0440\u043C\u0430\u0442\u043D\u043E\u0439\u0441\u0442\u0440\u043E\u043A\u0438 \u043B\u0438\u043D\u0438\u044F \u043C\u0430\u043A\u0435\u0442\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043C\u0430\u043A\u0435\u0442\u043E\u0431\u043B\u0430\u0441\u0442\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043C\u0430\u043A\u0435\u0442\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043C\u0430\u0441\u043A\u0430xs \u043C\u0435\u043D\u0435\u0434\u0436\u0435\u0440\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u043D\u0430\u0431\u043E\u0440\u0441\u0445\u0435\u043Cxml \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u0441\u0435\u0440\u0438\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438json \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u043A\u0430\u0440\u0442\u0438\u043D\u043E\u043A \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u0431\u0445\u043E\u0434\u0434\u0435\u0440\u0435\u0432\u0430dom \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0435\u0430\u0442\u0440\u0438\u0431\u0443\u0442\u0430xs \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0435\u043D\u043E\u0442\u0430\u0446\u0438\u0438xs \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0435\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430xs \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u0434\u043E\u0441\u0442\u0443\u043F\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u043E\u0442\u043A\u0430\u0437\u0432\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u043F\u0435\u0440\u0435\u0434\u0430\u0432\u0430\u0435\u043C\u043E\u0433\u043E\u0444\u0430\u0439\u043B\u0430 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u0442\u0438\u043F\u043E\u0432 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0433\u0440\u0443\u043F\u043F\u044B\u0430\u0442\u0440\u0438\u0431\u0443\u0442\u043E\u0432xs \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0433\u0440\u0443\u043F\u043F\u044B\u043C\u043E\u0434\u0435\u043B\u0438xs \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u044F\u0438\u0434\u0435\u043D\u0442\u0438\u0447\u043D\u043E\u0441\u0442\u0438xs \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u043E\u0441\u0442\u043E\u0433\u043E\u0442\u0438\u043F\u0430xs \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0441\u043E\u0441\u0442\u0430\u0432\u043D\u043E\u0433\u043E\u0442\u0438\u043F\u0430xs \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0442\u0438\u043F\u0430\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430dom \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044Fxpathxs \u043E\u0442\u0431\u043E\u0440\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u0430\u043A\u0435\u0442\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0430\u0435\u043C\u044B\u0445\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0432\u044B\u0431\u043E\u0440\u0430 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0437\u0430\u043F\u0438\u0441\u0438json \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0437\u0430\u043F\u0438\u0441\u0438xml \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0447\u0442\u0435\u043D\u0438\u044Fxml \u043F\u0435\u0440\u0435\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435xs \u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0449\u0438\u043A \u043F\u043E\u043B\u0435\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u043B\u0435\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044Cdom \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044C\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044C\u043E\u0442\u0447\u0435\u0442\u0430 \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044C\u043E\u0442\u0447\u0435\u0442\u0430\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044C\u0441\u0445\u0435\u043Cxml \u043F\u043E\u0442\u043E\u043A \u043F\u043E\u0442\u043E\u043A\u0432\u043F\u0430\u043C\u044F\u0442\u0438 \u043F\u043E\u0447\u0442\u0430 \u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0435\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u043E\u0431\u0440\u0430\u0437\u043E\u0432\u0430\u043D\u0438\u0435xsl \u043F\u0440\u0435\u043E\u0431\u0440\u0430\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043A\u043A\u0430\u043D\u043E\u043D\u0438\u0447\u0435\u0441\u043A\u043E\u043C\u0443xml \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u043E\u0440\u0432\u044B\u0432\u043E\u0434\u0430\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445\u0432\u043A\u043E\u043B\u043B\u0435\u043A\u0446\u0438\u044E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u043E\u0440\u0432\u044B\u0432\u043E\u0434\u0430\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445\u0432\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u044B\u0439\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442 \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u043E\u0440\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0437\u044B\u043C\u0435\u043D\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0438\u043C\u0435\u043Ddom \u0440\u0430\u043C\u043A\u0430 \u0440\u0430\u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u0440\u0435\u0433\u043B\u0430\u043C\u0435\u043D\u0442\u043D\u043E\u0433\u043E\u0437\u0430\u0434\u0430\u043D\u0438\u044F \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u043D\u043E\u0435\u0438\u043C\u044Fxml \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0447\u0442\u0435\u043D\u0438\u044F\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u0432\u043E\u0434\u043D\u0430\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0430 \u0441\u0432\u044F\u0437\u044C\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0430\u0432\u044B\u0431\u043E\u0440\u0430 \u0441\u0432\u044F\u0437\u044C\u043F\u043E\u0442\u0438\u043F\u0443 \u0441\u0432\u044F\u0437\u044C\u043F\u043E\u0442\u0438\u043F\u0443\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u0435\u0440\u0438\u0430\u043B\u0438\u0437\u0430\u0442\u043E\u0440xdto \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043A\u043B\u0438\u0435\u043D\u0442\u0430windows \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u0444\u0430\u0439\u043B \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u044B\u0443\u0434\u043E\u0441\u0442\u043E\u0432\u0435\u0440\u044F\u044E\u0449\u0438\u0445\u0446\u0435\u043D\u0442\u0440\u043E\u0432windows \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u044B\u0443\u0434\u043E\u0441\u0442\u043E\u0432\u0435\u0440\u044F\u044E\u0449\u0438\u0445\u0446\u0435\u043D\u0442\u0440\u043E\u0432\u0444\u0430\u0439\u043B \u0441\u0436\u0430\u0442\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u0438\u0441\u0442\u0435\u043C\u043D\u0430\u044F\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044E \u0441\u043E\u0447\u0435\u0442\u0430\u043D\u0438\u0435\u043A\u043B\u0430\u0432\u0438\u0448 \u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u0430\u044F\u0434\u0430\u0442\u0430\u043D\u0430\u0447\u0430\u043B\u0430 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0439\u043F\u0435\u0440\u0438\u043E\u0434 \u0441\u0445\u0435\u043C\u0430xml \u0441\u0445\u0435\u043C\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0430\u0431\u043B\u0438\u0447\u043D\u044B\u0439\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442 \u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0439\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442 \u0442\u0435\u0441\u0442\u0438\u0440\u0443\u0435\u043C\u043E\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0442\u0438\u043F\u0434\u0430\u043D\u043D\u044B\u0445xml \u0443\u043D\u0438\u043A\u0430\u043B\u044C\u043D\u044B\u0439\u0438\u0434\u0435\u043D\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440 \u0444\u0430\u0431\u0440\u0438\u043A\u0430xdto \u0444\u0430\u0439\u043B \u0444\u0430\u0439\u043B\u043E\u0432\u044B\u0439\u043F\u043E\u0442\u043E\u043A \u0444\u0430\u0441\u0435\u0442\u0434\u043B\u0438\u043D\u044Bxs \u0444\u0430\u0441\u0435\u0442\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u0430\u0440\u0430\u0437\u0440\u044F\u0434\u043E\u0432\u0434\u0440\u043E\u0431\u043D\u043E\u0439\u0447\u0430\u0441\u0442\u0438xs \u0444\u0430\u0441\u0435\u0442\u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0433\u043E\u0432\u043A\u043B\u044E\u0447\u0430\u044E\u0449\u0435\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fxs \u0444\u0430\u0441\u0435\u0442\u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0433\u043E\u0438\u0441\u043A\u043B\u044E\u0447\u0430\u044E\u0449\u0435\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fxs \u0444\u0430\u0441\u0435\u0442\u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0439\u0434\u043B\u0438\u043D\u044Bxs \u0444\u0430\u0441\u0435\u0442\u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0433\u043E\u0432\u043A\u043B\u044E\u0447\u0430\u044E\u0449\u0435\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fxs \u0444\u0430\u0441\u0435\u0442\u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0433\u043E\u0438\u0441\u043A\u043B\u044E\u0447\u0430\u044E\u0449\u0435\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fxs \u0444\u0430\u0441\u0435\u0442\u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0439\u0434\u043B\u0438\u043D\u044Bxs \u0444\u0430\u0441\u0435\u0442\u043E\u0431\u0440\u0430\u0437\u0446\u0430xs \u0444\u0430\u0441\u0435\u0442\u043E\u0431\u0449\u0435\u0433\u043E\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u0430\u0440\u0430\u0437\u0440\u044F\u0434\u043E\u0432xs \u0444\u0430\u0441\u0435\u0442\u043F\u0435\u0440\u0435\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u044Fxs \u0444\u0430\u0441\u0435\u0442\u043F\u0440\u043E\u0431\u0435\u043B\u044C\u043D\u044B\u0445\u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432xs \u0444\u0438\u043B\u044C\u0442\u0440\u0443\u0437\u043B\u043E\u0432dom \u0444\u043E\u0440\u043C\u0430\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F\u0441\u0442\u0440\u043E\u043A\u0430 \u0444\u043E\u0440\u043C\u0430\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442 \u0444\u0440\u0430\u0433\u043C\u0435\u043D\u0442xs \u0445\u0435\u0448\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0446\u0432\u0435\u0442 \u0447\u0442\u0435\u043D\u0438\u0435fastinfoset \u0447\u0442\u0435\u043D\u0438\u0435html \u0447\u0442\u0435\u043D\u0438\u0435json \u0447\u0442\u0435\u043D\u0438\u0435xml \u0447\u0442\u0435\u043D\u0438\u0435zip\u0444\u0430\u0439\u043B\u0430 \u0447\u0442\u0435\u043D\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445 \u0447\u0442\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430 \u0447\u0442\u0435\u043D\u0438\u0435\u0443\u0437\u043B\u043E\u0432dom \u0448\u0440\u0438\u0444\u0442 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 " + "comsafearray \u0434\u0435\u0440\u0435\u0432\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u043C\u0430\u0441\u0441\u0438\u0432 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u0441\u043F\u0438\u0441\u043E\u043A\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430 \u0442\u0430\u0431\u043B\u0438\u0446\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u043E\u0435\u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\u043C\u0430\u0441\u0441\u0438\u0432 ", Ue = "null \u0438\u0441\u0442\u0438\u043D\u0430 \u043B\u043E\u0436\u044C \u043D\u0435\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043E", Ce = t.inherit(t.NUMBER_MODE), Ie = {
+    const r = "[A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_][A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_0-9]+", a = "\u0434\u0430\u043B\u0435\u0435 " + "\u0432\u043E\u0437\u0432\u0440\u0430\u0442 \u0432\u044B\u0437\u0432\u0430\u0442\u044C\u0438\u0441\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u0432\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u0434\u043B\u044F \u0435\u0441\u043B\u0438 \u0438 \u0438\u0437 \u0438\u043B\u0438 \u0438\u043D\u0430\u0447\u0435 \u0438\u043D\u0430\u0447\u0435\u0435\u0441\u043B\u0438 \u0438\u0441\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u043A\u043E\u043D\u0435\u0446\u0435\u0441\u043B\u0438 \u043A\u043E\u043D\u0435\u0446\u043F\u043E\u043F\u044B\u0442\u043A\u0438 \u043A\u043E\u043D\u0435\u0446\u0446\u0438\u043A\u043B\u0430 \u043D\u0435 \u043D\u043E\u0432\u044B\u0439 \u043F\u0435\u0440\u0435\u0439\u0442\u0438 \u043F\u0435\u0440\u0435\u043C \u043F\u043E \u043F\u043E\u043A\u0430 \u043F\u043E\u043F\u044B\u0442\u043A\u0430 \u043F\u0440\u0435\u0440\u0432\u0430\u0442\u044C \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C \u0442\u043E\u0433\u0434\u0430 \u0446\u0438\u043A\u043B \u044D\u043A\u0441\u043F\u043E\u0440\u0442 ", l = "\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C\u0438\u0437\u0444\u0430\u0439\u043B\u0430 " + "\u0432\u0435\u0431\u043A\u043B\u0438\u0435\u043D\u0442 \u0432\u043C\u0435\u0441\u0442\u043E \u0432\u043D\u0435\u0448\u043D\u0435\u0435\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u043A\u043B\u0438\u0435\u043D\u0442 \u043A\u043E\u043D\u0435\u0446\u043E\u0431\u043B\u0430\u0441\u0442\u0438 \u043C\u043E\u0431\u0438\u043B\u044C\u043D\u043E\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043A\u043B\u0438\u0435\u043D\u0442 \u043C\u043E\u0431\u0438\u043B\u044C\u043D\u043E\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0441\u0435\u0440\u0432\u0435\u0440 \u043D\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0435 \u043D\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0435\u043D\u0430\u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u043D\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0435\u043D\u0430\u0441\u0435\u0440\u0432\u0435\u0440\u0435\u0431\u0435\u0437\u043A\u043E\u043D\u0442\u0435\u043A\u0441\u0442\u0430 \u043D\u0430\u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u043D\u0430\u0441\u0435\u0440\u0432\u0435\u0440\u0435\u0431\u0435\u0437\u043A\u043E\u043D\u0442\u0435\u043A\u0441\u0442\u0430 \u043E\u0431\u043B\u0430\u0441\u0442\u044C \u043F\u0435\u0440\u0435\u0434 \u043F\u043E\u0441\u043B\u0435 \u0441\u0435\u0440\u0432\u0435\u0440 \u0442\u043E\u043B\u0441\u0442\u044B\u0439\u043A\u043B\u0438\u0435\u043D\u0442\u043E\u0431\u044B\u0447\u043D\u043E\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0442\u043E\u043B\u0441\u0442\u044B\u0439\u043A\u043B\u0438\u0435\u043D\u0442\u0443\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u043C\u043E\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0442\u043E\u043D\u043A\u0438\u0439\u043A\u043B\u0438\u0435\u043D\u0442 ", u = "\u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C\u0441\u0442\u0440\u0430\u043D\u0438\u0446 \u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C\u0441\u0442\u0440\u043E\u043A \u0441\u0438\u043C\u0432\u043E\u043B\u0442\u0430\u0431\u0443\u043B\u044F\u0446\u0438\u0438 ", c = "ansitooem oemtoansi \u0432\u0432\u0435\u0441\u0442\u0438\u0432\u0438\u0434\u0441\u0443\u0431\u043A\u043E\u043D\u0442\u043E \u0432\u0432\u0435\u0441\u0442\u0438\u043F\u0435\u0440\u0435\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u0435 \u0432\u0432\u0435\u0441\u0442\u0438\u043F\u0435\u0440\u0438\u043E\u0434 \u0432\u0432\u0435\u0441\u0442\u0438\u043F\u043B\u0430\u043D\u0441\u0447\u0435\u0442\u043E\u0432 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0439\u043F\u043B\u0430\u043D\u0441\u0447\u0435\u0442\u043E\u0432 \u0434\u0430\u0442\u0430\u0433\u043E\u0434 \u0434\u0430\u0442\u0430\u043C\u0435\u0441\u044F\u0446 \u0434\u0430\u0442\u0430\u0447\u0438\u0441\u043B\u043E \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0432\u0441\u0442\u0440\u043E\u043A\u0443 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0438\u0437\u0441\u0442\u0440\u043E\u043A\u0438 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0438\u0431 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043A\u043E\u0434\u0441\u0438\u043C\u0432 \u043A\u043E\u043D\u0433\u043E\u0434\u0430 \u043A\u043E\u043D\u0435\u0446\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u0431\u0438 \u043A\u043E\u043D\u0435\u0446\u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u043D\u043D\u043E\u0433\u043E\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u0431\u0438 \u043A\u043E\u043D\u0435\u0446\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u0430 \u043A\u043E\u043D\u043A\u0432\u0430\u0440\u0442\u0430\u043B\u0430 \u043A\u043E\u043D\u043C\u0435\u0441\u044F\u0446\u0430 \u043A\u043E\u043D\u043D\u0435\u0434\u0435\u043B\u0438 \u043B\u043E\u0433 \u043B\u043E\u043310 \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\u0441\u0443\u0431\u043A\u043E\u043D\u0442\u043E \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435\u043D\u0430\u0431\u043E\u0440\u0430\u043F\u0440\u0430\u0432 \u043D\u0430\u0437\u043D\u0430\u0447\u0438\u0442\u044C\u0432\u0438\u0434 \u043D\u0430\u0437\u043D\u0430\u0447\u0438\u0442\u044C\u0441\u0447\u0435\u0442 \u043D\u0430\u0439\u0442\u0438\u0441\u0441\u044B\u043B\u043A\u0438 \u043D\u0430\u0447\u0430\u043B\u043E\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u0431\u0438 \u043D\u0430\u0447\u0430\u043B\u043E\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u0430 \u043D\u0430\u0447\u0433\u043E\u0434\u0430 \u043D\u0430\u0447\u043A\u0432\u0430\u0440\u0442\u0430\u043B\u0430 \u043D\u0430\u0447\u043C\u0435\u0441\u044F\u0446\u0430 \u043D\u0430\u0447\u043D\u0435\u0434\u0435\u043B\u0438 \u043D\u043E\u043C\u0435\u0440\u0434\u043D\u044F\u0433\u043E\u0434\u0430 \u043D\u043E\u043C\u0435\u0440\u0434\u043D\u044F\u043D\u0435\u0434\u0435\u043B\u0438 \u043D\u043E\u043C\u0435\u0440\u043D\u0435\u0434\u0435\u043B\u0438\u0433\u043E\u0434\u0430 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0439\u0436\u0443\u0440\u043D\u0430\u043B\u0440\u0430\u0441\u0447\u0435\u0442\u043E\u0432 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0439\u043F\u043B\u0430\u043D\u0441\u0447\u0435\u0442\u043E\u0432 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0439\u044F\u0437\u044B\u043A \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u044C\u043E\u043A\u043D\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0439 \u043F\u0435\u0440\u0438\u043E\u0434\u0441\u0442\u0440 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u0430\u0442\u0443\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043E\u0442\u0431\u043E\u0440\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u043E\u0437\u0438\u0446\u0438\u044E\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u0443\u0441\u0442\u043E\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0442\u0430 \u043F\u0440\u0435\u0444\u0438\u043A\u0441\u0430\u0432\u0442\u043E\u043D\u0443\u043C\u0435\u0440\u0430\u0446\u0438\u0438 \u043F\u0440\u043E\u043F\u0438\u0441\u044C \u043F\u0443\u0441\u0442\u043E\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0440\u0430\u0437\u043C \u0440\u0430\u0437\u043E\u0431\u0440\u0430\u0442\u044C\u043F\u043E\u0437\u0438\u0446\u0438\u044E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u043D\u0430 \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u043F\u043E \u0441\u0438\u043C\u0432 \u0441\u043E\u0437\u0434\u0430\u0442\u044C\u043E\u0431\u044A\u0435\u043A\u0442 \u0441\u0442\u0430\u0442\u0443\u0441\u0432\u043E\u0437\u0432\u0440\u0430\u0442\u0430 \u0441\u0442\u0440\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E\u0441\u0442\u0440\u043E\u043A \u0441\u0444\u043E\u0440\u043C\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u043F\u043E\u0437\u0438\u0446\u0438\u044E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0441\u0447\u0435\u0442\u043F\u043E\u043A\u043E\u0434\u0443 \u0442\u0435\u043A\u0443\u0449\u0435\u0435\u0432\u0440\u0435\u043C\u044F \u0442\u0438\u043F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0442\u0438\u043F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0441\u0442\u0440 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0442\u0430\u043D\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0442\u0430\u043F\u043E \u0444\u0438\u043A\u0441\u0448\u0430\u0431\u043B\u043E\u043D \u0448\u0430\u0431\u043B\u043E\u043D ", d = "acos asin atan base64\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 base64\u0441\u0442\u0440\u043E\u043A\u0430 cos exp log log10 pow sin sqrt tan xml\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 xml\u0441\u0442\u0440\u043E\u043A\u0430 xml\u0442\u0438\u043F xml\u0442\u0438\u043F\u0437\u043D\u0447 \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0435\u043E\u043A\u043D\u043E \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C\u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0434\u0430\u043D\u043D\u044B\u0445 \u0431\u0443\u043B\u0435\u0432\u043E \u0432\u0432\u0435\u0441\u0442\u0438\u0434\u0430\u0442\u0443 \u0432\u0432\u0435\u0441\u0442\u0438\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0432\u0432\u0435\u0441\u0442\u0438\u0441\u0442\u0440\u043E\u043A\u0443 \u0432\u0432\u0435\u0441\u0442\u0438\u0447\u0438\u0441\u043B\u043E \u0432\u043E\u0437\u043C\u043E\u0436\u043D\u043E\u0441\u0442\u044C\u0447\u0442\u0435\u043D\u0438\u044Fxml \u0432\u043E\u043F\u0440\u043E\u0441 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0432\u0440\u0435\u0433 \u0432\u044B\u0433\u0440\u0443\u0437\u0438\u0442\u044C\u0436\u0443\u0440\u043D\u0430\u043B\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0432\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u044F \u0432\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C\u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0443\u043F\u0440\u0430\u0432\u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u0432\u044B\u0447\u0438\u0441\u043B\u0438\u0442\u044C \u0433\u043E\u0434 \u0434\u0430\u043D\u043D\u044B\u0435\u0444\u043E\u0440\u043C\u044B\u0432\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0434\u0430\u0442\u0430 \u0434\u0435\u043D\u044C \u0434\u0435\u043D\u044C\u0433\u043E\u0434\u0430 \u0434\u0435\u043D\u044C\u043D\u0435\u0434\u0435\u043B\u0438 \u0434\u043E\u0431\u0430\u0432\u0438\u0442\u044C\u043C\u0435\u0441\u044F\u0446 \u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0434\u0430\u043D\u043D\u044B\u0435\u0434\u043B\u044F\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0440\u0430\u0431\u043E\u0442\u0443\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044C\u0440\u0430\u0431\u043E\u0442\u0443\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C\u0432\u043D\u0435\u0448\u043D\u044E\u044E\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u0443 \u0437\u0430\u043A\u0440\u044B\u0442\u044C\u0441\u043F\u0440\u0430\u0432\u043A\u0443 \u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044Cjson \u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044Cxml \u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044C\u0434\u0430\u0442\u0443json \u0437\u0430\u043F\u0438\u0441\u044C\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0437\u0430\u043F\u043E\u043B\u043D\u0438\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0441\u0432\u043E\u0439\u0441\u0442\u0432 \u0437\u0430\u043F\u0440\u043E\u0441\u0438\u0442\u044C\u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C\u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u0437\u0430\u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u044E \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0432\u0434\u0430\u043D\u043D\u044B\u0435\u0444\u043E\u0440\u043C\u044B \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0432\u0441\u0442\u0440\u043E\u043A\u0443\u0432\u043D\u0443\u0442\u0440 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0432\u0444\u0430\u0439\u043B \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u043E \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0438\u0437\u0441\u0442\u0440\u043E\u043A\u0438\u0432\u043D\u0443\u0442\u0440 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0438\u0437\u0444\u0430\u0439\u043B\u0430 \u0438\u0437xml\u0442\u0438\u043F\u0430 \u0438\u043C\u043F\u043E\u0440\u0442\u043C\u043E\u0434\u0435\u043B\u0438xdto \u0438\u043C\u044F\u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430 \u0438\u043C\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0438\u043D\u0438\u0446\u0438\u0430\u043B\u0438\u0437\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u044B\u0435\u0434\u0430\u043D\u043D\u044B\u0435 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F\u043E\u0431\u043E\u0448\u0438\u0431\u043A\u0435 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438\u043C\u043E\u0431\u0438\u043B\u044C\u043D\u043E\u0433\u043E\u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0430 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0445\u0444\u0430\u0439\u043B\u043E\u0432 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u044B \u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0441\u0442\u0440\u043E\u043A\u0443 \u043A\u043E\u0434\u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043A\u043E\u0434\u0441\u0438\u043C\u0432\u043E\u043B\u0430 \u043A\u043E\u043C\u0430\u043D\u0434\u0430\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u043A\u043E\u043D\u0435\u0446\u0433\u043E\u0434\u0430 \u043A\u043E\u043D\u0435\u0446\u0434\u043D\u044F \u043A\u043E\u043D\u0435\u0446\u043A\u0432\u0430\u0440\u0442\u0430\u043B\u0430 \u043A\u043E\u043D\u0435\u0446\u043C\u0435\u0441\u044F\u0446\u0430 \u043A\u043E\u043D\u0435\u0446\u043C\u0438\u043D\u0443\u0442\u044B \u043A\u043E\u043D\u0435\u0446\u043D\u0435\u0434\u0435\u043B\u0438 \u043A\u043E\u043D\u0435\u0446\u0447\u0430\u0441\u0430 \u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u044F\u0431\u0430\u0437\u044B\u0434\u0430\u043D\u043D\u044B\u0445\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0430\u0434\u0438\u043D\u0430\u043C\u0438\u0447\u0435\u0441\u043A\u0438 \u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u044F\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0430 \u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0434\u0430\u043D\u043D\u044B\u0435\u0444\u043E\u0440\u043C\u044B \u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0444\u0430\u0439\u043B \u043A\u0440\u0430\u0442\u043A\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043E\u0448\u0438\u0431\u043A\u0438 \u043B\u0435\u0432 \u043C\u0430\u043A\u0441 \u043C\u0435\u0441\u0442\u043D\u043E\u0435\u0432\u0440\u0435\u043C\u044F \u043C\u0435\u0441\u044F\u0446 \u043C\u0438\u043D \u043C\u0438\u043D\u0443\u0442\u0430 \u043C\u043E\u043D\u043E\u043F\u043E\u043B\u044C\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u043D\u0430\u0439\u0442\u0438 \u043D\u0430\u0439\u0442\u0438\u043D\u0435\u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0435\u0441\u0438\u043C\u0432\u043E\u043B\u044Bxml \u043D\u0430\u0439\u0442\u0438\u043E\u043A\u043D\u043E\u043F\u043E\u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0441\u0441\u044B\u043B\u043A\u0435 \u043D\u0430\u0439\u0442\u0438\u043F\u043E\u043C\u0435\u0447\u0435\u043D\u043D\u044B\u0435\u043D\u0430\u0443\u0434\u0430\u043B\u0435\u043D\u0438\u0435 \u043D\u0430\u0439\u0442\u0438\u043F\u043E\u0441\u0441\u044B\u043B\u043A\u0430\u043C \u043D\u0430\u0439\u0442\u0438\u0444\u0430\u0439\u043B\u044B \u043D\u0430\u0447\u0430\u043B\u043E\u0433\u043E\u0434\u0430 \u043D\u0430\u0447\u0430\u043B\u043E\u0434\u043D\u044F \u043D\u0430\u0447\u0430\u043B\u043E\u043A\u0432\u0430\u0440\u0442\u0430\u043B\u0430 \u043D\u0430\u0447\u0430\u043B\u043E\u043C\u0435\u0441\u044F\u0446\u0430 \u043D\u0430\u0447\u0430\u043B\u043E\u043C\u0438\u043D\u0443\u0442\u044B \u043D\u0430\u0447\u0430\u043B\u043E\u043D\u0435\u0434\u0435\u043B\u0438 \u043D\u0430\u0447\u0430\u043B\u043E\u0447\u0430\u0441\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u0437\u0430\u043F\u0440\u043E\u0441\u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043D\u0430\u0447\u0430\u0442\u044C\u0437\u0430\u043F\u0443\u0441\u043A\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043D\u0430\u0447\u0430\u0442\u044C\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435\u0432\u043D\u0435\u0448\u043D\u0435\u0439\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0435\u0439 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u0444\u0430\u0439\u043B\u0430\u043C\u0438 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u0438\u0441\u043A\u0444\u0430\u0439\u043B\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0430\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0445\u0444\u0430\u0439\u043B\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0430\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0447\u0435\u0433\u043E\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u043F\u043E\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u0441\u043E\u0437\u0434\u0430\u043D\u0438\u0435\u0434\u0432\u043E\u0438\u0447\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445\u0438\u0437\u0444\u0430\u0439\u043B\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u0441\u043E\u0437\u0434\u0430\u043D\u0438\u0435\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0430 \u043D\u0430\u0447\u0430\u0442\u044C\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u044E \u043D\u0430\u0447\u0430\u0442\u044C\u0443\u0434\u0430\u043B\u0435\u043D\u0438\u0435\u0444\u0430\u0439\u043B\u043E\u0432 \u043D\u0430\u0447\u0430\u0442\u044C\u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0443\u0432\u043D\u0435\u0448\u043D\u0435\u0439\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B \u043D\u0430\u0447\u0430\u0442\u044C\u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0443\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0435\u0439 \u043D\u0430\u0447\u0430\u0442\u044C\u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0443\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u0444\u0430\u0439\u043B\u0430\u043C\u0438 \u043D\u0435\u0434\u0435\u043B\u044F\u0433\u043E\u0434\u0430 \u043D\u0435\u043E\u0431\u0445\u043E\u0434\u0438\u043C\u043E\u0441\u0442\u044C\u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0438\u044F\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F \u043D\u043E\u043C\u0435\u0440\u0441\u0435\u0430\u043D\u0441\u0430\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043D\u043E\u043C\u0435\u0440\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043D\u0440\u0435\u0433 \u043D\u0441\u0442\u0440 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u044C\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u044C\u043D\u0443\u043C\u0435\u0440\u0430\u0446\u0438\u044E\u043E\u0431\u044A\u0435\u043A\u0442\u043E\u0432 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u044C\u043F\u043E\u0432\u0442\u043E\u0440\u043D\u043E\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u043C\u044B\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u043F\u0440\u0435\u0440\u044B\u0432\u0430\u043D\u0438\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043E\u0431\u044A\u0435\u0434\u0438\u043D\u0438\u0442\u044C\u0444\u0430\u0439\u043B\u044B \u043E\u043A\u0440 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u043E\u0448\u0438\u0431\u043A\u0438 \u043E\u043F\u043E\u0432\u0435\u0441\u0442\u0438\u0442\u044C \u043E\u043F\u043E\u0432\u0435\u0441\u0442\u0438\u0442\u044C\u043E\u0431\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0438 \u043E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0437\u0430\u043F\u0440\u043E\u0441\u0430\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u043B\u0438\u0446\u0435\u043D\u0437\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u043E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u044F \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0438\u043D\u0434\u0435\u043A\u0441\u0441\u043F\u0440\u0430\u0432\u043A\u0438 \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0441\u043E\u0434\u0435\u0440\u0436\u0430\u043D\u0438\u0435\u0441\u043F\u0440\u0430\u0432\u043A\u0438 \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0441\u043F\u0440\u0430\u0432\u043A\u0443 \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0444\u043E\u0440\u043C\u0443 \u043E\u0442\u043A\u0440\u044B\u0442\u044C\u0444\u043E\u0440\u043C\u0443\u043C\u043E\u0434\u0430\u043B\u044C\u043D\u043E \u043E\u0442\u043C\u0435\u043D\u0438\u0442\u044C\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u044E \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u044C\u0436\u0443\u0440\u043D\u0430\u043B\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u044C\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043E\u0447\u0438\u0441\u0442\u0438\u0442\u044C\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043F\u0435\u0440\u0435\u0439\u0442\u0438\u043F\u043E\u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0441\u0441\u044B\u043B\u043A\u0435 \u043F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C\u0444\u0430\u0439\u043B \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0432\u043D\u0435\u0448\u043D\u044E\u044E\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u0443 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0437\u0430\u043F\u0440\u043E\u0441\u0430\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u043B\u0438\u0446\u0435\u043D\u0437\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u044F \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0435\u0439 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u0444\u0430\u0439\u043B\u0430\u043C\u0438 \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043E\u0448\u0438\u0431\u043A\u0438 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0432\u0432\u043E\u0434\u0434\u0430\u0442\u044B \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0432\u0432\u043E\u0434\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0432\u0432\u043E\u0434\u0441\u0442\u0440\u043E\u043A\u0438 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0432\u0432\u043E\u0434\u0447\u0438\u0441\u043B\u0430 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0432\u043E\u043F\u0440\u043E\u0441 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044E\u043E\u0431\u043E\u0448\u0438\u0431\u043A\u0435 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u043D\u0430\u043A\u0430\u0440\u0442\u0435 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u0435\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C\u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u0435 \u043F\u043E\u043B\u043D\u043E\u0435\u0438\u043C\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044Ccom\u043E\u0431\u044A\u0435\u043A\u0442 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044Cxml\u0442\u0438\u043F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0430\u0434\u0440\u0435\u0441\u043F\u043E\u043C\u0435\u0441\u0442\u043E\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u044E \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0443\u0441\u0435\u0430\u043D\u0441\u043E\u0432 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0438\u044F\u0441\u043F\u044F\u0449\u0435\u0433\u043E\u0441\u0435\u0430\u043D\u0441\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u0437\u0430\u0441\u044B\u043F\u0430\u043D\u0438\u044F\u043F\u0430\u0441\u0441\u0438\u0432\u043D\u043E\u0433\u043E\u0441\u0435\u0430\u043D\u0441\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u0430\u043D\u043D\u044B\u0435\u0432\u044B\u0431\u043E\u0440\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u043B\u0438\u0446\u0435\u043D\u0437\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0435\u043A\u043E\u0434\u044B\u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0435\u0447\u0430\u0441\u043E\u0432\u044B\u0435\u043F\u043E\u044F\u0441\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043E\u0442\u0431\u043E\u0440\u0430\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u0434\u0435\u043D\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u0437\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0433\u043E\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u043C\u044F\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0433\u043E\u0444\u0430\u0439\u043B\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u043C\u044F\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u043B\u0438\u0446\u0435\u043D\u0437\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044E\u044D\u043A\u0440\u0430\u043D\u043E\u0432\u043A\u043B\u0438\u0435\u043D\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043A\u0440\u0430\u0442\u043A\u0438\u0439\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0430\u043A\u0435\u0442\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0430\u0441\u043A\u0443\u0432\u0441\u0435\u0444\u0430\u0439\u043B\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0430\u0441\u043A\u0443\u0432\u0441\u0435\u0444\u0430\u0439\u043B\u044B\u043A\u043B\u0438\u0435\u043D\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0430\u0441\u043A\u0443\u0432\u0441\u0435\u0444\u0430\u0439\u043B\u044B\u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0435\u0441\u0442\u043E\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u0430\u0434\u0440\u0435\u0441\u0443 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E\u0434\u043B\u0438\u043D\u0443\u043F\u0430\u0440\u043E\u043B\u0435\u0439\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0435\u0439 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u043E\u043D\u043D\u0443\u044E\u0441\u0441\u044B\u043B\u043A\u0443 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u043E\u043D\u043D\u0443\u044E\u0441\u0441\u044B\u043B\u043A\u0443\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438\u0431\u0430\u0437\u044B\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u0431\u0449\u0438\u0439\u043C\u0430\u043A\u0435\u0442 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u0431\u0449\u0443\u044E\u0444\u043E\u0440\u043C\u0443 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u043A\u043D\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u043F\u0435\u0440\u0430\u0442\u0438\u0432\u043D\u0443\u044E\u043E\u0442\u043C\u0435\u0442\u043A\u0443\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043E\u0442\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435\u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0433\u043E\u0440\u0435\u0436\u0438\u043C\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0444\u0443\u043D\u043A\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0445\u043E\u043F\u0446\u0438\u0439\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u043E\u043B\u043D\u043E\u0435\u0438\u043C\u044F\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u043E\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u043D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u043E\u043D\u043D\u044B\u0445\u0441\u0441\u044B\u043B\u043E\u043A \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0443\u0441\u043B\u043E\u0436\u043D\u043E\u0441\u0442\u0438\u043F\u0430\u0440\u043E\u043B\u0435\u0439\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0435\u0439 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C\u043F\u0443\u0442\u0438 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C\u043F\u0443\u0442\u0438\u043A\u043B\u0438\u0435\u043D\u0442\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C\u043F\u0443\u0442\u0438\u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u0435\u0430\u043D\u0441\u044B\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044E \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435\u043E\u0431\u044A\u0435\u043A\u0442\u0430\u0438\u0444\u043E\u0440\u043C\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u043E\u0441\u0442\u0430\u0432\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430odata \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0443\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F\u0431\u0430\u0437\u044B\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0442\u0435\u043A\u0443\u0449\u0438\u0439\u0441\u0435\u0430\u043D\u0441\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0444\u0430\u0439\u043B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0444\u0430\u0439\u043B\u044B \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0444\u043E\u0440\u043C\u0443 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0444\u0443\u043D\u043A\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u0443\u044E\u043E\u043F\u0446\u0438\u044E \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0444\u0443\u043D\u043A\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u0443\u044E\u043E\u043F\u0446\u0438\u044E\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430 \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0447\u0430\u0441\u043E\u0432\u043E\u0439\u043F\u043E\u044F\u0441\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0438\u043E\u0441 \u043F\u043E\u043C\u0435\u0441\u0442\u0438\u0442\u044C\u0432\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0435\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435 \u043F\u043E\u043C\u0435\u0441\u0442\u0438\u0442\u044C\u0444\u0430\u0439\u043B \u043F\u043E\u043C\u0435\u0441\u0442\u0438\u0442\u044C\u0444\u0430\u0439\u043B\u044B \u043F\u0440\u0430\u0432 \u043F\u0440\u0430\u0432\u043E\u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u043E\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043A\u043E\u0434\u0430\u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438 \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0435\u0440\u0438\u043E\u0434\u0430 \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0430\u0432\u0430 \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0447\u0430\u0441\u043E\u0432\u043E\u0433\u043E\u043F\u043E\u044F\u0441\u0430 \u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u043A\u0440\u0430\u0442\u0438\u0442\u044C\u0440\u0430\u0431\u043E\u0442\u0443\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u043F\u0440\u0438\u0432\u0438\u043B\u0435\u0433\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C\u0432\u044B\u0437\u043E\u0432 \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044Cjson \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044Cxml \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C\u0434\u0430\u0442\u0443json \u043F\u0443\u0441\u0442\u0430\u044F\u0441\u0442\u0440\u043E\u043A\u0430 \u0440\u0430\u0431\u043E\u0447\u0438\u0439\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0440\u0430\u0437\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0434\u0430\u043D\u043D\u044B\u0435\u0434\u043B\u044F\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u044C\u0444\u0430\u0439\u043B \u0440\u0430\u0437\u043E\u0440\u0432\u0430\u0442\u044C\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435\u0441\u0432\u043D\u0435\u0448\u043D\u0438\u043C\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u043E\u043C\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0441\u0442\u0440\u043E\u043A\u0443 \u0440\u043E\u043B\u044C\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430 \u0441\u0435\u043A\u0443\u043D\u0434\u0430 \u0441\u0438\u0433\u043D\u0430\u043B \u0441\u0438\u043C\u0432\u043E\u043B \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0436\u0443\u0440\u043D\u0430\u043B\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0441\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u043B\u0435\u0442\u043D\u0435\u0433\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u0441\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u0441\u043E\u0435\u0434\u0438\u043D\u0438\u0442\u044C\u0431\u0443\u0444\u0435\u0440\u044B\u0434\u0432\u043E\u0438\u0447\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u043E\u0437\u0434\u0430\u0442\u044C\u043A\u0430\u0442\u0430\u043B\u043E\u0433 \u0441\u043E\u0437\u0434\u0430\u0442\u044C\u0444\u0430\u0431\u0440\u0438\u043A\u0443xdto \u0441\u043E\u043A\u0440\u043B \u0441\u043E\u043A\u0440\u043B\u043F \u0441\u043E\u043A\u0440\u043F \u0441\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0441\u0440\u0435\u0434 \u0441\u0442\u0440\u0434\u043B\u0438\u043D\u0430 \u0441\u0442\u0440\u0437\u0430\u043A\u0430\u043D\u0447\u0438\u0432\u0430\u0435\u0442\u0441\u044F\u043D\u0430 \u0441\u0442\u0440\u0437\u0430\u043C\u0435\u043D\u0438\u0442\u044C \u0441\u0442\u0440\u043D\u0430\u0439\u0442\u0438 \u0441\u0442\u0440\u043D\u0430\u0447\u0438\u043D\u0430\u0435\u0442\u0441\u044F\u0441 \u0441\u0442\u0440\u043E\u043A\u0430 \u0441\u0442\u0440\u043E\u043A\u0430\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u0441\u0442\u0440\u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u0442\u0440\u043E\u043A\u0443 \u0441\u0442\u0440\u0440\u0430\u0437\u0434\u0435\u043B\u0438\u0442\u044C \u0441\u0442\u0440\u0441\u043E\u0435\u0434\u0438\u043D\u0438\u0442\u044C \u0441\u0442\u0440\u0441\u0440\u0430\u0432\u043D\u0438\u0442\u044C \u0441\u0442\u0440\u0447\u0438\u0441\u043B\u043E\u0432\u0445\u043E\u0436\u0434\u0435\u043D\u0438\u0439 \u0441\u0442\u0440\u0447\u0438\u0441\u043B\u043E\u0441\u0442\u0440\u043E\u043A \u0441\u0442\u0440\u0448\u0430\u0431\u043B\u043E\u043D \u0442\u0435\u043A\u0443\u0449\u0430\u044F\u0434\u0430\u0442\u0430 \u0442\u0435\u043A\u0443\u0449\u0430\u044F\u0434\u0430\u0442\u0430\u0441\u0435\u0430\u043D\u0441\u0430 \u0442\u0435\u043A\u0443\u0449\u0430\u044F\u0443\u043D\u0438\u0432\u0435\u0440\u0441\u0430\u043B\u044C\u043D\u0430\u044F\u0434\u0430\u0442\u0430 \u0442\u0435\u043A\u0443\u0449\u0430\u044F\u0443\u043D\u0438\u0432\u0435\u0440\u0441\u0430\u043B\u044C\u043D\u0430\u044F\u0434\u0430\u0442\u0430\u0432\u043C\u0438\u043B\u043B\u0438\u0441\u0435\u043A\u0443\u043D\u0434\u0430\u0445 \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0433\u043E\u0448\u0440\u0438\u0444\u0442\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u043A\u043E\u0434\u043B\u043E\u043A\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438 \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u0440\u0435\u0436\u0438\u043C\u0437\u0430\u043F\u0443\u0441\u043A\u0430 \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u044F\u0437\u044B\u043A \u0442\u0435\u043A\u0443\u0449\u0438\u0439\u044F\u0437\u044B\u043A\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u0442\u0438\u043F \u0442\u0438\u043F\u0437\u043D\u0447 \u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u044F\u0430\u043A\u0442\u0438\u0432\u043D\u0430 \u0442\u0440\u0435\u0433 \u0443\u0434\u0430\u043B\u0438\u0442\u044C\u0434\u0430\u043D\u043D\u044B\u0435\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u0443\u0434\u0430\u043B\u0438\u0442\u044C\u0438\u0437\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0433\u043E\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430 \u0443\u0434\u0430\u043B\u0438\u0442\u044C\u043E\u0431\u044A\u0435\u043A\u0442\u044B \u0443\u0434\u0430\u043B\u0438\u0442\u044C\u0444\u0430\u0439\u043B\u044B \u0443\u043D\u0438\u0432\u0435\u0440\u0441\u0430\u043B\u044C\u043D\u043E\u0435\u0432\u0440\u0435\u043C\u044F \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C\u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0434\u0430\u043D\u043D\u044B\u0445 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0443\u0441\u0435\u0430\u043D\u0441\u043E\u0432 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0432\u043D\u0435\u0448\u043D\u044E\u044E\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u0443 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0438\u044F\u0441\u043F\u044F\u0449\u0435\u0433\u043E\u0441\u0435\u0430\u043D\u0441\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u0437\u0430\u0441\u044B\u043F\u0430\u043D\u0438\u044F\u043F\u0430\u0441\u0441\u0438\u0432\u043D\u043E\u0433\u043E\u0441\u0435\u0430\u043D\u0441\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0432\u0440\u0435\u043C\u044F\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u0441\u0438\u0441\u0442\u0435\u043C\u044B \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043A\u0440\u0430\u0442\u043A\u0438\u0439\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E\u0434\u043B\u0438\u043D\u0443\u043F\u0430\u0440\u043E\u043B\u0435\u0439\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0435\u0439 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043C\u043E\u043D\u043E\u043F\u043E\u043B\u044C\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u043B\u0438\u0446\u0435\u043D\u0437\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043E\u0442\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435\u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0433\u043E\u0440\u0435\u0436\u0438\u043C\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0444\u0443\u043D\u043A\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0445\u043E\u043F\u0446\u0438\u0439\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043F\u0440\u0438\u0432\u0438\u043B\u0435\u0433\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0443\u0441\u043B\u043E\u0436\u043D\u043E\u0441\u0442\u0438\u043F\u0430\u0440\u043E\u043B\u0435\u0439\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0435\u0439 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0435\u0439 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0442\u044B\u0441\u0444\u0430\u0439\u043B\u0430\u043C\u0438 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435\u0441\u0432\u043D\u0435\u0448\u043D\u0438\u043C\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u043E\u043C\u0434\u0430\u043D\u043D\u044B\u0445 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435\u043E\u0431\u044A\u0435\u043A\u0442\u0430\u0438\u0444\u043E\u0440\u043C\u044B \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0441\u043E\u0441\u0442\u0430\u0432\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430odata \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0447\u0430\u0441\u043E\u0432\u043E\u0439\u043F\u043E\u044F\u0441\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0447\u0430\u0441\u043E\u0432\u043E\u0439\u043F\u043E\u044F\u0441\u0441\u0435\u0430\u043D\u0441\u0430 \u0444\u043E\u0440\u043C\u0430\u0442 \u0446\u0435\u043B \u0447\u0430\u0441 \u0447\u0430\u0441\u043E\u0432\u043E\u0439\u043F\u043E\u044F\u0441 \u0447\u0430\u0441\u043E\u0432\u043E\u0439\u043F\u043E\u044F\u0441\u0441\u0435\u0430\u043D\u0441\u0430 \u0447\u0438\u0441\u043B\u043E \u0447\u0438\u0441\u043B\u043E\u043F\u0440\u043E\u043F\u0438\u0441\u044C\u044E \u044D\u0442\u043E\u0430\u0434\u0440\u0435\u0441\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0433\u043E\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430 ", T = "ws\u0441\u0441\u044B\u043B\u043A\u0438 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430\u043A\u0430\u0440\u0442\u0438\u043D\u043E\u043A \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430\u043C\u0430\u043A\u0435\u0442\u043E\u0432\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430\u0441\u0442\u0438\u043B\u0435\u0439 \u0431\u0438\u0437\u043D\u0435\u0441\u043F\u0440\u043E\u0446\u0435\u0441\u0441\u044B \u0432\u043D\u0435\u0448\u043D\u0438\u0435\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0432\u043D\u0435\u0448\u043D\u0438\u0435\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u0432\u043D\u0435\u0448\u043D\u0438\u0435\u043E\u0442\u0447\u0435\u0442\u044B \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u044B\u0435\u043F\u043E\u043A\u0443\u043F\u043A\u0438 \u0433\u043B\u0430\u0432\u043D\u044B\u0439\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 \u0433\u043B\u0430\u0432\u043D\u044B\u0439\u0441\u0442\u0438\u043B\u044C \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u044B \u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u043C\u044B\u0435\u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F \u0436\u0443\u0440\u043D\u0430\u043B\u044B\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u0437\u0430\u0434\u0430\u0447\u0438 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F\u043E\u0431\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0438 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0430\u0431\u043E\u0447\u0435\u0439\u0434\u0430\u0442\u044B \u0438\u0441\u0442\u043E\u0440\u0438\u044F\u0440\u0430\u0431\u043E\u0442\u044B\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u043A\u043E\u043D\u0441\u0442\u0430\u043D\u0442\u044B \u043A\u0440\u0438\u0442\u0435\u0440\u0438\u0438\u043E\u0442\u0431\u043E\u0440\u0430 \u043C\u0435\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0435 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0440\u0435\u043A\u043B\u0430\u043C\u044B \u043E\u0442\u043F\u0440\u0430\u0432\u043A\u0430\u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u043C\u044B\u0445\u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u0439 \u043E\u0442\u0447\u0435\u0442\u044B \u043F\u0430\u043D\u0435\u043B\u044C\u0437\u0430\u0434\u0430\u0447\u043E\u0441 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0437\u0430\u043F\u0443\u0441\u043A\u0430 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0441\u0435\u0430\u043D\u0441\u0430 \u043F\u0435\u0440\u0435\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u044F \u043F\u043B\u0430\u043D\u044B\u0432\u0438\u0434\u043E\u0432\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u043F\u043B\u0430\u043D\u044B\u0432\u0438\u0434\u043E\u0432\u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043A \u043F\u043B\u0430\u043D\u044B\u043E\u0431\u043C\u0435\u043D\u0430 \u043F\u043B\u0430\u043D\u044B\u0441\u0447\u0435\u0442\u043E\u0432 \u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0439\u043F\u043E\u0438\u0441\u043A \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0438\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0439\u0431\u0430\u0437\u044B \u043F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0438 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430\u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u044B\u0445\u043F\u043E\u043A\u0443\u043F\u043E\u043A \u0440\u0430\u0431\u043E\u0447\u0430\u044F\u0434\u0430\u0442\u0430 \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u0431\u0443\u0445\u0433\u0430\u043B\u0442\u0435\u0440\u0438\u0438 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u043D\u0430\u043A\u043E\u043F\u043B\u0435\u043D\u0438\u044F \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u044B\u0441\u0432\u0435\u0434\u0435\u043D\u0438\u0439 \u0440\u0435\u0433\u043B\u0430\u043C\u0435\u043D\u0442\u043D\u044B\u0435\u0437\u0430\u0434\u0430\u043D\u0438\u044F \u0441\u0435\u0440\u0438\u0430\u043B\u0438\u0437\u0430\u0442\u043E\u0440xdto \u0441\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A\u0438 \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u0433\u0435\u043E\u043F\u043E\u0437\u0438\u0446\u0438\u043E\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u043C\u0443\u043B\u044C\u0442\u0438\u043C\u0435\u0434\u0438\u0430 \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0440\u0435\u043A\u043B\u0430\u043C\u044B \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u043F\u043E\u0447\u0442\u044B \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u0430\u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0438\u0438 \u0444\u0430\u0431\u0440\u0438\u043A\u0430xdto \u0444\u0430\u0439\u043B\u043E\u0432\u044B\u0435\u043F\u043E\u0442\u043E\u043A\u0438 \u0444\u043E\u043D\u043E\u0432\u044B\u0435\u0437\u0430\u0434\u0430\u043D\u0438\u044F \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043E\u0432\u043E\u0442\u0447\u0435\u0442\u043E\u0432 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u0434\u0430\u043D\u043D\u044B\u0445\u0444\u043E\u0440\u043C \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u043E\u0431\u0449\u0438\u0445\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0445\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u0434\u0438\u043D\u0430\u043C\u0438\u0447\u0435\u0441\u043A\u0438\u0445\u0441\u043F\u0438\u0441\u043A\u043E\u0432 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0445\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043E\u0442\u0447\u0435\u0442\u043E\u0432 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u0441\u0438\u0441\u0442\u0435\u043C\u043D\u044B\u0445\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A ", f = u + c + d + T, Q = "web\u0446\u0432\u0435\u0442\u0430 windows\u0446\u0432\u0435\u0442\u0430 windows\u0448\u0440\u0438\u0444\u0442\u044B \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430\u043A\u0430\u0440\u0442\u0438\u043D\u043E\u043A \u0440\u0430\u043C\u043A\u0438\u0441\u0442\u0438\u043B\u044F \u0441\u0438\u043C\u0432\u043E\u043B\u044B \u0446\u0432\u0435\u0442\u0430\u0441\u0442\u0438\u043B\u044F \u0448\u0440\u0438\u0444\u0442\u044B\u0441\u0442\u0438\u043B\u044F ", h = "\u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0435\u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445\u0444\u043E\u0440\u043C\u044B\u0432\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445 \u0430\u0432\u0442\u043E\u043D\u0443\u043C\u0435\u0440\u0430\u0446\u0438\u044F\u0432\u0444\u043E\u0440\u043C\u0435 \u0430\u0432\u0442\u043E\u0440\u0430\u0437\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435\u0441\u0435\u0440\u0438\u0439 \u0430\u043D\u0438\u043C\u0430\u0446\u0438\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0432\u044B\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u043D\u0438\u044F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u0438\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u043E\u0432 \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u0432\u044B\u0441\u043E\u0442\u043E\u0439\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u0430\u044F\u043F\u0440\u043E\u043A\u0440\u0443\u0442\u043A\u0430\u0444\u043E\u0440\u043C\u044B \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u043E\u0435\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u043E\u0435\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u0432\u0438\u0434\u0433\u0440\u0443\u043F\u043F\u044B\u0444\u043E\u0440\u043C\u044B \u0432\u0438\u0434\u0434\u0435\u043A\u043E\u0440\u0430\u0446\u0438\u0438\u0444\u043E\u0440\u043C\u044B \u0432\u0438\u0434\u0434\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0444\u043E\u0440\u043C\u044B \u0432\u0438\u0434\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F\u0434\u0430\u043D\u043D\u044B\u0445 \u0432\u0438\u0434\u043A\u043D\u043E\u043F\u043A\u0438\u0444\u043E\u0440\u043C\u044B \u0432\u0438\u0434\u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0430\u0442\u0435\u043B\u044F \u0432\u0438\u0434\u043F\u043E\u0434\u043F\u0438\u0441\u0435\u0439\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0435 \u0432\u0438\u0434\u043F\u043E\u043B\u044F\u0444\u043E\u0440\u043C\u044B \u0432\u0438\u0434\u0444\u043B\u0430\u0436\u043A\u0430 \u0432\u043B\u0438\u044F\u043D\u0438\u0435\u0440\u0430\u0437\u043C\u0435\u0440\u0430\u043D\u0430\u043F\u0443\u0437\u044B\u0440\u0435\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u044C\u043D\u043E\u0435\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u044C\u043D\u043E\u0435\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0430\u043A\u043E\u043B\u043E\u043D\u043E\u043A \u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0430\u043F\u043E\u0434\u0447\u0438\u043D\u0435\u043D\u043D\u044B\u0445\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u0444\u043E\u0440\u043C\u044B \u0433\u0440\u0443\u043F\u043F\u044B\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043F\u0435\u0440\u0435\u0442\u0430\u0441\u043A\u0438\u0432\u0430\u043D\u0438\u044F \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439\u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0435\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F\u043F\u0435\u0440\u0435\u0442\u0430\u0441\u043A\u0438\u0432\u0430\u043D\u0438\u044F \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u043C\u0435\u0436\u0434\u0443\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u043C\u0438\u0444\u043E\u0440\u043C\u044B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0432\u044B\u0432\u043E\u0434\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043F\u043E\u043B\u043E\u0441\u044B\u043F\u0440\u043E\u043A\u0440\u0443\u0442\u043A\u0438 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u043C\u043E\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0442\u043E\u0447\u043A\u0438\u0431\u0438\u0440\u0436\u0435\u0432\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0438\u0441\u0442\u043E\u0440\u0438\u044F\u0432\u044B\u0431\u043E\u0440\u0430\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u043E\u0441\u0438\u0442\u043E\u0447\u0435\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0440\u0430\u0437\u043C\u0435\u0440\u0430\u043F\u0443\u0437\u044B\u0440\u044C\u043A\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F\u0433\u0440\u0443\u043F\u043F\u044B\u043A\u043E\u043C\u0430\u043D\u0434 \u043C\u0430\u043A\u0441\u0438\u043C\u0443\u043C\u0441\u0435\u0440\u0438\u0439 \u043D\u0430\u0447\u0430\u043B\u044C\u043D\u043E\u0435\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0434\u0435\u0440\u0435\u0432\u0430 \u043D\u0430\u0447\u0430\u043B\u044C\u043D\u043E\u0435\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0441\u043F\u0438\u0441\u043A\u0430 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u0434\u0435\u043D\u0434\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u043C\u0435\u0442\u043E\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u043C\u0435\u0442\u043E\u043A\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0444\u043E\u0440\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0432\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0435 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0432\u043B\u0435\u0433\u0435\u043D\u0434\u0435\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0433\u0440\u0443\u043F\u043F\u044B\u043A\u043D\u043E\u043F\u043E\u043A \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u0448\u043A\u0430\u043B\u044B\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0438\u0437\u043C\u0435\u0440\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u0433\u0430\u043D\u0442\u0430 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043A\u043D\u043E\u043F\u043A\u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043A\u043D\u043E\u043F\u043A\u0438\u0432\u044B\u0431\u043E\u0440\u0430 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043E\u0431\u0441\u0443\u0436\u0434\u0435\u043D\u0438\u0439\u0444\u043E\u0440\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043E\u0431\u044B\u0447\u043D\u043E\u0439\u0433\u0440\u0443\u043F\u043F\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043E\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043B\u044C\u043D\u044B\u0445\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u043F\u0443\u0437\u044B\u0440\u044C\u043A\u043E\u0432\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043F\u0430\u043D\u0435\u043B\u0438\u043F\u043E\u0438\u0441\u043A\u0430 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F\u043F\u0440\u0438\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0440\u0430\u0437\u043C\u0435\u0442\u043A\u0438\u043F\u043E\u043B\u043E\u0441\u044B\u0440\u0435\u0433\u0443\u043B\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0444\u043E\u0440\u043C\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u0433\u0430\u043D\u0442\u0430 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u043E\u0431\u044B\u0447\u043D\u043E\u0439\u0433\u0440\u0443\u043F\u043F\u044B \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0444\u0438\u0433\u0443\u0440\u044B\u043A\u043D\u043E\u043F\u043A\u0438 \u043F\u0430\u043B\u0438\u0442\u0440\u0430\u0446\u0432\u0435\u0442\u043E\u0432\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043F\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435\u043E\u0431\u044B\u0447\u043D\u043E\u0439\u0433\u0440\u0443\u043F\u043F\u044B \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0430\u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0430\u0434\u0435\u043D\u0434\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u044B \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0430\u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u0433\u0430\u043D\u0442\u0430 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0430\u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0430\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043F\u043E\u0438\u0441\u043A\u0432\u0442\u0430\u0431\u043B\u0438\u0446\u0435\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0444\u043E\u0440\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438\u043A\u043D\u043E\u043F\u043A\u0438\u0444\u043E\u0440\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043A\u043E\u043C\u0430\u043D\u0434\u043D\u043E\u0439\u043F\u0430\u043D\u0435\u043B\u0438\u0444\u043E\u0440\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043A\u043E\u043C\u0430\u043D\u0434\u043D\u043E\u0439\u043F\u0430\u043D\u0435\u043B\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0444\u043E\u0440\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043E\u043F\u043E\u0440\u043D\u043E\u0439\u0442\u043E\u0447\u043A\u0438\u043E\u0442\u0440\u0438\u0441\u043E\u0432\u043A\u0438 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u0434\u043F\u0438\u0441\u0435\u0439\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0435 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u0434\u043F\u0438\u0441\u0435\u0439\u0448\u043A\u0430\u043B\u044B\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u0438\u0437\u043C\u0435\u0440\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0441\u0442\u0440\u043E\u043A\u0438\u043F\u043E\u0438\u0441\u043A\u0430 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430\u0441\u043E\u0435\u0434\u0438\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0439\u043B\u0438\u043D\u0438\u0438 \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u043F\u043E\u0438\u0441\u043A\u043E\u043C \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0448\u043A\u0430\u043B\u044B\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u043F\u043E\u0440\u044F\u0434\u043E\u043A\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0442\u043E\u0447\u0435\u043A\u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u044C\u043D\u043E\u0439\u0433\u0438\u0441\u0442\u043E\u0433\u0440\u0430\u043C\u043C\u044B \u043F\u043E\u0440\u044F\u0434\u043E\u043A\u0441\u0435\u0440\u0438\u0439\u0432\u043B\u0435\u0433\u0435\u043D\u0434\u0435\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0440\u0430\u0437\u043C\u0435\u0440\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u0448\u043A\u0430\u043B\u044B\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0440\u0430\u0441\u0442\u044F\u0433\u0438\u0432\u0430\u043D\u0438\u0435\u043F\u043E\u0432\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u0438\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u0433\u0430\u043D\u0442\u0430 \u0440\u0435\u0436\u0438\u043C\u0430\u0432\u0442\u043E\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u0432\u0432\u043E\u0434\u0430\u0441\u0442\u0440\u043E\u043A\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u0440\u0435\u0436\u0438\u043C\u0432\u044B\u0431\u043E\u0440\u0430\u043D\u0435\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u043D\u043E\u0433\u043E \u0440\u0435\u0436\u0438\u043C\u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0434\u0430\u0442\u044B \u0440\u0435\u0436\u0438\u043C\u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0441\u0442\u0440\u043E\u043A\u0438\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u0440\u0435\u0436\u0438\u043C\u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u0440\u0435\u0436\u0438\u043C\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F\u0440\u0430\u0437\u043C\u0435\u0440\u0430 \u0440\u0435\u0436\u0438\u043C\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F\u0441\u0432\u044F\u0437\u0430\u043D\u043D\u043E\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0434\u0438\u0430\u043B\u043E\u0433\u0430\u043F\u0435\u0447\u0430\u0442\u0438 \u0440\u0435\u0436\u0438\u043C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0430\u043A\u043E\u043C\u0430\u043D\u0434\u044B \u0440\u0435\u0436\u0438\u043C\u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 \u0440\u0435\u0436\u0438\u043C\u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0433\u043E\u043E\u043A\u043D\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F\u043E\u043A\u043D\u0430\u0444\u043E\u0440\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u0441\u0435\u0440\u0438\u0438 \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u0440\u0438\u0441\u043E\u0432\u043A\u0438\u0441\u0435\u0442\u043A\u0438\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u043F\u043E\u043B\u0443\u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u043E\u0441\u0442\u0438\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u043F\u0440\u043E\u0431\u0435\u043B\u043E\u0432\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u043D\u0430\u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0440\u0435\u0436\u0438\u043C\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u043A\u043E\u043B\u043E\u043D\u043A\u0438 \u0440\u0435\u0436\u0438\u043C\u0441\u0433\u043B\u0430\u0436\u0438\u0432\u0430\u043D\u0438\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0440\u0435\u0436\u0438\u043C\u0441\u0433\u043B\u0430\u0436\u0438\u0432\u0430\u043D\u0438\u044F\u0438\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440\u0430 \u0440\u0435\u0436\u0438\u043C\u0441\u043F\u0438\u0441\u043A\u0430\u0437\u0430\u0434\u0430\u0447 \u0441\u043A\u0432\u043E\u0437\u043D\u043E\u0435\u0432\u044B\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u043D\u0438\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445\u0444\u043E\u0440\u043C\u044B\u0432\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445 \u0441\u043F\u043E\u0441\u043E\u0431\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u0442\u0435\u043A\u0441\u0442\u0430\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u0448\u043A\u0430\u043B\u044B\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0441\u043F\u043E\u0441\u043E\u0431\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0438\u0432\u0430\u044E\u0449\u0435\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u0430\u044F\u0433\u0440\u0443\u043F\u043F\u0430\u043A\u043E\u043C\u0430\u043D\u0434 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0435\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u0435 \u0441\u0442\u0430\u0442\u0443\u0441\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u044F\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F \u0441\u0442\u0438\u043B\u044C\u0441\u0442\u0440\u0435\u043B\u043A\u0438 \u0442\u0438\u043F\u0430\u043F\u043F\u0440\u043E\u043A\u0441\u0438\u043C\u0430\u0446\u0438\u0438\u043B\u0438\u043D\u0438\u0438\u0442\u0440\u0435\u043D\u0434\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u0435\u0434\u0438\u043D\u0438\u0446\u044B\u0448\u043A\u0430\u043B\u044B\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u0442\u0438\u043F\u0438\u043C\u043F\u043E\u0440\u0442\u0430\u0441\u0435\u0440\u0438\u0439\u0441\u043B\u043E\u044F\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043B\u0438\u043D\u0438\u0438\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043B\u0438\u043D\u0438\u0438\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u043C\u0430\u0440\u043A\u0435\u0440\u0430\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043C\u0430\u0440\u043A\u0435\u0440\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u043E\u0431\u043B\u0430\u0441\u0442\u0438\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F \u0442\u0438\u043F\u043E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0446\u0438\u0438\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0441\u0435\u0440\u0438\u0438\u0441\u043B\u043E\u044F\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0442\u043E\u0447\u0435\u0447\u043D\u043E\u0433\u043E\u043E\u0431\u044A\u0435\u043A\u0442\u0430\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0448\u043A\u0430\u043B\u044B\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u043B\u0435\u0433\u0435\u043D\u0434\u044B\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043F\u043E\u0438\u0441\u043A\u0430\u043E\u0431\u044A\u0435\u043A\u0442\u043E\u0432\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u043F\u0440\u043E\u0435\u043A\u0446\u0438\u0438\u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u0439 \u0442\u0438\u043F\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u043E\u0432\u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u0439 \u0442\u0438\u043F\u0440\u0430\u043C\u043A\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F \u0442\u0438\u043F\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u0441\u0432\u044F\u0437\u0438\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u0433\u0430\u043D\u0442\u0430 \u0442\u0438\u043F\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u043F\u043E\u0441\u0435\u0440\u0438\u044F\u043C\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0442\u043E\u0447\u0435\u043A\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0442\u0438\u043F\u0441\u043E\u0435\u0434\u0438\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0439\u043B\u0438\u043D\u0438\u0438 \u0442\u0438\u043F\u0441\u0442\u043E\u0440\u043E\u043D\u044B\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0442\u0438\u043F\u0444\u043E\u0440\u043C\u044B\u043E\u0442\u0447\u0435\u0442\u0430 \u0442\u0438\u043F\u0448\u043A\u0430\u043B\u044B\u0440\u0430\u0434\u0430\u0440\u043D\u043E\u0439\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0444\u0430\u043A\u0442\u043E\u0440\u043B\u0438\u043D\u0438\u0438\u0442\u0440\u0435\u043D\u0434\u0430\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B \u0444\u0438\u0433\u0443\u0440\u0430\u043A\u043D\u043E\u043F\u043A\u0438 \u0444\u0438\u0433\u0443\u0440\u044B\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u043E\u0439\u0441\u0445\u0435\u043C\u044B \u0444\u0438\u043A\u0441\u0430\u0446\u0438\u044F\u0432\u0442\u0430\u0431\u043B\u0438\u0446\u0435 \u0444\u043E\u0440\u043C\u0430\u0442\u0434\u043D\u044F\u0448\u043A\u0430\u043B\u044B\u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u0444\u043E\u0440\u043C\u0430\u0442\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438 \u0448\u0438\u0440\u0438\u043D\u0430\u043F\u043E\u0434\u0447\u0438\u043D\u0435\u043D\u043D\u044B\u0445\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u0444\u043E\u0440\u043C\u044B ", v = "\u0432\u0438\u0434\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F\u0431\u0443\u0445\u0433\u0430\u043B\u0442\u0435\u0440\u0438\u0438 \u0432\u0438\u0434\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F\u043D\u0430\u043A\u043E\u043F\u043B\u0435\u043D\u0438\u044F \u0432\u0438\u0434\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u0432\u0438\u0434\u0441\u0447\u0435\u0442\u0430 \u0432\u0438\u0434\u0442\u043E\u0447\u043A\u0438\u043C\u0430\u0440\u0448\u0440\u0443\u0442\u0430\u0431\u0438\u0437\u043D\u0435\u0441\u043F\u0440\u043E\u0446\u0435\u0441\u0441\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0430\u0433\u0440\u0435\u0433\u0430\u0442\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u043D\u0430\u043A\u043E\u043F\u043B\u0435\u043D\u0438\u044F \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0433\u0440\u0443\u043F\u043F\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0435\u0436\u0438\u043C\u0430\u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u044F \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0441\u0440\u0435\u0437\u0430 \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u043D\u043E\u0441\u0442\u044C\u0430\u0433\u0440\u0435\u0433\u0430\u0442\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u043D\u0430\u043A\u043E\u043F\u043B\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u0430\u0432\u0442\u043E\u0432\u0440\u0435\u043C\u044F \u0440\u0435\u0436\u0438\u043C\u0437\u0430\u043F\u0438\u0441\u0438\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0440\u0435\u0436\u0438\u043C\u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u044F\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 ", g = "\u0430\u0432\u0442\u043E\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044F\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439 \u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0439\u043D\u043E\u043C\u0435\u0440\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u043E\u0442\u043F\u0440\u0430\u0432\u043A\u0430\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0445 ", y = "\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u043E\u0440\u0438\u0435\u043D\u0442\u0430\u0446\u0438\u044F\u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0438\u0442\u043E\u0433\u043E\u0432\u043A\u043E\u043B\u043E\u043D\u043E\u043A\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0438\u0442\u043E\u0433\u043E\u0432\u0441\u0442\u0440\u043E\u043A\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430\u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0441\u043F\u043E\u0441\u043E\u0431\u0447\u0442\u0435\u043D\u0438\u044F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u0434\u0432\u0443\u0441\u0442\u043E\u0440\u043E\u043D\u043D\u0435\u0439\u043F\u0435\u0447\u0430\u0442\u0438 \u0442\u0438\u043F\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u043E\u0431\u043B\u0430\u0441\u0442\u0438\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043A\u0443\u0440\u0441\u043E\u0440\u043E\u0432\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043B\u0438\u043D\u0438\u0438\u0440\u0438\u0441\u0443\u043D\u043A\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043B\u0438\u043D\u0438\u0438\u044F\u0447\u0435\u0439\u043A\u0438\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u0432\u044B\u0434\u0435\u043B\u0435\u043D\u0438\u044F\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u043B\u0438\u043D\u0438\u0439\u0441\u0432\u043E\u0434\u043D\u043E\u0439\u0442\u0430\u0431\u043B\u0438\u0446\u044B \u0442\u0438\u043F\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0442\u0435\u043A\u0441\u0442\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u0440\u0438\u0441\u0443\u043D\u043A\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u0441\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u0443\u0437\u043E\u0440\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u0444\u0430\u0439\u043B\u0430\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C\u043F\u0435\u0447\u0430\u0442\u0438 \u0447\u0435\u0440\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u044F\u0441\u0442\u0440\u0430\u043D\u0438\u0446 ", S = "\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0432\u0440\u0435\u043C\u0435\u043D\u0438\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0449\u0438\u043A\u0430 ", x = "\u0442\u0438\u043F\u0444\u0430\u0439\u043B\u0430\u0444\u043E\u0440\u043C\u0430\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u043E\u0433\u043E\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 ", C = "\u043E\u0431\u0445\u043E\u0434\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u0437\u0430\u043F\u0438\u0441\u0438\u0437\u0430\u043F\u0440\u043E\u0441\u0430 ", M = "\u0432\u0438\u0434\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044F\u043E\u0442\u0447\u0435\u0442\u0430 \u0442\u0438\u043F\u0434\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0439 \u0442\u0438\u043F\u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u044F\u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044F\u043E\u0442\u0447\u0435\u0442\u0430 \u0442\u0438\u043F\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0438\u0442\u043E\u0433\u043E\u0432 ", w = "\u0434\u043E\u0441\u0442\u0443\u043F\u043A\u0444\u0430\u0439\u043B\u0443 \u0440\u0435\u0436\u0438\u043C\u0434\u0438\u0430\u043B\u043E\u0433\u0430\u0432\u044B\u0431\u043E\u0440\u0430\u0444\u0430\u0439\u043B\u0430 \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F\u0444\u0430\u0439\u043B\u0430 ", H = "\u0442\u0438\u043F\u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u044F\u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044F\u0437\u0430\u043F\u0440\u043E\u0441\u0430 ", V = "\u0432\u0438\u0434\u0434\u0430\u043D\u043D\u044B\u0445\u0430\u043D\u0430\u043B\u0438\u0437\u0430 \u043C\u0435\u0442\u043E\u0434\u043A\u043B\u0430\u0441\u0442\u0435\u0440\u0438\u0437\u0430\u0446\u0438\u0438 \u0442\u0438\u043F\u0435\u0434\u0438\u043D\u0438\u0446\u044B\u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u0430\u0432\u0440\u0435\u043C\u0435\u043D\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u0442\u0430\u0431\u043B\u0438\u0446\u044B\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0447\u0438\u0441\u043B\u043E\u0432\u044B\u0445\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u0438\u0441\u043A\u0430\u0430\u0441\u0441\u043E\u0446\u0438\u0430\u0446\u0438\u0439 \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u0434\u0435\u0440\u0435\u0432\u043E\u0440\u0435\u0448\u0435\u043D\u0438\u0439 \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043A\u043B\u0430\u0441\u0442\u0435\u0440\u0438\u0437\u0430\u0446\u0438\u044F \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043E\u0431\u0449\u0430\u044F\u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u0438\u0441\u043A\u0430\u0441\u0441\u043E\u0446\u0438\u0430\u0446\u0438\u0439 \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u0438\u0441\u043A\u043F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0435\u0439 \u0442\u0438\u043F\u043A\u043E\u043B\u043E\u043D\u043A\u0438\u043C\u043E\u0434\u0435\u043B\u0438\u043F\u0440\u043E\u0433\u043D\u043E\u0437\u0430 \u0442\u0438\u043F\u043C\u0435\u0440\u044B\u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u044F\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043E\u0442\u0441\u0435\u0447\u0435\u043D\u0438\u044F\u043F\u0440\u0430\u0432\u0438\u043B\u0430\u0441\u0441\u043E\u0446\u0438\u0430\u0446\u0438\u0438 \u0442\u0438\u043F\u043F\u043E\u043B\u044F\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u0438\u0437\u0430\u0446\u0438\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0443\u043F\u043E\u0440\u044F\u0434\u043E\u0447\u0438\u0432\u0430\u043D\u0438\u044F\u043F\u0440\u0430\u0432\u0438\u043B\u0430\u0441\u0441\u043E\u0446\u0438\u0430\u0446\u0438\u0438\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0443\u043F\u043E\u0440\u044F\u0434\u043E\u0447\u0438\u0432\u0430\u043D\u0438\u044F\u0448\u0430\u0431\u043B\u043E\u043D\u043E\u0432\u043F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0435\u0439\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0443\u043F\u0440\u043E\u0449\u0435\u043D\u0438\u044F\u0434\u0435\u0440\u0435\u0432\u0430\u0440\u0435\u0448\u0435\u043D\u0438\u0439 ", q = "ws\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0430 \u0432\u0430\u0440\u0438\u0430\u043D\u0442xpathxs \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0437\u0430\u043F\u0438\u0441\u0438\u0434\u0430\u0442\u044Bjson \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043F\u0440\u043E\u0441\u0442\u043E\u0433\u043E\u0442\u0438\u043F\u0430xs \u0432\u0438\u0434\u0433\u0440\u0443\u043F\u043F\u044B\u043C\u043E\u0434\u0435\u043B\u0438xs \u0432\u0438\u0434\u0444\u0430\u0441\u0435\u0442\u0430xdto \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044Fdom \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u043D\u043E\u0441\u0442\u044C\u043F\u0440\u043E\u0441\u0442\u043E\u0433\u043E\u0442\u0438\u043F\u0430xs \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u043D\u043E\u0441\u0442\u044C\u0441\u043E\u0441\u0442\u0430\u0432\u043D\u043E\u0433\u043E\u0442\u0438\u043F\u0430xs \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u043D\u043E\u0441\u0442\u044C\u0441\u0445\u0435\u043C\u044Bxs \u0437\u0430\u043F\u0440\u0435\u0449\u0435\u043D\u043D\u044B\u0435\u043F\u043E\u0434\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438xs \u0438\u0441\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F\u0433\u0440\u0443\u043F\u043F\u043F\u043E\u0434\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438xs \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0430\u0442\u0440\u0438\u0431\u0443\u0442\u0430xs \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u044F\u0438\u0434\u0435\u043D\u0442\u0438\u0447\u043D\u043E\u0441\u0442\u0438xs \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044F\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u044F\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0438\u043C\u0435\u043Dxs \u043C\u0435\u0442\u043E\u0434\u043D\u0430\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044Fxs \u043C\u043E\u0434\u0435\u043B\u044C\u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0433\u043Exs \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0442\u0438\u043F\u0430xml \u043D\u0435\u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0435\u043F\u043E\u0434\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438xs \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u043F\u0440\u043E\u0431\u0435\u043B\u044C\u043D\u044B\u0445\u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432xs \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u0433\u043Exs \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fxs \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u043E\u0442\u0431\u043E\u0440\u0430\u0443\u0437\u043B\u043E\u0432dom \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0441\u0442\u0440\u043E\u043Ajson \u043F\u043E\u0437\u0438\u0446\u0438\u044F\u0432\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0435dom \u043F\u0440\u043E\u0431\u0435\u043B\u044C\u043D\u044B\u0435\u0441\u0438\u043C\u0432\u043E\u043B\u044Bxml \u0442\u0438\u043F\u0430\u0442\u0440\u0438\u0431\u0443\u0442\u0430xml \u0442\u0438\u043F\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fjson \u0442\u0438\u043F\u043A\u0430\u043D\u043E\u043D\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043Exml \u0442\u0438\u043F\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044Bxs \u0442\u0438\u043F\u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438xml \u0442\u0438\u043F\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430domxpath \u0442\u0438\u043F\u0443\u0437\u043B\u0430dom \u0442\u0438\u043F\u0443\u0437\u043B\u0430xml \u0444\u043E\u0440\u043C\u0430xml \u0444\u043E\u0440\u043C\u0430\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u044Fxs \u0444\u043E\u0440\u043C\u0430\u0442\u0434\u0430\u0442\u044Bjson \u044D\u043A\u0440\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435\u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432json ", B = "\u0432\u0438\u0434\u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0441\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0432\u043B\u043E\u0436\u0435\u043D\u043D\u044B\u0445\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0438\u0442\u043E\u0433\u043E\u0432\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u043B\u0435\u0439\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043F\u043E\u043B\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u043E\u0432\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0440\u0435\u0441\u0443\u0440\u0441\u043E\u0432\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0431\u0443\u0445\u0433\u0430\u043B\u0442\u0435\u0440\u0441\u043A\u043E\u0433\u043E\u043E\u0441\u0442\u0430\u0442\u043A\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0432\u044B\u0432\u043E\u0434\u0430\u0442\u0435\u043A\u0441\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0433\u0440\u0443\u043F\u043F\u044B\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432\u043E\u0442\u0431\u043E\u0440\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0434\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0430\u043F\u043E\u043B\u0435\u0439\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043C\u0430\u043A\u0435\u0442\u0430\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043C\u0430\u043A\u0435\u0442\u0430\u043E\u0431\u043B\u0430\u0441\u0442\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043E\u0441\u0442\u0430\u0442\u043A\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0440\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u044F\u0442\u0435\u043A\u0441\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u0441\u0432\u044F\u0437\u0438\u043D\u0430\u0431\u043E\u0440\u043E\u0432\u0434\u0430\u043D\u043D\u044B\u0445\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043B\u0435\u0433\u0435\u043D\u0434\u044B\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u044B\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u044F\u043E\u0442\u0431\u043E\u0440\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u043F\u043E\u0441\u043E\u0431\u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0435\u0436\u0438\u043C\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0430\u0432\u0442\u043E\u043F\u043E\u0437\u0438\u0446\u0438\u044F\u0440\u0435\u0441\u0443\u0440\u0441\u043E\u0432\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0440\u0435\u0441\u0443\u0440\u0441\u043E\u0432\u0432\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0435\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0444\u0438\u043A\u0441\u0430\u0446\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0443\u0441\u043B\u043E\u0432\u043D\u043E\u0433\u043E\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 ", $ = "\u0432\u0430\u0436\u043D\u043E\u0441\u0442\u044C\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u0442\u0435\u043A\u0441\u0442\u0430\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0441\u043F\u043E\u0441\u043E\u0431\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0432\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0441\u043F\u043E\u0441\u043E\u0431\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u043D\u0435ascii\u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0442\u0438\u043F\u0442\u0435\u043A\u0441\u0442\u0430\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u043F\u0440\u043E\u0442\u043E\u043A\u043E\u043B\u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u044B \u0441\u0442\u0430\u0442\u0443\u0441\u0440\u0430\u0437\u0431\u043E\u0440\u0430\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0433\u043E\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F ", X = "\u0440\u0435\u0436\u0438\u043C\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u0438\u0437\u0430\u043F\u0438\u0441\u0438\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0441\u0442\u0430\u0442\u0443\u0441\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u0438\u0437\u0430\u043F\u0438\u0441\u0438\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0443\u0440\u043E\u0432\u0435\u043D\u044C\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 ", ae = "\u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0432\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0440\u0435\u0436\u0438\u043C\u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0432\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0440\u0435\u0436\u0438\u043C\u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u0430\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0442\u0438\u043F\u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0432\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 ", oe = "\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u043A\u0430\u0438\u043C\u0435\u043D\u0444\u0430\u0439\u043B\u043E\u0432\u0432zip\u0444\u0430\u0439\u043B\u0435 \u043C\u0435\u0442\u043E\u0434\u0441\u0436\u0430\u0442\u0438\u044Fzip \u043C\u0435\u0442\u043E\u0434\u0448\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u044Fzip \u0440\u0435\u0436\u0438\u043C\u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F\u043F\u0443\u0442\u0435\u0439\u0444\u0430\u0439\u043B\u043E\u0432zip \u0440\u0435\u0436\u0438\u043C\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438\u043F\u043E\u0434\u043A\u0430\u0442\u0430\u043B\u043E\u0433\u043E\u0432zip \u0440\u0435\u0436\u0438\u043C\u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F\u043F\u0443\u0442\u0435\u0439zip \u0443\u0440\u043E\u0432\u0435\u043D\u044C\u0441\u0436\u0430\u0442\u0438\u044Fzip ", pe = "\u0437\u0432\u0443\u043A\u043E\u0432\u043E\u0435\u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u0435 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u0430\u043A\u0441\u0442\u0440\u043E\u043A\u0435 \u043F\u043E\u0437\u0438\u0446\u0438\u044F\u0432\u043F\u043E\u0442\u043E\u043A\u0435 \u043F\u043E\u0440\u044F\u0434\u043E\u043A\u0431\u0430\u0439\u0442\u043E\u0432 \u0440\u0435\u0436\u0438\u043C\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0435\u0436\u0438\u043C\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u043E\u0439\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u0435\u0440\u0432\u0438\u0441\u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u044B\u0445\u043F\u043E\u043A\u0443\u043F\u043E\u043A \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435\u0444\u043E\u043D\u043E\u0432\u043E\u0433\u043E\u0437\u0430\u0434\u0430\u043D\u0438\u044F \u0442\u0438\u043F\u043F\u043E\u0434\u043F\u0438\u0441\u0447\u0438\u043A\u0430\u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u043C\u044B\u0445\u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0437\u0430\u0449\u0438\u0449\u0435\u043D\u043D\u043E\u0433\u043E\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044Fftp ", Se = "\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u043E\u0440\u044F\u0434\u043A\u0430\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u0434\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F\u043F\u0435\u0440\u0438\u043E\u0434\u0430\u043C\u0438\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u043A\u043E\u043D\u0442\u0440\u043E\u043B\u044C\u043D\u043E\u0439\u0442\u043E\u0447\u043A\u0438\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u043E\u0431\u044A\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0430\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E\u0439\u0442\u0430\u0431\u043B\u0438\u0446\u044B\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0442\u0438\u043F\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F\u0441\u0445\u0435\u043C\u044B\u0437\u0430\u043F\u0440\u043E\u0441\u0430 ", Ve = "http\u043C\u0435\u0442\u043E\u0434 \u0430\u0432\u0442\u043E\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0430\u0432\u0442\u043E\u043F\u0440\u0435\u0444\u0438\u043A\u0441\u043D\u043E\u043C\u0435\u0440\u0430\u0437\u0430\u0434\u0430\u0447\u0438 \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u043E\u0433\u043E\u044F\u0437\u044B\u043A\u0430 \u0432\u0438\u0434\u0438\u0435\u0440\u0430\u0440\u0445\u0438\u0438 \u0432\u0438\u0434\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u043D\u0430\u043A\u043E\u043F\u043B\u0435\u043D\u0438\u044F \u0432\u0438\u0434\u0442\u0430\u0431\u043B\u0438\u0446\u044B\u0432\u043D\u0435\u0448\u043D\u0435\u0433\u043E\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0437\u0430\u043F\u0438\u0441\u044C\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0439\u043F\u0440\u0438\u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0438 \u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435\u043F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0435\u0439 \u0438\u043D\u0434\u0435\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0431\u0430\u0437\u044B\u043F\u043B\u0430\u043D\u0430\u0432\u0438\u0434\u043E\u0432\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E\u0432\u044B\u0431\u043E\u0440\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043F\u043E\u0434\u0447\u0438\u043D\u0435\u043D\u0438\u044F \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u043E\u0433\u043E\u043F\u043E\u0438\u0441\u043A\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0430\u0437\u0434\u0435\u043B\u044F\u0435\u043C\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0435\u0440\u0435\u0434\u0430\u0447\u0438 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u043F\u0435\u0440\u0430\u0442\u0438\u0432\u043D\u043E\u0435\u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0432\u0438\u0434\u0430\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0432\u0438\u0434\u0430\u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043A\u0438 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0437\u0430\u0434\u0430\u0447\u0438 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u043B\u0430\u043D\u0430\u043E\u0431\u043C\u0435\u043D\u0430 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0441\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A\u0430 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0435\u043F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0441\u0447\u0435\u0442\u0430 \u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0435\u043D\u0438\u0435\u0433\u0440\u0430\u043D\u0438\u0446\u044B\u043F\u0440\u0438\u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0438 \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u043D\u043E\u0441\u0442\u044C\u043D\u043E\u043C\u0435\u0440\u0430\u0431\u0438\u0437\u043D\u0435\u0441\u043F\u0440\u043E\u0446\u0435\u0441\u0441\u0430 \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u043D\u043E\u0441\u0442\u044C\u043D\u043E\u043C\u0435\u0440\u0430\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u043D\u043E\u0441\u0442\u044C\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u043F\u0435\u0440\u0438\u043E\u0434\u0438\u0447\u043D\u043E\u0441\u0442\u044C\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0441\u0432\u0435\u0434\u0435\u043D\u0438\u0439 \u043F\u043E\u0432\u0442\u043E\u0440\u043D\u043E\u0435\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u043C\u044B\u0445\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0439\u043F\u043E\u0438\u0441\u043A\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435\u043F\u043E\u0441\u0442\u0440\u043E\u043A\u0435 \u043F\u0440\u0438\u043D\u0430\u0434\u043B\u0435\u0436\u043D\u043E\u0441\u0442\u044C\u043E\u0431\u044A\u0435\u043A\u0442\u0430 \u043F\u0440\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435 \u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0430\u0443\u0442\u0435\u043D\u0442\u0438\u0444\u0438\u043A\u0430\u0446\u0438\u0438\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0439\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438\u043E\u0431\u0449\u0435\u0433\u043E\u0440\u0435\u043A\u0432\u0438\u0437\u0438\u0442\u0430 \u0440\u0435\u0436\u0438\u043C\u0430\u0432\u0442\u043E\u043D\u0443\u043C\u0435\u0440\u0430\u0446\u0438\u0438\u043E\u0431\u044A\u0435\u043A\u0442\u043E\u0432 \u0440\u0435\u0436\u0438\u043C\u0437\u0430\u043F\u0438\u0441\u0438\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430 \u0440\u0435\u0436\u0438\u043C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u043C\u043E\u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u0438 \u0440\u0435\u0436\u0438\u043C\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u0438\u043D\u0445\u0440\u043E\u043D\u043D\u044B\u0445\u0432\u044B\u0437\u043E\u0432\u043E\u0432\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0439\u043F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u044B\u0438\u0432\u043D\u0435\u0448\u043D\u0438\u0445\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442 \u0440\u0435\u0436\u0438\u043C\u043F\u043E\u0432\u0442\u043E\u0440\u043D\u043E\u0433\u043E\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u0435\u0430\u043D\u0441\u043E\u0432 \u0440\u0435\u0436\u0438\u043C\u043F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u044F\u0434\u0430\u043D\u043D\u044B\u0445\u0432\u044B\u0431\u043E\u0440\u0430\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435\u043F\u043E\u0441\u0442\u0440\u043E\u043A\u0435 \u0440\u0435\u0436\u0438\u043C\u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u0438 \u0440\u0435\u0436\u0438\u043C\u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u0438\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430 \u0440\u0435\u0436\u0438\u043C\u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u043E\u0439\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E \u0441\u0435\u0440\u0438\u0438\u043A\u043E\u0434\u043E\u0432\u043F\u043B\u0430\u043D\u0430\u0432\u0438\u0434\u043E\u0432\u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043A \u0441\u0435\u0440\u0438\u0438\u043A\u043E\u0434\u043E\u0432\u043F\u043B\u0430\u043D\u0430\u0441\u0447\u0435\u0442\u043E\u0432 \u0441\u0435\u0440\u0438\u0438\u043A\u043E\u0434\u043E\u0432\u0441\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A\u0430 \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u0435\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435 \u0441\u043F\u043E\u0441\u043E\u0431\u0432\u044B\u0431\u043E\u0440\u0430 \u0441\u043F\u043E\u0441\u043E\u0431\u043F\u043E\u0438\u0441\u043A\u0430\u0441\u0442\u0440\u043E\u043A\u0438\u043F\u0440\u0438\u0432\u0432\u043E\u0434\u0435\u043F\u043E\u0441\u0442\u0440\u043E\u043A\u0435 \u0441\u043F\u043E\u0441\u043E\u0431\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u0442\u0438\u043F\u0434\u0430\u043D\u043D\u044B\u0445\u0442\u0430\u0431\u043B\u0438\u0446\u044B\u0432\u043D\u0435\u0448\u043D\u0435\u0433\u043E\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0438\u043F\u043A\u043E\u0434\u0430\u043F\u043B\u0430\u043D\u0430\u0432\u0438\u0434\u043E\u0432\u0440\u0430\u0441\u0447\u0435\u0442\u0430 \u0442\u0438\u043F\u043A\u043E\u0434\u0430\u0441\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A\u0430 \u0442\u0438\u043F\u043C\u0430\u043A\u0435\u0442\u0430 \u0442\u0438\u043F\u043D\u043E\u043C\u0435\u0440\u0430\u0431\u0438\u0437\u043D\u0435\u0441\u043F\u0440\u043E\u0446\u0435\u0441\u0441\u0430 \u0442\u0438\u043F\u043D\u043E\u043C\u0435\u0440\u0430\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430 \u0442\u0438\u043F\u043D\u043E\u043C\u0435\u0440\u0430\u0437\u0430\u0434\u0430\u0447\u0438 \u0442\u0438\u043F\u0444\u043E\u0440\u043C\u044B \u0443\u0434\u0430\u043B\u0435\u043D\u0438\u0435\u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0439 ", ct = "\u0432\u0430\u0436\u043D\u043E\u0441\u0442\u044C\u043F\u0440\u043E\u0431\u043B\u0435\u043C\u044B\u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u044F\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438 \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0430\u0444\u043E\u0440\u043C\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0433\u043E\u0448\u0440\u0438\u0444\u0442\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u043F\u0435\u0440\u0438\u043E\u0434\u0430 \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0439\u0434\u0430\u0442\u044B\u043D\u0430\u0447\u0430\u043B\u0430 \u0432\u0438\u0434\u0433\u0440\u0430\u043D\u0438\u0446\u044B \u0432\u0438\u0434\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0438 \u0432\u0438\u0434\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u043E\u0433\u043E\u043F\u043E\u0438\u0441\u043A\u0430 \u0432\u0438\u0434\u0440\u0430\u043C\u043A\u0438 \u0432\u0438\u0434\u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u044F \u0432\u0438\u0434\u0446\u0432\u0435\u0442\u0430 \u0432\u0438\u0434\u0447\u0438\u0441\u043B\u043E\u0432\u043E\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0432\u0438\u0434\u0448\u0440\u0438\u0444\u0442\u0430 \u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u0430\u044F\u0434\u043B\u0438\u043D\u0430 \u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0439\u0437\u043D\u0430\u043A \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435byteordermark \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043C\u0435\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0445\u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u043E\u0433\u043E\u043F\u043E\u0438\u0441\u043A\u0430 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0439\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438 \u043A\u043B\u0430\u0432\u0438\u0448\u0430 \u043A\u043E\u0434\u0432\u043E\u0437\u0432\u0440\u0430\u0442\u0430\u0434\u0438\u0430\u043B\u043E\u0433\u0430 \u043A\u043E\u0434\u0438\u0440\u043E\u0432\u043A\u0430xbase \u043A\u043E\u0434\u0438\u0440\u043E\u0432\u043A\u0430\u0442\u0435\u043A\u0441\u0442\u0430 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u043E\u0438\u0441\u043A\u0430 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435\u0441\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u043A\u0438 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0435\u0434\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u0438\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043F\u0430\u043D\u0435\u043B\u0438\u0440\u0430\u0437\u0434\u0435\u043B\u043E\u0432 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430\u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u0434\u0438\u0430\u043B\u043E\u0433\u0430\u0432\u043E\u043F\u0440\u043E\u0441 \u0440\u0435\u0436\u0438\u043C\u0437\u0430\u043F\u0443\u0441\u043A\u0430\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F\u0444\u043E\u0440\u043C\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0440\u0435\u0436\u0438\u043C\u043F\u043E\u043B\u043D\u043E\u0442\u0435\u043A\u0441\u0442\u043E\u0432\u043E\u0433\u043E\u043F\u043E\u0438\u0441\u043A\u0430 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C\u043A\u043B\u0438\u0435\u043D\u0442\u0441\u043A\u043E\u0433\u043E\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u044F \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435\u0432\u043D\u0435\u0448\u043D\u0435\u0433\u043E\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438\u0431\u0430\u0437\u044B\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u043F\u043E\u0441\u043E\u0431\u0432\u044B\u0431\u043E\u0440\u0430\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u0430windows \u0441\u043F\u043E\u0441\u043E\u0431\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u0442\u0440\u043E\u043A\u0438 \u0441\u0442\u0430\u0442\u0443\u0441\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0442\u0438\u043F\u0432\u043D\u0435\u0448\u043D\u0435\u0439\u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B \u0442\u0438\u043F\u043F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u044B \u0442\u0438\u043F\u043F\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u044F\u043A\u043B\u0430\u0432\u0438\u0448\u0438enter \u0442\u0438\u043F\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u0438\u043E\u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438\u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438\u0431\u0430\u0437\u044B\u0434\u0430\u043D\u043D\u044B\u0445 \u0443\u0440\u043E\u0432\u0435\u043D\u044C\u0438\u0437\u043E\u043B\u044F\u0446\u0438\u0438\u0442\u0440\u0430\u043D\u0437\u0430\u043A\u0446\u0438\u0439 \u0445\u0435\u0448\u0444\u0443\u043D\u043A\u0446\u0438\u044F \u0447\u0430\u0441\u0442\u0438\u0434\u0430\u0442\u044B", re = Q + h + v + g + y + S + x + C + M + w + H + V + q + B + $ + X + ae + oe + pe + Se + Ve + ct, Ae = "com\u043E\u0431\u044A\u0435\u043A\u0442 ftp\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 http\u0437\u0430\u043F\u0440\u043E\u0441 http\u0441\u0435\u0440\u0432\u0438\u0441\u043E\u0442\u0432\u0435\u0442 http\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 ws\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044F ws\u043F\u0440\u043E\u043A\u0441\u0438 xbase \u0430\u043D\u0430\u043B\u0438\u0437\u0434\u0430\u043D\u043D\u044B\u0445 \u0430\u043D\u043D\u043E\u0442\u0430\u0446\u0438\u044Fxs \u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u0431\u0443\u0444\u0435\u0440\u0434\u0432\u043E\u0438\u0447\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435xs \u0432\u044B\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0433\u0435\u043D\u0435\u0440\u0430\u0442\u043E\u0440\u0441\u043B\u0443\u0447\u0430\u0439\u043D\u044B\u0445\u0447\u0438\u0441\u0435\u043B \u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u0430\u044F\u0441\u0445\u0435\u043C\u0430 \u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u0438\u0435\u043A\u043E\u043E\u0440\u0434\u0438\u043D\u0430\u0442\u044B \u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u0430\u044F\u0441\u0445\u0435\u043C\u0430 \u0433\u0440\u0443\u043F\u043F\u0430\u043C\u043E\u0434\u0435\u043B\u0438xs \u0434\u0430\u043D\u043D\u044B\u0435\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0434\u0432\u043E\u0438\u0447\u043D\u044B\u0435\u0434\u0430\u043D\u043D\u044B\u0435 \u0434\u0435\u043D\u0434\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0430 \u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0430 \u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0430\u0433\u0430\u043D\u0442\u0430 \u0434\u0438\u0430\u043B\u043E\u0433\u0432\u044B\u0431\u043E\u0440\u0430\u0444\u0430\u0439\u043B\u0430 \u0434\u0438\u0430\u043B\u043E\u0433\u0432\u044B\u0431\u043E\u0440\u0430\u0446\u0432\u0435\u0442\u0430 \u0434\u0438\u0430\u043B\u043E\u0433\u0432\u044B\u0431\u043E\u0440\u0430\u0448\u0440\u0438\u0444\u0442\u0430 \u0434\u0438\u0430\u043B\u043E\u0433\u0440\u0430\u0441\u043F\u0438\u0441\u0430\u043D\u0438\u044F\u0440\u0435\u0433\u043B\u0430\u043C\u0435\u043D\u0442\u043D\u043E\u0433\u043E\u0437\u0430\u0434\u0430\u043D\u0438\u044F \u0434\u0438\u0430\u043B\u043E\u0433\u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0433\u043E\u043F\u0435\u0440\u0438\u043E\u0434\u0430 \u0434\u0438\u0430\u043F\u0430\u0437\u043E\u043D \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442dom \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442html \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430\u0446\u0438\u044Fxs \u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u043C\u043E\u0435\u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u0435 \u0437\u0430\u043F\u0438\u0441\u044Cdom \u0437\u0430\u043F\u0438\u0441\u044Cfastinfoset \u0437\u0430\u043F\u0438\u0441\u044Chtml \u0437\u0430\u043F\u0438\u0441\u044Cjson \u0437\u0430\u043F\u0438\u0441\u044Cxml \u0437\u0430\u043F\u0438\u0441\u044Czip\u0444\u0430\u0439\u043B\u0430 \u0437\u0430\u043F\u0438\u0441\u044C\u0434\u0430\u043D\u043D\u044B\u0445 \u0437\u0430\u043F\u0438\u0441\u044C\u0442\u0435\u043A\u0441\u0442\u0430 \u0437\u0430\u043F\u0438\u0441\u044C\u0443\u0437\u043B\u043E\u0432dom \u0437\u0430\u043F\u0440\u043E\u0441 \u0437\u0430\u0449\u0438\u0449\u0435\u043D\u043D\u043E\u0435\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435openssl \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F\u043F\u043E\u043B\u0435\u0439\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0438\u0437\u0432\u043B\u0435\u0447\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430 \u0438\u043C\u043F\u043E\u0440\u0442xs \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u0430 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0435\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u043E\u0447\u0442\u043E\u0432\u044B\u0439\u043F\u0440\u043E\u0444\u0438\u043B\u044C \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u043F\u0440\u043E\u043A\u0441\u0438 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F\u0434\u043B\u044F\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044Fxs \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0430\u0442\u0440\u0438\u0431\u0443\u0442\u0430xs \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0445\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0438\u0442\u0435\u0440\u0430\u0442\u043E\u0440\u0443\u0437\u043B\u043E\u0432dom \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 \u043A\u0432\u0430\u043B\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440\u044B\u0434\u0430\u0442\u044B \u043A\u0432\u0430\u043B\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440\u044B\u0434\u0432\u043E\u0438\u0447\u043D\u044B\u0445\u0434\u0430\u043D\u043D\u044B\u0445 \u043A\u0432\u0430\u043B\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440\u044B\u0441\u0442\u0440\u043E\u043A\u0438 \u043A\u0432\u0430\u043B\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440\u044B\u0447\u0438\u0441\u043B\u0430 \u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u0449\u0438\u043A\u043C\u0430\u043A\u0435\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u0449\u0438\u043A\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440\u043C\u0430\u043A\u0435\u0442\u0430\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440\u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0442\u043E\u0440\u0444\u043E\u0440\u043C\u0430\u0442\u043D\u043E\u0439\u0441\u0442\u0440\u043E\u043A\u0438 \u043B\u0438\u043D\u0438\u044F \u043C\u0430\u043A\u0435\u0442\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043C\u0430\u043A\u0435\u0442\u043E\u0431\u043B\u0430\u0441\u0442\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043C\u0430\u043A\u0435\u0442\u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u044F\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043C\u0430\u0441\u043A\u0430xs \u043C\u0435\u043D\u0435\u0434\u0436\u0435\u0440\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u043D\u0430\u0431\u043E\u0440\u0441\u0445\u0435\u043Cxml \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438\u0441\u0435\u0440\u0438\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438json \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u043A\u0430\u0440\u0442\u0438\u043D\u043E\u043A \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u0431\u0445\u043E\u0434\u0434\u0435\u0440\u0435\u0432\u0430dom \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0435\u0430\u0442\u0440\u0438\u0431\u0443\u0442\u0430xs \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0435\u043D\u043E\u0442\u0430\u0446\u0438\u0438xs \u043E\u0431\u044A\u044F\u0432\u043B\u0435\u043D\u0438\u0435\u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430xs \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u0434\u043E\u0441\u0442\u0443\u043F\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u044F\u0441\u043E\u0431\u044B\u0442\u0438\u044F\u043E\u0442\u043A\u0430\u0437\u0432\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u0436\u0443\u0440\u043D\u0430\u043B\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438\u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u043A\u0438\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u043F\u0435\u0440\u0435\u0434\u0430\u0432\u0430\u0435\u043C\u043E\u0433\u043E\u0444\u0430\u0439\u043B\u0430 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u0442\u0438\u043F\u043E\u0432 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0433\u0440\u0443\u043F\u043F\u044B\u0430\u0442\u0440\u0438\u0431\u0443\u0442\u043E\u0432xs \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0433\u0440\u0443\u043F\u043F\u044B\u043C\u043E\u0434\u0435\u043B\u0438xs \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u044F\u0438\u0434\u0435\u043D\u0442\u0438\u0447\u043D\u043E\u0441\u0442\u0438xs \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u043F\u0440\u043E\u0441\u0442\u043E\u0433\u043E\u0442\u0438\u043F\u0430xs \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0441\u043E\u0441\u0442\u0430\u0432\u043D\u043E\u0433\u043E\u0442\u0438\u043F\u0430xs \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435\u0442\u0438\u043F\u0430\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430dom \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044Fxpathxs \u043E\u0442\u0431\u043E\u0440\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u0430\u043A\u0435\u0442\u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0430\u0435\u043C\u044B\u0445\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u043E\u0432 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0432\u044B\u0431\u043E\u0440\u0430 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0437\u0430\u043F\u0438\u0441\u0438json \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0437\u0430\u043F\u0438\u0441\u0438xml \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B\u0447\u0442\u0435\u043D\u0438\u044Fxml \u043F\u0435\u0440\u0435\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435xs \u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0449\u0438\u043A \u043F\u043E\u043B\u0435\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u043B\u0435\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044Cdom \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044C\u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044C\u043E\u0442\u0447\u0435\u0442\u0430 \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044C\u043E\u0442\u0447\u0435\u0442\u0430\u0430\u043D\u0430\u043B\u0438\u0437\u0430\u0434\u0430\u043D\u043D\u044B\u0445 \u043F\u043E\u0441\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044C\u0441\u0445\u0435\u043Cxml \u043F\u043E\u0442\u043E\u043A \u043F\u043E\u0442\u043E\u043A\u0432\u043F\u0430\u043C\u044F\u0442\u0438 \u043F\u043E\u0447\u0442\u0430 \u043F\u043E\u0447\u0442\u043E\u0432\u043E\u0435\u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u043E\u0431\u0440\u0430\u0437\u043E\u0432\u0430\u043D\u0438\u0435xsl \u043F\u0440\u0435\u043E\u0431\u0440\u0430\u0437\u043E\u0432\u0430\u043D\u0438\u0435\u043A\u043A\u0430\u043D\u043E\u043D\u0438\u0447\u0435\u0441\u043A\u043E\u043C\u0443xml \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u043E\u0440\u0432\u044B\u0432\u043E\u0434\u0430\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445\u0432\u043A\u043E\u043B\u043B\u0435\u043A\u0446\u0438\u044E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u043E\u0440\u0432\u044B\u0432\u043E\u0434\u0430\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445\u0432\u0442\u0430\u0431\u043B\u0438\u0447\u043D\u044B\u0439\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442 \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u043E\u0440\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0440\u0430\u0437\u044B\u043C\u0435\u043D\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0438\u043C\u0435\u043Ddom \u0440\u0430\u043C\u043A\u0430 \u0440\u0430\u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u0440\u0435\u0433\u043B\u0430\u043C\u0435\u043D\u0442\u043D\u043E\u0433\u043E\u0437\u0430\u0434\u0430\u043D\u0438\u044F \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u043D\u043E\u0435\u0438\u043C\u044Fxml \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0447\u0442\u0435\u043D\u0438\u044F\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u0432\u043E\u0434\u043D\u0430\u044F\u0434\u0438\u0430\u0433\u0440\u0430\u043C\u043C\u0430 \u0441\u0432\u044F\u0437\u044C\u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0430\u0432\u044B\u0431\u043E\u0440\u0430 \u0441\u0432\u044F\u0437\u044C\u043F\u043E\u0442\u0438\u043F\u0443 \u0441\u0432\u044F\u0437\u044C\u043F\u043E\u0442\u0438\u043F\u0443\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u0435\u0440\u0438\u0430\u043B\u0438\u0437\u0430\u0442\u043E\u0440xdto \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043A\u043B\u0438\u0435\u043D\u0442\u0430windows \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043A\u043B\u0438\u0435\u043D\u0442\u0430\u0444\u0430\u0439\u043B \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043A\u0440\u0438\u043F\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u044B\u0443\u0434\u043E\u0441\u0442\u043E\u0432\u0435\u0440\u044F\u044E\u0449\u0438\u0445\u0446\u0435\u043D\u0442\u0440\u043E\u0432windows \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u044B\u0443\u0434\u043E\u0441\u0442\u043E\u0432\u0435\u0440\u044F\u044E\u0449\u0438\u0445\u0446\u0435\u043D\u0442\u0440\u043E\u0432\u0444\u0430\u0439\u043B \u0441\u0436\u0430\u0442\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445 \u0441\u0438\u0441\u0442\u0435\u043C\u043D\u0430\u044F\u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044E \u0441\u043E\u0447\u0435\u0442\u0430\u043D\u0438\u0435\u043A\u043B\u0430\u0432\u0438\u0448 \u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u0430\u044F\u0434\u0430\u0442\u0430\u043D\u0430\u0447\u0430\u043B\u0430 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0439\u043F\u0435\u0440\u0438\u043E\u0434 \u0441\u0445\u0435\u043C\u0430xml \u0441\u0445\u0435\u043C\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 \u0442\u0430\u0431\u043B\u0438\u0447\u043D\u044B\u0439\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442 \u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0439\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442 \u0442\u0435\u0441\u0442\u0438\u0440\u0443\u0435\u043C\u043E\u0435\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0442\u0438\u043F\u0434\u0430\u043D\u043D\u044B\u0445xml \u0443\u043D\u0438\u043A\u0430\u043B\u044C\u043D\u044B\u0439\u0438\u0434\u0435\u043D\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u043E\u0440 \u0444\u0430\u0431\u0440\u0438\u043A\u0430xdto \u0444\u0430\u0439\u043B \u0444\u0430\u0439\u043B\u043E\u0432\u044B\u0439\u043F\u043E\u0442\u043E\u043A \u0444\u0430\u0441\u0435\u0442\u0434\u043B\u0438\u043D\u044Bxs \u0444\u0430\u0441\u0435\u0442\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u0430\u0440\u0430\u0437\u0440\u044F\u0434\u043E\u0432\u0434\u0440\u043E\u0431\u043D\u043E\u0439\u0447\u0430\u0441\u0442\u0438xs \u0444\u0430\u0441\u0435\u0442\u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0433\u043E\u0432\u043A\u043B\u044E\u0447\u0430\u044E\u0449\u0435\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fxs \u0444\u0430\u0441\u0435\u0442\u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0433\u043E\u0438\u0441\u043A\u043B\u044E\u0447\u0430\u044E\u0449\u0435\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fxs \u0444\u0430\u0441\u0435\u0442\u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0439\u0434\u043B\u0438\u043D\u044Bxs \u0444\u0430\u0441\u0435\u0442\u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0433\u043E\u0432\u043A\u043B\u044E\u0447\u0430\u044E\u0449\u0435\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fxs \u0444\u0430\u0441\u0435\u0442\u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0433\u043E\u0438\u0441\u043A\u043B\u044E\u0447\u0430\u044E\u0449\u0435\u0433\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044Fxs \u0444\u0430\u0441\u0435\u0442\u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0439\u0434\u043B\u0438\u043D\u044Bxs \u0444\u0430\u0441\u0435\u0442\u043E\u0431\u0440\u0430\u0437\u0446\u0430xs \u0444\u0430\u0441\u0435\u0442\u043E\u0431\u0449\u0435\u0433\u043E\u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u0430\u0440\u0430\u0437\u0440\u044F\u0434\u043E\u0432xs \u0444\u0430\u0441\u0435\u0442\u043F\u0435\u0440\u0435\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u044Fxs \u0444\u0430\u0441\u0435\u0442\u043F\u0440\u043E\u0431\u0435\u043B\u044C\u043D\u044B\u0445\u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432xs \u0444\u0438\u043B\u044C\u0442\u0440\u0443\u0437\u043B\u043E\u0432dom \u0444\u043E\u0440\u043C\u0430\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F\u0441\u0442\u0440\u043E\u043A\u0430 \u0444\u043E\u0440\u043C\u0430\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442 \u0444\u0440\u0430\u0433\u043C\u0435\u043D\u0442xs \u0445\u0435\u0448\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0446\u0432\u0435\u0442 \u0447\u0442\u0435\u043D\u0438\u0435fastinfoset \u0447\u0442\u0435\u043D\u0438\u0435html \u0447\u0442\u0435\u043D\u0438\u0435json \u0447\u0442\u0435\u043D\u0438\u0435xml \u0447\u0442\u0435\u043D\u0438\u0435zip\u0444\u0430\u0439\u043B\u0430 \u0447\u0442\u0435\u043D\u0438\u0435\u0434\u0430\u043D\u043D\u044B\u0445 \u0447\u0442\u0435\u043D\u0438\u0435\u0442\u0435\u043A\u0441\u0442\u0430 \u0447\u0442\u0435\u043D\u0438\u0435\u0443\u0437\u043B\u043E\u0432dom \u0448\u0440\u0438\u0444\u0442 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0438\u0434\u0430\u043D\u043D\u044B\u0445 " + "comsafearray \u0434\u0435\u0440\u0435\u0432\u043E\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u043C\u0430\u0441\u0441\u0438\u0432 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u0441\u043F\u0438\u0441\u043E\u043A\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430 \u0442\u0430\u0431\u043B\u0438\u0446\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u043E\u0435\u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0438\u0435 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\u043C\u0430\u0441\u0441\u0438\u0432 ", Ue = "null \u0438\u0441\u0442\u0438\u043D\u0430 \u043B\u043E\u0436\u044C \u043D\u0435\u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043E", Ce = t.inherit(t.NUMBER_MODE), Ie = {
       className: "string",
       begin: '"|\\|',
       end: '"|$',
@@ -60340,7 +60340,7 @@ function kte() {
       "weak_ptr",
       "wstring",
       "wstring_view"
-    ], L = [
+    ], S = [
       "abort",
       "abs",
       "acos",
@@ -60457,7 +60457,7 @@ function kte() {
       className: "function.dispatch",
       relevance: 0,
       keywords: {
-        _hint: L
+        _hint: S
       },
       begin: n.concat(
         /\b/,
@@ -62338,7 +62338,7 @@ function jte() {
     ], g = [
       "true",
       "false"
-    ], y = { match: /(\/[a-z._-]+)+/ }, L = [
+    ], y = { match: /(\/[a-z._-]+)+/ }, S = [
       "break",
       "cd",
       "continue",
@@ -62563,7 +62563,7 @@ function jte() {
         keyword: v,
         literal: g,
         built_in: [
-          ...L,
+          ...S,
           ...x,
           "set",
           "shopt",
@@ -63043,7 +63043,7 @@ function Kte() {
       t.C_BLOCK_COMMENT_MODE,
       d,
       c
-    ], L = {
+    ], S = {
       variants: [
         {
           begin: /=/,
@@ -63133,7 +63133,7 @@ function Kte() {
       disableAutodetect: !0,
       illegal: "</",
       contains: [].concat(
-        L,
+        S,
         x,
         y,
         [
@@ -63649,7 +63649,7 @@ function r1e() {
       begin: n,
       relevance: 0,
       starts: g
-    }, L = [
+    }, S = [
       d,
       v,
       l,
@@ -63676,13 +63676,13 @@ function r1e() {
           excludeEnd: !0,
           endsParent: !0
         }
-      ].concat(L)
+      ].concat(S)
     };
     return v.contains = [
       x,
       y,
       g
-    ], g.contains = L, Q.contains = L, {
+    ], g.contains = S, Q.contains = S, {
       name: "Clojure",
       aliases: [
         "clj",
@@ -63990,7 +63990,7 @@ function a1e() {
       }
     ];
     h.contains = v;
-    const g = s.inherit(s.TITLE_MODE, { begin: Q }), y = "(\\(.*\\)\\s*)?\\B[-=]>", L = {
+    const g = s.inherit(s.TITLE_MODE, { begin: Q }), y = "(\\(.*\\)\\s*)?\\B[-=]>", S = {
       className: "params",
       begin: "\\([^\\(]",
       returnBegin: !0,
@@ -64041,7 +64041,7 @@ function a1e() {
           returnBegin: !0,
           contains: [
             g,
-            L
+            S
           ]
         },
         {
@@ -64053,7 +64053,7 @@ function a1e() {
               begin: y,
               end: "[-=]>",
               returnBegin: !0,
-              contains: [L]
+              contains: [S]
             }
           ]
         },
@@ -65220,11 +65220,11 @@ function c1e() {
       ],
       keywords: s
     };
-    function d(y, L) {
+    function d(y, S) {
       const x = [
         {
           begin: y,
-          end: L
+          end: S
         }
       ];
       return x[0].contains = x, x;
@@ -65699,7 +65699,7 @@ function d1e() {
       d,
       t.APOS_STRING_MODE,
       t.QUOTE_STRING_MODE
-    ] }, L = {
+    ] }, S = {
       begin: "<",
       end: ">",
       contains: [
@@ -65760,7 +65760,7 @@ function d1e() {
           contains: [
             { beginKeywords: "where class" },
             l,
-            L,
+            S,
             t.C_LINE_COMMENT_MODE,
             t.C_BLOCK_COMMENT_MODE
           ]
@@ -65783,7 +65783,7 @@ function d1e() {
           illegal: /[^\s:]/,
           contains: [
             l,
-            L,
+            S,
             t.C_LINE_COMMENT_MODE,
             t.C_BLOCK_COMMENT_MODE
           ]
@@ -65823,7 +65823,7 @@ function d1e() {
               returnBegin: !0,
               contains: [
                 t.TITLE_MODE,
-                L
+                S
               ],
               relevance: 0
             },
@@ -66828,7 +66828,7 @@ function Q1e() {
         relevance: 0
       }],
       end: '"[cwd]?'
-    }, L = {
+    }, S = {
       className: "string",
       begin: '[rq]"',
       end: '"[cwd]?',
@@ -66875,7 +66875,7 @@ function Q1e() {
         q,
         C,
         y,
-        L,
+        S,
         x,
         M,
         h,
@@ -68418,7 +68418,7 @@ function C1e() {
           end: /"/
         }
       ]
-    }, L = {
+    }, S = {
       className: "function",
       beginKeywords: "def defp defmacro defmacrop",
       end: /\B\b/,
@@ -68428,7 +68428,7 @@ function C1e() {
           endsParent: !0
         })
       ]
-    }, x = t.inherit(L, {
+    }, x = t.inherit(S, {
       className: "class",
       beginKeywords: "defimpl defmodule defprotocol defrecord",
       end: /\bdo\b|$|;/
@@ -68439,7 +68439,7 @@ function C1e() {
       h,
       t.HASH_COMMENT_MODE,
       x,
-      L,
+      S,
       { begin: "::" },
       {
         className: "symbol",
@@ -69190,7 +69190,7 @@ function w1e() {
       "-spec",
       "-on_load",
       "-nifs"
-    ], L = {
+    ], S = {
       className: "params",
       begin: "\\(",
       end: "\\)",
@@ -69209,7 +69209,7 @@ function w1e() {
           returnBegin: !0,
           illegal: "\\(|#|//|/\\*|\\\\|:|;",
           contains: [
-            L,
+            S,
             t.inherit(t.TITLE_MODE, { begin: r })
           ],
           starts: {
@@ -69230,7 +69230,7 @@ function w1e() {
             keyword: y.map((x) => `${x}|1.5`).join(" ")
           },
           contains: [
-            L,
+            S,
             h,
             Q,
             t.QUOTE_STRING_MODE
@@ -70686,7 +70686,7 @@ function k1e() {
         }),
         s.C_LINE_COMMENT_MODE
       ]
-    }, y = /[a-zA-Z_](\w|')*/, L = {
+    }, y = /[a-zA-Z_](\w|')*/, S = {
       scope: "variable",
       begin: /``/,
       end: /``/
@@ -70748,7 +70748,7 @@ function k1e() {
         contains: [
           g,
           C,
-          s.inherit(L, { scope: null }),
+          s.inherit(S, { scope: null }),
           H
         ]
       };
@@ -70767,7 +70767,7 @@ function k1e() {
       keywords: h,
       contains: [
         g,
-        s.inherit(L, { scope: null }),
+        s.inherit(S, { scope: null }),
         C,
         {
           scope: "operator",
@@ -70882,7 +70882,7 @@ function k1e() {
       Ae,
       u,
       g,
-      L,
+      S,
       q,
       X,
       ae,
@@ -70914,7 +70914,7 @@ function k1e() {
           ]
         },
         g,
-        L,
+        S,
         $,
         {
           scope: "meta",
@@ -70922,7 +70922,7 @@ function k1e() {
           end: />\]/,
           relevance: 2,
           contains: [
-            L,
+            S,
             Ve,
             Se,
             pe,
@@ -75446,12 +75446,12 @@ function Z1e() {
         h
       ],
       returnEnd: !0
-    }, L = t.inherit(f, {
+    }, S = t.inherit(f, {
       className: "name",
       keywords: n,
       starts: t.inherit(y, { end: /\)/ })
     });
-    h.contains = [L];
+    h.contains = [S];
     const x = t.inherit(f, {
       keywords: n,
       className: "name",
@@ -76298,7 +76298,7 @@ function are() {
     return hd;
   Fb = 1;
   function e(t) {
-    const r = "[A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_!][A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_0-9]*", n = "[A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_][A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_0-9]*", i = "and \u0438 else \u0438\u043D\u0430\u0447\u0435 endexcept endfinally endforeach \u043A\u043E\u043D\u0435\u0446\u0432\u0441\u0435 endif \u043A\u043E\u043D\u0435\u0446\u0435\u0441\u043B\u0438 endwhile \u043A\u043E\u043D\u0435\u0446\u043F\u043E\u043A\u0430 except exitfor finally foreach \u0432\u0441\u0435 if \u0435\u0441\u043B\u0438 in \u0432 not \u043D\u0435 or \u0438\u043B\u0438 try while \u043F\u043E\u043A\u0430 ", a = "SYSRES_CONST_ACCES_RIGHT_TYPE_EDIT SYSRES_CONST_ACCES_RIGHT_TYPE_FULL SYSRES_CONST_ACCES_RIGHT_TYPE_VIEW SYSRES_CONST_ACCESS_MODE_REQUISITE_CODE SYSRES_CONST_ACCESS_NO_ACCESS_VIEW SYSRES_CONST_ACCESS_NO_ACCESS_VIEW_CODE SYSRES_CONST_ACCESS_RIGHTS_ADD_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_ADD_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_CHANGE_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_CHANGE_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_DELETE_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_DELETE_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_EXECUTE_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_EXECUTE_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_NO_ACCESS_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_NO_ACCESS_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_RATIFY_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_RATIFY_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_VIEW SYSRES_CONST_ACCESS_RIGHTS_VIEW_CODE SYSRES_CONST_ACCESS_RIGHTS_VIEW_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_VIEW_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_TYPE_CHANGE SYSRES_CONST_ACCESS_TYPE_CHANGE_CODE SYSRES_CONST_ACCESS_TYPE_EXISTS SYSRES_CONST_ACCESS_TYPE_EXISTS_CODE SYSRES_CONST_ACCESS_TYPE_FULL SYSRES_CONST_ACCESS_TYPE_FULL_CODE SYSRES_CONST_ACCESS_TYPE_VIEW SYSRES_CONST_ACCESS_TYPE_VIEW_CODE SYSRES_CONST_ACTION_TYPE_ABORT SYSRES_CONST_ACTION_TYPE_ACCEPT SYSRES_CONST_ACTION_TYPE_ACCESS_RIGHTS SYSRES_CONST_ACTION_TYPE_ADD_ATTACHMENT SYSRES_CONST_ACTION_TYPE_CHANGE_CARD SYSRES_CONST_ACTION_TYPE_CHANGE_KIND SYSRES_CONST_ACTION_TYPE_CHANGE_STORAGE SYSRES_CONST_ACTION_TYPE_CONTINUE SYSRES_CONST_ACTION_TYPE_COPY SYSRES_CONST_ACTION_TYPE_CREATE SYSRES_CONST_ACTION_TYPE_CREATE_VERSION SYSRES_CONST_ACTION_TYPE_DELETE SYSRES_CONST_ACTION_TYPE_DELETE_ATTACHMENT SYSRES_CONST_ACTION_TYPE_DELETE_VERSION SYSRES_CONST_ACTION_TYPE_DISABLE_DELEGATE_ACCESS_RIGHTS SYSRES_CONST_ACTION_TYPE_ENABLE_DELEGATE_ACCESS_RIGHTS SYSRES_CONST_ACTION_TYPE_ENCRYPTION_BY_CERTIFICATE SYSRES_CONST_ACTION_TYPE_ENCRYPTION_BY_CERTIFICATE_AND_PASSWORD SYSRES_CONST_ACTION_TYPE_ENCRYPTION_BY_PASSWORD SYSRES_CONST_ACTION_TYPE_EXPORT_WITH_LOCK SYSRES_CONST_ACTION_TYPE_EXPORT_WITHOUT_LOCK SYSRES_CONST_ACTION_TYPE_IMPORT_WITH_UNLOCK SYSRES_CONST_ACTION_TYPE_IMPORT_WITHOUT_UNLOCK SYSRES_CONST_ACTION_TYPE_LIFE_CYCLE_STAGE SYSRES_CONST_ACTION_TYPE_LOCK SYSRES_CONST_ACTION_TYPE_LOCK_FOR_SERVER SYSRES_CONST_ACTION_TYPE_LOCK_MODIFY SYSRES_CONST_ACTION_TYPE_MARK_AS_READED SYSRES_CONST_ACTION_TYPE_MARK_AS_UNREADED SYSRES_CONST_ACTION_TYPE_MODIFY SYSRES_CONST_ACTION_TYPE_MODIFY_CARD SYSRES_CONST_ACTION_TYPE_MOVE_TO_ARCHIVE SYSRES_CONST_ACTION_TYPE_OFF_ENCRYPTION SYSRES_CONST_ACTION_TYPE_PASSWORD_CHANGE SYSRES_CONST_ACTION_TYPE_PERFORM SYSRES_CONST_ACTION_TYPE_RECOVER_FROM_LOCAL_COPY SYSRES_CONST_ACTION_TYPE_RESTART SYSRES_CONST_ACTION_TYPE_RESTORE_FROM_ARCHIVE SYSRES_CONST_ACTION_TYPE_REVISION SYSRES_CONST_ACTION_TYPE_SEND_BY_MAIL SYSRES_CONST_ACTION_TYPE_SIGN SYSRES_CONST_ACTION_TYPE_START SYSRES_CONST_ACTION_TYPE_UNLOCK SYSRES_CONST_ACTION_TYPE_UNLOCK_FROM_SERVER SYSRES_CONST_ACTION_TYPE_VERSION_STATE SYSRES_CONST_ACTION_TYPE_VERSION_VISIBILITY SYSRES_CONST_ACTION_TYPE_VIEW SYSRES_CONST_ACTION_TYPE_VIEW_SHADOW_COPY SYSRES_CONST_ACTION_TYPE_WORKFLOW_DESCRIPTION_MODIFY SYSRES_CONST_ACTION_TYPE_WRITE_HISTORY SYSRES_CONST_ACTIVE_VERSION_STATE_PICK_VALUE SYSRES_CONST_ADD_REFERENCE_MODE_NAME SYSRES_CONST_ADDITION_REQUISITE_CODE SYSRES_CONST_ADDITIONAL_PARAMS_REQUISITE_CODE SYSRES_CONST_ADITIONAL_JOB_END_DATE_REQUISITE_NAME SYSRES_CONST_ADITIONAL_JOB_READ_REQUISITE_NAME SYSRES_CONST_ADITIONAL_JOB_START_DATE_REQUISITE_NAME SYSRES_CONST_ADITIONAL_JOB_STATE_REQUISITE_NAME SYSRES_CONST_ADMINISTRATION_HISTORY_ADDING_USER_TO_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_ADDING_USER_TO_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_COMP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_COMP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_USER_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_USER_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_DATABASE_USER_CREATION SYSRES_CONST_ADMINISTRATION_HISTORY_DATABASE_USER_CREATION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DATABASE_USER_DELETION SYSRES_CONST_ADMINISTRATION_HISTORY_DATABASE_USER_DELETION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_COMP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_COMP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_USER_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_USER_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_USER_FROM_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_USER_FROM_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_FILTERER_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_FILTERER_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_FILTERER_RESTRICTION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_FILTERER_RESTRICTION_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_PRIVILEGE_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_PRIVILEGE_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_RIGHTS_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_RIGHTS_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_IS_MAIN_SERVER_CHANGED_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_IS_MAIN_SERVER_CHANGED_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_IS_PUBLIC_CHANGED_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_IS_PUBLIC_CHANGED_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_FILTERER_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_FILTERER_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_FILTERER_RESTRICTION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_FILTERER_RESTRICTION_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_PRIVILEGE_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_PRIVILEGE_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_RIGHTS_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_RIGHTS_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_SERVER_LOGIN_CREATION SYSRES_CONST_ADMINISTRATION_HISTORY_SERVER_LOGIN_CREATION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_SERVER_LOGIN_DELETION SYSRES_CONST_ADMINISTRATION_HISTORY_SERVER_LOGIN_DELETION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_CATEGORY_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_CATEGORY_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_COMP_TITLE_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_COMP_TITLE_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_FULL_NAME_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_FULL_NAME_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_PARENT_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_PARENT_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_AUTH_TYPE_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_AUTH_TYPE_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_LOGIN_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_LOGIN_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_STATUS_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_STATUS_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_USER_PASSWORD_CHANGE SYSRES_CONST_ADMINISTRATION_HISTORY_USER_PASSWORD_CHANGE_ACTION SYSRES_CONST_ALL_ACCEPT_CONDITION_RUS SYSRES_CONST_ALL_USERS_GROUP SYSRES_CONST_ALL_USERS_GROUP_NAME SYSRES_CONST_ALL_USERS_SERVER_GROUP_NAME SYSRES_CONST_ALLOWED_ACCESS_TYPE_CODE SYSRES_CONST_ALLOWED_ACCESS_TYPE_NAME SYSRES_CONST_APP_VIEWER_TYPE_REQUISITE_CODE SYSRES_CONST_APPROVING_SIGNATURE_NAME SYSRES_CONST_APPROVING_SIGNATURE_REQUISITE_CODE SYSRES_CONST_ASSISTANT_SUBSTITUE_TYPE SYSRES_CONST_ASSISTANT_SUBSTITUE_TYPE_CODE SYSRES_CONST_ATTACH_TYPE_COMPONENT_TOKEN SYSRES_CONST_ATTACH_TYPE_DOC SYSRES_CONST_ATTACH_TYPE_EDOC SYSRES_CONST_ATTACH_TYPE_FOLDER SYSRES_CONST_ATTACH_TYPE_JOB SYSRES_CONST_ATTACH_TYPE_REFERENCE SYSRES_CONST_ATTACH_TYPE_TASK SYSRES_CONST_AUTH_ENCODED_PASSWORD SYSRES_CONST_AUTH_ENCODED_PASSWORD_CODE SYSRES_CONST_AUTH_NOVELL SYSRES_CONST_AUTH_PASSWORD SYSRES_CONST_AUTH_PASSWORD_CODE SYSRES_CONST_AUTH_WINDOWS SYSRES_CONST_AUTHENTICATING_SIGNATURE_NAME SYSRES_CONST_AUTHENTICATING_SIGNATURE_REQUISITE_CODE SYSRES_CONST_AUTO_ENUM_METHOD_FLAG SYSRES_CONST_AUTO_NUMERATION_CODE SYSRES_CONST_AUTO_STRONG_ENUM_METHOD_FLAG SYSRES_CONST_AUTOTEXT_NAME_REQUISITE_CODE SYSRES_CONST_AUTOTEXT_TEXT_REQUISITE_CODE SYSRES_CONST_AUTOTEXT_USAGE_ALL SYSRES_CONST_AUTOTEXT_USAGE_ALL_CODE SYSRES_CONST_AUTOTEXT_USAGE_SIGN SYSRES_CONST_AUTOTEXT_USAGE_SIGN_CODE SYSRES_CONST_AUTOTEXT_USAGE_WORK SYSRES_CONST_AUTOTEXT_USAGE_WORK_CODE SYSRES_CONST_AUTOTEXT_USE_ANYWHERE_CODE SYSRES_CONST_AUTOTEXT_USE_ON_SIGNING_CODE SYSRES_CONST_AUTOTEXT_USE_ON_WORK_CODE SYSRES_CONST_BEGIN_DATE_REQUISITE_CODE SYSRES_CONST_BLACK_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_BLUE_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_BTN_PART SYSRES_CONST_CALCULATED_ROLE_TYPE_CODE SYSRES_CONST_CALL_TYPE_VARIABLE_BUTTON_VALUE SYSRES_CONST_CALL_TYPE_VARIABLE_PROGRAM_VALUE SYSRES_CONST_CANCEL_MESSAGE_FUNCTION_RESULT SYSRES_CONST_CARD_PART SYSRES_CONST_CARD_REFERENCE_MODE_NAME SYSRES_CONST_CERTIFICATE_TYPE_REQUISITE_ENCRYPT_VALUE SYSRES_CONST_CERTIFICATE_TYPE_REQUISITE_SIGN_AND_ENCRYPT_VALUE SYSRES_CONST_CERTIFICATE_TYPE_REQUISITE_SIGN_VALUE SYSRES_CONST_CHECK_PARAM_VALUE_DATE_PARAM_TYPE SYSRES_CONST_CHECK_PARAM_VALUE_FLOAT_PARAM_TYPE SYSRES_CONST_CHECK_PARAM_VALUE_INTEGER_PARAM_TYPE SYSRES_CONST_CHECK_PARAM_VALUE_PICK_PARAM_TYPE SYSRES_CONST_CHECK_PARAM_VALUE_REEFRENCE_PARAM_TYPE SYSRES_CONST_CLOSED_RECORD_FLAG_VALUE_FEMININE SYSRES_CONST_CLOSED_RECORD_FLAG_VALUE_MASCULINE SYSRES_CONST_CODE_COMPONENT_TYPE_ADMIN SYSRES_CONST_CODE_COMPONENT_TYPE_DEVELOPER SYSRES_CONST_CODE_COMPONENT_TYPE_DOCS SYSRES_CONST_CODE_COMPONENT_TYPE_EDOC_CARDS SYSRES_CONST_CODE_COMPONENT_TYPE_EXTERNAL_EXECUTABLE SYSRES_CONST_CODE_COMPONENT_TYPE_OTHER SYSRES_CONST_CODE_COMPONENT_TYPE_REFERENCE SYSRES_CONST_CODE_COMPONENT_TYPE_REPORT SYSRES_CONST_CODE_COMPONENT_TYPE_SCRIPT SYSRES_CONST_CODE_COMPONENT_TYPE_URL SYSRES_CONST_CODE_REQUISITE_ACCESS SYSRES_CONST_CODE_REQUISITE_CODE SYSRES_CONST_CODE_REQUISITE_COMPONENT SYSRES_CONST_CODE_REQUISITE_DESCRIPTION SYSRES_CONST_CODE_REQUISITE_EXCLUDE_COMPONENT SYSRES_CONST_CODE_REQUISITE_RECORD SYSRES_CONST_COMMENT_REQ_CODE SYSRES_CONST_COMMON_SETTINGS_REQUISITE_CODE SYSRES_CONST_COMP_CODE_GRD SYSRES_CONST_COMPONENT_GROUP_TYPE_REQUISITE_CODE SYSRES_CONST_COMPONENT_TYPE_ADMIN_COMPONENTS SYSRES_CONST_COMPONENT_TYPE_DEVELOPER_COMPONENTS SYSRES_CONST_COMPONENT_TYPE_DOCS SYSRES_CONST_COMPONENT_TYPE_EDOC_CARDS SYSRES_CONST_COMPONENT_TYPE_EDOCS SYSRES_CONST_COMPONENT_TYPE_EXTERNAL_EXECUTABLE SYSRES_CONST_COMPONENT_TYPE_OTHER SYSRES_CONST_COMPONENT_TYPE_REFERENCE_TYPES SYSRES_CONST_COMPONENT_TYPE_REFERENCES SYSRES_CONST_COMPONENT_TYPE_REPORTS SYSRES_CONST_COMPONENT_TYPE_SCRIPTS SYSRES_CONST_COMPONENT_TYPE_URL SYSRES_CONST_COMPONENTS_REMOTE_SERVERS_VIEW_CODE SYSRES_CONST_CONDITION_BLOCK_DESCRIPTION SYSRES_CONST_CONST_FIRM_STATUS_COMMON SYSRES_CONST_CONST_FIRM_STATUS_INDIVIDUAL SYSRES_CONST_CONST_NEGATIVE_VALUE SYSRES_CONST_CONST_POSITIVE_VALUE SYSRES_CONST_CONST_SERVER_STATUS_DONT_REPLICATE SYSRES_CONST_CONST_SERVER_STATUS_REPLICATE SYSRES_CONST_CONTENTS_REQUISITE_CODE SYSRES_CONST_DATA_TYPE_BOOLEAN SYSRES_CONST_DATA_TYPE_DATE SYSRES_CONST_DATA_TYPE_FLOAT SYSRES_CONST_DATA_TYPE_INTEGER SYSRES_CONST_DATA_TYPE_PICK SYSRES_CONST_DATA_TYPE_REFERENCE SYSRES_CONST_DATA_TYPE_STRING SYSRES_CONST_DATA_TYPE_TEXT SYSRES_CONST_DATA_TYPE_VARIANT SYSRES_CONST_DATE_CLOSE_REQ_CODE SYSRES_CONST_DATE_FORMAT_DATE_ONLY_CHAR SYSRES_CONST_DATE_OPEN_REQ_CODE SYSRES_CONST_DATE_REQUISITE SYSRES_CONST_DATE_REQUISITE_CODE SYSRES_CONST_DATE_REQUISITE_NAME SYSRES_CONST_DATE_REQUISITE_TYPE SYSRES_CONST_DATE_TYPE_CHAR SYSRES_CONST_DATETIME_FORMAT_VALUE SYSRES_CONST_DEA_ACCESS_RIGHTS_ACTION_CODE SYSRES_CONST_DESCRIPTION_LOCALIZE_ID_REQUISITE_CODE SYSRES_CONST_DESCRIPTION_REQUISITE_CODE SYSRES_CONST_DET1_PART SYSRES_CONST_DET2_PART SYSRES_CONST_DET3_PART SYSRES_CONST_DET4_PART SYSRES_CONST_DET5_PART SYSRES_CONST_DET6_PART SYSRES_CONST_DETAIL_DATASET_KEY_REQUISITE_CODE SYSRES_CONST_DETAIL_PICK_REQUISITE_CODE SYSRES_CONST_DETAIL_REQ_CODE SYSRES_CONST_DO_NOT_USE_ACCESS_TYPE_CODE SYSRES_CONST_DO_NOT_USE_ACCESS_TYPE_NAME SYSRES_CONST_DO_NOT_USE_ON_VIEW_ACCESS_TYPE_CODE SYSRES_CONST_DO_NOT_USE_ON_VIEW_ACCESS_TYPE_NAME SYSRES_CONST_DOCUMENT_STORAGES_CODE SYSRES_CONST_DOCUMENT_TEMPLATES_TYPE_NAME SYSRES_CONST_DOUBLE_REQUISITE_CODE SYSRES_CONST_EDITOR_CLOSE_FILE_OBSERV_TYPE_CODE SYSRES_CONST_EDITOR_CLOSE_PROCESS_OBSERV_TYPE_CODE SYSRES_CONST_EDITOR_TYPE_REQUISITE_CODE SYSRES_CONST_EDITORS_APPLICATION_NAME_REQUISITE_CODE SYSRES_CONST_EDITORS_CREATE_SEVERAL_PROCESSES_REQUISITE_CODE SYSRES_CONST_EDITORS_EXTENSION_REQUISITE_CODE SYSRES_CONST_EDITORS_OBSERVER_BY_PROCESS_TYPE SYSRES_CONST_EDITORS_REFERENCE_CODE SYSRES_CONST_EDITORS_REPLACE_SPEC_CHARS_REQUISITE_CODE SYSRES_CONST_EDITORS_USE_PLUGINS_REQUISITE_CODE SYSRES_CONST_EDITORS_VIEW_DOCUMENT_OPENED_TO_EDIT_CODE SYSRES_CONST_EDOC_CARD_TYPE_REQUISITE_CODE SYSRES_CONST_EDOC_CARD_TYPES_LINK_REQUISITE_CODE SYSRES_CONST_EDOC_CERTIFICATE_AND_PASSWORD_ENCODE_CODE SYSRES_CONST_EDOC_CERTIFICATE_ENCODE_CODE SYSRES_CONST_EDOC_DATE_REQUISITE_CODE SYSRES_CONST_EDOC_KIND_REFERENCE_CODE SYSRES_CONST_EDOC_KINDS_BY_TEMPLATE_ACTION_CODE SYSRES_CONST_EDOC_MANAGE_ACCESS_CODE SYSRES_CONST_EDOC_NONE_ENCODE_CODE SYSRES_CONST_EDOC_NUMBER_REQUISITE_CODE SYSRES_CONST_EDOC_PASSWORD_ENCODE_CODE SYSRES_CONST_EDOC_READONLY_ACCESS_CODE SYSRES_CONST_EDOC_SHELL_LIFE_TYPE_VIEW_VALUE SYSRES_CONST_EDOC_SIZE_RESTRICTION_PRIORITY_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_CHECK_ACCESS_RIGHTS_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_COMPUTER_NAME_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_DATABASE_NAME_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_EDIT_IN_STORAGE_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_LOCAL_PATH_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_SHARED_SOURCE_NAME_REQUISITE_CODE SYSRES_CONST_EDOC_TEMPLATE_REQUISITE_CODE SYSRES_CONST_EDOC_TYPES_REFERENCE_CODE SYSRES_CONST_EDOC_VERSION_ACTIVE_STAGE_CODE SYSRES_CONST_EDOC_VERSION_DESIGN_STAGE_CODE SYSRES_CONST_EDOC_VERSION_OBSOLETE_STAGE_CODE SYSRES_CONST_EDOC_WRITE_ACCES_CODE SYSRES_CONST_EDOCUMENT_CARD_REQUISITES_REFERENCE_CODE_SELECTED_REQUISITE SYSRES_CONST_ENCODE_CERTIFICATE_TYPE_CODE SYSRES_CONST_END_DATE_REQUISITE_CODE SYSRES_CONST_ENUMERATION_TYPE_REQUISITE_CODE SYSRES_CONST_EXECUTE_ACCESS_RIGHTS_TYPE_CODE SYSRES_CONST_EXECUTIVE_FILE_STORAGE_TYPE SYSRES_CONST_EXIST_CONST SYSRES_CONST_EXIST_VALUE SYSRES_CONST_EXPORT_LOCK_TYPE_ASK SYSRES_CONST_EXPORT_LOCK_TYPE_WITH_LOCK SYSRES_CONST_EXPORT_LOCK_TYPE_WITHOUT_LOCK SYSRES_CONST_EXPORT_VERSION_TYPE_ASK SYSRES_CONST_EXPORT_VERSION_TYPE_LAST SYSRES_CONST_EXPORT_VERSION_TYPE_LAST_ACTIVE SYSRES_CONST_EXTENSION_REQUISITE_CODE SYSRES_CONST_FILTER_NAME_REQUISITE_CODE SYSRES_CONST_FILTER_REQUISITE_CODE SYSRES_CONST_FILTER_TYPE_COMMON_CODE SYSRES_CONST_FILTER_TYPE_COMMON_NAME SYSRES_CONST_FILTER_TYPE_USER_CODE SYSRES_CONST_FILTER_TYPE_USER_NAME SYSRES_CONST_FILTER_VALUE_REQUISITE_NAME SYSRES_CONST_FLOAT_NUMBER_FORMAT_CHAR SYSRES_CONST_FLOAT_REQUISITE_TYPE SYSRES_CONST_FOLDER_AUTHOR_VALUE SYSRES_CONST_FOLDER_KIND_ANY_OBJECTS SYSRES_CONST_FOLDER_KIND_COMPONENTS SYSRES_CONST_FOLDER_KIND_EDOCS SYSRES_CONST_FOLDER_KIND_JOBS SYSRES_CONST_FOLDER_KIND_TASKS SYSRES_CONST_FOLDER_TYPE_COMMON SYSRES_CONST_FOLDER_TYPE_COMPONENT SYSRES_CONST_FOLDER_TYPE_FAVORITES SYSRES_CONST_FOLDER_TYPE_INBOX SYSRES_CONST_FOLDER_TYPE_OUTBOX SYSRES_CONST_FOLDER_TYPE_QUICK_LAUNCH SYSRES_CONST_FOLDER_TYPE_SEARCH SYSRES_CONST_FOLDER_TYPE_SHORTCUTS SYSRES_CONST_FOLDER_TYPE_USER SYSRES_CONST_FROM_DICTIONARY_ENUM_METHOD_FLAG SYSRES_CONST_FULL_SUBSTITUTE_TYPE SYSRES_CONST_FULL_SUBSTITUTE_TYPE_CODE SYSRES_CONST_FUNCTION_CANCEL_RESULT SYSRES_CONST_FUNCTION_CATEGORY_SYSTEM SYSRES_CONST_FUNCTION_CATEGORY_USER SYSRES_CONST_FUNCTION_FAILURE_RESULT SYSRES_CONST_FUNCTION_SAVE_RESULT SYSRES_CONST_GENERATED_REQUISITE SYSRES_CONST_GREEN_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_GROUP_ACCOUNT_TYPE_VALUE_CODE SYSRES_CONST_GROUP_CATEGORY_NORMAL_CODE SYSRES_CONST_GROUP_CATEGORY_NORMAL_NAME SYSRES_CONST_GROUP_CATEGORY_SERVICE_CODE SYSRES_CONST_GROUP_CATEGORY_SERVICE_NAME SYSRES_CONST_GROUP_COMMON_CATEGORY_FIELD_VALUE SYSRES_CONST_GROUP_FULL_NAME_REQUISITE_CODE SYSRES_CONST_GROUP_NAME_REQUISITE_CODE SYSRES_CONST_GROUP_RIGHTS_T_REQUISITE_CODE SYSRES_CONST_GROUP_SERVER_CODES_REQUISITE_CODE SYSRES_CONST_GROUP_SERVER_NAME_REQUISITE_CODE SYSRES_CONST_GROUP_SERVICE_CATEGORY_FIELD_VALUE SYSRES_CONST_GROUP_USER_REQUISITE_CODE SYSRES_CONST_GROUPS_REFERENCE_CODE SYSRES_CONST_GROUPS_REQUISITE_CODE SYSRES_CONST_HIDDEN_MODE_NAME SYSRES_CONST_HIGH_LVL_REQUISITE_CODE SYSRES_CONST_HISTORY_ACTION_CREATE_CODE SYSRES_CONST_HISTORY_ACTION_DELETE_CODE SYSRES_CONST_HISTORY_ACTION_EDIT_CODE SYSRES_CONST_HOUR_CHAR SYSRES_CONST_ID_REQUISITE_CODE SYSRES_CONST_IDSPS_REQUISITE_CODE SYSRES_CONST_IMAGE_MODE_COLOR SYSRES_CONST_IMAGE_MODE_GREYSCALE SYSRES_CONST_IMAGE_MODE_MONOCHROME SYSRES_CONST_IMPORTANCE_HIGH SYSRES_CONST_IMPORTANCE_LOW SYSRES_CONST_IMPORTANCE_NORMAL SYSRES_CONST_IN_DESIGN_VERSION_STATE_PICK_VALUE SYSRES_CONST_INCOMING_WORK_RULE_TYPE_CODE SYSRES_CONST_INT_REQUISITE SYSRES_CONST_INT_REQUISITE_TYPE SYSRES_CONST_INTEGER_NUMBER_FORMAT_CHAR SYSRES_CONST_INTEGER_TYPE_CHAR SYSRES_CONST_IS_GENERATED_REQUISITE_NEGATIVE_VALUE SYSRES_CONST_IS_PUBLIC_ROLE_REQUISITE_CODE SYSRES_CONST_IS_REMOTE_USER_NEGATIVE_VALUE SYSRES_CONST_IS_REMOTE_USER_POSITIVE_VALUE SYSRES_CONST_IS_STORED_REQUISITE_NEGATIVE_VALUE SYSRES_CONST_IS_STORED_REQUISITE_STORED_VALUE SYSRES_CONST_ITALIC_LIFE_CYCLE_STAGE_DRAW_STYLE SYSRES_CONST_JOB_BLOCK_DESCRIPTION SYSRES_CONST_JOB_KIND_CONTROL_JOB SYSRES_CONST_JOB_KIND_JOB SYSRES_CONST_JOB_KIND_NOTICE SYSRES_CONST_JOB_STATE_ABORTED SYSRES_CONST_JOB_STATE_COMPLETE SYSRES_CONST_JOB_STATE_WORKING SYSRES_CONST_KIND_REQUISITE_CODE SYSRES_CONST_KIND_REQUISITE_NAME SYSRES_CONST_KINDS_CREATE_SHADOW_COPIES_REQUISITE_CODE SYSRES_CONST_KINDS_DEFAULT_EDOC_LIFE_STAGE_REQUISITE_CODE SYSRES_CONST_KINDS_EDOC_ALL_TEPLATES_ALLOWED_REQUISITE_CODE SYSRES_CONST_KINDS_EDOC_ALLOW_LIFE_CYCLE_STAGE_CHANGING_REQUISITE_CODE SYSRES_CONST_KINDS_EDOC_ALLOW_MULTIPLE_ACTIVE_VERSIONS_REQUISITE_CODE SYSRES_CONST_KINDS_EDOC_SHARE_ACCES_RIGHTS_BY_DEFAULT_CODE SYSRES_CONST_KINDS_EDOC_TEMPLATE_REQUISITE_CODE SYSRES_CONST_KINDS_EDOC_TYPE_REQUISITE_CODE SYSRES_CONST_KINDS_SIGNERS_REQUISITES_CODE SYSRES_CONST_KOD_INPUT_TYPE SYSRES_CONST_LAST_UPDATE_DATE_REQUISITE_CODE SYSRES_CONST_LIFE_CYCLE_START_STAGE_REQUISITE_CODE SYSRES_CONST_LILAC_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_LINK_OBJECT_KIND_COMPONENT SYSRES_CONST_LINK_OBJECT_KIND_DOCUMENT SYSRES_CONST_LINK_OBJECT_KIND_EDOC SYSRES_CONST_LINK_OBJECT_KIND_FOLDER SYSRES_CONST_LINK_OBJECT_KIND_JOB SYSRES_CONST_LINK_OBJECT_KIND_REFERENCE SYSRES_CONST_LINK_OBJECT_KIND_TASK SYSRES_CONST_LINK_REF_TYPE_REQUISITE_CODE SYSRES_CONST_LIST_REFERENCE_MODE_NAME SYSRES_CONST_LOCALIZATION_DICTIONARY_MAIN_VIEW_CODE SYSRES_CONST_MAIN_VIEW_CODE SYSRES_CONST_MANUAL_ENUM_METHOD_FLAG SYSRES_CONST_MASTER_COMP_TYPE_REQUISITE_CODE SYSRES_CONST_MASTER_TABLE_REC_ID_REQUISITE_CODE SYSRES_CONST_MAXIMIZED_MODE_NAME SYSRES_CONST_ME_VALUE SYSRES_CONST_MESSAGE_ATTENTION_CAPTION SYSRES_CONST_MESSAGE_CONFIRMATION_CAPTION SYSRES_CONST_MESSAGE_ERROR_CAPTION SYSRES_CONST_MESSAGE_INFORMATION_CAPTION SYSRES_CONST_MINIMIZED_MODE_NAME SYSRES_CONST_MINUTE_CHAR SYSRES_CONST_MODULE_REQUISITE_CODE SYSRES_CONST_MONITORING_BLOCK_DESCRIPTION SYSRES_CONST_MONTH_FORMAT_VALUE SYSRES_CONST_NAME_LOCALIZE_ID_REQUISITE_CODE SYSRES_CONST_NAME_REQUISITE_CODE SYSRES_CONST_NAME_SINGULAR_REQUISITE_CODE SYSRES_CONST_NAMEAN_INPUT_TYPE SYSRES_CONST_NEGATIVE_PICK_VALUE SYSRES_CONST_NEGATIVE_VALUE SYSRES_CONST_NO SYSRES_CONST_NO_PICK_VALUE SYSRES_CONST_NO_SIGNATURE_REQUISITE_CODE SYSRES_CONST_NO_VALUE SYSRES_CONST_NONE_ACCESS_RIGHTS_TYPE_CODE SYSRES_CONST_NONOPERATING_RECORD_FLAG_VALUE SYSRES_CONST_NONOPERATING_RECORD_FLAG_VALUE_MASCULINE SYSRES_CONST_NORMAL_ACCESS_RIGHTS_TYPE_CODE SYSRES_CONST_NORMAL_LIFE_CYCLE_STAGE_DRAW_STYLE SYSRES_CONST_NORMAL_MODE_NAME SYSRES_CONST_NOT_ALLOWED_ACCESS_TYPE_CODE SYSRES_CONST_NOT_ALLOWED_ACCESS_TYPE_NAME SYSRES_CONST_NOTE_REQUISITE_CODE SYSRES_CONST_NOTICE_BLOCK_DESCRIPTION SYSRES_CONST_NUM_REQUISITE SYSRES_CONST_NUM_STR_REQUISITE_CODE SYSRES_CONST_NUMERATION_AUTO_NOT_STRONG SYSRES_CONST_NUMERATION_AUTO_STRONG SYSRES_CONST_NUMERATION_FROM_DICTONARY SYSRES_CONST_NUMERATION_MANUAL SYSRES_CONST_NUMERIC_TYPE_CHAR SYSRES_CONST_NUMREQ_REQUISITE_CODE SYSRES_CONST_OBSOLETE_VERSION_STATE_PICK_VALUE SYSRES_CONST_OPERATING_RECORD_FLAG_VALUE SYSRES_CONST_OPERATING_RECORD_FLAG_VALUE_CODE SYSRES_CONST_OPERATING_RECORD_FLAG_VALUE_FEMININE SYSRES_CONST_OPERATING_RECORD_FLAG_VALUE_MASCULINE SYSRES_CONST_OPTIONAL_FORM_COMP_REQCODE_PREFIX SYSRES_CONST_ORANGE_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_ORIGINALREF_REQUISITE_CODE SYSRES_CONST_OURFIRM_REF_CODE SYSRES_CONST_OURFIRM_REQUISITE_CODE SYSRES_CONST_OURFIRM_VAR SYSRES_CONST_OUTGOING_WORK_RULE_TYPE_CODE SYSRES_CONST_PICK_NEGATIVE_RESULT SYSRES_CONST_PICK_POSITIVE_RESULT SYSRES_CONST_PICK_REQUISITE SYSRES_CONST_PICK_REQUISITE_TYPE SYSRES_CONST_PICK_TYPE_CHAR SYSRES_CONST_PLAN_STATUS_REQUISITE_CODE SYSRES_CONST_PLATFORM_VERSION_COMMENT SYSRES_CONST_PLUGINS_SETTINGS_DESCRIPTION_REQUISITE_CODE SYSRES_CONST_POSITIVE_PICK_VALUE SYSRES_CONST_POWER_TO_CREATE_ACTION_CODE SYSRES_CONST_POWER_TO_SIGN_ACTION_CODE SYSRES_CONST_PRIORITY_REQUISITE_CODE SYSRES_CONST_QUALIFIED_TASK_TYPE SYSRES_CONST_QUALIFIED_TASK_TYPE_CODE SYSRES_CONST_RECSTAT_REQUISITE_CODE SYSRES_CONST_RED_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_REF_ID_T_REF_TYPE_REQUISITE_CODE SYSRES_CONST_REF_REQUISITE SYSRES_CONST_REF_REQUISITE_TYPE SYSRES_CONST_REF_REQUISITES_REFERENCE_CODE_SELECTED_REQUISITE SYSRES_CONST_REFERENCE_RECORD_HISTORY_CREATE_ACTION_CODE SYSRES_CONST_REFERENCE_RECORD_HISTORY_DELETE_ACTION_CODE SYSRES_CONST_REFERENCE_RECORD_HISTORY_MODIFY_ACTION_CODE SYSRES_CONST_REFERENCE_TYPE_CHAR SYSRES_CONST_REFERENCE_TYPE_REQUISITE_NAME SYSRES_CONST_REFERENCES_ADD_PARAMS_REQUISITE_CODE SYSRES_CONST_REFERENCES_DISPLAY_REQUISITE_REQUISITE_CODE SYSRES_CONST_REMOTE_SERVER_STATUS_WORKING SYSRES_CONST_REMOTE_SERVER_TYPE_MAIN SYSRES_CONST_REMOTE_SERVER_TYPE_SECONDARY SYSRES_CONST_REMOTE_USER_FLAG_VALUE_CODE SYSRES_CONST_REPORT_APP_EDITOR_INTERNAL SYSRES_CONST_REPORT_BASE_REPORT_ID_REQUISITE_CODE SYSRES_CONST_REPORT_BASE_REPORT_REQUISITE_CODE SYSRES_CONST_REPORT_SCRIPT_REQUISITE_CODE SYSRES_CONST_REPORT_TEMPLATE_REQUISITE_CODE SYSRES_CONST_REPORT_VIEWER_CODE_REQUISITE_CODE SYSRES_CONST_REQ_ALLOW_COMPONENT_DEFAULT_VALUE SYSRES_CONST_REQ_ALLOW_RECORD_DEFAULT_VALUE SYSRES_CONST_REQ_ALLOW_SERVER_COMPONENT_DEFAULT_VALUE SYSRES_CONST_REQ_MODE_AVAILABLE_CODE SYSRES_CONST_REQ_MODE_EDIT_CODE SYSRES_CONST_REQ_MODE_HIDDEN_CODE SYSRES_CONST_REQ_MODE_NOT_AVAILABLE_CODE SYSRES_CONST_REQ_MODE_VIEW_CODE SYSRES_CONST_REQ_NUMBER_REQUISITE_CODE SYSRES_CONST_REQ_SECTION_VALUE SYSRES_CONST_REQ_TYPE_VALUE SYSRES_CONST_REQUISITE_FORMAT_BY_UNIT SYSRES_CONST_REQUISITE_FORMAT_DATE_FULL SYSRES_CONST_REQUISITE_FORMAT_DATE_TIME SYSRES_CONST_REQUISITE_FORMAT_LEFT SYSRES_CONST_REQUISITE_FORMAT_RIGHT SYSRES_CONST_REQUISITE_FORMAT_WITHOUT_UNIT SYSRES_CONST_REQUISITE_NUMBER_REQUISITE_CODE SYSRES_CONST_REQUISITE_SECTION_ACTIONS SYSRES_CONST_REQUISITE_SECTION_BUTTON SYSRES_CONST_REQUISITE_SECTION_BUTTONS SYSRES_CONST_REQUISITE_SECTION_CARD SYSRES_CONST_REQUISITE_SECTION_TABLE SYSRES_CONST_REQUISITE_SECTION_TABLE10 SYSRES_CONST_REQUISITE_SECTION_TABLE11 SYSRES_CONST_REQUISITE_SECTION_TABLE12 SYSRES_CONST_REQUISITE_SECTION_TABLE13 SYSRES_CONST_REQUISITE_SECTION_TABLE14 SYSRES_CONST_REQUISITE_SECTION_TABLE15 SYSRES_CONST_REQUISITE_SECTION_TABLE16 SYSRES_CONST_REQUISITE_SECTION_TABLE17 SYSRES_CONST_REQUISITE_SECTION_TABLE18 SYSRES_CONST_REQUISITE_SECTION_TABLE19 SYSRES_CONST_REQUISITE_SECTION_TABLE2 SYSRES_CONST_REQUISITE_SECTION_TABLE20 SYSRES_CONST_REQUISITE_SECTION_TABLE21 SYSRES_CONST_REQUISITE_SECTION_TABLE22 SYSRES_CONST_REQUISITE_SECTION_TABLE23 SYSRES_CONST_REQUISITE_SECTION_TABLE24 SYSRES_CONST_REQUISITE_SECTION_TABLE3 SYSRES_CONST_REQUISITE_SECTION_TABLE4 SYSRES_CONST_REQUISITE_SECTION_TABLE5 SYSRES_CONST_REQUISITE_SECTION_TABLE6 SYSRES_CONST_REQUISITE_SECTION_TABLE7 SYSRES_CONST_REQUISITE_SECTION_TABLE8 SYSRES_CONST_REQUISITE_SECTION_TABLE9 SYSRES_CONST_REQUISITES_PSEUDOREFERENCE_REQUISITE_NUMBER_REQUISITE_CODE SYSRES_CONST_RIGHT_ALIGNMENT_CODE SYSRES_CONST_ROLES_REFERENCE_CODE SYSRES_CONST_ROUTE_STEP_AFTER_RUS SYSRES_CONST_ROUTE_STEP_AND_CONDITION_RUS SYSRES_CONST_ROUTE_STEP_OR_CONDITION_RUS SYSRES_CONST_ROUTE_TYPE_COMPLEX SYSRES_CONST_ROUTE_TYPE_PARALLEL SYSRES_CONST_ROUTE_TYPE_SERIAL SYSRES_CONST_SBDATASETDESC_NEGATIVE_VALUE SYSRES_CONST_SBDATASETDESC_POSITIVE_VALUE SYSRES_CONST_SBVIEWSDESC_POSITIVE_VALUE SYSRES_CONST_SCRIPT_BLOCK_DESCRIPTION SYSRES_CONST_SEARCH_BY_TEXT_REQUISITE_CODE SYSRES_CONST_SEARCHES_COMPONENT_CONTENT SYSRES_CONST_SEARCHES_CRITERIA_ACTION_NAME SYSRES_CONST_SEARCHES_EDOC_CONTENT SYSRES_CONST_SEARCHES_FOLDER_CONTENT SYSRES_CONST_SEARCHES_JOB_CONTENT SYSRES_CONST_SEARCHES_REFERENCE_CODE SYSRES_CONST_SEARCHES_TASK_CONTENT SYSRES_CONST_SECOND_CHAR SYSRES_CONST_SECTION_REQUISITE_ACTIONS_VALUE SYSRES_CONST_SECTION_REQUISITE_CARD_VALUE SYSRES_CONST_SECTION_REQUISITE_CODE SYSRES_CONST_SECTION_REQUISITE_DETAIL_1_VALUE SYSRES_CONST_SECTION_REQUISITE_DETAIL_2_VALUE SYSRES_CONST_SECTION_REQUISITE_DETAIL_3_VALUE SYSRES_CONST_SECTION_REQUISITE_DETAIL_4_VALUE SYSRES_CONST_SECTION_REQUISITE_DETAIL_5_VALUE SYSRES_CONST_SECTION_REQUISITE_DETAIL_6_VALUE SYSRES_CONST_SELECT_REFERENCE_MODE_NAME SYSRES_CONST_SELECT_TYPE_SELECTABLE SYSRES_CONST_SELECT_TYPE_SELECTABLE_ONLY_CHILD SYSRES_CONST_SELECT_TYPE_SELECTABLE_WITH_CHILD SYSRES_CONST_SELECT_TYPE_UNSLECTABLE SYSRES_CONST_SERVER_TYPE_MAIN SYSRES_CONST_SERVICE_USER_CATEGORY_FIELD_VALUE SYSRES_CONST_SETTINGS_USER_REQUISITE_CODE SYSRES_CONST_SIGNATURE_AND_ENCODE_CERTIFICATE_TYPE_CODE SYSRES_CONST_SIGNATURE_CERTIFICATE_TYPE_CODE SYSRES_CONST_SINGULAR_TITLE_REQUISITE_CODE SYSRES_CONST_SQL_SERVER_AUTHENTIFICATION_FLAG_VALUE_CODE SYSRES_CONST_SQL_SERVER_ENCODE_AUTHENTIFICATION_FLAG_VALUE_CODE SYSRES_CONST_STANDART_ROUTE_REFERENCE_CODE SYSRES_CONST_STANDART_ROUTE_REFERENCE_COMMENT_REQUISITE_CODE SYSRES_CONST_STANDART_ROUTES_GROUPS_REFERENCE_CODE SYSRES_CONST_STATE_REQ_NAME SYSRES_CONST_STATE_REQUISITE_ACTIVE_VALUE SYSRES_CONST_STATE_REQUISITE_CLOSED_VALUE SYSRES_CONST_STATE_REQUISITE_CODE SYSRES_CONST_STATIC_ROLE_TYPE_CODE SYSRES_CONST_STATUS_PLAN_DEFAULT_VALUE SYSRES_CONST_STATUS_VALUE_AUTOCLEANING SYSRES_CONST_STATUS_VALUE_BLUE_SQUARE SYSRES_CONST_STATUS_VALUE_COMPLETE SYSRES_CONST_STATUS_VALUE_GREEN_SQUARE SYSRES_CONST_STATUS_VALUE_ORANGE_SQUARE SYSRES_CONST_STATUS_VALUE_PURPLE_SQUARE SYSRES_CONST_STATUS_VALUE_RED_SQUARE SYSRES_CONST_STATUS_VALUE_SUSPEND SYSRES_CONST_STATUS_VALUE_YELLOW_SQUARE SYSRES_CONST_STDROUTE_SHOW_TO_USERS_REQUISITE_CODE SYSRES_CONST_STORAGE_TYPE_FILE SYSRES_CONST_STORAGE_TYPE_SQL_SERVER SYSRES_CONST_STR_REQUISITE SYSRES_CONST_STRIKEOUT_LIFE_CYCLE_STAGE_DRAW_STYLE SYSRES_CONST_STRING_FORMAT_LEFT_ALIGN_CHAR SYSRES_CONST_STRING_FORMAT_RIGHT_ALIGN_CHAR SYSRES_CONST_STRING_REQUISITE_CODE SYSRES_CONST_STRING_REQUISITE_TYPE SYSRES_CONST_STRING_TYPE_CHAR SYSRES_CONST_SUBSTITUTES_PSEUDOREFERENCE_CODE SYSRES_CONST_SUBTASK_BLOCK_DESCRIPTION SYSRES_CONST_SYSTEM_SETTING_CURRENT_USER_PARAM_VALUE SYSRES_CONST_SYSTEM_SETTING_EMPTY_VALUE_PARAM_VALUE SYSRES_CONST_SYSTEM_VERSION_COMMENT SYSRES_CONST_TASK_ACCESS_TYPE_ALL SYSRES_CONST_TASK_ACCESS_TYPE_ALL_MEMBERS SYSRES_CONST_TASK_ACCESS_TYPE_MANUAL SYSRES_CONST_TASK_ENCODE_TYPE_CERTIFICATION SYSRES_CONST_TASK_ENCODE_TYPE_CERTIFICATION_AND_PASSWORD SYSRES_CONST_TASK_ENCODE_TYPE_NONE SYSRES_CONST_TASK_ENCODE_TYPE_PASSWORD SYSRES_CONST_TASK_ROUTE_ALL_CONDITION SYSRES_CONST_TASK_ROUTE_AND_CONDITION SYSRES_CONST_TASK_ROUTE_OR_CONDITION SYSRES_CONST_TASK_STATE_ABORTED SYSRES_CONST_TASK_STATE_COMPLETE SYSRES_CONST_TASK_STATE_CONTINUED SYSRES_CONST_TASK_STATE_CONTROL SYSRES_CONST_TASK_STATE_INIT SYSRES_CONST_TASK_STATE_WORKING SYSRES_CONST_TASK_TITLE SYSRES_CONST_TASK_TYPES_GROUPS_REFERENCE_CODE SYSRES_CONST_TASK_TYPES_REFERENCE_CODE SYSRES_CONST_TEMPLATES_REFERENCE_CODE SYSRES_CONST_TEST_DATE_REQUISITE_NAME SYSRES_CONST_TEST_DEV_DATABASE_NAME SYSRES_CONST_TEST_DEV_SYSTEM_CODE SYSRES_CONST_TEST_EDMS_DATABASE_NAME SYSRES_CONST_TEST_EDMS_MAIN_CODE SYSRES_CONST_TEST_EDMS_MAIN_DB_NAME SYSRES_CONST_TEST_EDMS_SECOND_CODE SYSRES_CONST_TEST_EDMS_SECOND_DB_NAME SYSRES_CONST_TEST_EDMS_SYSTEM_CODE SYSRES_CONST_TEST_NUMERIC_REQUISITE_NAME SYSRES_CONST_TEXT_REQUISITE SYSRES_CONST_TEXT_REQUISITE_CODE SYSRES_CONST_TEXT_REQUISITE_TYPE SYSRES_CONST_TEXT_TYPE_CHAR SYSRES_CONST_TYPE_CODE_REQUISITE_CODE SYSRES_CONST_TYPE_REQUISITE_CODE SYSRES_CONST_UNDEFINED_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_UNITS_SECTION_ID_REQUISITE_CODE SYSRES_CONST_UNITS_SECTION_REQUISITE_CODE SYSRES_CONST_UNOPERATING_RECORD_FLAG_VALUE_CODE SYSRES_CONST_UNSTORED_DATA_REQUISITE_CODE SYSRES_CONST_UNSTORED_DATA_REQUISITE_NAME SYSRES_CONST_USE_ACCESS_TYPE_CODE SYSRES_CONST_USE_ACCESS_TYPE_NAME SYSRES_CONST_USER_ACCOUNT_TYPE_VALUE_CODE SYSRES_CONST_USER_ADDITIONAL_INFORMATION_REQUISITE_CODE SYSRES_CONST_USER_AND_GROUP_ID_FROM_PSEUDOREFERENCE_REQUISITE_CODE SYSRES_CONST_USER_CATEGORY_NORMAL SYSRES_CONST_USER_CERTIFICATE_REQUISITE_CODE SYSRES_CONST_USER_CERTIFICATE_STATE_REQUISITE_CODE SYSRES_CONST_USER_CERTIFICATE_SUBJECT_NAME_REQUISITE_CODE SYSRES_CONST_USER_CERTIFICATE_THUMBPRINT_REQUISITE_CODE SYSRES_CONST_USER_COMMON_CATEGORY SYSRES_CONST_USER_COMMON_CATEGORY_CODE SYSRES_CONST_USER_FULL_NAME_REQUISITE_CODE SYSRES_CONST_USER_GROUP_TYPE_REQUISITE_CODE SYSRES_CONST_USER_LOGIN_REQUISITE_CODE SYSRES_CONST_USER_REMOTE_CONTROLLER_REQUISITE_CODE SYSRES_CONST_USER_REMOTE_SYSTEM_REQUISITE_CODE SYSRES_CONST_USER_RIGHTS_T_REQUISITE_CODE SYSRES_CONST_USER_SERVER_NAME_REQUISITE_CODE SYSRES_CONST_USER_SERVICE_CATEGORY SYSRES_CONST_USER_SERVICE_CATEGORY_CODE SYSRES_CONST_USER_STATUS_ADMINISTRATOR_CODE SYSRES_CONST_USER_STATUS_ADMINISTRATOR_NAME SYSRES_CONST_USER_STATUS_DEVELOPER_CODE SYSRES_CONST_USER_STATUS_DEVELOPER_NAME SYSRES_CONST_USER_STATUS_DISABLED_CODE SYSRES_CONST_USER_STATUS_DISABLED_NAME SYSRES_CONST_USER_STATUS_SYSTEM_DEVELOPER_CODE SYSRES_CONST_USER_STATUS_USER_CODE SYSRES_CONST_USER_STATUS_USER_NAME SYSRES_CONST_USER_STATUS_USER_NAME_DEPRECATED SYSRES_CONST_USER_TYPE_FIELD_VALUE_USER SYSRES_CONST_USER_TYPE_REQUISITE_CODE SYSRES_CONST_USERS_CONTROLLER_REQUISITE_CODE SYSRES_CONST_USERS_IS_MAIN_SERVER_REQUISITE_CODE SYSRES_CONST_USERS_REFERENCE_CODE SYSRES_CONST_USERS_REGISTRATION_CERTIFICATES_ACTION_NAME SYSRES_CONST_USERS_REQUISITE_CODE SYSRES_CONST_USERS_SYSTEM_REQUISITE_CODE SYSRES_CONST_USERS_USER_ACCESS_RIGHTS_TYPR_REQUISITE_CODE SYSRES_CONST_USERS_USER_AUTHENTICATION_REQUISITE_CODE SYSRES_CONST_USERS_USER_COMPONENT_REQUISITE_CODE SYSRES_CONST_USERS_USER_GROUP_REQUISITE_CODE SYSRES_CONST_USERS_VIEW_CERTIFICATES_ACTION_NAME SYSRES_CONST_VIEW_DEFAULT_CODE SYSRES_CONST_VIEW_DEFAULT_NAME SYSRES_CONST_VIEWER_REQUISITE_CODE SYSRES_CONST_WAITING_BLOCK_DESCRIPTION SYSRES_CONST_WIZARD_FORM_LABEL_TEST_STRING  SYSRES_CONST_WIZARD_QUERY_PARAM_HEIGHT_ETALON_STRING SYSRES_CONST_WIZARD_REFERENCE_COMMENT_REQUISITE_CODE SYSRES_CONST_WORK_RULES_DESCRIPTION_REQUISITE_CODE SYSRES_CONST_WORK_TIME_CALENDAR_REFERENCE_CODE SYSRES_CONST_WORK_WORKFLOW_HARD_ROUTE_TYPE_VALUE SYSRES_CONST_WORK_WORKFLOW_HARD_ROUTE_TYPE_VALUE_CODE SYSRES_CONST_WORK_WORKFLOW_HARD_ROUTE_TYPE_VALUE_CODE_RUS SYSRES_CONST_WORK_WORKFLOW_SOFT_ROUTE_TYPE_VALUE_CODE_RUS SYSRES_CONST_WORKFLOW_ROUTE_TYPR_HARD SYSRES_CONST_WORKFLOW_ROUTE_TYPR_SOFT SYSRES_CONST_XML_ENCODING SYSRES_CONST_XREC_STAT_REQUISITE_CODE SYSRES_CONST_XRECID_FIELD_NAME SYSRES_CONST_YES SYSRES_CONST_YES_NO_2_REQUISITE_CODE SYSRES_CONST_YES_NO_REQUISITE_CODE SYSRES_CONST_YES_NO_T_REF_TYPE_REQUISITE_CODE SYSRES_CONST_YES_PICK_VALUE SYSRES_CONST_YES_VALUE ", o = "CR FALSE nil NO_VALUE NULL TAB TRUE YES_VALUE ", s = "ADMINISTRATORS_GROUP_NAME CUSTOMIZERS_GROUP_NAME DEVELOPERS_GROUP_NAME SERVICE_USERS_GROUP_NAME ", l = "DECISION_BLOCK_FIRST_OPERAND_PROPERTY DECISION_BLOCK_NAME_PROPERTY DECISION_BLOCK_OPERATION_PROPERTY DECISION_BLOCK_RESULT_TYPE_PROPERTY DECISION_BLOCK_SECOND_OPERAND_PROPERTY ", u = "ANY_FILE_EXTENTION COMPRESSED_DOCUMENT_EXTENSION EXTENDED_DOCUMENT_EXTENSION SHORT_COMPRESSED_DOCUMENT_EXTENSION SHORT_EXTENDED_DOCUMENT_EXTENSION ", c = "JOB_BLOCK_ABORT_DEADLINE_PROPERTY JOB_BLOCK_AFTER_FINISH_EVENT JOB_BLOCK_AFTER_QUERY_PARAMETERS_EVENT JOB_BLOCK_ATTACHMENT_PROPERTY JOB_BLOCK_ATTACHMENTS_RIGHTS_GROUP_PROPERTY JOB_BLOCK_ATTACHMENTS_RIGHTS_TYPE_PROPERTY JOB_BLOCK_BEFORE_QUERY_PARAMETERS_EVENT JOB_BLOCK_BEFORE_START_EVENT JOB_BLOCK_CREATED_JOBS_PROPERTY JOB_BLOCK_DEADLINE_PROPERTY JOB_BLOCK_EXECUTION_RESULTS_PROPERTY JOB_BLOCK_IS_PARALLEL_PROPERTY JOB_BLOCK_IS_RELATIVE_ABORT_DEADLINE_PROPERTY JOB_BLOCK_IS_RELATIVE_DEADLINE_PROPERTY JOB_BLOCK_JOB_TEXT_PROPERTY JOB_BLOCK_NAME_PROPERTY JOB_BLOCK_NEED_SIGN_ON_PERFORM_PROPERTY JOB_BLOCK_PERFORMER_PROPERTY JOB_BLOCK_RELATIVE_ABORT_DEADLINE_TYPE_PROPERTY JOB_BLOCK_RELATIVE_DEADLINE_TYPE_PROPERTY JOB_BLOCK_SUBJECT_PROPERTY ", d = "ENGLISH_LANGUAGE_CODE RUSSIAN_LANGUAGE_CODE ", T = "smHidden smMaximized smMinimized smNormal wmNo wmYes ", f = "COMPONENT_TOKEN_LINK_KIND DOCUMENT_LINK_KIND EDOCUMENT_LINK_KIND FOLDER_LINK_KIND JOB_LINK_KIND REFERENCE_LINK_KIND TASK_LINK_KIND ", Q = "COMPONENT_TOKEN_LOCK_TYPE EDOCUMENT_VERSION_LOCK_TYPE ", h = "MONITOR_BLOCK_AFTER_FINISH_EVENT MONITOR_BLOCK_BEFORE_START_EVENT MONITOR_BLOCK_DEADLINE_PROPERTY MONITOR_BLOCK_INTERVAL_PROPERTY MONITOR_BLOCK_INTERVAL_TYPE_PROPERTY MONITOR_BLOCK_IS_RELATIVE_DEADLINE_PROPERTY MONITOR_BLOCK_NAME_PROPERTY MONITOR_BLOCK_RELATIVE_DEADLINE_TYPE_PROPERTY MONITOR_BLOCK_SEARCH_SCRIPT_PROPERTY ", v = "NOTICE_BLOCK_AFTER_FINISH_EVENT NOTICE_BLOCK_ATTACHMENT_PROPERTY NOTICE_BLOCK_ATTACHMENTS_RIGHTS_GROUP_PROPERTY NOTICE_BLOCK_ATTACHMENTS_RIGHTS_TYPE_PROPERTY NOTICE_BLOCK_BEFORE_START_EVENT NOTICE_BLOCK_CREATED_NOTICES_PROPERTY NOTICE_BLOCK_DEADLINE_PROPERTY NOTICE_BLOCK_IS_RELATIVE_DEADLINE_PROPERTY NOTICE_BLOCK_NAME_PROPERTY NOTICE_BLOCK_NOTICE_TEXT_PROPERTY NOTICE_BLOCK_PERFORMER_PROPERTY NOTICE_BLOCK_RELATIVE_DEADLINE_TYPE_PROPERTY NOTICE_BLOCK_SUBJECT_PROPERTY ", g = "dseAfterCancel dseAfterClose dseAfterDelete dseAfterDeleteOutOfTransaction dseAfterInsert dseAfterOpen dseAfterScroll dseAfterUpdate dseAfterUpdateOutOfTransaction dseBeforeCancel dseBeforeClose dseBeforeDelete dseBeforeDetailUpdate dseBeforeInsert dseBeforeOpen dseBeforeUpdate dseOnAnyRequisiteChange dseOnCloseRecord dseOnDeleteError dseOnOpenRecord dseOnPrepareUpdate dseOnUpdateError dseOnUpdateRatifiedRecord dseOnValidDelete dseOnValidUpdate reOnChange reOnChangeValues SELECTION_BEGIN_ROUTE_EVENT SELECTION_END_ROUTE_EVENT ", y = "CURRENT_PERIOD_IS_REQUIRED PREVIOUS_CARD_TYPE_NAME SHOW_RECORD_PROPERTIES_FORM ", L = "ACCESS_RIGHTS_SETTING_DIALOG_CODE ADMINISTRATOR_USER_CODE ANALYTIC_REPORT_TYPE asrtHideLocal asrtHideRemote CALCULATED_ROLE_TYPE_CODE COMPONENTS_REFERENCE_DEVELOPER_VIEW_CODE DCTS_TEST_PROTOCOLS_FOLDER_PATH E_EDOC_VERSION_ALREADY_APPROVINGLY_SIGNED E_EDOC_VERSION_ALREADY_APPROVINGLY_SIGNED_BY_USER E_EDOC_VERSION_ALREDY_SIGNED E_EDOC_VERSION_ALREDY_SIGNED_BY_USER EDOC_TYPES_CODE_REQUISITE_FIELD_NAME EDOCUMENTS_ALIAS_NAME FILES_FOLDER_PATH FILTER_OPERANDS_DELIMITER FILTER_OPERATIONS_DELIMITER FORMCARD_NAME FORMLIST_NAME GET_EXTENDED_DOCUMENT_EXTENSION_CREATION_MODE GET_EXTENDED_DOCUMENT_EXTENSION_IMPORT_MODE INTEGRATED_REPORT_TYPE IS_BUILDER_APPLICATION_ROLE IS_BUILDER_APPLICATION_ROLE2 IS_BUILDER_USERS ISBSYSDEV LOG_FOLDER_PATH mbCancel mbNo mbNoToAll mbOK mbYes mbYesToAll MEMORY_DATASET_DESRIPTIONS_FILENAME mrNo mrNoToAll mrYes mrYesToAll MULTIPLE_SELECT_DIALOG_CODE NONOPERATING_RECORD_FLAG_FEMININE NONOPERATING_RECORD_FLAG_MASCULINE OPERATING_RECORD_FLAG_FEMININE OPERATING_RECORD_FLAG_MASCULINE PROFILING_SETTINGS_COMMON_SETTINGS_CODE_VALUE PROGRAM_INITIATED_LOOKUP_ACTION ratDelete ratEdit ratInsert REPORT_TYPE REQUIRED_PICK_VALUES_VARIABLE rmCard rmList SBRTE_PROGID_DEV SBRTE_PROGID_RELEASE STATIC_ROLE_TYPE_CODE SUPPRESS_EMPTY_TEMPLATE_CREATION SYSTEM_USER_CODE UPDATE_DIALOG_DATASET USED_IN_OBJECT_HINT_PARAM USER_INITIATED_LOOKUP_ACTION USER_NAME_FORMAT USER_SELECTION_RESTRICTIONS WORKFLOW_TEST_PROTOCOLS_FOLDER_PATH ELS_SUBTYPE_CONTROL_NAME ELS_FOLDER_KIND_CONTROL_NAME REPEAT_PROCESS_CURRENT_OBJECT_EXCEPTION_NAME ", x = "PRIVILEGE_COMPONENT_FULL_ACCESS PRIVILEGE_DEVELOPMENT_EXPORT PRIVILEGE_DEVELOPMENT_IMPORT PRIVILEGE_DOCUMENT_DELETE PRIVILEGE_ESD PRIVILEGE_FOLDER_DELETE PRIVILEGE_MANAGE_ACCESS_RIGHTS PRIVILEGE_MANAGE_REPLICATION PRIVILEGE_MANAGE_SESSION_SERVER PRIVILEGE_OBJECT_FULL_ACCESS PRIVILEGE_OBJECT_VIEW PRIVILEGE_RESERVE_LICENSE PRIVILEGE_SYSTEM_CUSTOMIZE PRIVILEGE_SYSTEM_DEVELOP PRIVILEGE_SYSTEM_INSTALL PRIVILEGE_TASK_DELETE PRIVILEGE_USER_PLUGIN_SETTINGS_CUSTOMIZE PRIVILEGES_PSEUDOREFERENCE_CODE ", C = "ACCESS_TYPES_PSEUDOREFERENCE_CODE ALL_AVAILABLE_COMPONENTS_PSEUDOREFERENCE_CODE ALL_AVAILABLE_PRIVILEGES_PSEUDOREFERENCE_CODE ALL_REPLICATE_COMPONENTS_PSEUDOREFERENCE_CODE AVAILABLE_DEVELOPERS_COMPONENTS_PSEUDOREFERENCE_CODE COMPONENTS_PSEUDOREFERENCE_CODE FILTRATER_SETTINGS_CONFLICTS_PSEUDOREFERENCE_CODE GROUPS_PSEUDOREFERENCE_CODE RECEIVE_PROTOCOL_PSEUDOREFERENCE_CODE REFERENCE_REQUISITE_PSEUDOREFERENCE_CODE REFERENCE_REQUISITES_PSEUDOREFERENCE_CODE REFTYPES_PSEUDOREFERENCE_CODE REPLICATION_SEANCES_DIARY_PSEUDOREFERENCE_CODE SEND_PROTOCOL_PSEUDOREFERENCE_CODE SUBSTITUTES_PSEUDOREFERENCE_CODE SYSTEM_SETTINGS_PSEUDOREFERENCE_CODE UNITS_PSEUDOREFERENCE_CODE USERS_PSEUDOREFERENCE_CODE VIEWERS_PSEUDOREFERENCE_CODE ", M = "CERTIFICATE_TYPE_ENCRYPT CERTIFICATE_TYPE_SIGN CERTIFICATE_TYPE_SIGN_AND_ENCRYPT ", w = "STORAGE_TYPE_FILE STORAGE_TYPE_NAS_CIFS STORAGE_TYPE_SAPERION STORAGE_TYPE_SQL_SERVER ", H = "COMPTYPE2_REQUISITE_DOCUMENTS_VALUE COMPTYPE2_REQUISITE_TASKS_VALUE COMPTYPE2_REQUISITE_FOLDERS_VALUE COMPTYPE2_REQUISITE_REFERENCES_VALUE ", V = "SYSREQ_CODE SYSREQ_COMPTYPE2 SYSREQ_CONST_AVAILABLE_FOR_WEB SYSREQ_CONST_COMMON_CODE SYSREQ_CONST_COMMON_VALUE SYSREQ_CONST_FIRM_CODE SYSREQ_CONST_FIRM_STATUS SYSREQ_CONST_FIRM_VALUE SYSREQ_CONST_SERVER_STATUS SYSREQ_CONTENTS SYSREQ_DATE_OPEN SYSREQ_DATE_CLOSE SYSREQ_DESCRIPTION SYSREQ_DESCRIPTION_LOCALIZE_ID SYSREQ_DOUBLE SYSREQ_EDOC_ACCESS_TYPE SYSREQ_EDOC_AUTHOR SYSREQ_EDOC_CREATED SYSREQ_EDOC_DELEGATE_RIGHTS_REQUISITE_CODE SYSREQ_EDOC_EDITOR SYSREQ_EDOC_ENCODE_TYPE SYSREQ_EDOC_ENCRYPTION_PLUGIN_NAME SYSREQ_EDOC_ENCRYPTION_PLUGIN_VERSION SYSREQ_EDOC_EXPORT_DATE SYSREQ_EDOC_EXPORTER SYSREQ_EDOC_KIND SYSREQ_EDOC_LIFE_STAGE_NAME SYSREQ_EDOC_LOCKED_FOR_SERVER_CODE SYSREQ_EDOC_MODIFIED SYSREQ_EDOC_NAME SYSREQ_EDOC_NOTE SYSREQ_EDOC_QUALIFIED_ID SYSREQ_EDOC_SESSION_KEY SYSREQ_EDOC_SESSION_KEY_ENCRYPTION_PLUGIN_NAME SYSREQ_EDOC_SESSION_KEY_ENCRYPTION_PLUGIN_VERSION SYSREQ_EDOC_SIGNATURE_TYPE SYSREQ_EDOC_SIGNED SYSREQ_EDOC_STORAGE SYSREQ_EDOC_STORAGES_ARCHIVE_STORAGE SYSREQ_EDOC_STORAGES_CHECK_RIGHTS SYSREQ_EDOC_STORAGES_COMPUTER_NAME SYSREQ_EDOC_STORAGES_EDIT_IN_STORAGE SYSREQ_EDOC_STORAGES_EXECUTIVE_STORAGE SYSREQ_EDOC_STORAGES_FUNCTION SYSREQ_EDOC_STORAGES_INITIALIZED SYSREQ_EDOC_STORAGES_LOCAL_PATH SYSREQ_EDOC_STORAGES_SAPERION_DATABASE_NAME SYSREQ_EDOC_STORAGES_SEARCH_BY_TEXT SYSREQ_EDOC_STORAGES_SERVER_NAME SYSREQ_EDOC_STORAGES_SHARED_SOURCE_NAME SYSREQ_EDOC_STORAGES_TYPE SYSREQ_EDOC_TEXT_MODIFIED SYSREQ_EDOC_TYPE_ACT_CODE SYSREQ_EDOC_TYPE_ACT_DESCRIPTION SYSREQ_EDOC_TYPE_ACT_DESCRIPTION_LOCALIZE_ID SYSREQ_EDOC_TYPE_ACT_ON_EXECUTE SYSREQ_EDOC_TYPE_ACT_ON_EXECUTE_EXISTS SYSREQ_EDOC_TYPE_ACT_SECTION SYSREQ_EDOC_TYPE_ADD_PARAMS SYSREQ_EDOC_TYPE_COMMENT SYSREQ_EDOC_TYPE_EVENT_TEXT SYSREQ_EDOC_TYPE_NAME_IN_SINGULAR SYSREQ_EDOC_TYPE_NAME_IN_SINGULAR_LOCALIZE_ID SYSREQ_EDOC_TYPE_NAME_LOCALIZE_ID SYSREQ_EDOC_TYPE_NUMERATION_METHOD SYSREQ_EDOC_TYPE_PSEUDO_REQUISITE_CODE SYSREQ_EDOC_TYPE_REQ_CODE SYSREQ_EDOC_TYPE_REQ_DESCRIPTION SYSREQ_EDOC_TYPE_REQ_DESCRIPTION_LOCALIZE_ID SYSREQ_EDOC_TYPE_REQ_IS_LEADING SYSREQ_EDOC_TYPE_REQ_IS_REQUIRED SYSREQ_EDOC_TYPE_REQ_NUMBER SYSREQ_EDOC_TYPE_REQ_ON_CHANGE SYSREQ_EDOC_TYPE_REQ_ON_CHANGE_EXISTS SYSREQ_EDOC_TYPE_REQ_ON_SELECT SYSREQ_EDOC_TYPE_REQ_ON_SELECT_KIND SYSREQ_EDOC_TYPE_REQ_SECTION SYSREQ_EDOC_TYPE_VIEW_CARD SYSREQ_EDOC_TYPE_VIEW_CODE SYSREQ_EDOC_TYPE_VIEW_COMMENT SYSREQ_EDOC_TYPE_VIEW_IS_MAIN SYSREQ_EDOC_TYPE_VIEW_NAME SYSREQ_EDOC_TYPE_VIEW_NAME_LOCALIZE_ID SYSREQ_EDOC_VERSION_AUTHOR SYSREQ_EDOC_VERSION_CRC SYSREQ_EDOC_VERSION_DATA SYSREQ_EDOC_VERSION_EDITOR SYSREQ_EDOC_VERSION_EXPORT_DATE SYSREQ_EDOC_VERSION_EXPORTER SYSREQ_EDOC_VERSION_HIDDEN SYSREQ_EDOC_VERSION_LIFE_STAGE SYSREQ_EDOC_VERSION_MODIFIED SYSREQ_EDOC_VERSION_NOTE SYSREQ_EDOC_VERSION_SIGNATURE_TYPE SYSREQ_EDOC_VERSION_SIGNED SYSREQ_EDOC_VERSION_SIZE SYSREQ_EDOC_VERSION_SOURCE SYSREQ_EDOC_VERSION_TEXT_MODIFIED SYSREQ_EDOCKIND_DEFAULT_VERSION_STATE_CODE SYSREQ_FOLDER_KIND SYSREQ_FUNC_CATEGORY SYSREQ_FUNC_COMMENT SYSREQ_FUNC_GROUP SYSREQ_FUNC_GROUP_COMMENT SYSREQ_FUNC_GROUP_NUMBER SYSREQ_FUNC_HELP SYSREQ_FUNC_PARAM_DEF_VALUE SYSREQ_FUNC_PARAM_IDENT SYSREQ_FUNC_PARAM_NUMBER SYSREQ_FUNC_PARAM_TYPE SYSREQ_FUNC_TEXT SYSREQ_GROUP_CATEGORY SYSREQ_ID SYSREQ_LAST_UPDATE SYSREQ_LEADER_REFERENCE SYSREQ_LINE_NUMBER SYSREQ_MAIN_RECORD_ID SYSREQ_NAME SYSREQ_NAME_LOCALIZE_ID SYSREQ_NOTE SYSREQ_ORIGINAL_RECORD SYSREQ_OUR_FIRM SYSREQ_PROFILING_SETTINGS_BATCH_LOGING SYSREQ_PROFILING_SETTINGS_BATCH_SIZE SYSREQ_PROFILING_SETTINGS_PROFILING_ENABLED SYSREQ_PROFILING_SETTINGS_SQL_PROFILING_ENABLED SYSREQ_PROFILING_SETTINGS_START_LOGGED SYSREQ_RECORD_STATUS SYSREQ_REF_REQ_FIELD_NAME SYSREQ_REF_REQ_FORMAT SYSREQ_REF_REQ_GENERATED SYSREQ_REF_REQ_LENGTH SYSREQ_REF_REQ_PRECISION SYSREQ_REF_REQ_REFERENCE SYSREQ_REF_REQ_SECTION SYSREQ_REF_REQ_STORED SYSREQ_REF_REQ_TOKENS SYSREQ_REF_REQ_TYPE SYSREQ_REF_REQ_VIEW SYSREQ_REF_TYPE_ACT_CODE SYSREQ_REF_TYPE_ACT_DESCRIPTION SYSREQ_REF_TYPE_ACT_DESCRIPTION_LOCALIZE_ID SYSREQ_REF_TYPE_ACT_ON_EXECUTE SYSREQ_REF_TYPE_ACT_ON_EXECUTE_EXISTS SYSREQ_REF_TYPE_ACT_SECTION SYSREQ_REF_TYPE_ADD_PARAMS SYSREQ_REF_TYPE_COMMENT SYSREQ_REF_TYPE_COMMON_SETTINGS SYSREQ_REF_TYPE_DISPLAY_REQUISITE_NAME SYSREQ_REF_TYPE_EVENT_TEXT SYSREQ_REF_TYPE_MAIN_LEADING_REF SYSREQ_REF_TYPE_NAME_IN_SINGULAR SYSREQ_REF_TYPE_NAME_IN_SINGULAR_LOCALIZE_ID SYSREQ_REF_TYPE_NAME_LOCALIZE_ID SYSREQ_REF_TYPE_NUMERATION_METHOD SYSREQ_REF_TYPE_REQ_CODE SYSREQ_REF_TYPE_REQ_DESCRIPTION SYSREQ_REF_TYPE_REQ_DESCRIPTION_LOCALIZE_ID SYSREQ_REF_TYPE_REQ_IS_CONTROL SYSREQ_REF_TYPE_REQ_IS_FILTER SYSREQ_REF_TYPE_REQ_IS_LEADING SYSREQ_REF_TYPE_REQ_IS_REQUIRED SYSREQ_REF_TYPE_REQ_NUMBER SYSREQ_REF_TYPE_REQ_ON_CHANGE SYSREQ_REF_TYPE_REQ_ON_CHANGE_EXISTS SYSREQ_REF_TYPE_REQ_ON_SELECT SYSREQ_REF_TYPE_REQ_ON_SELECT_KIND SYSREQ_REF_TYPE_REQ_SECTION SYSREQ_REF_TYPE_VIEW_CARD SYSREQ_REF_TYPE_VIEW_CODE SYSREQ_REF_TYPE_VIEW_COMMENT SYSREQ_REF_TYPE_VIEW_IS_MAIN SYSREQ_REF_TYPE_VIEW_NAME SYSREQ_REF_TYPE_VIEW_NAME_LOCALIZE_ID SYSREQ_REFERENCE_TYPE_ID SYSREQ_STATE SYSREQ_STAT\u0415 SYSREQ_SYSTEM_SETTINGS_VALUE SYSREQ_TYPE SYSREQ_UNIT SYSREQ_UNIT_ID SYSREQ_USER_GROUPS_GROUP_FULL_NAME SYSREQ_USER_GROUPS_GROUP_NAME SYSREQ_USER_GROUPS_GROUP_SERVER_NAME SYSREQ_USERS_ACCESS_RIGHTS SYSREQ_USERS_AUTHENTICATION SYSREQ_USERS_CATEGORY SYSREQ_USERS_COMPONENT SYSREQ_USERS_COMPONENT_USER_IS_PUBLIC SYSREQ_USERS_DOMAIN SYSREQ_USERS_FULL_USER_NAME SYSREQ_USERS_GROUP SYSREQ_USERS_IS_MAIN_SERVER SYSREQ_USERS_LOGIN SYSREQ_USERS_REFERENCE_USER_IS_PUBLIC SYSREQ_USERS_STATUS SYSREQ_USERS_USER_CERTIFICATE SYSREQ_USERS_USER_CERTIFICATE_INFO SYSREQ_USERS_USER_CERTIFICATE_PLUGIN_NAME SYSREQ_USERS_USER_CERTIFICATE_PLUGIN_VERSION SYSREQ_USERS_USER_CERTIFICATE_STATE SYSREQ_USERS_USER_CERTIFICATE_SUBJECT_NAME SYSREQ_USERS_USER_CERTIFICATE_THUMBPRINT SYSREQ_USERS_USER_DEFAULT_CERTIFICATE SYSREQ_USERS_USER_DESCRIPTION SYSREQ_USERS_USER_GLOBAL_NAME SYSREQ_USERS_USER_LOGIN SYSREQ_USERS_USER_MAIN_SERVER SYSREQ_USERS_USER_TYPE SYSREQ_WORK_RULES_FOLDER_ID ", q = "RESULT_VAR_NAME RESULT_VAR_NAME_ENG ", B = "AUTO_NUMERATION_RULE_ID CANT_CHANGE_ID_REQUISITE_RULE_ID CANT_CHANGE_OURFIRM_REQUISITE_RULE_ID CHECK_CHANGING_REFERENCE_RECORD_USE_RULE_ID CHECK_CODE_REQUISITE_RULE_ID CHECK_DELETING_REFERENCE_RECORD_USE_RULE_ID CHECK_FILTRATER_CHANGES_RULE_ID CHECK_RECORD_INTERVAL_RULE_ID CHECK_REFERENCE_INTERVAL_RULE_ID CHECK_REQUIRED_DATA_FULLNESS_RULE_ID CHECK_REQUIRED_REQUISITES_FULLNESS_RULE_ID MAKE_RECORD_UNRATIFIED_RULE_ID RESTORE_AUTO_NUMERATION_RULE_ID SET_FIRM_CONTEXT_FROM_RECORD_RULE_ID SET_FIRST_RECORD_IN_LIST_FORM_RULE_ID SET_IDSPS_VALUE_RULE_ID SET_NEXT_CODE_VALUE_RULE_ID SET_OURFIRM_BOUNDS_RULE_ID SET_OURFIRM_REQUISITE_RULE_ID ", $ = "SCRIPT_BLOCK_AFTER_FINISH_EVENT SCRIPT_BLOCK_BEFORE_START_EVENT SCRIPT_BLOCK_EXECUTION_RESULTS_PROPERTY SCRIPT_BLOCK_NAME_PROPERTY SCRIPT_BLOCK_SCRIPT_PROPERTY ", X = "SUBTASK_BLOCK_ABORT_DEADLINE_PROPERTY SUBTASK_BLOCK_AFTER_FINISH_EVENT SUBTASK_BLOCK_ASSIGN_PARAMS_EVENT SUBTASK_BLOCK_ATTACHMENTS_PROPERTY SUBTASK_BLOCK_ATTACHMENTS_RIGHTS_GROUP_PROPERTY SUBTASK_BLOCK_ATTACHMENTS_RIGHTS_TYPE_PROPERTY SUBTASK_BLOCK_BEFORE_START_EVENT SUBTASK_BLOCK_CREATED_TASK_PROPERTY SUBTASK_BLOCK_CREATION_EVENT SUBTASK_BLOCK_DEADLINE_PROPERTY SUBTASK_BLOCK_IMPORTANCE_PROPERTY SUBTASK_BLOCK_INITIATOR_PROPERTY SUBTASK_BLOCK_IS_RELATIVE_ABORT_DEADLINE_PROPERTY SUBTASK_BLOCK_IS_RELATIVE_DEADLINE_PROPERTY SUBTASK_BLOCK_JOBS_TYPE_PROPERTY SUBTASK_BLOCK_NAME_PROPERTY SUBTASK_BLOCK_PARALLEL_ROUTE_PROPERTY SUBTASK_BLOCK_PERFORMERS_PROPERTY SUBTASK_BLOCK_RELATIVE_ABORT_DEADLINE_TYPE_PROPERTY SUBTASK_BLOCK_RELATIVE_DEADLINE_TYPE_PROPERTY SUBTASK_BLOCK_REQUIRE_SIGN_PROPERTY SUBTASK_BLOCK_STANDARD_ROUTE_PROPERTY SUBTASK_BLOCK_START_EVENT SUBTASK_BLOCK_STEP_CONTROL_PROPERTY SUBTASK_BLOCK_SUBJECT_PROPERTY SUBTASK_BLOCK_TASK_CONTROL_PROPERTY SUBTASK_BLOCK_TEXT_PROPERTY SUBTASK_BLOCK_UNLOCK_ATTACHMENTS_ON_STOP_PROPERTY SUBTASK_BLOCK_USE_STANDARD_ROUTE_PROPERTY SUBTASK_BLOCK_WAIT_FOR_TASK_COMPLETE_PROPERTY ", ae = "SYSCOMP_CONTROL_JOBS SYSCOMP_FOLDERS SYSCOMP_JOBS SYSCOMP_NOTICES SYSCOMP_TASKS ", oe = "SYSDLG_CREATE_EDOCUMENT SYSDLG_CREATE_EDOCUMENT_VERSION SYSDLG_CURRENT_PERIOD SYSDLG_EDIT_FUNCTION_HELP SYSDLG_EDOCUMENT_KINDS_FOR_TEMPLATE SYSDLG_EXPORT_MULTIPLE_EDOCUMENTS SYSDLG_EXPORT_SINGLE_EDOCUMENT SYSDLG_IMPORT_EDOCUMENT SYSDLG_MULTIPLE_SELECT SYSDLG_SETUP_ACCESS_RIGHTS SYSDLG_SETUP_DEFAULT_RIGHTS SYSDLG_SETUP_FILTER_CONDITION SYSDLG_SETUP_SIGN_RIGHTS SYSDLG_SETUP_TASK_OBSERVERS SYSDLG_SETUP_TASK_ROUTE SYSDLG_SETUP_USERS_LIST SYSDLG_SIGN_EDOCUMENT SYSDLG_SIGN_MULTIPLE_EDOCUMENTS ", pe = "SYSREF_ACCESS_RIGHTS_TYPES SYSREF_ADMINISTRATION_HISTORY SYSREF_ALL_AVAILABLE_COMPONENTS SYSREF_ALL_AVAILABLE_PRIVILEGES SYSREF_ALL_REPLICATING_COMPONENTS SYSREF_AVAILABLE_DEVELOPERS_COMPONENTS SYSREF_CALENDAR_EVENTS SYSREF_COMPONENT_TOKEN_HISTORY SYSREF_COMPONENT_TOKENS SYSREF_COMPONENTS SYSREF_CONSTANTS SYSREF_DATA_RECEIVE_PROTOCOL SYSREF_DATA_SEND_PROTOCOL SYSREF_DIALOGS SYSREF_DIALOGS_REQUISITES SYSREF_EDITORS SYSREF_EDOC_CARDS SYSREF_EDOC_TYPES SYSREF_EDOCUMENT_CARD_REQUISITES SYSREF_EDOCUMENT_CARD_TYPES SYSREF_EDOCUMENT_CARD_TYPES_REFERENCE SYSREF_EDOCUMENT_CARDS SYSREF_EDOCUMENT_HISTORY SYSREF_EDOCUMENT_KINDS SYSREF_EDOCUMENT_REQUISITES SYSREF_EDOCUMENT_SIGNATURES SYSREF_EDOCUMENT_TEMPLATES SYSREF_EDOCUMENT_TEXT_STORAGES SYSREF_EDOCUMENT_VIEWS SYSREF_FILTERER_SETUP_CONFLICTS SYSREF_FILTRATER_SETTING_CONFLICTS SYSREF_FOLDER_HISTORY SYSREF_FOLDERS SYSREF_FUNCTION_GROUPS SYSREF_FUNCTION_PARAMS SYSREF_FUNCTIONS SYSREF_JOB_HISTORY SYSREF_LINKS SYSREF_LOCALIZATION_DICTIONARY SYSREF_LOCALIZATION_LANGUAGES SYSREF_MODULES SYSREF_PRIVILEGES SYSREF_RECORD_HISTORY SYSREF_REFERENCE_REQUISITES SYSREF_REFERENCE_TYPE_VIEWS SYSREF_REFERENCE_TYPES SYSREF_REFERENCES SYSREF_REFERENCES_REQUISITES SYSREF_REMOTE_SERVERS SYSREF_REPLICATION_SESSIONS_LOG SYSREF_REPLICATION_SESSIONS_PROTOCOL SYSREF_REPORTS SYSREF_ROLES SYSREF_ROUTE_BLOCK_GROUPS SYSREF_ROUTE_BLOCKS SYSREF_SCRIPTS SYSREF_SEARCHES SYSREF_SERVER_EVENTS SYSREF_SERVER_EVENTS_HISTORY SYSREF_STANDARD_ROUTE_GROUPS SYSREF_STANDARD_ROUTES SYSREF_STATUSES SYSREF_SYSTEM_SETTINGS SYSREF_TASK_HISTORY SYSREF_TASK_KIND_GROUPS SYSREF_TASK_KINDS SYSREF_TASK_RIGHTS SYSREF_TASK_SIGNATURES SYSREF_TASKS SYSREF_UNITS SYSREF_USER_GROUPS SYSREF_USER_GROUPS_REFERENCE SYSREF_USER_SUBSTITUTION SYSREF_USERS SYSREF_USERS_REFERENCE SYSREF_VIEWERS SYSREF_WORKING_TIME_CALENDARS ", Se = "ACCESS_RIGHTS_TABLE_NAME EDMS_ACCESS_TABLE_NAME EDOC_TYPES_TABLE_NAME ", Ve = "TEST_DEV_DB_NAME TEST_DEV_SYSTEM_CODE TEST_EDMS_DB_NAME TEST_EDMS_MAIN_CODE TEST_EDMS_MAIN_DB_NAME TEST_EDMS_SECOND_CODE TEST_EDMS_SECOND_DB_NAME TEST_EDMS_SYSTEM_CODE TEST_ISB5_MAIN_CODE TEST_ISB5_SECOND_CODE TEST_SQL_SERVER_2005_NAME TEST_SQL_SERVER_NAME ", ct = "ATTENTION_CAPTION cbsCommandLinks cbsDefault CONFIRMATION_CAPTION ERROR_CAPTION INFORMATION_CAPTION mrCancel mrOk ", re = "EDOC_VERSION_ACTIVE_STAGE_CODE EDOC_VERSION_DESIGN_STAGE_CODE EDOC_VERSION_OBSOLETE_STAGE_CODE ", ve = "cpDataEnciphermentEnabled cpDigitalSignatureEnabled cpID cpIssuer cpPluginVersion cpSerial cpSubjectName cpSubjSimpleName cpValidFromDate cpValidToDate ", qe = "ISBL_SYNTAX NO_SYNTAX XML_SYNTAX ", Ae = "WAIT_BLOCK_AFTER_FINISH_EVENT WAIT_BLOCK_BEFORE_START_EVENT WAIT_BLOCK_DEADLINE_PROPERTY WAIT_BLOCK_IS_RELATIVE_DEADLINE_PROPERTY WAIT_BLOCK_NAME_PROPERTY WAIT_BLOCK_RELATIVE_DEADLINE_TYPE_PROPERTY ", Ue = "SYSRES_COMMON SYSRES_CONST SYSRES_MBFUNC SYSRES_SBDATA SYSRES_SBGUI SYSRES_SBINTF SYSRES_SBREFDSC SYSRES_SQLERRORS SYSRES_SYSCOMP ", Ce = a + o + s + l + u + c + d + T + f + Q + h + v + g + y + L + x + C + M + w + H + V + q + B + $ + X + ae + oe + pe + Se + Ve + ct + re + ve + qe + Ae + Ue, Ie = "atUser atGroup atRole ", ne = "aemEnabledAlways aemDisabledAlways aemEnabledOnBrowse aemEnabledOnEdit aemDisabledOnBrowseEmpty ", se = "apBegin apEnd ", ye = "alLeft alRight ", De = "asmNever asmNoButCustomize asmAsLastTime asmYesButCustomize asmAlways ", Le = "cirCommon cirRevoked ", Be = "ctSignature ctEncode ctSignatureEncode ", Ne = "clbUnchecked clbChecked clbGrayed ", Ge = "ceISB ceAlways ceNever ", Ye = "ctDocument ctReference ctScript ctUnknown ctReport ctDialog ctFunction ctFolder ctEDocument ctTask ctJob ctNotice ctControlJob ", pt = "cfInternal cfDisplay ", r1 = "ciUnspecified ciWrite ciRead ", bt = "ckFolder ckEDocument ckTask ckJob ckComponentToken ckAny ckReference ckScript ckReport ckDialog ", n1 = "ctISBLEditor ctBevel ctButton ctCheckListBox ctComboBox ctComboEdit ctGrid ctDBCheckBox ctDBComboBox ctDBEdit ctDBEllipsis ctDBMemo ctDBNavigator ctDBRadioGroup ctDBStatusLabel ctEdit ctGroupBox ctInplaceHint ctMemo ctPanel ctListBox ctRadioButton ctRichEdit ctTabSheet ctWebBrowser ctImage ctHyperLink ctLabel ctDBMultiEllipsis ctRibbon ctRichView ctInnerPanel ctPanelGroup ctBitButton ", nr = "cctDate cctInteger cctNumeric cctPick cctReference cctString cctText ", I1 = "cltInternal cltPrimary cltGUI ", en = "dseBeforeOpen dseAfterOpen dseBeforeClose dseAfterClose dseOnValidDelete dseBeforeDelete dseAfterDelete dseAfterDeleteOutOfTransaction dseOnDeleteError dseBeforeInsert dseAfterInsert dseOnValidUpdate dseBeforeUpdate dseOnUpdateRatifiedRecord dseAfterUpdate dseAfterUpdateOutOfTransaction dseOnUpdateError dseAfterScroll dseOnOpenRecord dseOnCloseRecord dseBeforeCancel dseAfterCancel dseOnUpdateDeadlockError dseBeforeDetailUpdate dseOnPrepareUpdate dseOnAnyRequisiteChange ", Ct = "dssEdit dssInsert dssBrowse dssInActive ", be = "dftDate dftShortDate dftDateTime dftTimeStamp ", L1 = "dotDays dotHours dotMinutes dotSeconds ", H1 = "dtkndLocal dtkndUTC ", l2 = "arNone arView arEdit arFull ", u2 = "ddaView ddaEdit ", Dn = "emLock emEdit emSign emExportWithLock emImportWithUnlock emChangeVersionNote emOpenForModify emChangeLifeStage emDelete emCreateVersion emImport emUnlockExportedWithLock emStart emAbort emReInit emMarkAsReaded emMarkAsUnreaded emPerform emAccept emResume emChangeRights emEditRoute emEditObserver emRecoveryFromLocalCopy emChangeWorkAccessType emChangeEncodeTypeToCertificate emChangeEncodeTypeToPassword emChangeEncodeTypeToNone emChangeEncodeTypeToCertificatePassword emChangeStandardRoute emGetText emOpenForView emMoveToStorage emCreateObject emChangeVersionHidden emDeleteVersion emChangeLifeCycleStage emApprovingSign emExport emContinue emLockFromEdit emUnLockForEdit emLockForServer emUnlockFromServer emDelegateAccessRights emReEncode ", Or = "ecotFile ecotProcess ", U1 = "eaGet eaCopy eaCreate eaCreateStandardRoute ", ir = "edltAll edltNothing edltQuery ", c2 = "essmText essmCard ", d2 = "esvtLast esvtLastActive esvtSpecified ", f1 = "edsfExecutive edsfArchive ", k1 = "edstSQLServer edstFile ", x1 = "edvstNone edvstEDocumentVersionCopy edvstFile edvstTemplate edvstScannedFile ", On = "vsDefault vsDesign vsActive vsObsolete ", K2 = "etNone etCertificate etPassword etCertificatePassword ", lt = "ecException ecWarning ecInformation ", Mr = "estAll estApprovingOnly ", tt = "evtLast evtLastActive evtQuery ", tn = "fdtString fdtNumeric fdtInteger fdtDate fdtText fdtUnknown fdtWideString fdtLargeInteger ", ri = "ftInbox ftOutbox ftFavorites ftCommonFolder ftUserFolder ftComponents ftQuickLaunch ftShortcuts ftSearch ", m4 = "grhAuto grhX1 grhX2 grhX3 ", wr = "hltText hltRTF hltHTML ", rn = "iffBMP iffJPEG iffMultiPageTIFF iffSinglePageTIFF iffTIFF iffPNG ", _4 = "im8bGrayscale im24bRGB im1bMonochrome ", Mn = "itBMP itJPEG itWMF itPNG ", Gt = "ikhInformation ikhWarning ikhError ikhNoIcon ", O = "icUnknown icScript icFunction icIntegratedReport icAnalyticReport icDataSetEventHandler icActionHandler icFormEventHandler icLookUpEventHandler icRequisiteChangeEventHandler icBeforeSearchEventHandler icRoleCalculation icSelectRouteEventHandler icBlockPropertyCalculation icBlockQueryParamsEventHandler icChangeSearchResultEventHandler icBlockEventHandler icSubTaskInitEventHandler icEDocDataSetEventHandler icEDocLookUpEventHandler icEDocActionHandler icEDocFormEventHandler icEDocRequisiteChangeEventHandler icStructuredConversionRule icStructuredConversionEventBefore icStructuredConversionEventAfter icWizardEventHandler icWizardFinishEventHandler icWizardStepEventHandler icWizardStepFinishEventHandler icWizardActionEnableEventHandler icWizardActionExecuteEventHandler icCreateJobsHandler icCreateNoticesHandler icBeforeLookUpEventHandler icAfterLookUpEventHandler icTaskAbortEventHandler icWorkflowBlockActionHandler icDialogDataSetEventHandler icDialogActionHandler icDialogLookUpEventHandler icDialogRequisiteChangeEventHandler icDialogFormEventHandler icDialogValidCloseEventHandler icBlockFormEventHandler icTaskFormEventHandler icReferenceMethod icEDocMethod icDialogMethod icProcessMessageHandler ", N = "isShow isHide isByUserSettings ", me = "jkJob jkNotice jkControlJob ", F = "jtInner jtLeft jtRight jtFull jtCross ", K = "lbpAbove lbpBelow lbpLeft lbpRight ", Ht = "eltPerConnection eltPerUser ", He = "sfcUndefined sfcBlack sfcGreen sfcRed sfcBlue sfcOrange sfcLilac ", c1 = "sfsItalic sfsStrikeout sfsNormal ", fr = "ldctStandardRoute ldctWizard ldctScript ldctFunction ldctRouteBlock ldctIntegratedReport ldctAnalyticReport ldctReferenceType ldctEDocumentType ldctDialog ldctServerEvents ", We = "mrcrtNone mrcrtUser mrcrtMaximal mrcrtCustom ", jt = "vtEqual vtGreaterOrEqual vtLessOrEqual vtRange ", Yt = "rdYesterday rdToday rdTomorrow rdThisWeek rdThisMonth rdThisYear rdNextMonth rdNextWeek rdLastWeek rdLastMonth ", mt = "rdWindow rdFile rdPrinter ", Y = "rdtString rdtNumeric rdtInteger rdtDate rdtReference rdtAccount rdtText rdtPick rdtUnknown rdtLargeInteger rdtDocument ", Pt = "reOnChange reOnChangeValues ", J = "ttGlobal ttLocal ttUser ttSystem ", ni = "ssmBrowse ssmSelect ssmMultiSelect ssmBrowseModal ", X2 = "smSelect smLike smCard ", J2 = "stNone stAuthenticating stApproving ", wn = "sctString sctStream ", Je = "sstAnsiSort sstNaturalSort ", e3 = "svtEqual svtContain ", t3 = "soatString soatNumeric soatInteger soatDatetime soatReferenceRecord soatText soatPick soatBoolean soatEDocument soatAccount soatIntegerCollection soatNumericCollection soatStringCollection soatPickCollection soatDatetimeCollection soatBooleanCollection soatReferenceRecordCollection soatEDocumentCollection soatAccountCollection soatContents soatUnknown ", Rn = "tarAbortByUser tarAbortByWorkflowException ", T2 = "tvtAllWords tvtExactPhrase tvtAnyWord ", h4 = "usNone usCompleted usRedSquare usBlueSquare usYellowSquare usGreenSquare usOrangeSquare usPurpleSquare usFollowUp ", Rr = "utUnknown utUser utDeveloper utAdministrator utSystemDeveloper utDisconnected ", ii = "btAnd btDetailAnd btOr btNotOr btOnly ", r3 = "vmView vmSelect vmNavigation ", f2 = "vsmSingle vsmMultiple vsmMultipleCheck vsmNoSelection ", n3 = "wfatPrevious wfatNext wfatCancel wfatFinish ", Q2 = "wfepUndefined wfepText3 wfepText6 wfepText9 wfepSpinEdit wfepDropDown wfepRadioGroup wfepFlag wfepText12 wfepText15 wfepText18 wfepText21 wfepText24 wfepText27 wfepText30 wfepRadioGroupColumn1 wfepRadioGroupColumn2 wfepRadioGroupColumn3 ", ai = "wfetQueryParameter wfetText wfetDelimiter wfetLabel ", p2 = "wptString wptInteger wptNumeric wptBoolean wptDateTime wptPick wptText wptUser wptUserList wptEDocumentInfo wptEDocumentInfoList wptReferenceRecordInfo wptReferenceRecordInfoList wptFolderInfo wptTaskInfo wptContents wptFileName wptDate ", G1 = "wsrComplete wsrGoNext wsrGoPrevious wsrCustom wsrCancel wsrGoFinal ", i3 = "wstForm wstEDocument wstTaskCard wstReferenceRecordCard wstFinal ", a3 = "waAll waPerformers waManual ", Nn = "wsbStart wsbFinish wsbNotice wsbStep wsbDecision wsbWait wsbMonitor wsbScript wsbConnector wsbSubTask wsbLifeCycleStage wsbPause ", Q1 = "wdtInteger wdtFloat wdtString wdtPick wdtDateTime wdtBoolean wdtTask wdtJob wdtFolder wdtEDocument wdtReferenceRecord wdtUser wdtGroup wdtRole wdtIntegerCollection wdtFloatCollection wdtStringCollection wdtPickCollection wdtDateTimeCollection wdtBooleanCollection wdtTaskCollection wdtJobCollection wdtFolderCollection wdtEDocumentCollection wdtReferenceRecordCollection wdtUserCollection wdtGroupCollection wdtRoleCollection wdtContents wdtUserList wdtSearchDescription wdtDeadLine wdtPickSet wdtAccountCollection ", Qr = "wiLow wiNormal wiHigh ", g4 = "wrtSoft wrtHard ", nn = "wsInit wsRunning wsDone wsControlled wsAborted wsContinued ", v4 = "wtmFull wtmFromCurrent wtmOnlyCurrent ", s1 = Ie + ne + se + ye + De + Le + Be + Ne + Ge + Ye + pt + r1 + bt + n1 + nr + I1 + en + Ct + be + L1 + H1 + l2 + u2 + Dn + Or + U1 + ir + c2 + d2 + f1 + k1 + x1 + On + K2 + lt + Mr + tt + tn + ri + m4 + wr + rn + _4 + Mn + Gt + O + N + me + F + K + Ht + He + c1 + fr + We + jt + Yt + mt + Y + Pt + J + ni + X2 + J2 + wn + Je + e3 + t3 + Rn + T2 + h4 + Rr + ii + r3 + f2 + n3 + Q2 + ai + p2 + G1 + i3 + a3 + Nn + Q1 + Qr + g4 + nn + v4, m2 = "AddSubString AdjustLineBreaks AmountInWords Analysis ArrayDimCount ArrayHighBound ArrayLowBound ArrayOf ArrayReDim Assert Assigned BeginOfMonth BeginOfPeriod BuildProfilingOperationAnalysis CallProcedure CanReadFile CArrayElement CDataSetRequisite ChangeDate ChangeReferenceDataset Char CharPos CheckParam CheckParamValue CompareStrings ConstantExists ControlState ConvertDateStr Copy CopyFile CreateArray CreateCachedReference CreateConnection CreateDialog CreateDualListDialog CreateEditor CreateException CreateFile CreateFolderDialog CreateInputDialog CreateLinkFile CreateList CreateLock CreateMemoryDataSet CreateObject CreateOpenDialog CreateProgress CreateQuery CreateReference CreateReport CreateSaveDialog CreateScript CreateSQLPivotFunction CreateStringList CreateTreeListSelectDialog CSelectSQL CSQL CSubString CurrentUserID CurrentUserName CurrentVersion DataSetLocateEx DateDiff DateTimeDiff DateToStr DayOfWeek DeleteFile DirectoryExists DisableCheckAccessRights DisableCheckFullShowingRestriction DisableMassTaskSendingRestrictions DropTable DupeString EditText EnableCheckAccessRights EnableCheckFullShowingRestriction EnableMassTaskSendingRestrictions EndOfMonth EndOfPeriod ExceptionExists ExceptionsOff ExceptionsOn Execute ExecuteProcess Exit ExpandEnvironmentVariables ExtractFileDrive ExtractFileExt ExtractFileName ExtractFilePath ExtractParams FileExists FileSize FindFile FindSubString FirmContext ForceDirectories Format FormatDate FormatNumeric FormatSQLDate FormatString FreeException GetComponent GetComponentLaunchParam GetConstant GetLastException GetReferenceRecord GetRefTypeByRefID GetTableID GetTempFolder IfThen In IndexOf InputDialog InputDialogEx InteractiveMode IsFileLocked IsGraphicFile IsNumeric Length LoadString LoadStringFmt LocalTimeToUTC LowerCase Max MessageBox MessageBoxEx MimeDecodeBinary MimeDecodeString MimeEncodeBinary MimeEncodeString Min MoneyInWords MoveFile NewID Now OpenFile Ord Precision Raise ReadCertificateFromFile ReadFile ReferenceCodeByID ReferenceNumber ReferenceRequisiteMode ReferenceRequisiteValue RegionDateSettings RegionNumberSettings RegionTimeSettings RegRead RegWrite RenameFile Replace Round SelectServerCode SelectSQL ServerDateTime SetConstant SetManagedFolderFieldsState ShowConstantsInputDialog ShowMessage Sleep Split SQL SQL2XLSTAB SQLProfilingSendReport StrToDate SubString SubStringCount SystemSetting Time TimeDiff Today Transliterate Trim UpperCase UserStatus UTCToLocalTime ValidateXML VarIsClear VarIsEmpty VarIsNull WorkTimeDiff WriteFile WriteFileEx WriteObjectHistory \u0410\u043D\u0430\u043B\u0438\u0437 \u0411\u0430\u0437\u0430\u0414\u0430\u043D\u043D\u044B\u0445 \u0411\u043B\u043E\u043A\u0415\u0441\u0442\u044C \u0411\u043B\u043E\u043A\u0415\u0441\u0442\u044C\u0420\u0430\u0441\u0448 \u0411\u043B\u043E\u043A\u0418\u043D\u0444\u043E \u0411\u043B\u043E\u043A\u0421\u043D\u044F\u0442\u044C \u0411\u043B\u043E\u043A\u0421\u043D\u044F\u0442\u044C\u0420\u0430\u0441\u0448 \u0411\u043B\u043E\u043A\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0412\u0432\u043E\u0434 \u0412\u0432\u043E\u0434\u041C\u0435\u043D\u044E \u0412\u0435\u0434\u0421 \u0412\u0435\u0434\u0421\u043F\u0440 \u0412\u0435\u0440\u0445\u043D\u044F\u044F\u0413\u0440\u0430\u043D\u0438\u0446\u0430\u041C\u0430\u0441\u0441\u0438\u0432\u0430 \u0412\u043D\u0435\u0448\u041F\u0440\u043E\u0433\u0440 \u0412\u043E\u0441\u0441\u0442 \u0412\u0440\u0435\u043C\u0435\u043D\u043D\u0430\u044F\u041F\u0430\u043F\u043A\u0430 \u0412\u0440\u0435\u043C\u044F \u0412\u044B\u0431\u043E\u0440SQL \u0412\u044B\u0431\u0440\u0430\u0442\u044C\u0417\u0430\u043F\u0438\u0441\u044C \u0412\u044B\u0434\u0435\u043B\u0438\u0442\u044C\u0421\u0442\u0440 \u0412\u044B\u0437\u0432\u0430\u0442\u044C \u0412\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u0412\u044B\u043F\u041F\u0440\u043E\u0433\u0440 \u0413\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u0438\u0439\u0424\u0430\u0439\u043B \u0413\u0440\u0443\u043F\u043F\u0430\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E \u0414\u0430\u0442\u0430\u0412\u0440\u0435\u043C\u044F\u0421\u0435\u0440\u0432 \u0414\u0435\u043D\u044C\u041D\u0435\u0434\u0435\u043B\u0438 \u0414\u0438\u0430\u043B\u043E\u0433\u0414\u0430\u041D\u0435\u0442 \u0414\u043B\u0438\u043D\u0430\u0421\u0442\u0440 \u0414\u043E\u0431\u041F\u043E\u0434\u0441\u0442\u0440 \u0415\u041F\u0443\u0441\u0442\u043E \u0415\u0441\u043B\u0438\u0422\u043E \u0415\u0427\u0438\u0441\u043B\u043E \u0417\u0430\u043C\u041F\u043E\u0434\u0441\u0442\u0440 \u0417\u0430\u043F\u0438\u0441\u044C\u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A\u0430 \u0417\u043D\u0430\u0447\u041F\u043E\u043B\u044F\u0421\u043F\u0440 \u0418\u0414\u0422\u0438\u043F\u0421\u043F\u0440 \u0418\u0437\u0432\u043B\u0435\u0447\u044C\u0414\u0438\u0441\u043A \u0418\u0437\u0432\u043B\u0435\u0447\u044C\u0418\u043C\u044F\u0424\u0430\u0439\u043B\u0430 \u0418\u0437\u0432\u043B\u0435\u0447\u044C\u041F\u0443\u0442\u044C \u0418\u0437\u0432\u043B\u0435\u0447\u044C\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435 \u0418\u0437\u043C\u0414\u0430\u0442 \u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C\u0420\u0430\u0437\u043C\u0435\u0440\u041C\u0430\u0441\u0441\u0438\u0432\u0430 \u0418\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u0439\u041C\u0430\u0441\u0441\u0438\u0432\u0430 \u0418\u043C\u044F\u041E\u0440\u0433 \u0418\u043C\u044F\u041F\u043E\u043B\u044F\u0421\u043F\u0440 \u0418\u043D\u0434\u0435\u043A\u0441 \u0418\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u0418\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0418\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440\u0428\u0430\u0433 \u0418\u043D\u0442\u0435\u0440\u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0439\u0420\u0435\u0436\u0438\u043C \u0418\u0442\u043E\u0433\u0422\u0431\u043B\u0421\u043F\u0440 \u041A\u043E\u0434\u0412\u0438\u0434\u0412\u0435\u0434\u0421\u043F\u0440 \u041A\u043E\u0434\u0412\u0438\u0434\u0421\u043F\u0440\u041F\u043E\u0418\u0414 \u041A\u043E\u0434\u041F\u043EAnalit \u041A\u043E\u0434\u0421\u0438\u043C\u0432\u043E\u043B\u0430 \u041A\u043E\u0434\u0421\u043F\u0440 \u041A\u043E\u043B\u041F\u043E\u0434\u0441\u0442\u0440 \u041A\u043E\u043B\u041F\u0440\u043E\u043F \u041A\u043E\u043D\u041C\u0435\u0441 \u041A\u043E\u043D\u0441\u0442 \u041A\u043E\u043D\u0441\u0442\u0415\u0441\u0442\u044C \u041A\u043E\u043D\u0441\u0442\u0417\u043D\u0430\u0447 \u041A\u043E\u043D\u0422\u0440\u0430\u043D \u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0424\u0430\u0439\u043B \u041A\u043E\u043F\u0438\u044F\u0421\u0442\u0440 \u041A\u041F\u0435\u0440\u0438\u043E\u0434 \u041A\u0421\u0442\u0440\u0422\u0431\u043B\u0421\u043F\u0440 \u041C\u0430\u043A\u0441 \u041C\u0430\u043A\u0441\u0421\u0442\u0440\u0422\u0431\u043B\u0421\u043F\u0440 \u041C\u0430\u0441\u0441\u0438\u0432 \u041C\u0435\u043D\u044E \u041C\u0435\u043D\u044E\u0420\u0430\u0441\u0448 \u041C\u0438\u043D \u041D\u0430\u0431\u043E\u0440\u0414\u0430\u043D\u043D\u044B\u0445\u041D\u0430\u0439\u0442\u0438\u0420\u0430\u0441\u0448 \u041D\u0430\u0438\u043C\u0412\u0438\u0434\u0421\u043F\u0440 \u041D\u0430\u0438\u043C\u041F\u043EAnalit \u041D\u0430\u0438\u043C\u0421\u043F\u0440 \u041D\u0430\u0441\u0442\u0440\u043E\u0438\u0442\u044C\u041F\u0435\u0440\u0435\u0432\u043E\u0434\u044B\u0421\u0442\u0440\u043E\u043A \u041D\u0430\u0447\u041C\u0435\u0441 \u041D\u0430\u0447\u0422\u0440\u0430\u043D \u041D\u0438\u0436\u043D\u044F\u044F\u0413\u0440\u0430\u043D\u0438\u0446\u0430\u041C\u0430\u0441\u0441\u0438\u0432\u0430 \u041D\u043E\u043C\u0435\u0440\u0421\u043F\u0440 \u041D\u041F\u0435\u0440\u0438\u043E\u0434 \u041E\u043A\u043D\u043E \u041E\u043A\u0440 \u041E\u043A\u0440\u0443\u0436\u0435\u043D\u0438\u0435 \u041E\u0442\u043B\u0418\u043D\u0444\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u041E\u0442\u043B\u0418\u043D\u0444\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u041E\u0442\u0447\u0435\u0442 \u041E\u0442\u0447\u0435\u0442\u0410\u043D\u0430\u043B \u041E\u0442\u0447\u0435\u0442\u0418\u043D\u0442 \u041F\u0430\u043F\u043A\u0430\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442 \u041F\u0430\u0443\u0437\u0430 \u041F\u0412\u044B\u0431\u043E\u0440SQL \u041F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u0442\u044C\u0424\u0430\u0439\u043B \u041F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0435 \u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C\u0424\u0430\u0439\u043B \u041F\u043E\u0434\u0441\u0442\u0440 \u041F\u043E\u0438\u0441\u043A\u041F\u043E\u0434\u0441\u0442\u0440 \u041F\u043E\u0438\u0441\u043A\u0421\u0442\u0440 \u041F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0418\u0414\u0422\u0430\u0431\u043B\u0438\u0446\u044B \u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E \u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0418\u0414 \u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0418\u043C\u044F \u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0421\u0442\u0430\u0442\u0443\u0441 \u041F\u0440\u0435\u0440\u0432\u0430\u0442\u044C \u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440 \u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0417\u043D\u0430\u0447 \u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C\u0423\u0441\u043B\u043E\u0432\u0438\u0435 \u0420\u0430\u0437\u0431\u0421\u0442\u0440 \u0420\u0430\u0437\u043D\u0412\u0440\u0435\u043C\u044F \u0420\u0430\u0437\u043D\u0414\u0430\u0442 \u0420\u0430\u0437\u043D\u0414\u0430\u0442\u0430\u0412\u0440\u0435\u043C\u044F \u0420\u0430\u0437\u043D\u0420\u0430\u0431\u0412\u0440\u0435\u043C\u044F \u0420\u0435\u0433\u0423\u0441\u0442\u0412\u0440\u0435\u043C \u0420\u0435\u0433\u0423\u0441\u0442\u0414\u0430\u0442 \u0420\u0435\u0433\u0423\u0441\u0442\u0427\u0441\u043B \u0420\u0435\u0434\u0422\u0435\u043A\u0441\u0442 \u0420\u0435\u0435\u0441\u0442\u0440\u0417\u0430\u043F\u0438\u0441\u044C \u0420\u0435\u0435\u0441\u0442\u0440\u0421\u043F\u0438\u0441\u043E\u043A\u0418\u043C\u0435\u043D\u041F\u0430\u0440\u0430\u043C \u0420\u0435\u0435\u0441\u0442\u0440\u0427\u0442\u0435\u043D\u0438\u0435 \u0420\u0435\u043A\u0432\u0421\u043F\u0440 \u0420\u0435\u043A\u0432\u0421\u043F\u0440\u041F\u0440 \u0421\u0435\u0433\u043E\u0434\u043D\u044F \u0421\u0435\u0439\u0447\u0430\u0441 \u0421\u0435\u0440\u0432\u0435\u0440 \u0421\u0435\u0440\u0432\u0435\u0440\u041F\u0440\u043E\u0446\u0435\u0441\u0441\u0418\u0414 \u0421\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u0424\u0430\u0439\u043B\u0421\u0447\u0438\u0442\u0430\u0442\u044C \u0421\u0436\u041F\u0440\u043E\u0431 \u0421\u0438\u043C\u0432\u043E\u043B \u0421\u0438\u0441\u0442\u0435\u043C\u0430\u0414\u0438\u0440\u0435\u043A\u0442\u0443\u043C\u041A\u043E\u0434 \u0421\u0438\u0441\u0442\u0435\u043C\u0430\u0418\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F \u0421\u0438\u0441\u0442\u0435\u043C\u0430\u041A\u043E\u0434 \u0421\u043E\u0434\u0435\u0440\u0436\u0438\u0442 \u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0414\u0438\u0430\u043B\u043E\u0433 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0414\u0438\u0430\u043B\u043E\u0433\u0412\u044B\u0431\u043E\u0440\u0430\u0418\u0437\u0414\u0432\u0443\u0445\u0421\u043F\u0438\u0441\u043A\u043E\u0432 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0414\u0438\u0430\u043B\u043E\u0433\u0412\u044B\u0431\u043E\u0440\u0430\u041F\u0430\u043F\u043A\u0438 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0414\u0438\u0430\u043B\u043E\u0433\u041E\u0442\u043A\u0440\u044B\u0442\u0438\u044F\u0424\u0430\u0439\u043B\u0430 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0414\u0438\u0430\u043B\u043E\u0433\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F\u0424\u0430\u0439\u043B\u0430 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0417\u0430\u043F\u0440\u043E\u0441 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0418\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0418\u0441\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041A\u044D\u0448\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041C\u0430\u0441\u0441\u0438\u0432 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041D\u0430\u0431\u043E\u0440\u0414\u0430\u043D\u043D\u044B\u0445 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041E\u0431\u044A\u0435\u043A\u0442 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041E\u0442\u0447\u0435\u0442 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041F\u0430\u043F\u043A\u0443 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0421\u043F\u0438\u0441\u043E\u043A \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0421\u043F\u0438\u0441\u043E\u043A\u0421\u0442\u0440\u043E\u043A \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0421\u0446\u0435\u043D\u0430\u0440\u0438\u0439 \u0421\u043E\u0437\u0434\u0421\u043F\u0440 \u0421\u043E\u0441\u0442\u0421\u043F\u0440 \u0421\u043E\u0445\u0440 \u0421\u043E\u0445\u0440\u0421\u043F\u0440 \u0421\u043F\u0438\u0441\u043E\u043A\u0421\u0438\u0441\u0442\u0435\u043C \u0421\u043F\u0440 \u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A \u0421\u043F\u0440\u0411\u043B\u043E\u043A\u0415\u0441\u0442\u044C \u0421\u043F\u0440\u0411\u043B\u043E\u043A\u0421\u043D\u044F\u0442\u044C \u0421\u043F\u0440\u0411\u043B\u043E\u043A\u0421\u043D\u044F\u0442\u044C\u0420\u0430\u0441\u0448 \u0421\u043F\u0440\u0411\u043B\u043E\u043A\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0421\u043F\u0440\u0418\u0437\u043C\u041D\u0430\u0431\u0414\u0430\u043D \u0421\u043F\u0440\u041A\u043E\u0434 \u0421\u043F\u0440\u041D\u043E\u043C\u0435\u0440 \u0421\u043F\u0440\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0421\u043F\u0440\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0421\u043F\u0440\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C \u0421\u043F\u0440\u041F\u0430\u0440\u0430\u043C \u0421\u043F\u0440\u041F\u043E\u043B\u0435\u0417\u043D\u0430\u0447 \u0421\u043F\u0440\u041F\u043E\u043B\u0435\u0418\u043C\u044F \u0421\u043F\u0440\u0420\u0435\u043A\u0432 \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u0412\u0432\u0435\u0434\u0417\u043D \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u041D\u043E\u0432\u044B\u0435 \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u041F\u0440 \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u041F\u0440\u0435\u0434\u0417\u043D \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u0420\u0435\u0436\u0438\u043C \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u0422\u0438\u043F\u0422\u0435\u043A\u0441\u0442 \u0421\u043F\u0440\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0421\u043F\u0440\u0421\u043E\u0441\u0442 \u0421\u043F\u0440\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0421\u043F\u0440\u0422\u0431\u043B\u0418\u0442\u043E\u0433 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u041A\u043E\u043B \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u041C\u0430\u043A\u0441 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u041C\u0438\u043D \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u041F\u0440\u0435\u0434 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u0421\u043B\u0435\u0434 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u0421\u043E\u0437\u0434 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u0423\u0434 \u0421\u043F\u0440\u0422\u0435\u043A\u041F\u0440\u0435\u0434\u0441\u0442 \u0421\u043F\u0440\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0421\u0440\u0430\u0432\u043D\u0438\u0442\u044C\u0421\u0442\u0440 \u0421\u0442\u0440\u0412\u0435\u0440\u0445\u0420\u0435\u0433\u0438\u0441\u0442\u0440 \u0421\u0442\u0440\u041D\u0438\u0436\u043D\u0420\u0435\u0433\u0438\u0441\u0442\u0440 \u0421\u0442\u0440\u0422\u0431\u043B\u0421\u043F\u0440 \u0421\u0443\u043C\u041F\u0440\u043E\u043F \u0421\u0446\u0435\u043D\u0430\u0440\u0438\u0439 \u0421\u0446\u0435\u043D\u0430\u0440\u0438\u0439\u041F\u0430\u0440\u0430\u043C \u0422\u0435\u043A\u0412\u0435\u0440\u0441\u0438\u044F \u0422\u0435\u043A\u041E\u0440\u0433 \u0422\u043E\u0447\u043D \u0422\u0440\u0430\u043D \u0422\u0440\u0430\u043D\u0441\u043B\u0438\u0442\u0435\u0440\u0430\u0446\u0438\u044F \u0423\u0434\u0430\u043B\u0438\u0442\u044C\u0422\u0430\u0431\u043B\u0438\u0446\u0443 \u0423\u0434\u0430\u043B\u0438\u0442\u044C\u0424\u0430\u0439\u043B \u0423\u0434\u0421\u043F\u0440 \u0423\u0434\u0421\u0442\u0440\u0422\u0431\u043B\u0421\u043F\u0440 \u0423\u0441\u0442 \u0423\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438\u041A\u043E\u043D\u0441\u0442\u0430\u043D\u0442 \u0424\u0430\u0439\u043B\u0410\u0442\u0440\u0438\u0431\u0443\u0442\u0421\u0447\u0438\u0442\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0410\u0442\u0440\u0438\u0431\u0443\u0442\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0424\u0430\u0439\u043B\u0412\u0440\u0435\u043C\u044F \u0424\u0430\u0439\u043B\u0412\u0440\u0435\u043C\u044F\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0424\u0430\u0439\u043B\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0417\u0430\u043D\u044F\u0442 \u0424\u0430\u0439\u043B\u0417\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0418\u0441\u043A\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u041C\u043E\u0436\u043D\u043E\u0427\u0438\u0442\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0424\u0430\u0439\u043B\u041F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u041F\u0435\u0440\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u0424\u0430\u0439\u043B\u041F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0424\u0430\u0439\u043B\u0420\u0430\u0437\u043C\u0435\u0440 \u0424\u0430\u0439\u043B\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0421\u0441\u044B\u043B\u043A\u0430\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442 \u0424\u0430\u0439\u043B\u0421\u0447\u0438\u0442\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0424\u043C\u0442SQL\u0414\u0430\u0442 \u0424\u043C\u0442\u0414\u0430\u0442 \u0424\u043C\u0442\u0421\u0442\u0440 \u0424\u043C\u0442\u0427\u0441\u043B \u0424\u043E\u0440\u043C\u0430\u0442 \u0426\u041C\u0430\u0441\u0441\u0438\u0432\u042D\u043B\u0435\u043C\u0435\u043D\u0442 \u0426\u041D\u0430\u0431\u043E\u0440\u0414\u0430\u043D\u043D\u044B\u0445\u0420\u0435\u043A\u0432\u0438\u0437\u0438\u0442 \u0426\u041F\u043E\u0434\u0441\u0442\u0440 ", ge = "AltState Application CallType ComponentTokens CreatedJobs CreatedNotices ControlState DialogResult Dialogs EDocuments EDocumentVersionSource Folders GlobalIDs Job Jobs InputValue LookUpReference LookUpRequisiteNames LookUpSearch Object ParentComponent Processes References Requisite ReportName Reports Result Scripts Searches SelectedAttachments SelectedItems SelectMode Sender ServerEvents ServiceFactory ShiftState SubTask SystemDialogs Tasks Wizard Wizards Work \u0412\u044B\u0437\u043E\u0432\u0421\u043F\u043E\u0441\u043E\u0431 \u0418\u043C\u044F\u041E\u0442\u0447\u0435\u0442\u0430 \u0420\u0435\u043A\u0432\u0417\u043D\u0430\u0447 ", ar = "IApplication IAccessRights IAccountRepository IAccountSelectionRestrictions IAction IActionList IAdministrationHistoryDescription IAnchors IApplication IArchiveInfo IAttachment IAttachmentList ICheckListBox ICheckPointedList IColumn IComponent IComponentDescription IComponentToken IComponentTokenFactory IComponentTokenInfo ICompRecordInfo IConnection IContents IControl IControlJob IControlJobInfo IControlList ICrypto ICrypto2 ICustomJob ICustomJobInfo ICustomListBox ICustomObjectWizardStep ICustomWork ICustomWorkInfo IDataSet IDataSetAccessInfo IDataSigner IDateCriterion IDateRequisite IDateRequisiteDescription IDateValue IDeaAccessRights IDeaObjectInfo IDevelopmentComponentLock IDialog IDialogFactory IDialogPickRequisiteItems IDialogsFactory IDICSFactory IDocRequisite IDocumentInfo IDualListDialog IECertificate IECertificateInfo IECertificates IEditControl IEditorForm IEdmsExplorer IEdmsObject IEdmsObjectDescription IEdmsObjectFactory IEdmsObjectInfo IEDocument IEDocumentAccessRights IEDocumentDescription IEDocumentEditor IEDocumentFactory IEDocumentInfo IEDocumentStorage IEDocumentVersion IEDocumentVersionListDialog IEDocumentVersionSource IEDocumentWizardStep IEDocVerSignature IEDocVersionState IEnabledMode IEncodeProvider IEncrypter IEvent IEventList IException IExternalEvents IExternalHandler IFactory IField IFileDialog IFolder IFolderDescription IFolderDialog IFolderFactory IFolderInfo IForEach IForm IFormTitle IFormWizardStep IGlobalIDFactory IGlobalIDInfo IGrid IHasher IHistoryDescription IHyperLinkControl IImageButton IImageControl IInnerPanel IInplaceHint IIntegerCriterion IIntegerList IIntegerRequisite IIntegerValue IISBLEditorForm IJob IJobDescription IJobFactory IJobForm IJobInfo ILabelControl ILargeIntegerCriterion ILargeIntegerRequisite ILargeIntegerValue ILicenseInfo ILifeCycleStage IList IListBox ILocalIDInfo ILocalization ILock IMemoryDataSet IMessagingFactory IMetadataRepository INotice INoticeInfo INumericCriterion INumericRequisite INumericValue IObject IObjectDescription IObjectImporter IObjectInfo IObserver IPanelGroup IPickCriterion IPickProperty IPickRequisite IPickRequisiteDescription IPickRequisiteItem IPickRequisiteItems IPickValue IPrivilege IPrivilegeList IProcess IProcessFactory IProcessMessage IProgress IProperty IPropertyChangeEvent IQuery IReference IReferenceCriterion IReferenceEnabledMode IReferenceFactory IReferenceHistoryDescription IReferenceInfo IReferenceRecordCardWizardStep IReferenceRequisiteDescription IReferencesFactory IReferenceValue IRefRequisite IReport IReportFactory IRequisite IRequisiteDescription IRequisiteDescriptionList IRequisiteFactory IRichEdit IRouteStep IRule IRuleList ISchemeBlock IScript IScriptFactory ISearchCriteria ISearchCriterion ISearchDescription ISearchFactory ISearchFolderInfo ISearchForObjectDescription ISearchResultRestrictions ISecuredContext ISelectDialog IServerEvent IServerEventFactory IServiceDialog IServiceFactory ISignature ISignProvider ISignProvider2 ISignProvider3 ISimpleCriterion IStringCriterion IStringList IStringRequisite IStringRequisiteDescription IStringValue ISystemDialogsFactory ISystemInfo ITabSheet ITask ITaskAbortReasonInfo ITaskCardWizardStep ITaskDescription ITaskFactory ITaskInfo ITaskRoute ITextCriterion ITextRequisite ITextValue ITreeListSelectDialog IUser IUserList IValue IView IWebBrowserControl IWizard IWizardAction IWizardFactory IWizardFormElement IWizardParam IWizardPickParam IWizardReferenceParam IWizardStep IWorkAccessRights IWorkDescription IWorkflowAskableParam IWorkflowAskableParams IWorkflowBlock IWorkflowBlockResult IWorkflowEnabledMode IWorkflowParam IWorkflowPickParam IWorkflowReferenceParam IWorkState IWorkTreeCustomNode IWorkTreeJobNode IWorkTreeTaskNode IXMLEditorForm SBCrypto ", Nr = Ce + s1, oi = ge, $1 = "null true false nil ", Ir = {
+    const r = "[A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_!][A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_0-9]*", n = "[A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_][A-Za-z\u0410-\u042F\u0430-\u044F\u0451\u0401_0-9]*", i = "and \u0438 else \u0438\u043D\u0430\u0447\u0435 endexcept endfinally endforeach \u043A\u043E\u043D\u0435\u0446\u0432\u0441\u0435 endif \u043A\u043E\u043D\u0435\u0446\u0435\u0441\u043B\u0438 endwhile \u043A\u043E\u043D\u0435\u0446\u043F\u043E\u043A\u0430 except exitfor finally foreach \u0432\u0441\u0435 if \u0435\u0441\u043B\u0438 in \u0432 not \u043D\u0435 or \u0438\u043B\u0438 try while \u043F\u043E\u043A\u0430 ", a = "SYSRES_CONST_ACCES_RIGHT_TYPE_EDIT SYSRES_CONST_ACCES_RIGHT_TYPE_FULL SYSRES_CONST_ACCES_RIGHT_TYPE_VIEW SYSRES_CONST_ACCESS_MODE_REQUISITE_CODE SYSRES_CONST_ACCESS_NO_ACCESS_VIEW SYSRES_CONST_ACCESS_NO_ACCESS_VIEW_CODE SYSRES_CONST_ACCESS_RIGHTS_ADD_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_ADD_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_CHANGE_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_CHANGE_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_DELETE_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_DELETE_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_EXECUTE_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_EXECUTE_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_NO_ACCESS_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_NO_ACCESS_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_RATIFY_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_RATIFY_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_RIGHTS_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_VIEW SYSRES_CONST_ACCESS_RIGHTS_VIEW_CODE SYSRES_CONST_ACCESS_RIGHTS_VIEW_REQUISITE_CODE SYSRES_CONST_ACCESS_RIGHTS_VIEW_REQUISITE_YES_CODE SYSRES_CONST_ACCESS_TYPE_CHANGE SYSRES_CONST_ACCESS_TYPE_CHANGE_CODE SYSRES_CONST_ACCESS_TYPE_EXISTS SYSRES_CONST_ACCESS_TYPE_EXISTS_CODE SYSRES_CONST_ACCESS_TYPE_FULL SYSRES_CONST_ACCESS_TYPE_FULL_CODE SYSRES_CONST_ACCESS_TYPE_VIEW SYSRES_CONST_ACCESS_TYPE_VIEW_CODE SYSRES_CONST_ACTION_TYPE_ABORT SYSRES_CONST_ACTION_TYPE_ACCEPT SYSRES_CONST_ACTION_TYPE_ACCESS_RIGHTS SYSRES_CONST_ACTION_TYPE_ADD_ATTACHMENT SYSRES_CONST_ACTION_TYPE_CHANGE_CARD SYSRES_CONST_ACTION_TYPE_CHANGE_KIND SYSRES_CONST_ACTION_TYPE_CHANGE_STORAGE SYSRES_CONST_ACTION_TYPE_CONTINUE SYSRES_CONST_ACTION_TYPE_COPY SYSRES_CONST_ACTION_TYPE_CREATE SYSRES_CONST_ACTION_TYPE_CREATE_VERSION SYSRES_CONST_ACTION_TYPE_DELETE SYSRES_CONST_ACTION_TYPE_DELETE_ATTACHMENT SYSRES_CONST_ACTION_TYPE_DELETE_VERSION SYSRES_CONST_ACTION_TYPE_DISABLE_DELEGATE_ACCESS_RIGHTS SYSRES_CONST_ACTION_TYPE_ENABLE_DELEGATE_ACCESS_RIGHTS SYSRES_CONST_ACTION_TYPE_ENCRYPTION_BY_CERTIFICATE SYSRES_CONST_ACTION_TYPE_ENCRYPTION_BY_CERTIFICATE_AND_PASSWORD SYSRES_CONST_ACTION_TYPE_ENCRYPTION_BY_PASSWORD SYSRES_CONST_ACTION_TYPE_EXPORT_WITH_LOCK SYSRES_CONST_ACTION_TYPE_EXPORT_WITHOUT_LOCK SYSRES_CONST_ACTION_TYPE_IMPORT_WITH_UNLOCK SYSRES_CONST_ACTION_TYPE_IMPORT_WITHOUT_UNLOCK SYSRES_CONST_ACTION_TYPE_LIFE_CYCLE_STAGE SYSRES_CONST_ACTION_TYPE_LOCK SYSRES_CONST_ACTION_TYPE_LOCK_FOR_SERVER SYSRES_CONST_ACTION_TYPE_LOCK_MODIFY SYSRES_CONST_ACTION_TYPE_MARK_AS_READED SYSRES_CONST_ACTION_TYPE_MARK_AS_UNREADED SYSRES_CONST_ACTION_TYPE_MODIFY SYSRES_CONST_ACTION_TYPE_MODIFY_CARD SYSRES_CONST_ACTION_TYPE_MOVE_TO_ARCHIVE SYSRES_CONST_ACTION_TYPE_OFF_ENCRYPTION SYSRES_CONST_ACTION_TYPE_PASSWORD_CHANGE SYSRES_CONST_ACTION_TYPE_PERFORM SYSRES_CONST_ACTION_TYPE_RECOVER_FROM_LOCAL_COPY SYSRES_CONST_ACTION_TYPE_RESTART SYSRES_CONST_ACTION_TYPE_RESTORE_FROM_ARCHIVE SYSRES_CONST_ACTION_TYPE_REVISION SYSRES_CONST_ACTION_TYPE_SEND_BY_MAIL SYSRES_CONST_ACTION_TYPE_SIGN SYSRES_CONST_ACTION_TYPE_START SYSRES_CONST_ACTION_TYPE_UNLOCK SYSRES_CONST_ACTION_TYPE_UNLOCK_FROM_SERVER SYSRES_CONST_ACTION_TYPE_VERSION_STATE SYSRES_CONST_ACTION_TYPE_VERSION_VISIBILITY SYSRES_CONST_ACTION_TYPE_VIEW SYSRES_CONST_ACTION_TYPE_VIEW_SHADOW_COPY SYSRES_CONST_ACTION_TYPE_WORKFLOW_DESCRIPTION_MODIFY SYSRES_CONST_ACTION_TYPE_WRITE_HISTORY SYSRES_CONST_ACTIVE_VERSION_STATE_PICK_VALUE SYSRES_CONST_ADD_REFERENCE_MODE_NAME SYSRES_CONST_ADDITION_REQUISITE_CODE SYSRES_CONST_ADDITIONAL_PARAMS_REQUISITE_CODE SYSRES_CONST_ADITIONAL_JOB_END_DATE_REQUISITE_NAME SYSRES_CONST_ADITIONAL_JOB_READ_REQUISITE_NAME SYSRES_CONST_ADITIONAL_JOB_START_DATE_REQUISITE_NAME SYSRES_CONST_ADITIONAL_JOB_STATE_REQUISITE_NAME SYSRES_CONST_ADMINISTRATION_HISTORY_ADDING_USER_TO_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_ADDING_USER_TO_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_COMP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_COMP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_USER_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_CREATION_USER_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_DATABASE_USER_CREATION SYSRES_CONST_ADMINISTRATION_HISTORY_DATABASE_USER_CREATION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DATABASE_USER_DELETION SYSRES_CONST_ADMINISTRATION_HISTORY_DATABASE_USER_DELETION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_COMP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_COMP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_USER_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_USER_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_USER_FROM_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_DELETION_USER_FROM_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_FILTERER_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_FILTERER_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_FILTERER_RESTRICTION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_FILTERER_RESTRICTION_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_PRIVILEGE_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_PRIVILEGE_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_RIGHTS_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_GRANTING_RIGHTS_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_IS_MAIN_SERVER_CHANGED_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_IS_MAIN_SERVER_CHANGED_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_IS_PUBLIC_CHANGED_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_IS_PUBLIC_CHANGED_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_FILTERER_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_FILTERER_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_FILTERER_RESTRICTION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_FILTERER_RESTRICTION_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_PRIVILEGE_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_PRIVILEGE_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_RIGHTS_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_REMOVING_RIGHTS_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_SERVER_LOGIN_CREATION SYSRES_CONST_ADMINISTRATION_HISTORY_SERVER_LOGIN_CREATION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_SERVER_LOGIN_DELETION SYSRES_CONST_ADMINISTRATION_HISTORY_SERVER_LOGIN_DELETION_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_CATEGORY_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_CATEGORY_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_COMP_TITLE_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_COMP_TITLE_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_FULL_NAME_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_FULL_NAME_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_PARENT_GROUP_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_PARENT_GROUP_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_AUTH_TYPE_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_AUTH_TYPE_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_LOGIN_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_LOGIN_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_STATUS_ACTION SYSRES_CONST_ADMINISTRATION_HISTORY_UPDATING_USER_STATUS_ACTION_CODE SYSRES_CONST_ADMINISTRATION_HISTORY_USER_PASSWORD_CHANGE SYSRES_CONST_ADMINISTRATION_HISTORY_USER_PASSWORD_CHANGE_ACTION SYSRES_CONST_ALL_ACCEPT_CONDITION_RUS SYSRES_CONST_ALL_USERS_GROUP SYSRES_CONST_ALL_USERS_GROUP_NAME SYSRES_CONST_ALL_USERS_SERVER_GROUP_NAME SYSRES_CONST_ALLOWED_ACCESS_TYPE_CODE SYSRES_CONST_ALLOWED_ACCESS_TYPE_NAME SYSRES_CONST_APP_VIEWER_TYPE_REQUISITE_CODE SYSRES_CONST_APPROVING_SIGNATURE_NAME SYSRES_CONST_APPROVING_SIGNATURE_REQUISITE_CODE SYSRES_CONST_ASSISTANT_SUBSTITUE_TYPE SYSRES_CONST_ASSISTANT_SUBSTITUE_TYPE_CODE SYSRES_CONST_ATTACH_TYPE_COMPONENT_TOKEN SYSRES_CONST_ATTACH_TYPE_DOC SYSRES_CONST_ATTACH_TYPE_EDOC SYSRES_CONST_ATTACH_TYPE_FOLDER SYSRES_CONST_ATTACH_TYPE_JOB SYSRES_CONST_ATTACH_TYPE_REFERENCE SYSRES_CONST_ATTACH_TYPE_TASK SYSRES_CONST_AUTH_ENCODED_PASSWORD SYSRES_CONST_AUTH_ENCODED_PASSWORD_CODE SYSRES_CONST_AUTH_NOVELL SYSRES_CONST_AUTH_PASSWORD SYSRES_CONST_AUTH_PASSWORD_CODE SYSRES_CONST_AUTH_WINDOWS SYSRES_CONST_AUTHENTICATING_SIGNATURE_NAME SYSRES_CONST_AUTHENTICATING_SIGNATURE_REQUISITE_CODE SYSRES_CONST_AUTO_ENUM_METHOD_FLAG SYSRES_CONST_AUTO_NUMERATION_CODE SYSRES_CONST_AUTO_STRONG_ENUM_METHOD_FLAG SYSRES_CONST_AUTOTEXT_NAME_REQUISITE_CODE SYSRES_CONST_AUTOTEXT_TEXT_REQUISITE_CODE SYSRES_CONST_AUTOTEXT_USAGE_ALL SYSRES_CONST_AUTOTEXT_USAGE_ALL_CODE SYSRES_CONST_AUTOTEXT_USAGE_SIGN SYSRES_CONST_AUTOTEXT_USAGE_SIGN_CODE SYSRES_CONST_AUTOTEXT_USAGE_WORK SYSRES_CONST_AUTOTEXT_USAGE_WORK_CODE SYSRES_CONST_AUTOTEXT_USE_ANYWHERE_CODE SYSRES_CONST_AUTOTEXT_USE_ON_SIGNING_CODE SYSRES_CONST_AUTOTEXT_USE_ON_WORK_CODE SYSRES_CONST_BEGIN_DATE_REQUISITE_CODE SYSRES_CONST_BLACK_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_BLUE_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_BTN_PART SYSRES_CONST_CALCULATED_ROLE_TYPE_CODE SYSRES_CONST_CALL_TYPE_VARIABLE_BUTTON_VALUE SYSRES_CONST_CALL_TYPE_VARIABLE_PROGRAM_VALUE SYSRES_CONST_CANCEL_MESSAGE_FUNCTION_RESULT SYSRES_CONST_CARD_PART SYSRES_CONST_CARD_REFERENCE_MODE_NAME SYSRES_CONST_CERTIFICATE_TYPE_REQUISITE_ENCRYPT_VALUE SYSRES_CONST_CERTIFICATE_TYPE_REQUISITE_SIGN_AND_ENCRYPT_VALUE SYSRES_CONST_CERTIFICATE_TYPE_REQUISITE_SIGN_VALUE SYSRES_CONST_CHECK_PARAM_VALUE_DATE_PARAM_TYPE SYSRES_CONST_CHECK_PARAM_VALUE_FLOAT_PARAM_TYPE SYSRES_CONST_CHECK_PARAM_VALUE_INTEGER_PARAM_TYPE SYSRES_CONST_CHECK_PARAM_VALUE_PICK_PARAM_TYPE SYSRES_CONST_CHECK_PARAM_VALUE_REEFRENCE_PARAM_TYPE SYSRES_CONST_CLOSED_RECORD_FLAG_VALUE_FEMININE SYSRES_CONST_CLOSED_RECORD_FLAG_VALUE_MASCULINE SYSRES_CONST_CODE_COMPONENT_TYPE_ADMIN SYSRES_CONST_CODE_COMPONENT_TYPE_DEVELOPER SYSRES_CONST_CODE_COMPONENT_TYPE_DOCS SYSRES_CONST_CODE_COMPONENT_TYPE_EDOC_CARDS SYSRES_CONST_CODE_COMPONENT_TYPE_EXTERNAL_EXECUTABLE SYSRES_CONST_CODE_COMPONENT_TYPE_OTHER SYSRES_CONST_CODE_COMPONENT_TYPE_REFERENCE SYSRES_CONST_CODE_COMPONENT_TYPE_REPORT SYSRES_CONST_CODE_COMPONENT_TYPE_SCRIPT SYSRES_CONST_CODE_COMPONENT_TYPE_URL SYSRES_CONST_CODE_REQUISITE_ACCESS SYSRES_CONST_CODE_REQUISITE_CODE SYSRES_CONST_CODE_REQUISITE_COMPONENT SYSRES_CONST_CODE_REQUISITE_DESCRIPTION SYSRES_CONST_CODE_REQUISITE_EXCLUDE_COMPONENT SYSRES_CONST_CODE_REQUISITE_RECORD SYSRES_CONST_COMMENT_REQ_CODE SYSRES_CONST_COMMON_SETTINGS_REQUISITE_CODE SYSRES_CONST_COMP_CODE_GRD SYSRES_CONST_COMPONENT_GROUP_TYPE_REQUISITE_CODE SYSRES_CONST_COMPONENT_TYPE_ADMIN_COMPONENTS SYSRES_CONST_COMPONENT_TYPE_DEVELOPER_COMPONENTS SYSRES_CONST_COMPONENT_TYPE_DOCS SYSRES_CONST_COMPONENT_TYPE_EDOC_CARDS SYSRES_CONST_COMPONENT_TYPE_EDOCS SYSRES_CONST_COMPONENT_TYPE_EXTERNAL_EXECUTABLE SYSRES_CONST_COMPONENT_TYPE_OTHER SYSRES_CONST_COMPONENT_TYPE_REFERENCE_TYPES SYSRES_CONST_COMPONENT_TYPE_REFERENCES SYSRES_CONST_COMPONENT_TYPE_REPORTS SYSRES_CONST_COMPONENT_TYPE_SCRIPTS SYSRES_CONST_COMPONENT_TYPE_URL SYSRES_CONST_COMPONENTS_REMOTE_SERVERS_VIEW_CODE SYSRES_CONST_CONDITION_BLOCK_DESCRIPTION SYSRES_CONST_CONST_FIRM_STATUS_COMMON SYSRES_CONST_CONST_FIRM_STATUS_INDIVIDUAL SYSRES_CONST_CONST_NEGATIVE_VALUE SYSRES_CONST_CONST_POSITIVE_VALUE SYSRES_CONST_CONST_SERVER_STATUS_DONT_REPLICATE SYSRES_CONST_CONST_SERVER_STATUS_REPLICATE SYSRES_CONST_CONTENTS_REQUISITE_CODE SYSRES_CONST_DATA_TYPE_BOOLEAN SYSRES_CONST_DATA_TYPE_DATE SYSRES_CONST_DATA_TYPE_FLOAT SYSRES_CONST_DATA_TYPE_INTEGER SYSRES_CONST_DATA_TYPE_PICK SYSRES_CONST_DATA_TYPE_REFERENCE SYSRES_CONST_DATA_TYPE_STRING SYSRES_CONST_DATA_TYPE_TEXT SYSRES_CONST_DATA_TYPE_VARIANT SYSRES_CONST_DATE_CLOSE_REQ_CODE SYSRES_CONST_DATE_FORMAT_DATE_ONLY_CHAR SYSRES_CONST_DATE_OPEN_REQ_CODE SYSRES_CONST_DATE_REQUISITE SYSRES_CONST_DATE_REQUISITE_CODE SYSRES_CONST_DATE_REQUISITE_NAME SYSRES_CONST_DATE_REQUISITE_TYPE SYSRES_CONST_DATE_TYPE_CHAR SYSRES_CONST_DATETIME_FORMAT_VALUE SYSRES_CONST_DEA_ACCESS_RIGHTS_ACTION_CODE SYSRES_CONST_DESCRIPTION_LOCALIZE_ID_REQUISITE_CODE SYSRES_CONST_DESCRIPTION_REQUISITE_CODE SYSRES_CONST_DET1_PART SYSRES_CONST_DET2_PART SYSRES_CONST_DET3_PART SYSRES_CONST_DET4_PART SYSRES_CONST_DET5_PART SYSRES_CONST_DET6_PART SYSRES_CONST_DETAIL_DATASET_KEY_REQUISITE_CODE SYSRES_CONST_DETAIL_PICK_REQUISITE_CODE SYSRES_CONST_DETAIL_REQ_CODE SYSRES_CONST_DO_NOT_USE_ACCESS_TYPE_CODE SYSRES_CONST_DO_NOT_USE_ACCESS_TYPE_NAME SYSRES_CONST_DO_NOT_USE_ON_VIEW_ACCESS_TYPE_CODE SYSRES_CONST_DO_NOT_USE_ON_VIEW_ACCESS_TYPE_NAME SYSRES_CONST_DOCUMENT_STORAGES_CODE SYSRES_CONST_DOCUMENT_TEMPLATES_TYPE_NAME SYSRES_CONST_DOUBLE_REQUISITE_CODE SYSRES_CONST_EDITOR_CLOSE_FILE_OBSERV_TYPE_CODE SYSRES_CONST_EDITOR_CLOSE_PROCESS_OBSERV_TYPE_CODE SYSRES_CONST_EDITOR_TYPE_REQUISITE_CODE SYSRES_CONST_EDITORS_APPLICATION_NAME_REQUISITE_CODE SYSRES_CONST_EDITORS_CREATE_SEVERAL_PROCESSES_REQUISITE_CODE SYSRES_CONST_EDITORS_EXTENSION_REQUISITE_CODE SYSRES_CONST_EDITORS_OBSERVER_BY_PROCESS_TYPE SYSRES_CONST_EDITORS_REFERENCE_CODE SYSRES_CONST_EDITORS_REPLACE_SPEC_CHARS_REQUISITE_CODE SYSRES_CONST_EDITORS_USE_PLUGINS_REQUISITE_CODE SYSRES_CONST_EDITORS_VIEW_DOCUMENT_OPENED_TO_EDIT_CODE SYSRES_CONST_EDOC_CARD_TYPE_REQUISITE_CODE SYSRES_CONST_EDOC_CARD_TYPES_LINK_REQUISITE_CODE SYSRES_CONST_EDOC_CERTIFICATE_AND_PASSWORD_ENCODE_CODE SYSRES_CONST_EDOC_CERTIFICATE_ENCODE_CODE SYSRES_CONST_EDOC_DATE_REQUISITE_CODE SYSRES_CONST_EDOC_KIND_REFERENCE_CODE SYSRES_CONST_EDOC_KINDS_BY_TEMPLATE_ACTION_CODE SYSRES_CONST_EDOC_MANAGE_ACCESS_CODE SYSRES_CONST_EDOC_NONE_ENCODE_CODE SYSRES_CONST_EDOC_NUMBER_REQUISITE_CODE SYSRES_CONST_EDOC_PASSWORD_ENCODE_CODE SYSRES_CONST_EDOC_READONLY_ACCESS_CODE SYSRES_CONST_EDOC_SHELL_LIFE_TYPE_VIEW_VALUE SYSRES_CONST_EDOC_SIZE_RESTRICTION_PRIORITY_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_CHECK_ACCESS_RIGHTS_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_COMPUTER_NAME_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_DATABASE_NAME_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_EDIT_IN_STORAGE_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_LOCAL_PATH_REQUISITE_CODE SYSRES_CONST_EDOC_STORAGE_SHARED_SOURCE_NAME_REQUISITE_CODE SYSRES_CONST_EDOC_TEMPLATE_REQUISITE_CODE SYSRES_CONST_EDOC_TYPES_REFERENCE_CODE SYSRES_CONST_EDOC_VERSION_ACTIVE_STAGE_CODE SYSRES_CONST_EDOC_VERSION_DESIGN_STAGE_CODE SYSRES_CONST_EDOC_VERSION_OBSOLETE_STAGE_CODE SYSRES_CONST_EDOC_WRITE_ACCES_CODE SYSRES_CONST_EDOCUMENT_CARD_REQUISITES_REFERENCE_CODE_SELECTED_REQUISITE SYSRES_CONST_ENCODE_CERTIFICATE_TYPE_CODE SYSRES_CONST_END_DATE_REQUISITE_CODE SYSRES_CONST_ENUMERATION_TYPE_REQUISITE_CODE SYSRES_CONST_EXECUTE_ACCESS_RIGHTS_TYPE_CODE SYSRES_CONST_EXECUTIVE_FILE_STORAGE_TYPE SYSRES_CONST_EXIST_CONST SYSRES_CONST_EXIST_VALUE SYSRES_CONST_EXPORT_LOCK_TYPE_ASK SYSRES_CONST_EXPORT_LOCK_TYPE_WITH_LOCK SYSRES_CONST_EXPORT_LOCK_TYPE_WITHOUT_LOCK SYSRES_CONST_EXPORT_VERSION_TYPE_ASK SYSRES_CONST_EXPORT_VERSION_TYPE_LAST SYSRES_CONST_EXPORT_VERSION_TYPE_LAST_ACTIVE SYSRES_CONST_EXTENSION_REQUISITE_CODE SYSRES_CONST_FILTER_NAME_REQUISITE_CODE SYSRES_CONST_FILTER_REQUISITE_CODE SYSRES_CONST_FILTER_TYPE_COMMON_CODE SYSRES_CONST_FILTER_TYPE_COMMON_NAME SYSRES_CONST_FILTER_TYPE_USER_CODE SYSRES_CONST_FILTER_TYPE_USER_NAME SYSRES_CONST_FILTER_VALUE_REQUISITE_NAME SYSRES_CONST_FLOAT_NUMBER_FORMAT_CHAR SYSRES_CONST_FLOAT_REQUISITE_TYPE SYSRES_CONST_FOLDER_AUTHOR_VALUE SYSRES_CONST_FOLDER_KIND_ANY_OBJECTS SYSRES_CONST_FOLDER_KIND_COMPONENTS SYSRES_CONST_FOLDER_KIND_EDOCS SYSRES_CONST_FOLDER_KIND_JOBS SYSRES_CONST_FOLDER_KIND_TASKS SYSRES_CONST_FOLDER_TYPE_COMMON SYSRES_CONST_FOLDER_TYPE_COMPONENT SYSRES_CONST_FOLDER_TYPE_FAVORITES SYSRES_CONST_FOLDER_TYPE_INBOX SYSRES_CONST_FOLDER_TYPE_OUTBOX SYSRES_CONST_FOLDER_TYPE_QUICK_LAUNCH SYSRES_CONST_FOLDER_TYPE_SEARCH SYSRES_CONST_FOLDER_TYPE_SHORTCUTS SYSRES_CONST_FOLDER_TYPE_USER SYSRES_CONST_FROM_DICTIONARY_ENUM_METHOD_FLAG SYSRES_CONST_FULL_SUBSTITUTE_TYPE SYSRES_CONST_FULL_SUBSTITUTE_TYPE_CODE SYSRES_CONST_FUNCTION_CANCEL_RESULT SYSRES_CONST_FUNCTION_CATEGORY_SYSTEM SYSRES_CONST_FUNCTION_CATEGORY_USER SYSRES_CONST_FUNCTION_FAILURE_RESULT SYSRES_CONST_FUNCTION_SAVE_RESULT SYSRES_CONST_GENERATED_REQUISITE SYSRES_CONST_GREEN_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_GROUP_ACCOUNT_TYPE_VALUE_CODE SYSRES_CONST_GROUP_CATEGORY_NORMAL_CODE SYSRES_CONST_GROUP_CATEGORY_NORMAL_NAME SYSRES_CONST_GROUP_CATEGORY_SERVICE_CODE SYSRES_CONST_GROUP_CATEGORY_SERVICE_NAME SYSRES_CONST_GROUP_COMMON_CATEGORY_FIELD_VALUE SYSRES_CONST_GROUP_FULL_NAME_REQUISITE_CODE SYSRES_CONST_GROUP_NAME_REQUISITE_CODE SYSRES_CONST_GROUP_RIGHTS_T_REQUISITE_CODE SYSRES_CONST_GROUP_SERVER_CODES_REQUISITE_CODE SYSRES_CONST_GROUP_SERVER_NAME_REQUISITE_CODE SYSRES_CONST_GROUP_SERVICE_CATEGORY_FIELD_VALUE SYSRES_CONST_GROUP_USER_REQUISITE_CODE SYSRES_CONST_GROUPS_REFERENCE_CODE SYSRES_CONST_GROUPS_REQUISITE_CODE SYSRES_CONST_HIDDEN_MODE_NAME SYSRES_CONST_HIGH_LVL_REQUISITE_CODE SYSRES_CONST_HISTORY_ACTION_CREATE_CODE SYSRES_CONST_HISTORY_ACTION_DELETE_CODE SYSRES_CONST_HISTORY_ACTION_EDIT_CODE SYSRES_CONST_HOUR_CHAR SYSRES_CONST_ID_REQUISITE_CODE SYSRES_CONST_IDSPS_REQUISITE_CODE SYSRES_CONST_IMAGE_MODE_COLOR SYSRES_CONST_IMAGE_MODE_GREYSCALE SYSRES_CONST_IMAGE_MODE_MONOCHROME SYSRES_CONST_IMPORTANCE_HIGH SYSRES_CONST_IMPORTANCE_LOW SYSRES_CONST_IMPORTANCE_NORMAL SYSRES_CONST_IN_DESIGN_VERSION_STATE_PICK_VALUE SYSRES_CONST_INCOMING_WORK_RULE_TYPE_CODE SYSRES_CONST_INT_REQUISITE SYSRES_CONST_INT_REQUISITE_TYPE SYSRES_CONST_INTEGER_NUMBER_FORMAT_CHAR SYSRES_CONST_INTEGER_TYPE_CHAR SYSRES_CONST_IS_GENERATED_REQUISITE_NEGATIVE_VALUE SYSRES_CONST_IS_PUBLIC_ROLE_REQUISITE_CODE SYSRES_CONST_IS_REMOTE_USER_NEGATIVE_VALUE SYSRES_CONST_IS_REMOTE_USER_POSITIVE_VALUE SYSRES_CONST_IS_STORED_REQUISITE_NEGATIVE_VALUE SYSRES_CONST_IS_STORED_REQUISITE_STORED_VALUE SYSRES_CONST_ITALIC_LIFE_CYCLE_STAGE_DRAW_STYLE SYSRES_CONST_JOB_BLOCK_DESCRIPTION SYSRES_CONST_JOB_KIND_CONTROL_JOB SYSRES_CONST_JOB_KIND_JOB SYSRES_CONST_JOB_KIND_NOTICE SYSRES_CONST_JOB_STATE_ABORTED SYSRES_CONST_JOB_STATE_COMPLETE SYSRES_CONST_JOB_STATE_WORKING SYSRES_CONST_KIND_REQUISITE_CODE SYSRES_CONST_KIND_REQUISITE_NAME SYSRES_CONST_KINDS_CREATE_SHADOW_COPIES_REQUISITE_CODE SYSRES_CONST_KINDS_DEFAULT_EDOC_LIFE_STAGE_REQUISITE_CODE SYSRES_CONST_KINDS_EDOC_ALL_TEPLATES_ALLOWED_REQUISITE_CODE SYSRES_CONST_KINDS_EDOC_ALLOW_LIFE_CYCLE_STAGE_CHANGING_REQUISITE_CODE SYSRES_CONST_KINDS_EDOC_ALLOW_MULTIPLE_ACTIVE_VERSIONS_REQUISITE_CODE SYSRES_CONST_KINDS_EDOC_SHARE_ACCES_RIGHTS_BY_DEFAULT_CODE SYSRES_CONST_KINDS_EDOC_TEMPLATE_REQUISITE_CODE SYSRES_CONST_KINDS_EDOC_TYPE_REQUISITE_CODE SYSRES_CONST_KINDS_SIGNERS_REQUISITES_CODE SYSRES_CONST_KOD_INPUT_TYPE SYSRES_CONST_LAST_UPDATE_DATE_REQUISITE_CODE SYSRES_CONST_LIFE_CYCLE_START_STAGE_REQUISITE_CODE SYSRES_CONST_LILAC_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_LINK_OBJECT_KIND_COMPONENT SYSRES_CONST_LINK_OBJECT_KIND_DOCUMENT SYSRES_CONST_LINK_OBJECT_KIND_EDOC SYSRES_CONST_LINK_OBJECT_KIND_FOLDER SYSRES_CONST_LINK_OBJECT_KIND_JOB SYSRES_CONST_LINK_OBJECT_KIND_REFERENCE SYSRES_CONST_LINK_OBJECT_KIND_TASK SYSRES_CONST_LINK_REF_TYPE_REQUISITE_CODE SYSRES_CONST_LIST_REFERENCE_MODE_NAME SYSRES_CONST_LOCALIZATION_DICTIONARY_MAIN_VIEW_CODE SYSRES_CONST_MAIN_VIEW_CODE SYSRES_CONST_MANUAL_ENUM_METHOD_FLAG SYSRES_CONST_MASTER_COMP_TYPE_REQUISITE_CODE SYSRES_CONST_MASTER_TABLE_REC_ID_REQUISITE_CODE SYSRES_CONST_MAXIMIZED_MODE_NAME SYSRES_CONST_ME_VALUE SYSRES_CONST_MESSAGE_ATTENTION_CAPTION SYSRES_CONST_MESSAGE_CONFIRMATION_CAPTION SYSRES_CONST_MESSAGE_ERROR_CAPTION SYSRES_CONST_MESSAGE_INFORMATION_CAPTION SYSRES_CONST_MINIMIZED_MODE_NAME SYSRES_CONST_MINUTE_CHAR SYSRES_CONST_MODULE_REQUISITE_CODE SYSRES_CONST_MONITORING_BLOCK_DESCRIPTION SYSRES_CONST_MONTH_FORMAT_VALUE SYSRES_CONST_NAME_LOCALIZE_ID_REQUISITE_CODE SYSRES_CONST_NAME_REQUISITE_CODE SYSRES_CONST_NAME_SINGULAR_REQUISITE_CODE SYSRES_CONST_NAMEAN_INPUT_TYPE SYSRES_CONST_NEGATIVE_PICK_VALUE SYSRES_CONST_NEGATIVE_VALUE SYSRES_CONST_NO SYSRES_CONST_NO_PICK_VALUE SYSRES_CONST_NO_SIGNATURE_REQUISITE_CODE SYSRES_CONST_NO_VALUE SYSRES_CONST_NONE_ACCESS_RIGHTS_TYPE_CODE SYSRES_CONST_NONOPERATING_RECORD_FLAG_VALUE SYSRES_CONST_NONOPERATING_RECORD_FLAG_VALUE_MASCULINE SYSRES_CONST_NORMAL_ACCESS_RIGHTS_TYPE_CODE SYSRES_CONST_NORMAL_LIFE_CYCLE_STAGE_DRAW_STYLE SYSRES_CONST_NORMAL_MODE_NAME SYSRES_CONST_NOT_ALLOWED_ACCESS_TYPE_CODE SYSRES_CONST_NOT_ALLOWED_ACCESS_TYPE_NAME SYSRES_CONST_NOTE_REQUISITE_CODE SYSRES_CONST_NOTICE_BLOCK_DESCRIPTION SYSRES_CONST_NUM_REQUISITE SYSRES_CONST_NUM_STR_REQUISITE_CODE SYSRES_CONST_NUMERATION_AUTO_NOT_STRONG SYSRES_CONST_NUMERATION_AUTO_STRONG SYSRES_CONST_NUMERATION_FROM_DICTONARY SYSRES_CONST_NUMERATION_MANUAL SYSRES_CONST_NUMERIC_TYPE_CHAR SYSRES_CONST_NUMREQ_REQUISITE_CODE SYSRES_CONST_OBSOLETE_VERSION_STATE_PICK_VALUE SYSRES_CONST_OPERATING_RECORD_FLAG_VALUE SYSRES_CONST_OPERATING_RECORD_FLAG_VALUE_CODE SYSRES_CONST_OPERATING_RECORD_FLAG_VALUE_FEMININE SYSRES_CONST_OPERATING_RECORD_FLAG_VALUE_MASCULINE SYSRES_CONST_OPTIONAL_FORM_COMP_REQCODE_PREFIX SYSRES_CONST_ORANGE_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_ORIGINALREF_REQUISITE_CODE SYSRES_CONST_OURFIRM_REF_CODE SYSRES_CONST_OURFIRM_REQUISITE_CODE SYSRES_CONST_OURFIRM_VAR SYSRES_CONST_OUTGOING_WORK_RULE_TYPE_CODE SYSRES_CONST_PICK_NEGATIVE_RESULT SYSRES_CONST_PICK_POSITIVE_RESULT SYSRES_CONST_PICK_REQUISITE SYSRES_CONST_PICK_REQUISITE_TYPE SYSRES_CONST_PICK_TYPE_CHAR SYSRES_CONST_PLAN_STATUS_REQUISITE_CODE SYSRES_CONST_PLATFORM_VERSION_COMMENT SYSRES_CONST_PLUGINS_SETTINGS_DESCRIPTION_REQUISITE_CODE SYSRES_CONST_POSITIVE_PICK_VALUE SYSRES_CONST_POWER_TO_CREATE_ACTION_CODE SYSRES_CONST_POWER_TO_SIGN_ACTION_CODE SYSRES_CONST_PRIORITY_REQUISITE_CODE SYSRES_CONST_QUALIFIED_TASK_TYPE SYSRES_CONST_QUALIFIED_TASK_TYPE_CODE SYSRES_CONST_RECSTAT_REQUISITE_CODE SYSRES_CONST_RED_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_REF_ID_T_REF_TYPE_REQUISITE_CODE SYSRES_CONST_REF_REQUISITE SYSRES_CONST_REF_REQUISITE_TYPE SYSRES_CONST_REF_REQUISITES_REFERENCE_CODE_SELECTED_REQUISITE SYSRES_CONST_REFERENCE_RECORD_HISTORY_CREATE_ACTION_CODE SYSRES_CONST_REFERENCE_RECORD_HISTORY_DELETE_ACTION_CODE SYSRES_CONST_REFERENCE_RECORD_HISTORY_MODIFY_ACTION_CODE SYSRES_CONST_REFERENCE_TYPE_CHAR SYSRES_CONST_REFERENCE_TYPE_REQUISITE_NAME SYSRES_CONST_REFERENCES_ADD_PARAMS_REQUISITE_CODE SYSRES_CONST_REFERENCES_DISPLAY_REQUISITE_REQUISITE_CODE SYSRES_CONST_REMOTE_SERVER_STATUS_WORKING SYSRES_CONST_REMOTE_SERVER_TYPE_MAIN SYSRES_CONST_REMOTE_SERVER_TYPE_SECONDARY SYSRES_CONST_REMOTE_USER_FLAG_VALUE_CODE SYSRES_CONST_REPORT_APP_EDITOR_INTERNAL SYSRES_CONST_REPORT_BASE_REPORT_ID_REQUISITE_CODE SYSRES_CONST_REPORT_BASE_REPORT_REQUISITE_CODE SYSRES_CONST_REPORT_SCRIPT_REQUISITE_CODE SYSRES_CONST_REPORT_TEMPLATE_REQUISITE_CODE SYSRES_CONST_REPORT_VIEWER_CODE_REQUISITE_CODE SYSRES_CONST_REQ_ALLOW_COMPONENT_DEFAULT_VALUE SYSRES_CONST_REQ_ALLOW_RECORD_DEFAULT_VALUE SYSRES_CONST_REQ_ALLOW_SERVER_COMPONENT_DEFAULT_VALUE SYSRES_CONST_REQ_MODE_AVAILABLE_CODE SYSRES_CONST_REQ_MODE_EDIT_CODE SYSRES_CONST_REQ_MODE_HIDDEN_CODE SYSRES_CONST_REQ_MODE_NOT_AVAILABLE_CODE SYSRES_CONST_REQ_MODE_VIEW_CODE SYSRES_CONST_REQ_NUMBER_REQUISITE_CODE SYSRES_CONST_REQ_SECTION_VALUE SYSRES_CONST_REQ_TYPE_VALUE SYSRES_CONST_REQUISITE_FORMAT_BY_UNIT SYSRES_CONST_REQUISITE_FORMAT_DATE_FULL SYSRES_CONST_REQUISITE_FORMAT_DATE_TIME SYSRES_CONST_REQUISITE_FORMAT_LEFT SYSRES_CONST_REQUISITE_FORMAT_RIGHT SYSRES_CONST_REQUISITE_FORMAT_WITHOUT_UNIT SYSRES_CONST_REQUISITE_NUMBER_REQUISITE_CODE SYSRES_CONST_REQUISITE_SECTION_ACTIONS SYSRES_CONST_REQUISITE_SECTION_BUTTON SYSRES_CONST_REQUISITE_SECTION_BUTTONS SYSRES_CONST_REQUISITE_SECTION_CARD SYSRES_CONST_REQUISITE_SECTION_TABLE SYSRES_CONST_REQUISITE_SECTION_TABLE10 SYSRES_CONST_REQUISITE_SECTION_TABLE11 SYSRES_CONST_REQUISITE_SECTION_TABLE12 SYSRES_CONST_REQUISITE_SECTION_TABLE13 SYSRES_CONST_REQUISITE_SECTION_TABLE14 SYSRES_CONST_REQUISITE_SECTION_TABLE15 SYSRES_CONST_REQUISITE_SECTION_TABLE16 SYSRES_CONST_REQUISITE_SECTION_TABLE17 SYSRES_CONST_REQUISITE_SECTION_TABLE18 SYSRES_CONST_REQUISITE_SECTION_TABLE19 SYSRES_CONST_REQUISITE_SECTION_TABLE2 SYSRES_CONST_REQUISITE_SECTION_TABLE20 SYSRES_CONST_REQUISITE_SECTION_TABLE21 SYSRES_CONST_REQUISITE_SECTION_TABLE22 SYSRES_CONST_REQUISITE_SECTION_TABLE23 SYSRES_CONST_REQUISITE_SECTION_TABLE24 SYSRES_CONST_REQUISITE_SECTION_TABLE3 SYSRES_CONST_REQUISITE_SECTION_TABLE4 SYSRES_CONST_REQUISITE_SECTION_TABLE5 SYSRES_CONST_REQUISITE_SECTION_TABLE6 SYSRES_CONST_REQUISITE_SECTION_TABLE7 SYSRES_CONST_REQUISITE_SECTION_TABLE8 SYSRES_CONST_REQUISITE_SECTION_TABLE9 SYSRES_CONST_REQUISITES_PSEUDOREFERENCE_REQUISITE_NUMBER_REQUISITE_CODE SYSRES_CONST_RIGHT_ALIGNMENT_CODE SYSRES_CONST_ROLES_REFERENCE_CODE SYSRES_CONST_ROUTE_STEP_AFTER_RUS SYSRES_CONST_ROUTE_STEP_AND_CONDITION_RUS SYSRES_CONST_ROUTE_STEP_OR_CONDITION_RUS SYSRES_CONST_ROUTE_TYPE_COMPLEX SYSRES_CONST_ROUTE_TYPE_PARALLEL SYSRES_CONST_ROUTE_TYPE_SERIAL SYSRES_CONST_SBDATASETDESC_NEGATIVE_VALUE SYSRES_CONST_SBDATASETDESC_POSITIVE_VALUE SYSRES_CONST_SBVIEWSDESC_POSITIVE_VALUE SYSRES_CONST_SCRIPT_BLOCK_DESCRIPTION SYSRES_CONST_SEARCH_BY_TEXT_REQUISITE_CODE SYSRES_CONST_SEARCHES_COMPONENT_CONTENT SYSRES_CONST_SEARCHES_CRITERIA_ACTION_NAME SYSRES_CONST_SEARCHES_EDOC_CONTENT SYSRES_CONST_SEARCHES_FOLDER_CONTENT SYSRES_CONST_SEARCHES_JOB_CONTENT SYSRES_CONST_SEARCHES_REFERENCE_CODE SYSRES_CONST_SEARCHES_TASK_CONTENT SYSRES_CONST_SECOND_CHAR SYSRES_CONST_SECTION_REQUISITE_ACTIONS_VALUE SYSRES_CONST_SECTION_REQUISITE_CARD_VALUE SYSRES_CONST_SECTION_REQUISITE_CODE SYSRES_CONST_SECTION_REQUISITE_DETAIL_1_VALUE SYSRES_CONST_SECTION_REQUISITE_DETAIL_2_VALUE SYSRES_CONST_SECTION_REQUISITE_DETAIL_3_VALUE SYSRES_CONST_SECTION_REQUISITE_DETAIL_4_VALUE SYSRES_CONST_SECTION_REQUISITE_DETAIL_5_VALUE SYSRES_CONST_SECTION_REQUISITE_DETAIL_6_VALUE SYSRES_CONST_SELECT_REFERENCE_MODE_NAME SYSRES_CONST_SELECT_TYPE_SELECTABLE SYSRES_CONST_SELECT_TYPE_SELECTABLE_ONLY_CHILD SYSRES_CONST_SELECT_TYPE_SELECTABLE_WITH_CHILD SYSRES_CONST_SELECT_TYPE_UNSLECTABLE SYSRES_CONST_SERVER_TYPE_MAIN SYSRES_CONST_SERVICE_USER_CATEGORY_FIELD_VALUE SYSRES_CONST_SETTINGS_USER_REQUISITE_CODE SYSRES_CONST_SIGNATURE_AND_ENCODE_CERTIFICATE_TYPE_CODE SYSRES_CONST_SIGNATURE_CERTIFICATE_TYPE_CODE SYSRES_CONST_SINGULAR_TITLE_REQUISITE_CODE SYSRES_CONST_SQL_SERVER_AUTHENTIFICATION_FLAG_VALUE_CODE SYSRES_CONST_SQL_SERVER_ENCODE_AUTHENTIFICATION_FLAG_VALUE_CODE SYSRES_CONST_STANDART_ROUTE_REFERENCE_CODE SYSRES_CONST_STANDART_ROUTE_REFERENCE_COMMENT_REQUISITE_CODE SYSRES_CONST_STANDART_ROUTES_GROUPS_REFERENCE_CODE SYSRES_CONST_STATE_REQ_NAME SYSRES_CONST_STATE_REQUISITE_ACTIVE_VALUE SYSRES_CONST_STATE_REQUISITE_CLOSED_VALUE SYSRES_CONST_STATE_REQUISITE_CODE SYSRES_CONST_STATIC_ROLE_TYPE_CODE SYSRES_CONST_STATUS_PLAN_DEFAULT_VALUE SYSRES_CONST_STATUS_VALUE_AUTOCLEANING SYSRES_CONST_STATUS_VALUE_BLUE_SQUARE SYSRES_CONST_STATUS_VALUE_COMPLETE SYSRES_CONST_STATUS_VALUE_GREEN_SQUARE SYSRES_CONST_STATUS_VALUE_ORANGE_SQUARE SYSRES_CONST_STATUS_VALUE_PURPLE_SQUARE SYSRES_CONST_STATUS_VALUE_RED_SQUARE SYSRES_CONST_STATUS_VALUE_SUSPEND SYSRES_CONST_STATUS_VALUE_YELLOW_SQUARE SYSRES_CONST_STDROUTE_SHOW_TO_USERS_REQUISITE_CODE SYSRES_CONST_STORAGE_TYPE_FILE SYSRES_CONST_STORAGE_TYPE_SQL_SERVER SYSRES_CONST_STR_REQUISITE SYSRES_CONST_STRIKEOUT_LIFE_CYCLE_STAGE_DRAW_STYLE SYSRES_CONST_STRING_FORMAT_LEFT_ALIGN_CHAR SYSRES_CONST_STRING_FORMAT_RIGHT_ALIGN_CHAR SYSRES_CONST_STRING_REQUISITE_CODE SYSRES_CONST_STRING_REQUISITE_TYPE SYSRES_CONST_STRING_TYPE_CHAR SYSRES_CONST_SUBSTITUTES_PSEUDOREFERENCE_CODE SYSRES_CONST_SUBTASK_BLOCK_DESCRIPTION SYSRES_CONST_SYSTEM_SETTING_CURRENT_USER_PARAM_VALUE SYSRES_CONST_SYSTEM_SETTING_EMPTY_VALUE_PARAM_VALUE SYSRES_CONST_SYSTEM_VERSION_COMMENT SYSRES_CONST_TASK_ACCESS_TYPE_ALL SYSRES_CONST_TASK_ACCESS_TYPE_ALL_MEMBERS SYSRES_CONST_TASK_ACCESS_TYPE_MANUAL SYSRES_CONST_TASK_ENCODE_TYPE_CERTIFICATION SYSRES_CONST_TASK_ENCODE_TYPE_CERTIFICATION_AND_PASSWORD SYSRES_CONST_TASK_ENCODE_TYPE_NONE SYSRES_CONST_TASK_ENCODE_TYPE_PASSWORD SYSRES_CONST_TASK_ROUTE_ALL_CONDITION SYSRES_CONST_TASK_ROUTE_AND_CONDITION SYSRES_CONST_TASK_ROUTE_OR_CONDITION SYSRES_CONST_TASK_STATE_ABORTED SYSRES_CONST_TASK_STATE_COMPLETE SYSRES_CONST_TASK_STATE_CONTINUED SYSRES_CONST_TASK_STATE_CONTROL SYSRES_CONST_TASK_STATE_INIT SYSRES_CONST_TASK_STATE_WORKING SYSRES_CONST_TASK_TITLE SYSRES_CONST_TASK_TYPES_GROUPS_REFERENCE_CODE SYSRES_CONST_TASK_TYPES_REFERENCE_CODE SYSRES_CONST_TEMPLATES_REFERENCE_CODE SYSRES_CONST_TEST_DATE_REQUISITE_NAME SYSRES_CONST_TEST_DEV_DATABASE_NAME SYSRES_CONST_TEST_DEV_SYSTEM_CODE SYSRES_CONST_TEST_EDMS_DATABASE_NAME SYSRES_CONST_TEST_EDMS_MAIN_CODE SYSRES_CONST_TEST_EDMS_MAIN_DB_NAME SYSRES_CONST_TEST_EDMS_SECOND_CODE SYSRES_CONST_TEST_EDMS_SECOND_DB_NAME SYSRES_CONST_TEST_EDMS_SYSTEM_CODE SYSRES_CONST_TEST_NUMERIC_REQUISITE_NAME SYSRES_CONST_TEXT_REQUISITE SYSRES_CONST_TEXT_REQUISITE_CODE SYSRES_CONST_TEXT_REQUISITE_TYPE SYSRES_CONST_TEXT_TYPE_CHAR SYSRES_CONST_TYPE_CODE_REQUISITE_CODE SYSRES_CONST_TYPE_REQUISITE_CODE SYSRES_CONST_UNDEFINED_LIFE_CYCLE_STAGE_FONT_COLOR SYSRES_CONST_UNITS_SECTION_ID_REQUISITE_CODE SYSRES_CONST_UNITS_SECTION_REQUISITE_CODE SYSRES_CONST_UNOPERATING_RECORD_FLAG_VALUE_CODE SYSRES_CONST_UNSTORED_DATA_REQUISITE_CODE SYSRES_CONST_UNSTORED_DATA_REQUISITE_NAME SYSRES_CONST_USE_ACCESS_TYPE_CODE SYSRES_CONST_USE_ACCESS_TYPE_NAME SYSRES_CONST_USER_ACCOUNT_TYPE_VALUE_CODE SYSRES_CONST_USER_ADDITIONAL_INFORMATION_REQUISITE_CODE SYSRES_CONST_USER_AND_GROUP_ID_FROM_PSEUDOREFERENCE_REQUISITE_CODE SYSRES_CONST_USER_CATEGORY_NORMAL SYSRES_CONST_USER_CERTIFICATE_REQUISITE_CODE SYSRES_CONST_USER_CERTIFICATE_STATE_REQUISITE_CODE SYSRES_CONST_USER_CERTIFICATE_SUBJECT_NAME_REQUISITE_CODE SYSRES_CONST_USER_CERTIFICATE_THUMBPRINT_REQUISITE_CODE SYSRES_CONST_USER_COMMON_CATEGORY SYSRES_CONST_USER_COMMON_CATEGORY_CODE SYSRES_CONST_USER_FULL_NAME_REQUISITE_CODE SYSRES_CONST_USER_GROUP_TYPE_REQUISITE_CODE SYSRES_CONST_USER_LOGIN_REQUISITE_CODE SYSRES_CONST_USER_REMOTE_CONTROLLER_REQUISITE_CODE SYSRES_CONST_USER_REMOTE_SYSTEM_REQUISITE_CODE SYSRES_CONST_USER_RIGHTS_T_REQUISITE_CODE SYSRES_CONST_USER_SERVER_NAME_REQUISITE_CODE SYSRES_CONST_USER_SERVICE_CATEGORY SYSRES_CONST_USER_SERVICE_CATEGORY_CODE SYSRES_CONST_USER_STATUS_ADMINISTRATOR_CODE SYSRES_CONST_USER_STATUS_ADMINISTRATOR_NAME SYSRES_CONST_USER_STATUS_DEVELOPER_CODE SYSRES_CONST_USER_STATUS_DEVELOPER_NAME SYSRES_CONST_USER_STATUS_DISABLED_CODE SYSRES_CONST_USER_STATUS_DISABLED_NAME SYSRES_CONST_USER_STATUS_SYSTEM_DEVELOPER_CODE SYSRES_CONST_USER_STATUS_USER_CODE SYSRES_CONST_USER_STATUS_USER_NAME SYSRES_CONST_USER_STATUS_USER_NAME_DEPRECATED SYSRES_CONST_USER_TYPE_FIELD_VALUE_USER SYSRES_CONST_USER_TYPE_REQUISITE_CODE SYSRES_CONST_USERS_CONTROLLER_REQUISITE_CODE SYSRES_CONST_USERS_IS_MAIN_SERVER_REQUISITE_CODE SYSRES_CONST_USERS_REFERENCE_CODE SYSRES_CONST_USERS_REGISTRATION_CERTIFICATES_ACTION_NAME SYSRES_CONST_USERS_REQUISITE_CODE SYSRES_CONST_USERS_SYSTEM_REQUISITE_CODE SYSRES_CONST_USERS_USER_ACCESS_RIGHTS_TYPR_REQUISITE_CODE SYSRES_CONST_USERS_USER_AUTHENTICATION_REQUISITE_CODE SYSRES_CONST_USERS_USER_COMPONENT_REQUISITE_CODE SYSRES_CONST_USERS_USER_GROUP_REQUISITE_CODE SYSRES_CONST_USERS_VIEW_CERTIFICATES_ACTION_NAME SYSRES_CONST_VIEW_DEFAULT_CODE SYSRES_CONST_VIEW_DEFAULT_NAME SYSRES_CONST_VIEWER_REQUISITE_CODE SYSRES_CONST_WAITING_BLOCK_DESCRIPTION SYSRES_CONST_WIZARD_FORM_LABEL_TEST_STRING  SYSRES_CONST_WIZARD_QUERY_PARAM_HEIGHT_ETALON_STRING SYSRES_CONST_WIZARD_REFERENCE_COMMENT_REQUISITE_CODE SYSRES_CONST_WORK_RULES_DESCRIPTION_REQUISITE_CODE SYSRES_CONST_WORK_TIME_CALENDAR_REFERENCE_CODE SYSRES_CONST_WORK_WORKFLOW_HARD_ROUTE_TYPE_VALUE SYSRES_CONST_WORK_WORKFLOW_HARD_ROUTE_TYPE_VALUE_CODE SYSRES_CONST_WORK_WORKFLOW_HARD_ROUTE_TYPE_VALUE_CODE_RUS SYSRES_CONST_WORK_WORKFLOW_SOFT_ROUTE_TYPE_VALUE_CODE_RUS SYSRES_CONST_WORKFLOW_ROUTE_TYPR_HARD SYSRES_CONST_WORKFLOW_ROUTE_TYPR_SOFT SYSRES_CONST_XML_ENCODING SYSRES_CONST_XREC_STAT_REQUISITE_CODE SYSRES_CONST_XRECID_FIELD_NAME SYSRES_CONST_YES SYSRES_CONST_YES_NO_2_REQUISITE_CODE SYSRES_CONST_YES_NO_REQUISITE_CODE SYSRES_CONST_YES_NO_T_REF_TYPE_REQUISITE_CODE SYSRES_CONST_YES_PICK_VALUE SYSRES_CONST_YES_VALUE ", o = "CR FALSE nil NO_VALUE NULL TAB TRUE YES_VALUE ", s = "ADMINISTRATORS_GROUP_NAME CUSTOMIZERS_GROUP_NAME DEVELOPERS_GROUP_NAME SERVICE_USERS_GROUP_NAME ", l = "DECISION_BLOCK_FIRST_OPERAND_PROPERTY DECISION_BLOCK_NAME_PROPERTY DECISION_BLOCK_OPERATION_PROPERTY DECISION_BLOCK_RESULT_TYPE_PROPERTY DECISION_BLOCK_SECOND_OPERAND_PROPERTY ", u = "ANY_FILE_EXTENTION COMPRESSED_DOCUMENT_EXTENSION EXTENDED_DOCUMENT_EXTENSION SHORT_COMPRESSED_DOCUMENT_EXTENSION SHORT_EXTENDED_DOCUMENT_EXTENSION ", c = "JOB_BLOCK_ABORT_DEADLINE_PROPERTY JOB_BLOCK_AFTER_FINISH_EVENT JOB_BLOCK_AFTER_QUERY_PARAMETERS_EVENT JOB_BLOCK_ATTACHMENT_PROPERTY JOB_BLOCK_ATTACHMENTS_RIGHTS_GROUP_PROPERTY JOB_BLOCK_ATTACHMENTS_RIGHTS_TYPE_PROPERTY JOB_BLOCK_BEFORE_QUERY_PARAMETERS_EVENT JOB_BLOCK_BEFORE_START_EVENT JOB_BLOCK_CREATED_JOBS_PROPERTY JOB_BLOCK_DEADLINE_PROPERTY JOB_BLOCK_EXECUTION_RESULTS_PROPERTY JOB_BLOCK_IS_PARALLEL_PROPERTY JOB_BLOCK_IS_RELATIVE_ABORT_DEADLINE_PROPERTY JOB_BLOCK_IS_RELATIVE_DEADLINE_PROPERTY JOB_BLOCK_JOB_TEXT_PROPERTY JOB_BLOCK_NAME_PROPERTY JOB_BLOCK_NEED_SIGN_ON_PERFORM_PROPERTY JOB_BLOCK_PERFORMER_PROPERTY JOB_BLOCK_RELATIVE_ABORT_DEADLINE_TYPE_PROPERTY JOB_BLOCK_RELATIVE_DEADLINE_TYPE_PROPERTY JOB_BLOCK_SUBJECT_PROPERTY ", d = "ENGLISH_LANGUAGE_CODE RUSSIAN_LANGUAGE_CODE ", T = "smHidden smMaximized smMinimized smNormal wmNo wmYes ", f = "COMPONENT_TOKEN_LINK_KIND DOCUMENT_LINK_KIND EDOCUMENT_LINK_KIND FOLDER_LINK_KIND JOB_LINK_KIND REFERENCE_LINK_KIND TASK_LINK_KIND ", Q = "COMPONENT_TOKEN_LOCK_TYPE EDOCUMENT_VERSION_LOCK_TYPE ", h = "MONITOR_BLOCK_AFTER_FINISH_EVENT MONITOR_BLOCK_BEFORE_START_EVENT MONITOR_BLOCK_DEADLINE_PROPERTY MONITOR_BLOCK_INTERVAL_PROPERTY MONITOR_BLOCK_INTERVAL_TYPE_PROPERTY MONITOR_BLOCK_IS_RELATIVE_DEADLINE_PROPERTY MONITOR_BLOCK_NAME_PROPERTY MONITOR_BLOCK_RELATIVE_DEADLINE_TYPE_PROPERTY MONITOR_BLOCK_SEARCH_SCRIPT_PROPERTY ", v = "NOTICE_BLOCK_AFTER_FINISH_EVENT NOTICE_BLOCK_ATTACHMENT_PROPERTY NOTICE_BLOCK_ATTACHMENTS_RIGHTS_GROUP_PROPERTY NOTICE_BLOCK_ATTACHMENTS_RIGHTS_TYPE_PROPERTY NOTICE_BLOCK_BEFORE_START_EVENT NOTICE_BLOCK_CREATED_NOTICES_PROPERTY NOTICE_BLOCK_DEADLINE_PROPERTY NOTICE_BLOCK_IS_RELATIVE_DEADLINE_PROPERTY NOTICE_BLOCK_NAME_PROPERTY NOTICE_BLOCK_NOTICE_TEXT_PROPERTY NOTICE_BLOCK_PERFORMER_PROPERTY NOTICE_BLOCK_RELATIVE_DEADLINE_TYPE_PROPERTY NOTICE_BLOCK_SUBJECT_PROPERTY ", g = "dseAfterCancel dseAfterClose dseAfterDelete dseAfterDeleteOutOfTransaction dseAfterInsert dseAfterOpen dseAfterScroll dseAfterUpdate dseAfterUpdateOutOfTransaction dseBeforeCancel dseBeforeClose dseBeforeDelete dseBeforeDetailUpdate dseBeforeInsert dseBeforeOpen dseBeforeUpdate dseOnAnyRequisiteChange dseOnCloseRecord dseOnDeleteError dseOnOpenRecord dseOnPrepareUpdate dseOnUpdateError dseOnUpdateRatifiedRecord dseOnValidDelete dseOnValidUpdate reOnChange reOnChangeValues SELECTION_BEGIN_ROUTE_EVENT SELECTION_END_ROUTE_EVENT ", y = "CURRENT_PERIOD_IS_REQUIRED PREVIOUS_CARD_TYPE_NAME SHOW_RECORD_PROPERTIES_FORM ", S = "ACCESS_RIGHTS_SETTING_DIALOG_CODE ADMINISTRATOR_USER_CODE ANALYTIC_REPORT_TYPE asrtHideLocal asrtHideRemote CALCULATED_ROLE_TYPE_CODE COMPONENTS_REFERENCE_DEVELOPER_VIEW_CODE DCTS_TEST_PROTOCOLS_FOLDER_PATH E_EDOC_VERSION_ALREADY_APPROVINGLY_SIGNED E_EDOC_VERSION_ALREADY_APPROVINGLY_SIGNED_BY_USER E_EDOC_VERSION_ALREDY_SIGNED E_EDOC_VERSION_ALREDY_SIGNED_BY_USER EDOC_TYPES_CODE_REQUISITE_FIELD_NAME EDOCUMENTS_ALIAS_NAME FILES_FOLDER_PATH FILTER_OPERANDS_DELIMITER FILTER_OPERATIONS_DELIMITER FORMCARD_NAME FORMLIST_NAME GET_EXTENDED_DOCUMENT_EXTENSION_CREATION_MODE GET_EXTENDED_DOCUMENT_EXTENSION_IMPORT_MODE INTEGRATED_REPORT_TYPE IS_BUILDER_APPLICATION_ROLE IS_BUILDER_APPLICATION_ROLE2 IS_BUILDER_USERS ISBSYSDEV LOG_FOLDER_PATH mbCancel mbNo mbNoToAll mbOK mbYes mbYesToAll MEMORY_DATASET_DESRIPTIONS_FILENAME mrNo mrNoToAll mrYes mrYesToAll MULTIPLE_SELECT_DIALOG_CODE NONOPERATING_RECORD_FLAG_FEMININE NONOPERATING_RECORD_FLAG_MASCULINE OPERATING_RECORD_FLAG_FEMININE OPERATING_RECORD_FLAG_MASCULINE PROFILING_SETTINGS_COMMON_SETTINGS_CODE_VALUE PROGRAM_INITIATED_LOOKUP_ACTION ratDelete ratEdit ratInsert REPORT_TYPE REQUIRED_PICK_VALUES_VARIABLE rmCard rmList SBRTE_PROGID_DEV SBRTE_PROGID_RELEASE STATIC_ROLE_TYPE_CODE SUPPRESS_EMPTY_TEMPLATE_CREATION SYSTEM_USER_CODE UPDATE_DIALOG_DATASET USED_IN_OBJECT_HINT_PARAM USER_INITIATED_LOOKUP_ACTION USER_NAME_FORMAT USER_SELECTION_RESTRICTIONS WORKFLOW_TEST_PROTOCOLS_FOLDER_PATH ELS_SUBTYPE_CONTROL_NAME ELS_FOLDER_KIND_CONTROL_NAME REPEAT_PROCESS_CURRENT_OBJECT_EXCEPTION_NAME ", x = "PRIVILEGE_COMPONENT_FULL_ACCESS PRIVILEGE_DEVELOPMENT_EXPORT PRIVILEGE_DEVELOPMENT_IMPORT PRIVILEGE_DOCUMENT_DELETE PRIVILEGE_ESD PRIVILEGE_FOLDER_DELETE PRIVILEGE_MANAGE_ACCESS_RIGHTS PRIVILEGE_MANAGE_REPLICATION PRIVILEGE_MANAGE_SESSION_SERVER PRIVILEGE_OBJECT_FULL_ACCESS PRIVILEGE_OBJECT_VIEW PRIVILEGE_RESERVE_LICENSE PRIVILEGE_SYSTEM_CUSTOMIZE PRIVILEGE_SYSTEM_DEVELOP PRIVILEGE_SYSTEM_INSTALL PRIVILEGE_TASK_DELETE PRIVILEGE_USER_PLUGIN_SETTINGS_CUSTOMIZE PRIVILEGES_PSEUDOREFERENCE_CODE ", C = "ACCESS_TYPES_PSEUDOREFERENCE_CODE ALL_AVAILABLE_COMPONENTS_PSEUDOREFERENCE_CODE ALL_AVAILABLE_PRIVILEGES_PSEUDOREFERENCE_CODE ALL_REPLICATE_COMPONENTS_PSEUDOREFERENCE_CODE AVAILABLE_DEVELOPERS_COMPONENTS_PSEUDOREFERENCE_CODE COMPONENTS_PSEUDOREFERENCE_CODE FILTRATER_SETTINGS_CONFLICTS_PSEUDOREFERENCE_CODE GROUPS_PSEUDOREFERENCE_CODE RECEIVE_PROTOCOL_PSEUDOREFERENCE_CODE REFERENCE_REQUISITE_PSEUDOREFERENCE_CODE REFERENCE_REQUISITES_PSEUDOREFERENCE_CODE REFTYPES_PSEUDOREFERENCE_CODE REPLICATION_SEANCES_DIARY_PSEUDOREFERENCE_CODE SEND_PROTOCOL_PSEUDOREFERENCE_CODE SUBSTITUTES_PSEUDOREFERENCE_CODE SYSTEM_SETTINGS_PSEUDOREFERENCE_CODE UNITS_PSEUDOREFERENCE_CODE USERS_PSEUDOREFERENCE_CODE VIEWERS_PSEUDOREFERENCE_CODE ", M = "CERTIFICATE_TYPE_ENCRYPT CERTIFICATE_TYPE_SIGN CERTIFICATE_TYPE_SIGN_AND_ENCRYPT ", w = "STORAGE_TYPE_FILE STORAGE_TYPE_NAS_CIFS STORAGE_TYPE_SAPERION STORAGE_TYPE_SQL_SERVER ", H = "COMPTYPE2_REQUISITE_DOCUMENTS_VALUE COMPTYPE2_REQUISITE_TASKS_VALUE COMPTYPE2_REQUISITE_FOLDERS_VALUE COMPTYPE2_REQUISITE_REFERENCES_VALUE ", V = "SYSREQ_CODE SYSREQ_COMPTYPE2 SYSREQ_CONST_AVAILABLE_FOR_WEB SYSREQ_CONST_COMMON_CODE SYSREQ_CONST_COMMON_VALUE SYSREQ_CONST_FIRM_CODE SYSREQ_CONST_FIRM_STATUS SYSREQ_CONST_FIRM_VALUE SYSREQ_CONST_SERVER_STATUS SYSREQ_CONTENTS SYSREQ_DATE_OPEN SYSREQ_DATE_CLOSE SYSREQ_DESCRIPTION SYSREQ_DESCRIPTION_LOCALIZE_ID SYSREQ_DOUBLE SYSREQ_EDOC_ACCESS_TYPE SYSREQ_EDOC_AUTHOR SYSREQ_EDOC_CREATED SYSREQ_EDOC_DELEGATE_RIGHTS_REQUISITE_CODE SYSREQ_EDOC_EDITOR SYSREQ_EDOC_ENCODE_TYPE SYSREQ_EDOC_ENCRYPTION_PLUGIN_NAME SYSREQ_EDOC_ENCRYPTION_PLUGIN_VERSION SYSREQ_EDOC_EXPORT_DATE SYSREQ_EDOC_EXPORTER SYSREQ_EDOC_KIND SYSREQ_EDOC_LIFE_STAGE_NAME SYSREQ_EDOC_LOCKED_FOR_SERVER_CODE SYSREQ_EDOC_MODIFIED SYSREQ_EDOC_NAME SYSREQ_EDOC_NOTE SYSREQ_EDOC_QUALIFIED_ID SYSREQ_EDOC_SESSION_KEY SYSREQ_EDOC_SESSION_KEY_ENCRYPTION_PLUGIN_NAME SYSREQ_EDOC_SESSION_KEY_ENCRYPTION_PLUGIN_VERSION SYSREQ_EDOC_SIGNATURE_TYPE SYSREQ_EDOC_SIGNED SYSREQ_EDOC_STORAGE SYSREQ_EDOC_STORAGES_ARCHIVE_STORAGE SYSREQ_EDOC_STORAGES_CHECK_RIGHTS SYSREQ_EDOC_STORAGES_COMPUTER_NAME SYSREQ_EDOC_STORAGES_EDIT_IN_STORAGE SYSREQ_EDOC_STORAGES_EXECUTIVE_STORAGE SYSREQ_EDOC_STORAGES_FUNCTION SYSREQ_EDOC_STORAGES_INITIALIZED SYSREQ_EDOC_STORAGES_LOCAL_PATH SYSREQ_EDOC_STORAGES_SAPERION_DATABASE_NAME SYSREQ_EDOC_STORAGES_SEARCH_BY_TEXT SYSREQ_EDOC_STORAGES_SERVER_NAME SYSREQ_EDOC_STORAGES_SHARED_SOURCE_NAME SYSREQ_EDOC_STORAGES_TYPE SYSREQ_EDOC_TEXT_MODIFIED SYSREQ_EDOC_TYPE_ACT_CODE SYSREQ_EDOC_TYPE_ACT_DESCRIPTION SYSREQ_EDOC_TYPE_ACT_DESCRIPTION_LOCALIZE_ID SYSREQ_EDOC_TYPE_ACT_ON_EXECUTE SYSREQ_EDOC_TYPE_ACT_ON_EXECUTE_EXISTS SYSREQ_EDOC_TYPE_ACT_SECTION SYSREQ_EDOC_TYPE_ADD_PARAMS SYSREQ_EDOC_TYPE_COMMENT SYSREQ_EDOC_TYPE_EVENT_TEXT SYSREQ_EDOC_TYPE_NAME_IN_SINGULAR SYSREQ_EDOC_TYPE_NAME_IN_SINGULAR_LOCALIZE_ID SYSREQ_EDOC_TYPE_NAME_LOCALIZE_ID SYSREQ_EDOC_TYPE_NUMERATION_METHOD SYSREQ_EDOC_TYPE_PSEUDO_REQUISITE_CODE SYSREQ_EDOC_TYPE_REQ_CODE SYSREQ_EDOC_TYPE_REQ_DESCRIPTION SYSREQ_EDOC_TYPE_REQ_DESCRIPTION_LOCALIZE_ID SYSREQ_EDOC_TYPE_REQ_IS_LEADING SYSREQ_EDOC_TYPE_REQ_IS_REQUIRED SYSREQ_EDOC_TYPE_REQ_NUMBER SYSREQ_EDOC_TYPE_REQ_ON_CHANGE SYSREQ_EDOC_TYPE_REQ_ON_CHANGE_EXISTS SYSREQ_EDOC_TYPE_REQ_ON_SELECT SYSREQ_EDOC_TYPE_REQ_ON_SELECT_KIND SYSREQ_EDOC_TYPE_REQ_SECTION SYSREQ_EDOC_TYPE_VIEW_CARD SYSREQ_EDOC_TYPE_VIEW_CODE SYSREQ_EDOC_TYPE_VIEW_COMMENT SYSREQ_EDOC_TYPE_VIEW_IS_MAIN SYSREQ_EDOC_TYPE_VIEW_NAME SYSREQ_EDOC_TYPE_VIEW_NAME_LOCALIZE_ID SYSREQ_EDOC_VERSION_AUTHOR SYSREQ_EDOC_VERSION_CRC SYSREQ_EDOC_VERSION_DATA SYSREQ_EDOC_VERSION_EDITOR SYSREQ_EDOC_VERSION_EXPORT_DATE SYSREQ_EDOC_VERSION_EXPORTER SYSREQ_EDOC_VERSION_HIDDEN SYSREQ_EDOC_VERSION_LIFE_STAGE SYSREQ_EDOC_VERSION_MODIFIED SYSREQ_EDOC_VERSION_NOTE SYSREQ_EDOC_VERSION_SIGNATURE_TYPE SYSREQ_EDOC_VERSION_SIGNED SYSREQ_EDOC_VERSION_SIZE SYSREQ_EDOC_VERSION_SOURCE SYSREQ_EDOC_VERSION_TEXT_MODIFIED SYSREQ_EDOCKIND_DEFAULT_VERSION_STATE_CODE SYSREQ_FOLDER_KIND SYSREQ_FUNC_CATEGORY SYSREQ_FUNC_COMMENT SYSREQ_FUNC_GROUP SYSREQ_FUNC_GROUP_COMMENT SYSREQ_FUNC_GROUP_NUMBER SYSREQ_FUNC_HELP SYSREQ_FUNC_PARAM_DEF_VALUE SYSREQ_FUNC_PARAM_IDENT SYSREQ_FUNC_PARAM_NUMBER SYSREQ_FUNC_PARAM_TYPE SYSREQ_FUNC_TEXT SYSREQ_GROUP_CATEGORY SYSREQ_ID SYSREQ_LAST_UPDATE SYSREQ_LEADER_REFERENCE SYSREQ_LINE_NUMBER SYSREQ_MAIN_RECORD_ID SYSREQ_NAME SYSREQ_NAME_LOCALIZE_ID SYSREQ_NOTE SYSREQ_ORIGINAL_RECORD SYSREQ_OUR_FIRM SYSREQ_PROFILING_SETTINGS_BATCH_LOGING SYSREQ_PROFILING_SETTINGS_BATCH_SIZE SYSREQ_PROFILING_SETTINGS_PROFILING_ENABLED SYSREQ_PROFILING_SETTINGS_SQL_PROFILING_ENABLED SYSREQ_PROFILING_SETTINGS_START_LOGGED SYSREQ_RECORD_STATUS SYSREQ_REF_REQ_FIELD_NAME SYSREQ_REF_REQ_FORMAT SYSREQ_REF_REQ_GENERATED SYSREQ_REF_REQ_LENGTH SYSREQ_REF_REQ_PRECISION SYSREQ_REF_REQ_REFERENCE SYSREQ_REF_REQ_SECTION SYSREQ_REF_REQ_STORED SYSREQ_REF_REQ_TOKENS SYSREQ_REF_REQ_TYPE SYSREQ_REF_REQ_VIEW SYSREQ_REF_TYPE_ACT_CODE SYSREQ_REF_TYPE_ACT_DESCRIPTION SYSREQ_REF_TYPE_ACT_DESCRIPTION_LOCALIZE_ID SYSREQ_REF_TYPE_ACT_ON_EXECUTE SYSREQ_REF_TYPE_ACT_ON_EXECUTE_EXISTS SYSREQ_REF_TYPE_ACT_SECTION SYSREQ_REF_TYPE_ADD_PARAMS SYSREQ_REF_TYPE_COMMENT SYSREQ_REF_TYPE_COMMON_SETTINGS SYSREQ_REF_TYPE_DISPLAY_REQUISITE_NAME SYSREQ_REF_TYPE_EVENT_TEXT SYSREQ_REF_TYPE_MAIN_LEADING_REF SYSREQ_REF_TYPE_NAME_IN_SINGULAR SYSREQ_REF_TYPE_NAME_IN_SINGULAR_LOCALIZE_ID SYSREQ_REF_TYPE_NAME_LOCALIZE_ID SYSREQ_REF_TYPE_NUMERATION_METHOD SYSREQ_REF_TYPE_REQ_CODE SYSREQ_REF_TYPE_REQ_DESCRIPTION SYSREQ_REF_TYPE_REQ_DESCRIPTION_LOCALIZE_ID SYSREQ_REF_TYPE_REQ_IS_CONTROL SYSREQ_REF_TYPE_REQ_IS_FILTER SYSREQ_REF_TYPE_REQ_IS_LEADING SYSREQ_REF_TYPE_REQ_IS_REQUIRED SYSREQ_REF_TYPE_REQ_NUMBER SYSREQ_REF_TYPE_REQ_ON_CHANGE SYSREQ_REF_TYPE_REQ_ON_CHANGE_EXISTS SYSREQ_REF_TYPE_REQ_ON_SELECT SYSREQ_REF_TYPE_REQ_ON_SELECT_KIND SYSREQ_REF_TYPE_REQ_SECTION SYSREQ_REF_TYPE_VIEW_CARD SYSREQ_REF_TYPE_VIEW_CODE SYSREQ_REF_TYPE_VIEW_COMMENT SYSREQ_REF_TYPE_VIEW_IS_MAIN SYSREQ_REF_TYPE_VIEW_NAME SYSREQ_REF_TYPE_VIEW_NAME_LOCALIZE_ID SYSREQ_REFERENCE_TYPE_ID SYSREQ_STATE SYSREQ_STAT\u0415 SYSREQ_SYSTEM_SETTINGS_VALUE SYSREQ_TYPE SYSREQ_UNIT SYSREQ_UNIT_ID SYSREQ_USER_GROUPS_GROUP_FULL_NAME SYSREQ_USER_GROUPS_GROUP_NAME SYSREQ_USER_GROUPS_GROUP_SERVER_NAME SYSREQ_USERS_ACCESS_RIGHTS SYSREQ_USERS_AUTHENTICATION SYSREQ_USERS_CATEGORY SYSREQ_USERS_COMPONENT SYSREQ_USERS_COMPONENT_USER_IS_PUBLIC SYSREQ_USERS_DOMAIN SYSREQ_USERS_FULL_USER_NAME SYSREQ_USERS_GROUP SYSREQ_USERS_IS_MAIN_SERVER SYSREQ_USERS_LOGIN SYSREQ_USERS_REFERENCE_USER_IS_PUBLIC SYSREQ_USERS_STATUS SYSREQ_USERS_USER_CERTIFICATE SYSREQ_USERS_USER_CERTIFICATE_INFO SYSREQ_USERS_USER_CERTIFICATE_PLUGIN_NAME SYSREQ_USERS_USER_CERTIFICATE_PLUGIN_VERSION SYSREQ_USERS_USER_CERTIFICATE_STATE SYSREQ_USERS_USER_CERTIFICATE_SUBJECT_NAME SYSREQ_USERS_USER_CERTIFICATE_THUMBPRINT SYSREQ_USERS_USER_DEFAULT_CERTIFICATE SYSREQ_USERS_USER_DESCRIPTION SYSREQ_USERS_USER_GLOBAL_NAME SYSREQ_USERS_USER_LOGIN SYSREQ_USERS_USER_MAIN_SERVER SYSREQ_USERS_USER_TYPE SYSREQ_WORK_RULES_FOLDER_ID ", q = "RESULT_VAR_NAME RESULT_VAR_NAME_ENG ", B = "AUTO_NUMERATION_RULE_ID CANT_CHANGE_ID_REQUISITE_RULE_ID CANT_CHANGE_OURFIRM_REQUISITE_RULE_ID CHECK_CHANGING_REFERENCE_RECORD_USE_RULE_ID CHECK_CODE_REQUISITE_RULE_ID CHECK_DELETING_REFERENCE_RECORD_USE_RULE_ID CHECK_FILTRATER_CHANGES_RULE_ID CHECK_RECORD_INTERVAL_RULE_ID CHECK_REFERENCE_INTERVAL_RULE_ID CHECK_REQUIRED_DATA_FULLNESS_RULE_ID CHECK_REQUIRED_REQUISITES_FULLNESS_RULE_ID MAKE_RECORD_UNRATIFIED_RULE_ID RESTORE_AUTO_NUMERATION_RULE_ID SET_FIRM_CONTEXT_FROM_RECORD_RULE_ID SET_FIRST_RECORD_IN_LIST_FORM_RULE_ID SET_IDSPS_VALUE_RULE_ID SET_NEXT_CODE_VALUE_RULE_ID SET_OURFIRM_BOUNDS_RULE_ID SET_OURFIRM_REQUISITE_RULE_ID ", $ = "SCRIPT_BLOCK_AFTER_FINISH_EVENT SCRIPT_BLOCK_BEFORE_START_EVENT SCRIPT_BLOCK_EXECUTION_RESULTS_PROPERTY SCRIPT_BLOCK_NAME_PROPERTY SCRIPT_BLOCK_SCRIPT_PROPERTY ", X = "SUBTASK_BLOCK_ABORT_DEADLINE_PROPERTY SUBTASK_BLOCK_AFTER_FINISH_EVENT SUBTASK_BLOCK_ASSIGN_PARAMS_EVENT SUBTASK_BLOCK_ATTACHMENTS_PROPERTY SUBTASK_BLOCK_ATTACHMENTS_RIGHTS_GROUP_PROPERTY SUBTASK_BLOCK_ATTACHMENTS_RIGHTS_TYPE_PROPERTY SUBTASK_BLOCK_BEFORE_START_EVENT SUBTASK_BLOCK_CREATED_TASK_PROPERTY SUBTASK_BLOCK_CREATION_EVENT SUBTASK_BLOCK_DEADLINE_PROPERTY SUBTASK_BLOCK_IMPORTANCE_PROPERTY SUBTASK_BLOCK_INITIATOR_PROPERTY SUBTASK_BLOCK_IS_RELATIVE_ABORT_DEADLINE_PROPERTY SUBTASK_BLOCK_IS_RELATIVE_DEADLINE_PROPERTY SUBTASK_BLOCK_JOBS_TYPE_PROPERTY SUBTASK_BLOCK_NAME_PROPERTY SUBTASK_BLOCK_PARALLEL_ROUTE_PROPERTY SUBTASK_BLOCK_PERFORMERS_PROPERTY SUBTASK_BLOCK_RELATIVE_ABORT_DEADLINE_TYPE_PROPERTY SUBTASK_BLOCK_RELATIVE_DEADLINE_TYPE_PROPERTY SUBTASK_BLOCK_REQUIRE_SIGN_PROPERTY SUBTASK_BLOCK_STANDARD_ROUTE_PROPERTY SUBTASK_BLOCK_START_EVENT SUBTASK_BLOCK_STEP_CONTROL_PROPERTY SUBTASK_BLOCK_SUBJECT_PROPERTY SUBTASK_BLOCK_TASK_CONTROL_PROPERTY SUBTASK_BLOCK_TEXT_PROPERTY SUBTASK_BLOCK_UNLOCK_ATTACHMENTS_ON_STOP_PROPERTY SUBTASK_BLOCK_USE_STANDARD_ROUTE_PROPERTY SUBTASK_BLOCK_WAIT_FOR_TASK_COMPLETE_PROPERTY ", ae = "SYSCOMP_CONTROL_JOBS SYSCOMP_FOLDERS SYSCOMP_JOBS SYSCOMP_NOTICES SYSCOMP_TASKS ", oe = "SYSDLG_CREATE_EDOCUMENT SYSDLG_CREATE_EDOCUMENT_VERSION SYSDLG_CURRENT_PERIOD SYSDLG_EDIT_FUNCTION_HELP SYSDLG_EDOCUMENT_KINDS_FOR_TEMPLATE SYSDLG_EXPORT_MULTIPLE_EDOCUMENTS SYSDLG_EXPORT_SINGLE_EDOCUMENT SYSDLG_IMPORT_EDOCUMENT SYSDLG_MULTIPLE_SELECT SYSDLG_SETUP_ACCESS_RIGHTS SYSDLG_SETUP_DEFAULT_RIGHTS SYSDLG_SETUP_FILTER_CONDITION SYSDLG_SETUP_SIGN_RIGHTS SYSDLG_SETUP_TASK_OBSERVERS SYSDLG_SETUP_TASK_ROUTE SYSDLG_SETUP_USERS_LIST SYSDLG_SIGN_EDOCUMENT SYSDLG_SIGN_MULTIPLE_EDOCUMENTS ", pe = "SYSREF_ACCESS_RIGHTS_TYPES SYSREF_ADMINISTRATION_HISTORY SYSREF_ALL_AVAILABLE_COMPONENTS SYSREF_ALL_AVAILABLE_PRIVILEGES SYSREF_ALL_REPLICATING_COMPONENTS SYSREF_AVAILABLE_DEVELOPERS_COMPONENTS SYSREF_CALENDAR_EVENTS SYSREF_COMPONENT_TOKEN_HISTORY SYSREF_COMPONENT_TOKENS SYSREF_COMPONENTS SYSREF_CONSTANTS SYSREF_DATA_RECEIVE_PROTOCOL SYSREF_DATA_SEND_PROTOCOL SYSREF_DIALOGS SYSREF_DIALOGS_REQUISITES SYSREF_EDITORS SYSREF_EDOC_CARDS SYSREF_EDOC_TYPES SYSREF_EDOCUMENT_CARD_REQUISITES SYSREF_EDOCUMENT_CARD_TYPES SYSREF_EDOCUMENT_CARD_TYPES_REFERENCE SYSREF_EDOCUMENT_CARDS SYSREF_EDOCUMENT_HISTORY SYSREF_EDOCUMENT_KINDS SYSREF_EDOCUMENT_REQUISITES SYSREF_EDOCUMENT_SIGNATURES SYSREF_EDOCUMENT_TEMPLATES SYSREF_EDOCUMENT_TEXT_STORAGES SYSREF_EDOCUMENT_VIEWS SYSREF_FILTERER_SETUP_CONFLICTS SYSREF_FILTRATER_SETTING_CONFLICTS SYSREF_FOLDER_HISTORY SYSREF_FOLDERS SYSREF_FUNCTION_GROUPS SYSREF_FUNCTION_PARAMS SYSREF_FUNCTIONS SYSREF_JOB_HISTORY SYSREF_LINKS SYSREF_LOCALIZATION_DICTIONARY SYSREF_LOCALIZATION_LANGUAGES SYSREF_MODULES SYSREF_PRIVILEGES SYSREF_RECORD_HISTORY SYSREF_REFERENCE_REQUISITES SYSREF_REFERENCE_TYPE_VIEWS SYSREF_REFERENCE_TYPES SYSREF_REFERENCES SYSREF_REFERENCES_REQUISITES SYSREF_REMOTE_SERVERS SYSREF_REPLICATION_SESSIONS_LOG SYSREF_REPLICATION_SESSIONS_PROTOCOL SYSREF_REPORTS SYSREF_ROLES SYSREF_ROUTE_BLOCK_GROUPS SYSREF_ROUTE_BLOCKS SYSREF_SCRIPTS SYSREF_SEARCHES SYSREF_SERVER_EVENTS SYSREF_SERVER_EVENTS_HISTORY SYSREF_STANDARD_ROUTE_GROUPS SYSREF_STANDARD_ROUTES SYSREF_STATUSES SYSREF_SYSTEM_SETTINGS SYSREF_TASK_HISTORY SYSREF_TASK_KIND_GROUPS SYSREF_TASK_KINDS SYSREF_TASK_RIGHTS SYSREF_TASK_SIGNATURES SYSREF_TASKS SYSREF_UNITS SYSREF_USER_GROUPS SYSREF_USER_GROUPS_REFERENCE SYSREF_USER_SUBSTITUTION SYSREF_USERS SYSREF_USERS_REFERENCE SYSREF_VIEWERS SYSREF_WORKING_TIME_CALENDARS ", Se = "ACCESS_RIGHTS_TABLE_NAME EDMS_ACCESS_TABLE_NAME EDOC_TYPES_TABLE_NAME ", Ve = "TEST_DEV_DB_NAME TEST_DEV_SYSTEM_CODE TEST_EDMS_DB_NAME TEST_EDMS_MAIN_CODE TEST_EDMS_MAIN_DB_NAME TEST_EDMS_SECOND_CODE TEST_EDMS_SECOND_DB_NAME TEST_EDMS_SYSTEM_CODE TEST_ISB5_MAIN_CODE TEST_ISB5_SECOND_CODE TEST_SQL_SERVER_2005_NAME TEST_SQL_SERVER_NAME ", ct = "ATTENTION_CAPTION cbsCommandLinks cbsDefault CONFIRMATION_CAPTION ERROR_CAPTION INFORMATION_CAPTION mrCancel mrOk ", re = "EDOC_VERSION_ACTIVE_STAGE_CODE EDOC_VERSION_DESIGN_STAGE_CODE EDOC_VERSION_OBSOLETE_STAGE_CODE ", ve = "cpDataEnciphermentEnabled cpDigitalSignatureEnabled cpID cpIssuer cpPluginVersion cpSerial cpSubjectName cpSubjSimpleName cpValidFromDate cpValidToDate ", qe = "ISBL_SYNTAX NO_SYNTAX XML_SYNTAX ", Ae = "WAIT_BLOCK_AFTER_FINISH_EVENT WAIT_BLOCK_BEFORE_START_EVENT WAIT_BLOCK_DEADLINE_PROPERTY WAIT_BLOCK_IS_RELATIVE_DEADLINE_PROPERTY WAIT_BLOCK_NAME_PROPERTY WAIT_BLOCK_RELATIVE_DEADLINE_TYPE_PROPERTY ", Ue = "SYSRES_COMMON SYSRES_CONST SYSRES_MBFUNC SYSRES_SBDATA SYSRES_SBGUI SYSRES_SBINTF SYSRES_SBREFDSC SYSRES_SQLERRORS SYSRES_SYSCOMP ", Ce = a + o + s + l + u + c + d + T + f + Q + h + v + g + y + S + x + C + M + w + H + V + q + B + $ + X + ae + oe + pe + Se + Ve + ct + re + ve + qe + Ae + Ue, Ie = "atUser atGroup atRole ", ne = "aemEnabledAlways aemDisabledAlways aemEnabledOnBrowse aemEnabledOnEdit aemDisabledOnBrowseEmpty ", se = "apBegin apEnd ", ye = "alLeft alRight ", De = "asmNever asmNoButCustomize asmAsLastTime asmYesButCustomize asmAlways ", Le = "cirCommon cirRevoked ", Be = "ctSignature ctEncode ctSignatureEncode ", Ne = "clbUnchecked clbChecked clbGrayed ", Ge = "ceISB ceAlways ceNever ", Ye = "ctDocument ctReference ctScript ctUnknown ctReport ctDialog ctFunction ctFolder ctEDocument ctTask ctJob ctNotice ctControlJob ", pt = "cfInternal cfDisplay ", r1 = "ciUnspecified ciWrite ciRead ", bt = "ckFolder ckEDocument ckTask ckJob ckComponentToken ckAny ckReference ckScript ckReport ckDialog ", n1 = "ctISBLEditor ctBevel ctButton ctCheckListBox ctComboBox ctComboEdit ctGrid ctDBCheckBox ctDBComboBox ctDBEdit ctDBEllipsis ctDBMemo ctDBNavigator ctDBRadioGroup ctDBStatusLabel ctEdit ctGroupBox ctInplaceHint ctMemo ctPanel ctListBox ctRadioButton ctRichEdit ctTabSheet ctWebBrowser ctImage ctHyperLink ctLabel ctDBMultiEllipsis ctRibbon ctRichView ctInnerPanel ctPanelGroup ctBitButton ", nr = "cctDate cctInteger cctNumeric cctPick cctReference cctString cctText ", I1 = "cltInternal cltPrimary cltGUI ", en = "dseBeforeOpen dseAfterOpen dseBeforeClose dseAfterClose dseOnValidDelete dseBeforeDelete dseAfterDelete dseAfterDeleteOutOfTransaction dseOnDeleteError dseBeforeInsert dseAfterInsert dseOnValidUpdate dseBeforeUpdate dseOnUpdateRatifiedRecord dseAfterUpdate dseAfterUpdateOutOfTransaction dseOnUpdateError dseAfterScroll dseOnOpenRecord dseOnCloseRecord dseBeforeCancel dseAfterCancel dseOnUpdateDeadlockError dseBeforeDetailUpdate dseOnPrepareUpdate dseOnAnyRequisiteChange ", Ct = "dssEdit dssInsert dssBrowse dssInActive ", be = "dftDate dftShortDate dftDateTime dftTimeStamp ", L1 = "dotDays dotHours dotMinutes dotSeconds ", H1 = "dtkndLocal dtkndUTC ", l2 = "arNone arView arEdit arFull ", u2 = "ddaView ddaEdit ", Dn = "emLock emEdit emSign emExportWithLock emImportWithUnlock emChangeVersionNote emOpenForModify emChangeLifeStage emDelete emCreateVersion emImport emUnlockExportedWithLock emStart emAbort emReInit emMarkAsReaded emMarkAsUnreaded emPerform emAccept emResume emChangeRights emEditRoute emEditObserver emRecoveryFromLocalCopy emChangeWorkAccessType emChangeEncodeTypeToCertificate emChangeEncodeTypeToPassword emChangeEncodeTypeToNone emChangeEncodeTypeToCertificatePassword emChangeStandardRoute emGetText emOpenForView emMoveToStorage emCreateObject emChangeVersionHidden emDeleteVersion emChangeLifeCycleStage emApprovingSign emExport emContinue emLockFromEdit emUnLockForEdit emLockForServer emUnlockFromServer emDelegateAccessRights emReEncode ", Or = "ecotFile ecotProcess ", U1 = "eaGet eaCopy eaCreate eaCreateStandardRoute ", ir = "edltAll edltNothing edltQuery ", c2 = "essmText essmCard ", d2 = "esvtLast esvtLastActive esvtSpecified ", f1 = "edsfExecutive edsfArchive ", k1 = "edstSQLServer edstFile ", x1 = "edvstNone edvstEDocumentVersionCopy edvstFile edvstTemplate edvstScannedFile ", On = "vsDefault vsDesign vsActive vsObsolete ", K2 = "etNone etCertificate etPassword etCertificatePassword ", lt = "ecException ecWarning ecInformation ", Mr = "estAll estApprovingOnly ", tt = "evtLast evtLastActive evtQuery ", tn = "fdtString fdtNumeric fdtInteger fdtDate fdtText fdtUnknown fdtWideString fdtLargeInteger ", ri = "ftInbox ftOutbox ftFavorites ftCommonFolder ftUserFolder ftComponents ftQuickLaunch ftShortcuts ftSearch ", m4 = "grhAuto grhX1 grhX2 grhX3 ", wr = "hltText hltRTF hltHTML ", rn = "iffBMP iffJPEG iffMultiPageTIFF iffSinglePageTIFF iffTIFF iffPNG ", _4 = "im8bGrayscale im24bRGB im1bMonochrome ", Mn = "itBMP itJPEG itWMF itPNG ", Gt = "ikhInformation ikhWarning ikhError ikhNoIcon ", O = "icUnknown icScript icFunction icIntegratedReport icAnalyticReport icDataSetEventHandler icActionHandler icFormEventHandler icLookUpEventHandler icRequisiteChangeEventHandler icBeforeSearchEventHandler icRoleCalculation icSelectRouteEventHandler icBlockPropertyCalculation icBlockQueryParamsEventHandler icChangeSearchResultEventHandler icBlockEventHandler icSubTaskInitEventHandler icEDocDataSetEventHandler icEDocLookUpEventHandler icEDocActionHandler icEDocFormEventHandler icEDocRequisiteChangeEventHandler icStructuredConversionRule icStructuredConversionEventBefore icStructuredConversionEventAfter icWizardEventHandler icWizardFinishEventHandler icWizardStepEventHandler icWizardStepFinishEventHandler icWizardActionEnableEventHandler icWizardActionExecuteEventHandler icCreateJobsHandler icCreateNoticesHandler icBeforeLookUpEventHandler icAfterLookUpEventHandler icTaskAbortEventHandler icWorkflowBlockActionHandler icDialogDataSetEventHandler icDialogActionHandler icDialogLookUpEventHandler icDialogRequisiteChangeEventHandler icDialogFormEventHandler icDialogValidCloseEventHandler icBlockFormEventHandler icTaskFormEventHandler icReferenceMethod icEDocMethod icDialogMethod icProcessMessageHandler ", N = "isShow isHide isByUserSettings ", me = "jkJob jkNotice jkControlJob ", F = "jtInner jtLeft jtRight jtFull jtCross ", K = "lbpAbove lbpBelow lbpLeft lbpRight ", Ht = "eltPerConnection eltPerUser ", He = "sfcUndefined sfcBlack sfcGreen sfcRed sfcBlue sfcOrange sfcLilac ", c1 = "sfsItalic sfsStrikeout sfsNormal ", fr = "ldctStandardRoute ldctWizard ldctScript ldctFunction ldctRouteBlock ldctIntegratedReport ldctAnalyticReport ldctReferenceType ldctEDocumentType ldctDialog ldctServerEvents ", We = "mrcrtNone mrcrtUser mrcrtMaximal mrcrtCustom ", jt = "vtEqual vtGreaterOrEqual vtLessOrEqual vtRange ", Yt = "rdYesterday rdToday rdTomorrow rdThisWeek rdThisMonth rdThisYear rdNextMonth rdNextWeek rdLastWeek rdLastMonth ", mt = "rdWindow rdFile rdPrinter ", Y = "rdtString rdtNumeric rdtInteger rdtDate rdtReference rdtAccount rdtText rdtPick rdtUnknown rdtLargeInteger rdtDocument ", Pt = "reOnChange reOnChangeValues ", J = "ttGlobal ttLocal ttUser ttSystem ", ni = "ssmBrowse ssmSelect ssmMultiSelect ssmBrowseModal ", X2 = "smSelect smLike smCard ", J2 = "stNone stAuthenticating stApproving ", wn = "sctString sctStream ", Je = "sstAnsiSort sstNaturalSort ", e3 = "svtEqual svtContain ", t3 = "soatString soatNumeric soatInteger soatDatetime soatReferenceRecord soatText soatPick soatBoolean soatEDocument soatAccount soatIntegerCollection soatNumericCollection soatStringCollection soatPickCollection soatDatetimeCollection soatBooleanCollection soatReferenceRecordCollection soatEDocumentCollection soatAccountCollection soatContents soatUnknown ", Rn = "tarAbortByUser tarAbortByWorkflowException ", T2 = "tvtAllWords tvtExactPhrase tvtAnyWord ", h4 = "usNone usCompleted usRedSquare usBlueSquare usYellowSquare usGreenSquare usOrangeSquare usPurpleSquare usFollowUp ", Rr = "utUnknown utUser utDeveloper utAdministrator utSystemDeveloper utDisconnected ", ii = "btAnd btDetailAnd btOr btNotOr btOnly ", r3 = "vmView vmSelect vmNavigation ", f2 = "vsmSingle vsmMultiple vsmMultipleCheck vsmNoSelection ", n3 = "wfatPrevious wfatNext wfatCancel wfatFinish ", Q2 = "wfepUndefined wfepText3 wfepText6 wfepText9 wfepSpinEdit wfepDropDown wfepRadioGroup wfepFlag wfepText12 wfepText15 wfepText18 wfepText21 wfepText24 wfepText27 wfepText30 wfepRadioGroupColumn1 wfepRadioGroupColumn2 wfepRadioGroupColumn3 ", ai = "wfetQueryParameter wfetText wfetDelimiter wfetLabel ", p2 = "wptString wptInteger wptNumeric wptBoolean wptDateTime wptPick wptText wptUser wptUserList wptEDocumentInfo wptEDocumentInfoList wptReferenceRecordInfo wptReferenceRecordInfoList wptFolderInfo wptTaskInfo wptContents wptFileName wptDate ", G1 = "wsrComplete wsrGoNext wsrGoPrevious wsrCustom wsrCancel wsrGoFinal ", i3 = "wstForm wstEDocument wstTaskCard wstReferenceRecordCard wstFinal ", a3 = "waAll waPerformers waManual ", Nn = "wsbStart wsbFinish wsbNotice wsbStep wsbDecision wsbWait wsbMonitor wsbScript wsbConnector wsbSubTask wsbLifeCycleStage wsbPause ", Q1 = "wdtInteger wdtFloat wdtString wdtPick wdtDateTime wdtBoolean wdtTask wdtJob wdtFolder wdtEDocument wdtReferenceRecord wdtUser wdtGroup wdtRole wdtIntegerCollection wdtFloatCollection wdtStringCollection wdtPickCollection wdtDateTimeCollection wdtBooleanCollection wdtTaskCollection wdtJobCollection wdtFolderCollection wdtEDocumentCollection wdtReferenceRecordCollection wdtUserCollection wdtGroupCollection wdtRoleCollection wdtContents wdtUserList wdtSearchDescription wdtDeadLine wdtPickSet wdtAccountCollection ", Qr = "wiLow wiNormal wiHigh ", g4 = "wrtSoft wrtHard ", nn = "wsInit wsRunning wsDone wsControlled wsAborted wsContinued ", v4 = "wtmFull wtmFromCurrent wtmOnlyCurrent ", s1 = Ie + ne + se + ye + De + Le + Be + Ne + Ge + Ye + pt + r1 + bt + n1 + nr + I1 + en + Ct + be + L1 + H1 + l2 + u2 + Dn + Or + U1 + ir + c2 + d2 + f1 + k1 + x1 + On + K2 + lt + Mr + tt + tn + ri + m4 + wr + rn + _4 + Mn + Gt + O + N + me + F + K + Ht + He + c1 + fr + We + jt + Yt + mt + Y + Pt + J + ni + X2 + J2 + wn + Je + e3 + t3 + Rn + T2 + h4 + Rr + ii + r3 + f2 + n3 + Q2 + ai + p2 + G1 + i3 + a3 + Nn + Q1 + Qr + g4 + nn + v4, m2 = "AddSubString AdjustLineBreaks AmountInWords Analysis ArrayDimCount ArrayHighBound ArrayLowBound ArrayOf ArrayReDim Assert Assigned BeginOfMonth BeginOfPeriod BuildProfilingOperationAnalysis CallProcedure CanReadFile CArrayElement CDataSetRequisite ChangeDate ChangeReferenceDataset Char CharPos CheckParam CheckParamValue CompareStrings ConstantExists ControlState ConvertDateStr Copy CopyFile CreateArray CreateCachedReference CreateConnection CreateDialog CreateDualListDialog CreateEditor CreateException CreateFile CreateFolderDialog CreateInputDialog CreateLinkFile CreateList CreateLock CreateMemoryDataSet CreateObject CreateOpenDialog CreateProgress CreateQuery CreateReference CreateReport CreateSaveDialog CreateScript CreateSQLPivotFunction CreateStringList CreateTreeListSelectDialog CSelectSQL CSQL CSubString CurrentUserID CurrentUserName CurrentVersion DataSetLocateEx DateDiff DateTimeDiff DateToStr DayOfWeek DeleteFile DirectoryExists DisableCheckAccessRights DisableCheckFullShowingRestriction DisableMassTaskSendingRestrictions DropTable DupeString EditText EnableCheckAccessRights EnableCheckFullShowingRestriction EnableMassTaskSendingRestrictions EndOfMonth EndOfPeriod ExceptionExists ExceptionsOff ExceptionsOn Execute ExecuteProcess Exit ExpandEnvironmentVariables ExtractFileDrive ExtractFileExt ExtractFileName ExtractFilePath ExtractParams FileExists FileSize FindFile FindSubString FirmContext ForceDirectories Format FormatDate FormatNumeric FormatSQLDate FormatString FreeException GetComponent GetComponentLaunchParam GetConstant GetLastException GetReferenceRecord GetRefTypeByRefID GetTableID GetTempFolder IfThen In IndexOf InputDialog InputDialogEx InteractiveMode IsFileLocked IsGraphicFile IsNumeric Length LoadString LoadStringFmt LocalTimeToUTC LowerCase Max MessageBox MessageBoxEx MimeDecodeBinary MimeDecodeString MimeEncodeBinary MimeEncodeString Min MoneyInWords MoveFile NewID Now OpenFile Ord Precision Raise ReadCertificateFromFile ReadFile ReferenceCodeByID ReferenceNumber ReferenceRequisiteMode ReferenceRequisiteValue RegionDateSettings RegionNumberSettings RegionTimeSettings RegRead RegWrite RenameFile Replace Round SelectServerCode SelectSQL ServerDateTime SetConstant SetManagedFolderFieldsState ShowConstantsInputDialog ShowMessage Sleep Split SQL SQL2XLSTAB SQLProfilingSendReport StrToDate SubString SubStringCount SystemSetting Time TimeDiff Today Transliterate Trim UpperCase UserStatus UTCToLocalTime ValidateXML VarIsClear VarIsEmpty VarIsNull WorkTimeDiff WriteFile WriteFileEx WriteObjectHistory \u0410\u043D\u0430\u043B\u0438\u0437 \u0411\u0430\u0437\u0430\u0414\u0430\u043D\u043D\u044B\u0445 \u0411\u043B\u043E\u043A\u0415\u0441\u0442\u044C \u0411\u043B\u043E\u043A\u0415\u0441\u0442\u044C\u0420\u0430\u0441\u0448 \u0411\u043B\u043E\u043A\u0418\u043D\u0444\u043E \u0411\u043B\u043E\u043A\u0421\u043D\u044F\u0442\u044C \u0411\u043B\u043E\u043A\u0421\u043D\u044F\u0442\u044C\u0420\u0430\u0441\u0448 \u0411\u043B\u043E\u043A\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0412\u0432\u043E\u0434 \u0412\u0432\u043E\u0434\u041C\u0435\u043D\u044E \u0412\u0435\u0434\u0421 \u0412\u0435\u0434\u0421\u043F\u0440 \u0412\u0435\u0440\u0445\u043D\u044F\u044F\u0413\u0440\u0430\u043D\u0438\u0446\u0430\u041C\u0430\u0441\u0441\u0438\u0432\u0430 \u0412\u043D\u0435\u0448\u041F\u0440\u043E\u0433\u0440 \u0412\u043E\u0441\u0441\u0442 \u0412\u0440\u0435\u043C\u0435\u043D\u043D\u0430\u044F\u041F\u0430\u043F\u043A\u0430 \u0412\u0440\u0435\u043C\u044F \u0412\u044B\u0431\u043E\u0440SQL \u0412\u044B\u0431\u0440\u0430\u0442\u044C\u0417\u0430\u043F\u0438\u0441\u044C \u0412\u044B\u0434\u0435\u043B\u0438\u0442\u044C\u0421\u0442\u0440 \u0412\u044B\u0437\u0432\u0430\u0442\u044C \u0412\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u0412\u044B\u043F\u041F\u0440\u043E\u0433\u0440 \u0413\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u0438\u0439\u0424\u0430\u0439\u043B \u0413\u0440\u0443\u043F\u043F\u0430\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E \u0414\u0430\u0442\u0430\u0412\u0440\u0435\u043C\u044F\u0421\u0435\u0440\u0432 \u0414\u0435\u043D\u044C\u041D\u0435\u0434\u0435\u043B\u0438 \u0414\u0438\u0430\u043B\u043E\u0433\u0414\u0430\u041D\u0435\u0442 \u0414\u043B\u0438\u043D\u0430\u0421\u0442\u0440 \u0414\u043E\u0431\u041F\u043E\u0434\u0441\u0442\u0440 \u0415\u041F\u0443\u0441\u0442\u043E \u0415\u0441\u043B\u0438\u0422\u043E \u0415\u0427\u0438\u0441\u043B\u043E \u0417\u0430\u043C\u041F\u043E\u0434\u0441\u0442\u0440 \u0417\u0430\u043F\u0438\u0441\u044C\u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A\u0430 \u0417\u043D\u0430\u0447\u041F\u043E\u043B\u044F\u0421\u043F\u0440 \u0418\u0414\u0422\u0438\u043F\u0421\u043F\u0440 \u0418\u0437\u0432\u043B\u0435\u0447\u044C\u0414\u0438\u0441\u043A \u0418\u0437\u0432\u043B\u0435\u0447\u044C\u0418\u043C\u044F\u0424\u0430\u0439\u043B\u0430 \u0418\u0437\u0432\u043B\u0435\u0447\u044C\u041F\u0443\u0442\u044C \u0418\u0437\u0432\u043B\u0435\u0447\u044C\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435 \u0418\u0437\u043C\u0414\u0430\u0442 \u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C\u0420\u0430\u0437\u043C\u0435\u0440\u041C\u0430\u0441\u0441\u0438\u0432\u0430 \u0418\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u0439\u041C\u0430\u0441\u0441\u0438\u0432\u0430 \u0418\u043C\u044F\u041E\u0440\u0433 \u0418\u043C\u044F\u041F\u043E\u043B\u044F\u0421\u043F\u0440 \u0418\u043D\u0434\u0435\u043A\u0441 \u0418\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u0418\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0418\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440\u0428\u0430\u0433 \u0418\u043D\u0442\u0435\u0440\u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0439\u0420\u0435\u0436\u0438\u043C \u0418\u0442\u043E\u0433\u0422\u0431\u043B\u0421\u043F\u0440 \u041A\u043E\u0434\u0412\u0438\u0434\u0412\u0435\u0434\u0421\u043F\u0440 \u041A\u043E\u0434\u0412\u0438\u0434\u0421\u043F\u0440\u041F\u043E\u0418\u0414 \u041A\u043E\u0434\u041F\u043EAnalit \u041A\u043E\u0434\u0421\u0438\u043C\u0432\u043E\u043B\u0430 \u041A\u043E\u0434\u0421\u043F\u0440 \u041A\u043E\u043B\u041F\u043E\u0434\u0441\u0442\u0440 \u041A\u043E\u043B\u041F\u0440\u043E\u043F \u041A\u043E\u043D\u041C\u0435\u0441 \u041A\u043E\u043D\u0441\u0442 \u041A\u043E\u043D\u0441\u0442\u0415\u0441\u0442\u044C \u041A\u043E\u043D\u0441\u0442\u0417\u043D\u0430\u0447 \u041A\u043E\u043D\u0422\u0440\u0430\u043D \u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C\u0424\u0430\u0439\u043B \u041A\u043E\u043F\u0438\u044F\u0421\u0442\u0440 \u041A\u041F\u0435\u0440\u0438\u043E\u0434 \u041A\u0421\u0442\u0440\u0422\u0431\u043B\u0421\u043F\u0440 \u041C\u0430\u043A\u0441 \u041C\u0430\u043A\u0441\u0421\u0442\u0440\u0422\u0431\u043B\u0421\u043F\u0440 \u041C\u0430\u0441\u0441\u0438\u0432 \u041C\u0435\u043D\u044E \u041C\u0435\u043D\u044E\u0420\u0430\u0441\u0448 \u041C\u0438\u043D \u041D\u0430\u0431\u043E\u0440\u0414\u0430\u043D\u043D\u044B\u0445\u041D\u0430\u0439\u0442\u0438\u0420\u0430\u0441\u0448 \u041D\u0430\u0438\u043C\u0412\u0438\u0434\u0421\u043F\u0440 \u041D\u0430\u0438\u043C\u041F\u043EAnalit \u041D\u0430\u0438\u043C\u0421\u043F\u0440 \u041D\u0430\u0441\u0442\u0440\u043E\u0438\u0442\u044C\u041F\u0435\u0440\u0435\u0432\u043E\u0434\u044B\u0421\u0442\u0440\u043E\u043A \u041D\u0430\u0447\u041C\u0435\u0441 \u041D\u0430\u0447\u0422\u0440\u0430\u043D \u041D\u0438\u0436\u043D\u044F\u044F\u0413\u0440\u0430\u043D\u0438\u0446\u0430\u041C\u0430\u0441\u0441\u0438\u0432\u0430 \u041D\u043E\u043C\u0435\u0440\u0421\u043F\u0440 \u041D\u041F\u0435\u0440\u0438\u043E\u0434 \u041E\u043A\u043D\u043E \u041E\u043A\u0440 \u041E\u043A\u0440\u0443\u0436\u0435\u043D\u0438\u0435 \u041E\u0442\u043B\u0418\u043D\u0444\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u041E\u0442\u043B\u0418\u043D\u0444\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u041E\u0442\u0447\u0435\u0442 \u041E\u0442\u0447\u0435\u0442\u0410\u043D\u0430\u043B \u041E\u0442\u0447\u0435\u0442\u0418\u043D\u0442 \u041F\u0430\u043F\u043A\u0430\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442 \u041F\u0430\u0443\u0437\u0430 \u041F\u0412\u044B\u0431\u043E\u0440SQL \u041F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u0442\u044C\u0424\u0430\u0439\u043B \u041F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0435 \u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C\u0424\u0430\u0439\u043B \u041F\u043E\u0434\u0441\u0442\u0440 \u041F\u043E\u0438\u0441\u043A\u041F\u043E\u0434\u0441\u0442\u0440 \u041F\u043E\u0438\u0441\u043A\u0421\u0442\u0440 \u041F\u043E\u043B\u0443\u0447\u0438\u0442\u044C\u0418\u0414\u0422\u0430\u0431\u043B\u0438\u0446\u044B \u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E \u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0418\u0414 \u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0418\u043C\u044F \u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0421\u0442\u0430\u0442\u0443\u0441 \u041F\u0440\u0435\u0440\u0432\u0430\u0442\u044C \u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440 \u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u0417\u043D\u0430\u0447 \u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C\u0423\u0441\u043B\u043E\u0432\u0438\u0435 \u0420\u0430\u0437\u0431\u0421\u0442\u0440 \u0420\u0430\u0437\u043D\u0412\u0440\u0435\u043C\u044F \u0420\u0430\u0437\u043D\u0414\u0430\u0442 \u0420\u0430\u0437\u043D\u0414\u0430\u0442\u0430\u0412\u0440\u0435\u043C\u044F \u0420\u0430\u0437\u043D\u0420\u0430\u0431\u0412\u0440\u0435\u043C\u044F \u0420\u0435\u0433\u0423\u0441\u0442\u0412\u0440\u0435\u043C \u0420\u0435\u0433\u0423\u0441\u0442\u0414\u0430\u0442 \u0420\u0435\u0433\u0423\u0441\u0442\u0427\u0441\u043B \u0420\u0435\u0434\u0422\u0435\u043A\u0441\u0442 \u0420\u0435\u0435\u0441\u0442\u0440\u0417\u0430\u043F\u0438\u0441\u044C \u0420\u0435\u0435\u0441\u0442\u0440\u0421\u043F\u0438\u0441\u043E\u043A\u0418\u043C\u0435\u043D\u041F\u0430\u0440\u0430\u043C \u0420\u0435\u0435\u0441\u0442\u0440\u0427\u0442\u0435\u043D\u0438\u0435 \u0420\u0435\u043A\u0432\u0421\u043F\u0440 \u0420\u0435\u043A\u0432\u0421\u043F\u0440\u041F\u0440 \u0421\u0435\u0433\u043E\u0434\u043D\u044F \u0421\u0435\u0439\u0447\u0430\u0441 \u0421\u0435\u0440\u0432\u0435\u0440 \u0421\u0435\u0440\u0432\u0435\u0440\u041F\u0440\u043E\u0446\u0435\u0441\u0441\u0418\u0414 \u0421\u0435\u0440\u0442\u0438\u0444\u0438\u043A\u0430\u0442\u0424\u0430\u0439\u043B\u0421\u0447\u0438\u0442\u0430\u0442\u044C \u0421\u0436\u041F\u0440\u043E\u0431 \u0421\u0438\u043C\u0432\u043E\u043B \u0421\u0438\u0441\u0442\u0435\u043C\u0430\u0414\u0438\u0440\u0435\u043A\u0442\u0443\u043C\u041A\u043E\u0434 \u0421\u0438\u0441\u0442\u0435\u043C\u0430\u0418\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F \u0421\u0438\u0441\u0442\u0435\u043C\u0430\u041A\u043E\u0434 \u0421\u043E\u0434\u0435\u0440\u0436\u0438\u0442 \u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0414\u0438\u0430\u043B\u043E\u0433 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0414\u0438\u0430\u043B\u043E\u0433\u0412\u044B\u0431\u043E\u0440\u0430\u0418\u0437\u0414\u0432\u0443\u0445\u0421\u043F\u0438\u0441\u043A\u043E\u0432 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0414\u0438\u0430\u043B\u043E\u0433\u0412\u044B\u0431\u043E\u0440\u0430\u041F\u0430\u043F\u043A\u0438 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0414\u0438\u0430\u043B\u043E\u0433\u041E\u0442\u043A\u0440\u044B\u0442\u0438\u044F\u0424\u0430\u0439\u043B\u0430 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0414\u0438\u0430\u043B\u043E\u0433\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F\u0424\u0430\u0439\u043B\u0430 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0417\u0430\u043F\u0440\u043E\u0441 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0418\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0418\u0441\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041A\u044D\u0448\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041C\u0430\u0441\u0441\u0438\u0432 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041D\u0430\u0431\u043E\u0440\u0414\u0430\u043D\u043D\u044B\u0445 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041E\u0431\u044A\u0435\u043A\u0442 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041E\u0442\u0447\u0435\u0442 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u041F\u0430\u043F\u043A\u0443 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0421\u043F\u0438\u0441\u043E\u043A \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0421\u043F\u0438\u0441\u043E\u043A\u0421\u0442\u0440\u043E\u043A \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A \u0421\u043E\u0437\u0434\u0430\u0442\u044C\u0421\u0446\u0435\u043D\u0430\u0440\u0438\u0439 \u0421\u043E\u0437\u0434\u0421\u043F\u0440 \u0421\u043E\u0441\u0442\u0421\u043F\u0440 \u0421\u043E\u0445\u0440 \u0421\u043E\u0445\u0440\u0421\u043F\u0440 \u0421\u043F\u0438\u0441\u043E\u043A\u0421\u0438\u0441\u0442\u0435\u043C \u0421\u043F\u0440 \u0421\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u0438\u043A \u0421\u043F\u0440\u0411\u043B\u043E\u043A\u0415\u0441\u0442\u044C \u0421\u043F\u0440\u0411\u043B\u043E\u043A\u0421\u043D\u044F\u0442\u044C \u0421\u043F\u0440\u0411\u043B\u043E\u043A\u0421\u043D\u044F\u0442\u044C\u0420\u0430\u0441\u0448 \u0421\u043F\u0440\u0411\u043B\u043E\u043A\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0421\u043F\u0440\u0418\u0437\u043C\u041D\u0430\u0431\u0414\u0430\u043D \u0421\u043F\u0440\u041A\u043E\u0434 \u0421\u043F\u0440\u041D\u043E\u043C\u0435\u0440 \u0421\u043F\u0440\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0421\u043F\u0440\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0421\u043F\u0440\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C \u0421\u043F\u0440\u041F\u0430\u0440\u0430\u043C \u0421\u043F\u0440\u041F\u043E\u043B\u0435\u0417\u043D\u0430\u0447 \u0421\u043F\u0440\u041F\u043E\u043B\u0435\u0418\u043C\u044F \u0421\u043F\u0440\u0420\u0435\u043A\u0432 \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u0412\u0432\u0435\u0434\u0417\u043D \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u041D\u043E\u0432\u044B\u0435 \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u041F\u0440 \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u041F\u0440\u0435\u0434\u0417\u043D \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u0420\u0435\u0436\u0438\u043C \u0421\u043F\u0440\u0420\u0435\u043A\u0432\u0422\u0438\u043F\u0422\u0435\u043A\u0441\u0442 \u0421\u043F\u0440\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0421\u043F\u0440\u0421\u043E\u0441\u0442 \u0421\u043F\u0440\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0421\u043F\u0440\u0422\u0431\u043B\u0418\u0442\u043E\u0433 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u041A\u043E\u043B \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u041C\u0430\u043A\u0441 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u041C\u0438\u043D \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u041F\u0440\u0435\u0434 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u0421\u043B\u0435\u0434 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u0421\u043E\u0437\u0434 \u0421\u043F\u0440\u0422\u0431\u043B\u0421\u0442\u0440\u0423\u0434 \u0421\u043F\u0440\u0422\u0435\u043A\u041F\u0440\u0435\u0434\u0441\u0442 \u0421\u043F\u0440\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0421\u0440\u0430\u0432\u043D\u0438\u0442\u044C\u0421\u0442\u0440 \u0421\u0442\u0440\u0412\u0435\u0440\u0445\u0420\u0435\u0433\u0438\u0441\u0442\u0440 \u0421\u0442\u0440\u041D\u0438\u0436\u043D\u0420\u0435\u0433\u0438\u0441\u0442\u0440 \u0421\u0442\u0440\u0422\u0431\u043B\u0421\u043F\u0440 \u0421\u0443\u043C\u041F\u0440\u043E\u043F \u0421\u0446\u0435\u043D\u0430\u0440\u0438\u0439 \u0421\u0446\u0435\u043D\u0430\u0440\u0438\u0439\u041F\u0430\u0440\u0430\u043C \u0422\u0435\u043A\u0412\u0435\u0440\u0441\u0438\u044F \u0422\u0435\u043A\u041E\u0440\u0433 \u0422\u043E\u0447\u043D \u0422\u0440\u0430\u043D \u0422\u0440\u0430\u043D\u0441\u043B\u0438\u0442\u0435\u0440\u0430\u0446\u0438\u044F \u0423\u0434\u0430\u043B\u0438\u0442\u044C\u0422\u0430\u0431\u043B\u0438\u0446\u0443 \u0423\u0434\u0430\u043B\u0438\u0442\u044C\u0424\u0430\u0439\u043B \u0423\u0434\u0421\u043F\u0440 \u0423\u0434\u0421\u0442\u0440\u0422\u0431\u043B\u0421\u043F\u0440 \u0423\u0441\u0442 \u0423\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438\u041A\u043E\u043D\u0441\u0442\u0430\u043D\u0442 \u0424\u0430\u0439\u043B\u0410\u0442\u0440\u0438\u0431\u0443\u0442\u0421\u0447\u0438\u0442\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0410\u0442\u0440\u0438\u0431\u0443\u0442\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0424\u0430\u0439\u043B\u0412\u0440\u0435\u043C\u044F \u0424\u0430\u0439\u043B\u0412\u0440\u0435\u043C\u044F\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0424\u0430\u0439\u043B\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0417\u0430\u043D\u044F\u0442 \u0424\u0430\u0439\u043B\u0417\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0418\u0441\u043A\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u041C\u043E\u0436\u043D\u043E\u0427\u0438\u0442\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0424\u0430\u0439\u043B\u041F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u041F\u0435\u0440\u0435\u043A\u043E\u0434\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u0424\u0430\u0439\u043B\u041F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0424\u0430\u0439\u043B\u0420\u0430\u0437\u043C\u0435\u0440 \u0424\u0430\u0439\u043B\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0421\u0441\u044B\u043B\u043A\u0430\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442 \u0424\u0430\u0439\u043B\u0421\u0447\u0438\u0442\u0430\u0442\u044C \u0424\u0430\u0439\u043B\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0424\u043C\u0442SQL\u0414\u0430\u0442 \u0424\u043C\u0442\u0414\u0430\u0442 \u0424\u043C\u0442\u0421\u0442\u0440 \u0424\u043C\u0442\u0427\u0441\u043B \u0424\u043E\u0440\u043C\u0430\u0442 \u0426\u041C\u0430\u0441\u0441\u0438\u0432\u042D\u043B\u0435\u043C\u0435\u043D\u0442 \u0426\u041D\u0430\u0431\u043E\u0440\u0414\u0430\u043D\u043D\u044B\u0445\u0420\u0435\u043A\u0432\u0438\u0437\u0438\u0442 \u0426\u041F\u043E\u0434\u0441\u0442\u0440 ", ge = "AltState Application CallType ComponentTokens CreatedJobs CreatedNotices ControlState DialogResult Dialogs EDocuments EDocumentVersionSource Folders GlobalIDs Job Jobs InputValue LookUpReference LookUpRequisiteNames LookUpSearch Object ParentComponent Processes References Requisite ReportName Reports Result Scripts Searches SelectedAttachments SelectedItems SelectMode Sender ServerEvents ServiceFactory ShiftState SubTask SystemDialogs Tasks Wizard Wizards Work \u0412\u044B\u0437\u043E\u0432\u0421\u043F\u043E\u0441\u043E\u0431 \u0418\u043C\u044F\u041E\u0442\u0447\u0435\u0442\u0430 \u0420\u0435\u043A\u0432\u0417\u043D\u0430\u0447 ", ar = "IApplication IAccessRights IAccountRepository IAccountSelectionRestrictions IAction IActionList IAdministrationHistoryDescription IAnchors IApplication IArchiveInfo IAttachment IAttachmentList ICheckListBox ICheckPointedList IColumn IComponent IComponentDescription IComponentToken IComponentTokenFactory IComponentTokenInfo ICompRecordInfo IConnection IContents IControl IControlJob IControlJobInfo IControlList ICrypto ICrypto2 ICustomJob ICustomJobInfo ICustomListBox ICustomObjectWizardStep ICustomWork ICustomWorkInfo IDataSet IDataSetAccessInfo IDataSigner IDateCriterion IDateRequisite IDateRequisiteDescription IDateValue IDeaAccessRights IDeaObjectInfo IDevelopmentComponentLock IDialog IDialogFactory IDialogPickRequisiteItems IDialogsFactory IDICSFactory IDocRequisite IDocumentInfo IDualListDialog IECertificate IECertificateInfo IECertificates IEditControl IEditorForm IEdmsExplorer IEdmsObject IEdmsObjectDescription IEdmsObjectFactory IEdmsObjectInfo IEDocument IEDocumentAccessRights IEDocumentDescription IEDocumentEditor IEDocumentFactory IEDocumentInfo IEDocumentStorage IEDocumentVersion IEDocumentVersionListDialog IEDocumentVersionSource IEDocumentWizardStep IEDocVerSignature IEDocVersionState IEnabledMode IEncodeProvider IEncrypter IEvent IEventList IException IExternalEvents IExternalHandler IFactory IField IFileDialog IFolder IFolderDescription IFolderDialog IFolderFactory IFolderInfo IForEach IForm IFormTitle IFormWizardStep IGlobalIDFactory IGlobalIDInfo IGrid IHasher IHistoryDescription IHyperLinkControl IImageButton IImageControl IInnerPanel IInplaceHint IIntegerCriterion IIntegerList IIntegerRequisite IIntegerValue IISBLEditorForm IJob IJobDescription IJobFactory IJobForm IJobInfo ILabelControl ILargeIntegerCriterion ILargeIntegerRequisite ILargeIntegerValue ILicenseInfo ILifeCycleStage IList IListBox ILocalIDInfo ILocalization ILock IMemoryDataSet IMessagingFactory IMetadataRepository INotice INoticeInfo INumericCriterion INumericRequisite INumericValue IObject IObjectDescription IObjectImporter IObjectInfo IObserver IPanelGroup IPickCriterion IPickProperty IPickRequisite IPickRequisiteDescription IPickRequisiteItem IPickRequisiteItems IPickValue IPrivilege IPrivilegeList IProcess IProcessFactory IProcessMessage IProgress IProperty IPropertyChangeEvent IQuery IReference IReferenceCriterion IReferenceEnabledMode IReferenceFactory IReferenceHistoryDescription IReferenceInfo IReferenceRecordCardWizardStep IReferenceRequisiteDescription IReferencesFactory IReferenceValue IRefRequisite IReport IReportFactory IRequisite IRequisiteDescription IRequisiteDescriptionList IRequisiteFactory IRichEdit IRouteStep IRule IRuleList ISchemeBlock IScript IScriptFactory ISearchCriteria ISearchCriterion ISearchDescription ISearchFactory ISearchFolderInfo ISearchForObjectDescription ISearchResultRestrictions ISecuredContext ISelectDialog IServerEvent IServerEventFactory IServiceDialog IServiceFactory ISignature ISignProvider ISignProvider2 ISignProvider3 ISimpleCriterion IStringCriterion IStringList IStringRequisite IStringRequisiteDescription IStringValue ISystemDialogsFactory ISystemInfo ITabSheet ITask ITaskAbortReasonInfo ITaskCardWizardStep ITaskDescription ITaskFactory ITaskInfo ITaskRoute ITextCriterion ITextRequisite ITextValue ITreeListSelectDialog IUser IUserList IValue IView IWebBrowserControl IWizard IWizardAction IWizardFactory IWizardFormElement IWizardParam IWizardPickParam IWizardReferenceParam IWizardStep IWorkAccessRights IWorkDescription IWorkflowAskableParam IWorkflowAskableParams IWorkflowBlock IWorkflowBlockResult IWorkflowEnabledMode IWorkflowParam IWorkflowPickParam IWorkflowReferenceParam IWorkState IWorkTreeCustomNode IWorkTreeJobNode IWorkTreeTaskNode IXMLEditorForm SBCrypto ", Nr = Ce + s1, oi = ge, $1 = "null true false nil ", Ir = {
       className: "number",
       begin: t.NUMBER_RE,
       relevance: 0
@@ -76806,11 +76806,11 @@ function sre() {
       literal: r,
       built_in: s,
       "variable.language": o
-    }, g = "[0-9](_?[0-9])*", y = `\\.(${g})`, L = "0|[1-9](_?[0-9])*|0[0-7]*[89][0-9]*", x = {
+    }, g = "[0-9](_?[0-9])*", y = `\\.(${g})`, S = "0|[1-9](_?[0-9])*|0[0-7]*[89][0-9]*", x = {
       className: "number",
       variants: [
-        { begin: `(\\b(${L})((${y})|\\.)?|(${y}))[eE][+-]?(${g})\\b` },
-        { begin: `\\b(${L})\\b((${y})\\b|\\.)?|(${y})\\b` },
+        { begin: `(\\b(${S})((${y})|\\.)?|(${y}))[eE][+-]?(${g})\\b` },
+        { begin: `\\b(${S})\\b((${y})\\b|\\.)?|(${y})\\b` },
         { begin: "\\b(0|[1-9](_?[0-9])*)n\\b" },
         { begin: "\\b0[xX][0-9a-fA-F](_?[0-9a-fA-F])*n?\\b" },
         { begin: "\\b0[bB][0-1](_?[0-1])*n?\\b" },
@@ -78188,7 +78188,7 @@ function Qre() {
     }, g = {
       begin: /\s+/,
       relevance: 0
-    }, y = [h], L = [v], x = function(B, $) {
+    }, y = [h], S = [v], x = function(B, $) {
       return {
         contains: [g],
         starts: {
@@ -78268,7 +78268,7 @@ function Qre() {
         V("link")
       ] }),
       C("hyperref", { contains: [V("link")] }),
-      C("href", x(L, { contains: [V("link")] })),
+      C("href", x(S, { contains: [V("link")] })),
       ...[].concat(...[
         "",
         "\\*"
@@ -78280,10 +78280,10 @@ function Qre() {
           "B",
           "L"
         ].map(
-          ($) => M($ + "Verbatim" + B, x(L, H($ + "Verbatim" + B)))
+          ($) => M($ + "Verbatim" + B, x(S, H($ + "Verbatim" + B)))
         )
       ])),
-      M("minted", x(L, x(y, H("minted"))))
+      M("minted", x(S, x(y, H("minted"))))
     ];
     return {
       name: "LaTeX",
@@ -79203,7 +79203,7 @@ function _re() {
         className: "string",
         begin: "~?" + X + ".*?" + X
       };
-    }, L = function(X, ae, oe) {
+    }, S = function(X, ae, oe) {
       return {
         className: X,
         begin: ae,
@@ -79236,9 +79236,9 @@ function _re() {
       },
       d.HEXCOLOR,
       C,
-      L("variable", "@@?" + Q, 10),
-      L("variable", "@\\{" + Q + "\\}"),
-      L("built_in", "~?`[^`]*?`"),
+      S("variable", "@@?" + Q, 10),
+      S("variable", "@\\{" + Q + "\\}"),
+      S("built_in", "~?`[^`]*?`"),
       {
         className: "attribute",
         begin: Q + "\\s*:",
@@ -79321,17 +79321,17 @@ function _re() {
         c.C_LINE_COMMENT_MODE,
         c.C_BLOCK_COMMENT_MODE,
         w,
-        L("keyword", "all\\b"),
-        L("variable", "@\\{" + Q + "\\}"),
+        S("keyword", "all\\b"),
+        S("variable", "@\\{" + Q + "\\}"),
         {
           begin: "\\b(" + n.join("|") + ")\\b",
           className: "selector-tag"
         },
         d.CSS_NUMBER_MODE,
-        L("selector-tag", h, 0),
-        L("selector-id", "#" + h),
-        L("selector-class", "\\." + h, 0),
-        L("selector-tag", "&", 0),
+        S("selector-tag", h, 0),
+        S("selector-id", "#" + h),
+        S("selector-class", "\\." + h, 0),
+        S("selector-tag", "&", 0),
         d.ATTRIBUTE_SELECTOR_MODE,
         {
           className: "selector-pseudo",
@@ -79857,7 +79857,7 @@ function vre() {
           contains: ["self"].concat(v)
         }
       ]
-    }, y = { begin: "(#=>|=>|\\|>>|-?->|!->)" }, L = {
+    }, y = { begin: "(#=>|=>|\\|>>|-?->|!->)" }, S = {
       variants: [
         { match: [
           /class\s+/,
@@ -79907,7 +79907,7 @@ function vre() {
             }
           ]
         },
-        L,
+        S,
         {
           begin: T + ":",
           end: ":",
@@ -87462,7 +87462,7 @@ function Lre() {
       className: "operator",
       relevance: 0,
       begin: /[+\-*/,;.:@~=><&|_`'^?!%]+/
-    }, L = {
+    }, S = {
       className: "pattern",
       relevance: 0,
       begin: /([a-zA-Z$][a-zA-Z0-9$]*)?_+([a-zA-Z$][a-zA-Z0-9$]*)?/
@@ -87496,7 +87496,7 @@ function Lre() {
       },
       contains: [
         r.COMMENT(/\(\*/, /\*\)/, { contains: ["self"] }),
-        L,
+        S,
         x,
         M,
         v,
@@ -88114,12 +88114,12 @@ function wre() {
       /"/,
       /#/
     ], f = (v, g, y = "\\1") => {
-      const L = y === "\\1" ? y : r.concat(y, g);
+      const S = y === "\\1" ? y : r.concat(y, g);
       return r.concat(
         r.concat("(?:", v, ")"),
         g,
         /(?:\\.|[^\\\/])*?/,
-        L,
+        S,
         /(?:\\.|[^\\\/])*?/,
         y,
         i
@@ -89595,7 +89595,7 @@ function Vre() {
     }, y = {
       scope: "char.escape",
       match: /\\(?!\$)./
-    }, L = {
+    }, S = {
       scope: "string",
       variants: [
         {
@@ -89634,7 +89634,7 @@ function Vre() {
         }
       ),
       i,
-      L,
+      S,
       o,
       l,
       x,
@@ -90159,7 +90159,7 @@ function Ure() {
         1: "keyword",
         3: "title.function"
       }
-    }, L = {
+    }, S = {
       match: [
         /Var/,
         /\s+/,
@@ -90187,7 +90187,7 @@ function Ure() {
           "$",
           { relevance: 0 }
         ),
-        L,
+        S,
         g,
         { beginKeywords: "Function PageEx Section SectionGroup FunctionEnd SectionEnd" },
         Q,
@@ -91105,7 +91105,7 @@ function Zre() {
       "while",
       "xor",
       "yield"
-    ], L = [
+    ], S = [
       "Error|0",
       "AppendIterator",
       "ArgumentCountError",
@@ -91202,13 +91202,13 @@ function Zre() {
           pe.push(Se), Se.toLowerCase() === Se ? pe.push(Se.toUpperCase()) : pe.push(Se.toLowerCase());
         }), pe;
       })(g),
-      built_in: L
+      built_in: S
     }, M = (oe) => oe.map((pe) => pe.replace(/\|\d+$/, "")), w = { variants: [
       {
         match: [
           /new/,
           r.concat(Q, "+"),
-          r.concat("(?!", M(L).join("\\b|"), "\\b)"),
+          r.concat("(?!", M(S).join("\\b|"), "\\b)"),
           a
         ],
         scope: {
@@ -91290,7 +91290,7 @@ function Zre() {
       relevance: 0,
       match: [
         /\b/,
-        r.concat("(?!fn\\b|function\\b|", M(y).join("\\b|"), "|", M(L).join("\\b|"), "\\b)"),
+        r.concat("(?!fn\\b|function\\b|", M(y).join("\\b|"), "|", M(S).join("\\b|"), "\\b)"),
         i,
         r.concat(Q, "*"),
         r.lookahead(/(?=\()/)
@@ -91755,7 +91755,7 @@ function ene() {
         begin: /(-){1,2}[\w\d-]+/,
         relevance: 0
       }
-    ] }, L = {
+    ] }, S = {
       className: "selector-tag",
       begin: /@\B/,
       relevance: 0
@@ -91790,7 +91790,7 @@ function ene() {
       Q,
       l,
       u,
-      L
+      S
     ], M = {
       begin: /\[/,
       end: /\]/,
@@ -99449,7 +99449,7 @@ function One() {
       relevance: 0,
       keywords: { built_in: Q }
     };
-    function L(M) {
+    function S(M) {
       return r.concat(
         /\b/,
         r.either(...M.map((w) => w.replace(/\s+/, "\\s+"))),
@@ -99458,7 +99458,7 @@ function One() {
     }
     const x = {
       scope: "keyword",
-      match: L(f),
+      match: S(f),
       relevance: 0
     };
     function C(M, {
@@ -99482,7 +99482,7 @@ function One() {
       contains: [
         {
           scope: "type",
-          match: L(s)
+          match: S(s)
         },
         x,
         y,
@@ -101279,7 +101279,7 @@ function Hne() {
     g,
     /\d/,
     /[\u0300-\u036F\u1DC0-\u1DFF\u20D0-\u20FF\uFE20-\uFE2F]/
-  ), L = r(g, y, "*"), x = r(/[A-Z]/, y, "*"), C = [
+  ), S = r(g, y, "*"), x = r(/[A-Z]/, y, "*"), C = [
     "attached",
     "autoclosure",
     r(/convention\(/, i("swift", "block", "c"), /\)/),
@@ -101301,7 +101301,7 @@ function Hne() {
     "NSApplicationMain",
     "NSCopying",
     "NSManaged",
-    r(/objc\(/, L, /\)/),
+    r(/objc\(/, S, /\)/),
     "objc",
     "objcMembers",
     "propertyWrapper",
@@ -101471,7 +101471,7 @@ function Hne() {
         pt("#"),
         Ye
       ]
-    }, bt = { match: r(/`/, L, /`/) }, n1 = {
+    }, bt = { match: r(/`/, S, /`/) }, n1 = {
       className: "variable",
       match: /\$\d+/
     }, nr = {
@@ -101501,7 +101501,7 @@ function Hne() {
       match: r(/@/, i(...C), t(i(/\(/, /\s+/)))
     }, be = {
       scope: "meta",
-      match: r(/@/, L)
+      match: r(/@/, S)
     }, L1 = [
       en,
       Ct,
@@ -101546,7 +101546,7 @@ function Hne() {
     };
     H1.contains.push(l2);
     const u2 = {
-      match: r(L, /\s*:/),
+      match: r(S, /\s*:/),
       keywords: "_|0",
       relevance: 0
     }, Dn = {
@@ -101578,8 +101578,8 @@ function Hne() {
       ]
     }, U1 = {
       begin: i(
-        t(r(L, /\s*:/)),
-        t(r(L, /\s+/, L, /\s*:/))
+        t(r(S, /\s*:/)),
+        t(r(S, /\s+/, S, /\s*:/))
       ),
       end: /:/,
       relevance: 0,
@@ -101590,7 +101590,7 @@ function Hne() {
         },
         {
           className: "params",
-          match: L
+          match: S
         }
       ]
     }, ir = {
@@ -101614,7 +101614,7 @@ function Hne() {
       match: [
         /(func|macro)/,
         /\s+/,
-        i(bt.match, L, v)
+        i(bt.match, S, v)
       ],
       className: {
         1: "keyword",
@@ -101694,7 +101694,7 @@ function Hne() {
       begin: [
         /(struct|protocol|class|extension|enum|actor)/,
         /\s+/,
-        L,
+        S,
         /\s*/
       ],
       beginScope: {
@@ -102677,11 +102677,11 @@ function Gne() {
       literal: r,
       built_in: s,
       "variable.language": o
-    }, y = "[0-9](_?[0-9])*", L = `\\.(${y})`, x = "0|[1-9](_?[0-9])*|0[0-7]*[89][0-9]*", C = {
+    }, y = "[0-9](_?[0-9])*", S = `\\.(${y})`, x = "0|[1-9](_?[0-9])*|0[0-7]*[89][0-9]*", C = {
       className: "number",
       variants: [
-        { begin: `(\\b(${x})((${L})|\\.)?|(${L}))[eE][+-]?(${y})\\b` },
-        { begin: `\\b(${x})\\b((${L})\\b|\\.)?|(${L})\\b` },
+        { begin: `(\\b(${x})((${S})|\\.)?|(${S}))[eE][+-]?(${y})\\b` },
+        { begin: `\\b(${x})\\b((${S})\\b|\\.)?|(${S})\\b` },
         { begin: "\\b(0|[1-9](_?[0-9])*)n\\b" },
         { begin: "\\b0[xX][0-9a-fA-F](_?[0-9a-fA-F])*n?\\b" },
         { begin: "\\b0[bB][0-1](_?[0-1])*n?\\b" },
@@ -103137,7 +103137,7 @@ function Gne() {
       "enum",
       "override",
       "satisfies"
-    ], L = {
+    ], S = {
       $pattern: e,
       keyword: t.concat(y),
       literal: r,
@@ -103152,7 +103152,7 @@ function Gne() {
         throw new Error("can not find mode to replace");
       V.contains.splice($, 1, B);
     };
-    Object.assign(T.keywords, L), T.exports.PARAMS_CONTAINS.push(x);
+    Object.assign(T.keywords, S), T.exports.PARAMS_CONTAINS.push(x);
     const M = T.contains.find((V) => V.scope === "attr"), w = Object.assign(
       {},
       M,
@@ -104618,7 +104618,7 @@ function Xne() {
         3: "operator",
         6: "params"
       }
-    }, L = t.COMMENT(
+    }, S = t.COMMENT(
       /\/\*\*/,
       /\*\//,
       { contains: [
@@ -104705,7 +104705,7 @@ function Xne() {
         g,
         C,
         f,
-        L,
+        S,
         t.C_LINE_COMMENT_MODE,
         t.C_BLOCK_COMMENT_MODE,
         v,
@@ -105913,39 +105913,39 @@ const cm = (e, t) => {
 } }), { postcss: !0 });
 /*! Copyright Twitter Inc. and other contributors. Licensed under MIT */
 var I2e = function() {
-  var e = { base: "https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/", ext: ".png", size: "72x72", className: "emoji", convert: { fromCodePoint: function(L) {
-    var x = typeof L == "string" ? parseInt(L, 16) : L;
+  var e = { base: "https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/", ext: ".png", size: "72x72", className: "emoji", convert: { fromCodePoint: function(S) {
+    var x = typeof S == "string" ? parseInt(S, 16) : S;
     return x < 65536 ? s(x) : s(55296 + ((x -= 65536) >> 10), 56320 + (1023 & x));
   }, toCodePoint: y }, onerror: function() {
     this.parentNode && this.parentNode.replaceChild(l(this.alt, !1), this);
-  }, parse: function(L, x) {
-    return x && typeof x != "function" || (x = { callback: x }), (typeof L == "string" ? Q : f)(L, { callback: x.callback || c, attributes: typeof x.attributes == "function" ? x.attributes : v, base: typeof x.base == "string" ? x.base : e.base, ext: x.ext || e.ext, size: x.folder || (C = x.size || e.size, typeof C == "number" ? C + "x" + C : C), className: x.className || e.className, onerror: x.onerror || e.onerror });
+  }, parse: function(S, x) {
+    return x && typeof x != "function" || (x = { callback: x }), (typeof S == "string" ? Q : f)(S, { callback: x.callback || c, attributes: typeof x.attributes == "function" ? x.attributes : v, base: typeof x.base == "string" ? x.base : e.base, ext: x.ext || e.ext, size: x.folder || (C = x.size || e.size, typeof C == "number" ? C + "x" + C : C), className: x.className || e.className, onerror: x.onerror || e.onerror });
     var C;
-  }, replace: g, test: function(L) {
+  }, replace: g, test: function(S) {
     r.lastIndex = 0;
-    var x = r.test(L);
+    var x = r.test(S);
     return r.lastIndex = 0, x;
   } }, t = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }, r = /(?:\ud83d\udc68\ud83c\udffb\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc68\ud83c\udffc\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc68\ud83c\udffd\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc68\ud83c\udffe\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc68\ud83c\udfff\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffb\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffb\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc69\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffc\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffc\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc69\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffd\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffd\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc69\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffe\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffe\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc69\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udfff\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udfff\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc69\ud83c[\udffb-\udfff]|\ud83e\uddd1\ud83c\udffb\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83e\uddd1\ud83c[\udffc-\udfff]|\ud83e\uddd1\ud83c\udffc\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83e\uddd1\ud83c[\udffb\udffd-\udfff]|\ud83e\uddd1\ud83c\udffd\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83e\uddd1\ud83c[\udffb\udffc\udffe\udfff]|\ud83e\uddd1\ud83c\udffe\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83e\uddd1\ud83c[\udffb-\udffd\udfff]|\ud83e\uddd1\ud83c\udfff\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83e\uddd1\ud83c[\udffb-\udffe]|\ud83d\udc68\ud83c\udffb\u200d\u2764\ufe0f\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc68\ud83c\udffb\u200d\ud83d\udc30\u200d\ud83d\udc68\ud83c[\udffc-\udfff]|\ud83d\udc68\ud83c\udffb\u200d\ud83e\udd1d\u200d\ud83d\udc68\ud83c[\udffc-\udfff]|\ud83d\udc68\ud83c\udffb\u200d\ud83e\udeef\u200d\ud83d\udc68\ud83c[\udffc-\udfff]|\ud83d\udc68\ud83c\udffc\u200d\u2764\ufe0f\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc68\ud83c\udffc\u200d\ud83d\udc30\u200d\ud83d\udc68\ud83c[\udffb\udffd-\udfff]|\ud83d\udc68\ud83c\udffc\u200d\ud83e\udd1d\u200d\ud83d\udc68\ud83c[\udffb\udffd-\udfff]|\ud83d\udc68\ud83c\udffc\u200d\ud83e\udeef\u200d\ud83d\udc68\ud83c[\udffb\udffd-\udfff]|\ud83d\udc68\ud83c\udffd\u200d\u2764\ufe0f\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc68\ud83c\udffd\u200d\ud83d\udc30\u200d\ud83d\udc68\ud83c[\udffb\udffc\udffe\udfff]|\ud83d\udc68\ud83c\udffd\u200d\ud83e\udd1d\u200d\ud83d\udc68\ud83c[\udffb\udffc\udffe\udfff]|\ud83d\udc68\ud83c\udffd\u200d\ud83e\udeef\u200d\ud83d\udc68\ud83c[\udffb\udffc\udffe\udfff]|\ud83d\udc68\ud83c\udffe\u200d\u2764\ufe0f\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc68\ud83c\udffe\u200d\ud83d\udc30\u200d\ud83d\udc68\ud83c[\udffb-\udffd\udfff]|\ud83d\udc68\ud83c\udffe\u200d\ud83e\udd1d\u200d\ud83d\udc68\ud83c[\udffb-\udffd\udfff]|\ud83d\udc68\ud83c\udffe\u200d\ud83e\udeef\u200d\ud83d\udc68\ud83c[\udffb-\udffd\udfff]|\ud83d\udc68\ud83c\udfff\u200d\u2764\ufe0f\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc68\ud83c\udfff\u200d\ud83d\udc30\u200d\ud83d\udc68\ud83c[\udffb-\udffe]|\ud83d\udc68\ud83c\udfff\u200d\ud83e\udd1d\u200d\ud83d\udc68\ud83c[\udffb-\udffe]|\ud83d\udc68\ud83c\udfff\u200d\ud83e\udeef\u200d\ud83d\udc68\ud83c[\udffb-\udffe]|\ud83d\udc69\ud83c\udffb\u200d\u2764\ufe0f\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffb\u200d\u2764\ufe0f\u200d\ud83d\udc69\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffb\u200d\ud83d\udc30\u200d\ud83d\udc69\ud83c[\udffc-\udfff]|\ud83d\udc69\ud83c\udffb\u200d\ud83e\udd1d\u200d\ud83d\udc68\ud83c[\udffc-\udfff]|\ud83d\udc69\ud83c\udffb\u200d\ud83e\udd1d\u200d\ud83d\udc69\ud83c[\udffc-\udfff]|\ud83d\udc69\ud83c\udffb\u200d\ud83e\udeef\u200d\ud83d\udc69\ud83c[\udffc-\udfff]|\ud83d\udc69\ud83c\udffc\u200d\u2764\ufe0f\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffc\u200d\u2764\ufe0f\u200d\ud83d\udc69\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffc\u200d\ud83d\udc30\u200d\ud83d\udc69\ud83c[\udffb\udffd-\udfff]|\ud83d\udc69\ud83c\udffc\u200d\ud83e\udd1d\u200d\ud83d\udc68\ud83c[\udffb\udffd-\udfff]|\ud83d\udc69\ud83c\udffc\u200d\ud83e\udd1d\u200d\ud83d\udc69\ud83c[\udffb\udffd-\udfff]|\ud83d\udc69\ud83c\udffc\u200d\ud83e\udeef\u200d\ud83d\udc69\ud83c[\udffb\udffd-\udfff]|\ud83d\udc69\ud83c\udffd\u200d\u2764\ufe0f\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffd\u200d\u2764\ufe0f\u200d\ud83d\udc69\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffd\u200d\ud83d\udc30\u200d\ud83d\udc69\ud83c[\udffb\udffc\udffe\udfff]|\ud83d\udc69\ud83c\udffd\u200d\ud83e\udd1d\u200d\ud83d\udc68\ud83c[\udffb\udffc\udffe\udfff]|\ud83d\udc69\ud83c\udffd\u200d\ud83e\udd1d\u200d\ud83d\udc69\ud83c[\udffb\udffc\udffe\udfff]|\ud83d\udc69\ud83c\udffd\u200d\ud83e\udeef\u200d\ud83d\udc69\ud83c[\udffb\udffc\udffe\udfff]|\ud83d\udc69\ud83c\udffe\u200d\u2764\ufe0f\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffe\u200d\u2764\ufe0f\u200d\ud83d\udc69\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udffe\u200d\ud83d\udc30\u200d\ud83d\udc69\ud83c[\udffb-\udffd\udfff]|\ud83d\udc69\ud83c\udffe\u200d\ud83e\udd1d\u200d\ud83d\udc68\ud83c[\udffb-\udffd\udfff]|\ud83d\udc69\ud83c\udffe\u200d\ud83e\udd1d\u200d\ud83d\udc69\ud83c[\udffb-\udffd\udfff]|\ud83d\udc69\ud83c\udffe\u200d\ud83e\udeef\u200d\ud83d\udc69\ud83c[\udffb-\udffd\udfff]|\ud83d\udc69\ud83c\udfff\u200d\u2764\ufe0f\u200d\ud83d\udc68\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udfff\u200d\u2764\ufe0f\u200d\ud83d\udc69\ud83c[\udffb-\udfff]|\ud83d\udc69\ud83c\udfff\u200d\ud83d\udc30\u200d\ud83d\udc69\ud83c[\udffb-\udffe]|\ud83d\udc69\ud83c\udfff\u200d\ud83e\udd1d\u200d\ud83d\udc68\ud83c[\udffb-\udffe]|\ud83d\udc69\ud83c\udfff\u200d\ud83e\udd1d\u200d\ud83d\udc69\ud83c[\udffb-\udffe]|\ud83d\udc69\ud83c\udfff\u200d\ud83e\udeef\u200d\ud83d\udc69\ud83c[\udffb-\udffe]|\ud83e\uddd1\ud83c\udffb\u200d\u2764\ufe0f\u200d\ud83e\uddd1\ud83c[\udffc-\udfff]|\ud83e\uddd1\ud83c\udffb\u200d\ud83d\udc30\u200d\ud83e\uddd1\ud83c[\udffc-\udfff]|\ud83e\uddd1\ud83c\udffb\u200d\ud83e\udd1d\u200d\ud83e\uddd1\ud83c[\udffb-\udfff]|\ud83e\uddd1\ud83c\udffb\u200d\ud83e\udeef\u200d\ud83e\uddd1\ud83c[\udffc-\udfff]|\ud83e\uddd1\ud83c\udffc\u200d\u2764\ufe0f\u200d\ud83e\uddd1\ud83c[\udffb\udffd-\udfff]|\ud83e\uddd1\ud83c\udffc\u200d\ud83d\udc30\u200d\ud83e\uddd1\ud83c[\udffb\udffd-\udfff]|\ud83e\uddd1\ud83c\udffc\u200d\ud83e\udd1d\u200d\ud83e\uddd1\ud83c[\udffb-\udfff]|\ud83e\uddd1\ud83c\udffc\u200d\ud83e\udeef\u200d\ud83e\uddd1\ud83c[\udffb\udffd-\udfff]|\ud83e\uddd1\ud83c\udffd\u200d\u2764\ufe0f\u200d\ud83e\uddd1\ud83c[\udffb\udffc\udffe\udfff]|\ud83e\uddd1\ud83c\udffd\u200d\ud83d\udc30\u200d\ud83e\uddd1\ud83c[\udffb\udffc\udffe\udfff]|\ud83e\uddd1\ud83c\udffd\u200d\ud83e\udd1d\u200d\ud83e\uddd1\ud83c[\udffb-\udfff]|\ud83e\uddd1\ud83c\udffd\u200d\ud83e\udeef\u200d\ud83e\uddd1\ud83c[\udffb\udffc\udffe\udfff]|\ud83e\uddd1\ud83c\udffe\u200d\u2764\ufe0f\u200d\ud83e\uddd1\ud83c[\udffb-\udffd\udfff]|\ud83e\uddd1\ud83c\udffe\u200d\ud83d\udc30\u200d\ud83e\uddd1\ud83c[\udffb-\udffd\udfff]|\ud83e\uddd1\ud83c\udffe\u200d\ud83e\udd1d\u200d\ud83e\uddd1\ud83c[\udffb-\udfff]|\ud83e\uddd1\ud83c\udffe\u200d\ud83e\udeef\u200d\ud83e\uddd1\ud83c[\udffb-\udffd\udfff]|\ud83e\uddd1\ud83c\udfff\u200d\u2764\ufe0f\u200d\ud83e\uddd1\ud83c[\udffb-\udffe]|\ud83e\uddd1\ud83c\udfff\u200d\ud83d\udc30\u200d\ud83e\uddd1\ud83c[\udffb-\udffe]|\ud83e\uddd1\ud83c\udfff\u200d\ud83e\udd1d\u200d\ud83e\uddd1\ud83c[\udffb-\udfff]|\ud83e\uddd1\ud83c\udfff\u200d\ud83e\udeef\u200d\ud83e\uddd1\ud83c[\udffb-\udffe]|\ud83d\udc68\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d\udc68|\ud83d\udc69\u200d\u2764\ufe0f\u200d\ud83d\udc8b\u200d\ud83d[\udc68\udc69]|\ud83e\udef1\ud83c\udffb\u200d\ud83e\udef2\ud83c[\udffc-\udfff]|\ud83e\udef1\ud83c\udffc\u200d\ud83e\udef2\ud83c[\udffb\udffd-\udfff]|\ud83e\udef1\ud83c\udffd\u200d\ud83e\udef2\ud83c[\udffb\udffc\udffe\udfff]|\ud83e\udef1\ud83c\udffe\u200d\ud83e\udef2\ud83c[\udffb-\udffd\udfff]|\ud83e\udef1\ud83c\udfff\u200d\ud83e\udef2\ud83c[\udffb-\udffe]|\ud83d\udc68\u200d\u2764\ufe0f\u200d\ud83d\udc68|\ud83d\udc69\u200d\u2764\ufe0f\u200d\ud83d[\udc68\udc69]|\ud83e\uddd1\u200d\ud83e\udd1d\u200d\ud83e\uddd1|\ud83d\udc6f\ud83c\udffb\u200d\u2640\ufe0f|\ud83d\udc6f\ud83c\udffb\u200d\u2642\ufe0f|\ud83d\udc6f\ud83c\udffc\u200d\u2640\ufe0f|\ud83d\udc6f\ud83c\udffc\u200d\u2642\ufe0f|\ud83d\udc6f\ud83c\udffd\u200d\u2640\ufe0f|\ud83d\udc6f\ud83c\udffd\u200d\u2642\ufe0f|\ud83d\udc6f\ud83c\udffe\u200d\u2640\ufe0f|\ud83d\udc6f\ud83c\udffe\u200d\u2642\ufe0f|\ud83d\udc6f\ud83c\udfff\u200d\u2640\ufe0f|\ud83d\udc6f\ud83c\udfff\u200d\u2642\ufe0f|\ud83e\udd3c\ud83c\udffb\u200d\u2640\ufe0f|\ud83e\udd3c\ud83c\udffb\u200d\u2642\ufe0f|\ud83e\udd3c\ud83c\udffc\u200d\u2640\ufe0f|\ud83e\udd3c\ud83c\udffc\u200d\u2642\ufe0f|\ud83e\udd3c\ud83c\udffd\u200d\u2640\ufe0f|\ud83e\udd3c\ud83c\udffd\u200d\u2642\ufe0f|\ud83e\udd3c\ud83c\udffe\u200d\u2640\ufe0f|\ud83e\udd3c\ud83c\udffe\u200d\u2642\ufe0f|\ud83e\udd3c\ud83c\udfff\u200d\u2640\ufe0f|\ud83e\udd3c\ud83c\udfff\u200d\u2642\ufe0f|\ud83d\udc6f\u200d\u2640\ufe0f|\ud83d\udc6f\u200d\u2642\ufe0f|\ud83e\udd3c\u200d\u2640\ufe0f|\ud83e\udd3c\u200d\u2642\ufe0f|\ud83d\udc6b\ud83c[\udffb-\udfff]|\ud83d\udc6c\ud83c[\udffb-\udfff]|\ud83d\udc6d\ud83c[\udffb-\udfff]|\ud83d\udc6f\ud83c[\udffb-\udfff]|\ud83d\udc8f\ud83c[\udffb-\udfff]|\ud83d\udc91\ud83c[\udffb-\udfff]|\ud83e\udd1d\ud83c[\udffb-\udfff]|\ud83e\udd3c\ud83c[\udffb-\udfff]|\ud83d[\udc6b-\udc6d\udc6f\udc8f\udc91]|\ud83e[\udd1d\udd3c])|(?:\ud83d[\udc68\udc69]|\ud83e\uddd1)(?:\ud83c[\udffb-\udfff])?\u200d(?:\u2695\ufe0f|\u2696\ufe0f|\u2708\ufe0f|\ud83c[\udf3e\udf73\udf7c\udf84\udf93\udfa4\udfa8\udfeb\udfed]|\ud83d[\udcbb\udcbc\udd27\udd2c\ude80\ude92]|\ud83e[\uddaf-\uddb3\uddbc\uddbd\ude70])(?:\u200d\u27a1\ufe0f)?|(?:\ud83c[\udfcb\udfcc]|\ud83d[\udd74\udd75]|\u26f9)((?:\ud83c[\udffb-\udfff]|\ufe0f)\u200d[\u2640\u2642]\ufe0f(?:\u200d\u27a1\ufe0f)?)|(?:\ud83c[\udfc3\udfc4\udfca]|\ud83d[\udc6e\udc70\udc71\udc73\udc77\udc81\udc82\udc86\udc87\ude45-\ude47\ude4b\ude4d\ude4e\udea3\udeb4-\udeb6]|\ud83e[\udd26\udd35\udd37-\udd39\udd3d\udd3e\uddb8\uddb9\uddcd-\uddcf\uddd4\uddd6-\udddd])(?:\ud83c[\udffb-\udfff])?\u200d[\u2640\u2642]\ufe0f(?:\u200d\u27a1\ufe0f)?|(?:\ud83d\udc68\u200d\ud83d\udc68\u200d\ud83d\udc66\u200d\ud83d\udc66|\ud83d\udc68\u200d\ud83d\udc68\u200d\ud83d\udc67\u200d\ud83d[\udc66\udc67]|\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc66\u200d\ud83d\udc66|\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d[\udc66\udc67]|\ud83d\udc69\u200d\ud83d\udc69\u200d\ud83d\udc66\u200d\ud83d\udc66|\ud83d\udc69\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d[\udc66\udc67]|\ud83e\uddd1\u200d\ud83e\uddd1\u200d\ud83e\uddd2\u200d\ud83e\uddd2|\ud83d\udc68\u200d\ud83d\udc66\u200d\ud83d\udc66|\ud83d\udc68\u200d\ud83d\udc67\u200d\ud83d[\udc66\udc67]|\ud83d\udc68\u200d\ud83d\udc68\u200d\ud83d[\udc66\udc67]|\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d[\udc66\udc67]|\ud83d\udc69\u200d\ud83d\udc66\u200d\ud83d\udc66|\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d[\udc66\udc67]|\ud83d\udc69\u200d\ud83d\udc69\u200d\ud83d[\udc66\udc67]|\ud83e\uddd1\u200d\ud83e\uddd1\u200d\ud83e\uddd2|\ud83e\uddd1\u200d\ud83e\uddd2\u200d\ud83e\uddd2|\ud83d\udc41\ufe0f\u200d\ud83d\udde8\ufe0f|\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f|\ud83c\udff3\ufe0f\u200d\ud83c\udf08|\ud83d\ude36\u200d\ud83c\udf2b\ufe0f|\u26d3\ufe0f\u200d\ud83d\udca5|\u2764\ufe0f\u200d\ud83d\udd25|\u2764\ufe0f\u200d\ud83e\ude79|\ud83c\udf44\u200d\ud83d\udfeb|\ud83c\udf4b\u200d\ud83d\udfe9|\ud83c\udff4\u200d\u2620\ufe0f|\ud83d\udc15\u200d\ud83e\uddba|\ud83d\udc26\u200d\ud83d\udd25|\ud83d\udc3b\u200d\u2744\ufe0f|\ud83d\udc68\u200d\ud83d[\udc66\udc67]|\ud83d\udc69\u200d\ud83d[\udc66\udc67]|\ud83d\ude2e\u200d\ud83d\udca8|\ud83d\ude35\u200d\ud83d\udcab|\ud83d\ude42\u200d\u2194\ufe0f|\ud83d\ude42\u200d\u2195\ufe0f|\ud83e\uddd1\u200d\ud83e\uddd2|\ud83e\uddde\u200d\u2640\ufe0f|\ud83e\uddde\u200d\u2642\ufe0f|\ud83e\udddf\u200d\u2640\ufe0f|\ud83e\udddf\u200d\u2642\ufe0f|\ud83d\udc08\u200d\u2b1b|\ud83d\udc26\u200d\u2b1b)|[#*0-9]\ufe0f?\u20e3|(?:(?:\ud83c[\udd70\udd71\udd7e\udd7f\ude02\ude37\udf21\udf24-\udf2c\udf36\udf7d\udf96\udf97\udf99-\udf9b\udf9e\udf9f\udfcd\udfce\udfd4-\udfdf\udff3\udff5\udff7]|\ud83d[\udc3f\udc41\udcfd\udd49\udd4a\udd6f\udd70\udd73\udd76-\udd79\udd87\udd8a-\udd8d\udda5\udda8\uddb1\uddb2\uddbc\uddc2-\uddc4\uddd1-\uddd3\udddc-\uddde\udde1\udde3\udde8\uddef\uddf3\uddfa\udecb\udecd-\udecf\udee0-\udee5\udee9\udef0\udef3]|[©®\u203c\u2049\u2122\u2139\u2194-\u2199\u21a9\u21aa\u2328\u23cf\u23ed-\u23ef\u23f1\u23f2\u23f8-\u23fa\u24c2\u25aa\u25ab\u25b6\u25c0\u25fb\u25fc\u2600-\u2604\u260e\u2611\u2618\u2620\u2622\u2623\u2626\u262a\u262e\u262f\u2638-\u263a\u2640\u2642\u265f\u2660\u2663\u2665\u2666\u2668\u267b\u267e\u2692\u2694-\u2697\u2699\u269b\u269c\u26a0\u26a7\u26b0\u26b1\u26c8\u26cf\u26d1\u26d3\u26e9\u26f0\u26f1\u26f4\u26f8\u2702\u2708\u2709\u270f\u2712\u2714\u2716\u271d\u2721\u2733\u2734\u2744\u2747\u2763\u27a1\u2934\u2935\u2b05-\u2b07\u3030\u303d\u3297\u3299])\ufe0f)|(?:\ud83c[\udc04\ude1a\ude2f]|[\u231a\u231b\u25fd\u25fe\u2614\u2615\u2648-\u2653\u267f\u2693\u26a1\u26aa\u26ab\u26bd\u26be\u26c4\u26c5\u26d4\u26ea\u26f2\u26f3\u26f5\u26fa\u26fd\u2757\u2764\u2b1b\u2b1c\u2b50\u2b55])(?:\ufe0f|(?!\ufe0e))|(?:(?:\ud83e\udef0)(?:\ufe0f|(?!\ufe0e))|(?:\ud83c\udfc3|\ud83d\udeb6|\ud83e\uddce)(?:\ud83c[\udffb-\udfff])?(?:\u200d\u27a1\ufe0f)?|(?:\ud83c[\udf85\udfc2\udfc4\udfc7\udfca]|\ud83d[\udc42\udc43\udc46-\udc50\udc66-\udc69\udc6e\udc70-\udc78\udc7c\udc81-\udc83\udc85-\udc87\udcaa\udd7a\udd95\udd96\ude45-\ude47\ude4b-\ude4f\udea3\udeb4\udeb5\udec0\udecc]|\ud83e[\udd0c\udd0f\udd18-\udd1c\udd1e\udd1f\udd26\udd30-\udd39\udd3d\udd3e\udd77\uddb5\uddb6\uddb8\uddb9\uddbb\uddcd\uddcf\uddd1-\udddd\udec3-\udec5\udef1-\udef8]|[\u270a\u270b]))(?:\ud83c[\udffb-\udfff])?|(?:\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f|\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc73\udb40\udc63\udb40\udc74\udb40\udc7f|\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc77\udb40\udc6c\udb40\udc73\udb40\udc7f|\ud83c\udde6\ud83c[\udde8-\uddec\uddee\uddf1\uddf2\uddf4\uddf6-\uddfa\uddfc\uddfd\uddff]|\ud83c\udde7\ud83c[\udde6\udde7\udde9-\uddef\uddf1-\uddf4\uddf6-\uddf9\uddfb\uddfc\uddfe\uddff]|\ud83c\udde8\ud83c[\udde6\udde8\udde9\uddeb-\uddee\uddf0-\uddf7\uddfa-\uddff]|\ud83c\udde9\ud83c[\uddea\uddec\uddef\uddf0\uddf2\uddf4\uddff]|\ud83c\uddea\ud83c[\udde6\udde8\uddea\uddec\udded\uddf7-\uddfa]|\ud83c\uddeb\ud83c[\uddee-\uddf0\uddf2\uddf4\uddf7]|\ud83c\uddec\ud83c[\udde6\udde7\udde9-\uddee\uddf1-\uddf3\uddf5-\uddfa\uddfc\uddfe]|\ud83c\udded\ud83c[\uddf0\uddf2\uddf3\uddf7\uddf9\uddfa]|\ud83c\uddee\ud83c[\udde8-\uddea\uddf1-\uddf4\uddf6-\uddf9]|\ud83c\uddef\ud83c[\uddea\uddf2\uddf4\uddf5]|\ud83c\uddf0\ud83c[\uddea\uddec-\uddee\uddf2\uddf3\uddf5\uddf7\uddfc\uddfe\uddff]|\ud83c\uddf1\ud83c[\udde6-\udde8\uddee\uddf0\uddf7-\uddfb\uddfe]|\ud83c\uddf2\ud83c[\udde6\udde8-\udded\uddf0-\uddff]|\ud83c\uddf3\ud83c[\udde6\udde8\uddea-\uddec\uddee\uddf1\uddf4\uddf5\uddf7\uddfa\uddff]|\ud83c\uddf4\ud83c\uddf2|\ud83c\uddf5\ud83c[\udde6\uddea-\udded\uddf0-\uddf3\uddf7-\uddf9\uddfc\uddfe]|\ud83c\uddf6\ud83c\udde6|\ud83c\uddf7\ud83c[\uddea\uddf4\uddf8\uddfa\uddfc]|\ud83c\uddf8\ud83c[\udde6-\uddea\uddec-\uddf4\uddf7-\uddf9\uddfb\uddfd-\uddff]|\ud83c\uddf9\ud83c[\udde6\udde8\udde9\uddeb-\udded\uddef-\uddf4\uddf7\uddf9\uddfb\uddfc\uddff]|\ud83c\uddfa\ud83c[\udde6\uddec\uddf2\uddf3\uddf8\uddfe\uddff]|\ud83c\uddfb\ud83c[\udde6\udde8\uddea\uddec\uddee\uddf3\uddfa]|\ud83c\uddfc\ud83c[\uddeb\uddf8]|\ud83c\uddfd\ud83c\uddf0|\ud83c\uddfe\ud83c[\uddea\uddf9]|\ud83c\uddff\ud83c[\udde6\uddf2\uddfc]|\ud83c[\udccf\udd8e\udd91-\udd9a\udde6-\uddff\ude01\ude32-\ude36\ude38-\ude3a\ude50\ude51\udf00-\udf20\udf2d-\udf35\udf37-\udf7c\udf7e-\udf84\udf86-\udf93\udfa0-\udfc1\udfc5\udfc6\udfc8\udfc9\udfcf-\udfd3\udfe0-\udff0\udff4\udff8-\udfff]|\ud83d[\udc00-\udc3e\udc40\udc44\udc45\udc51-\udc65\udc6a\udc79-\udc7b\udc7d-\udc80\udc84\udc88-\udc8e\udc90\udc92-\udca9\udcab-\udcfc\udcff-\udd3d\udd4b-\udd4e\udd50-\udd67\udda4\uddfb-\ude44\ude48-\ude4a\ude80-\udea2\udea4-\udeb3\udeb7-\udebf\udec1-\udec5\uded0-\uded2\uded5-\uded8\udedc-\udedf\udeeb\udeec\udef4-\udefc\udfe0-\udfeb\udff0]|\ud83e[\udd0d\udd0e\udd10-\udd17\udd20-\udd25\udd27-\udd2f\udd3a\udd3f-\udd45\udd47-\udd76\udd78-\uddb4\uddb7\uddba\uddbc-\uddcc\uddd0\uddde-\uddff\ude70-\ude7c\ude80-\ude8a\ude8e-\udec2\udec6\udec8\udecd-\udedc\udedf-\udeea\udeef]|[\u23e9-\u23ec\u23f0\u23f3\u26ce\u2705\u2728\u274c\u274e\u2753-\u2755\u2795-\u2797\u27b0\u27bf\ue50a])|\ufe0f/g, n = /\uFE0F/g, i = String.fromCharCode(8205), a = /[&<>'"]/g, o = /^(?:iframe|noframes|noscript|script|select|style|textarea)$/, s = String.fromCharCode;
   return e;
-  function l(L, x) {
-    return document.createTextNode(x ? L.replace(n, "") : L);
+  function l(S, x) {
+    return document.createTextNode(x ? S.replace(n, "") : S);
   }
-  function u(L) {
-    return L.replace(a, h);
+  function u(S) {
+    return S.replace(a, h);
   }
-  function c(L, x) {
-    return "".concat(x.base, x.size, "/", L, x.ext);
+  function c(S, x) {
+    return "".concat(x.base, x.size, "/", S, x.ext);
   }
-  function d(L, x) {
-    for (var C, M, w = L.childNodes, H = w.length; H--; )
+  function d(S, x) {
+    for (var C, M, w = S.childNodes, H = w.length; H--; )
       (M = (C = w[H]).nodeType) === 3 ? x.push(C) : M !== 1 || "ownerSVGElement" in C || o.test(C.nodeName.toLowerCase()) || d(C, x);
     return x;
   }
-  function T(L) {
-    return y(L.indexOf(i) < 0 ? L.replace(n, "") : L);
+  function T(S) {
+    return y(S.indexOf(i) < 0 ? S.replace(n, "") : S);
   }
-  function f(L, x) {
-    for (var C, M, w, H, V, q, B, $, X, ae, oe, pe, Se, Ve = d(L, []), ct = Ve.length; ct--; ) {
+  function f(S, x) {
+    for (var C, M, w, H, V, q, B, $, X, ae, oe, pe, Se, Ve = d(S, []), ct = Ve.length; ct--; ) {
       for (w = !1, H = document.createDocumentFragment(), q = (V = Ve[ct]).nodeValue, $ = 0; B = r.exec(q); ) {
         if ((X = B.index) !== $ && H.appendChild(l(q.slice($, X), !0)), pe = T(oe = B[0]), $ = X + oe.length, Se = x.callback(pe, x), pe && Se) {
           for (M in (ae = new Image()).onerror = x.onerror, ae.setAttribute("draggable", "false"), C = x.attributes(oe, pe))
@@ -105956,10 +105956,10 @@ var I2e = function() {
       }
       w && ($ < q.length && H.appendChild(l(q.slice($), !0)), V.parentNode.replaceChild(H, V));
     }
-    return L;
+    return S;
   }
-  function Q(L, x) {
-    return g(L, function(C) {
+  function Q(S, x) {
+    return g(S, function(C) {
       var M, w, H = C, V = T(C), q = x.callback(V, x);
       if (V && q) {
         for (w in H = "<img ".concat('class="', x.className, '" ', 'draggable="false" ', 'alt="', C, '"', ' src="', q, '"'), M = x.attributes(C, V))
@@ -105969,18 +105969,18 @@ var I2e = function() {
       return H;
     });
   }
-  function h(L) {
-    return t[L];
+  function h(S) {
+    return t[S];
   }
   function v() {
     return null;
   }
-  function g(L, x) {
-    return String(L).replace(r, x);
+  function g(S, x) {
+    return String(S).replace(r, x);
   }
-  function y(L, x) {
-    for (var C = [], M = 0, w = 0, H = 0; H < L.length; )
-      M = L.charCodeAt(H++), w ? (C.push((65536 + (w - 55296 << 10) + (M - 56320)).toString(16)), w = 0) : 55296 <= M && M <= 56319 ? w = M : C.push(M.toString(16));
+  function y(S, x) {
+    for (var C = [], M = 0, w = 0, H = 0; H < S.length; )
+      M = S.charCodeAt(H++), w ? (C.push((65536 + (w - 55296 << 10) + (M - 56320)).toString(16)), w = 0) : 55296 <= M && M <= 56319 ? w = M : C.push(M.toString(16));
     return C.join(x || "-");
   }
 }();
@@ -106004,19 +106004,19 @@ function k2e(e, t) {
     function T(f, Q, h) {
       let v = 0;
       const g = [];
-      if (f.replace(s, function(y, L, x) {
+      if (f.replace(s, function(y, S, x) {
         let C;
         if (c(a, y)) {
-          if (C = a[y], L > 0 && !d.test(x[L - 1]) || L + y.length < x.length && !d.test(x[L + y.length]))
+          if (C = a[y], S > 0 && !d.test(x[S - 1]) || S + y.length < x.length && !d.test(x[S + y.length]))
             return;
         } else
           C = y.slice(1, -1);
-        if (L > v) {
+        if (S > v) {
           const w = new h("text", "", 0);
-          w.content = f.slice(v, L), g.push(w);
+          w.content = f.slice(v, S), g.push(w);
         }
         const M = new h("emoji", "", 0);
-        M.markup = C, M.content = i[C], g.push(M), v = L + y.length;
+        M.markup = C, M.content = i[C], g.push(M), v = S + y.length;
       }), v < f.length) {
         const y = new h("text", "", 0);
         y.content = f.slice(v), g.push(y);
@@ -106030,9 +106030,9 @@ function k2e(e, t) {
       for (let g = 0, y = h.length; g < y; g++) {
         if (h[g].type !== "inline")
           continue;
-        let L = h[g].children;
-        for (let x = L.length - 1; x >= 0; x--)
-          Q = L[x], Q.type !== "link_open" && Q.type !== "link_close" || Q.info === "auto" && (v -= Q.nesting), Q.type === "text" && v === 0 && o.test(Q.content) && (h[g].children = L = l(L, x, T(Q.content, Q.level, f.Token)));
+        let S = h[g].children;
+        for (let x = S.length - 1; x >= 0; x--)
+          Q = S[x], Q.type !== "link_open" && Q.type !== "link_close" || Q.info === "auto" && (v -= Q.nesting), Q.type === "text" && v === 0 && o.test(Q.content) && (h[g].children = S = l(S, x, T(Q.content, Q.level, f.Token)));
       }
     };
   }(e, r.defs, r.shortcuts, r.scanRE, r.replaceRE));
@@ -107398,25 +107398,25 @@ const aD = "mathjax", oD = (e) => {
       const v = (x) => T.pending += x, g = (x, C) => (f || x(), T.pos = C, !0), y = h + 1;
       if (!jS(T).openable)
         return g(() => v("$"), y);
-      let L = y;
-      for (; (L = Q.indexOf("$", L)) !== -1; ) {
-        let x = L - 1;
+      let S = y;
+      for (; (S = Q.indexOf("$", S)) !== -1; ) {
+        let x = S - 1;
         for (; Q[x] === "\\"; )
           x -= 1;
-        if ((L - x) % 2 == 1)
+        if ((S - x) % 2 == 1)
           break;
-        L += 1;
+        S += 1;
       }
-      return L === -1 ? g(() => v("$"), y) : L - y === 0 ? g(() => v("$$"), y + 1) : jS(T, L).closable ? g(() => {
+      return S === -1 ? g(() => v("$"), y) : S - y === 0 ? g(() => v("$$"), y + 1) : jS(T, S).closable ? g(() => {
         const x = T.push("marp_math_inline", "math", 0);
-        x.markup = "$", x.content = Q.slice(y, L);
-      }, L + 1) : g(() => v("$"), y);
+        x.markup = "$", x.content = Q.slice(y, S);
+      }, S + 1) : g(() => v("$"), y);
     }(u, c);
     return d && s(), d;
   }), e.block.ruler.after("blockquote", "marp_math_block", (u, c, d, T) => {
     const f = function(Q, h, v, g) {
-      const { blkIndent: y, bMarks: L, eMarks: x, src: C, tShift: M } = Q;
-      let w = L[h] + M[h], H = x[h];
+      const { blkIndent: y, bMarks: S, eMarks: x, src: C, tShift: M } = Q;
+      let w = S[h] + M[h], H = x[h];
       if (w + 2 > H || C.slice(w, w + 2) !== "$$")
         return !1;
       if (g)
@@ -107425,7 +107425,7 @@ const aD = "mathjax", oD = (e) => {
       let V, q = C.slice(w, H), B = q.trim().slice(-2) === "$$";
       B && (q = q.trim().slice(0, -2));
       let $ = h;
-      for (; !B && ($ += 1, !($ >= v)) && (w = L[$] + M[$], H = x[$], !(w < H && M[$] < y)); )
+      for (; !B && ($ += 1, !($ >= v)) && (w = S[$] + M[$], H = x[$], !(w < H && M[$] < y)); )
         C.slice(w, H).trim().slice(-2) === "$$" && (B = !0, V = C.slice(w, C.slice(0, H).lastIndexOf("$$")));
       Q.line = $ + 1;
       const X = Q.push("marp_math_block", "math", 0);
@@ -109379,26 +109379,26 @@ function i3e(e, t, r) {
   r = r || {};
   const a = 3, o = r.marker || ":", s = o.charCodeAt(0), l = o.length, u = r.validate || n, c = r.render || i;
   function d(T, f, Q, h) {
-    let v, g = !1, y = T.bMarks[f] + T.tShift[f], L = T.eMarks[f];
+    let v, g = !1, y = T.bMarks[f] + T.tShift[f], S = T.eMarks[f];
     if (s !== T.src.charCodeAt(y))
       return !1;
-    for (v = y + 1; v <= L && o[(v - y) % l] === T.src[v]; v++)
+    for (v = y + 1; v <= S && o[(v - y) % l] === T.src[v]; v++)
       ;
     const x = Math.floor((v - y) / l);
     if (x < a)
       return !1;
     v -= (v - y) % l;
-    const C = T.src.slice(y, v), M = T.src.slice(v, L);
+    const C = T.src.slice(y, v), M = T.src.slice(v, S);
     if (!u(M, C))
       return !1;
     if (h)
       return !0;
     let w = f;
-    for (; w++, !(w >= Q || (y = T.bMarks[w] + T.tShift[w], L = T.eMarks[w], y < L && T.sCount[w] < T.blkIndent)); )
+    for (; w++, !(w >= Q || (y = T.bMarks[w] + T.tShift[w], S = T.eMarks[w], y < S && T.sCount[w] < T.blkIndent)); )
       if (s === T.src.charCodeAt(y) && !(T.sCount[w] - T.blkIndent >= 4)) {
-        for (v = y + 1; v <= L && o[(v - y) % l] === T.src[v]; v++)
+        for (v = y + 1; v <= S && o[(v - y) % l] === T.src[v]; v++)
           ;
-        if (!(Math.floor((v - y) / l) < x) && (v -= (v - y) % l, v = T.skipSpaces(v), !(v < L))) {
+        if (!(Math.floor((v - y) / l) < x) && (v -= (v - y) % l, v = T.skipSpaces(v), !(v < S))) {
           g = !0;
           break;
         }
@@ -109488,8 +109488,8 @@ function f3e({
   });
   const a = new RegExp(String.raw`^\{span${r}(\`+)`);
   t.markdown.inline.ruler.before("backticks", "span", (d, T) => {
-    var L, x;
-    const [f, Q, h] = (L = d.src.slice(d.pos, d.posMax).match(a)) != null ? L : [];
+    var S, x;
+    const [f, Q, h] = (S = d.src.slice(d.pos, d.posMax).match(a)) != null ? S : [];
     if (!f)
       return !1;
     const v = d.pos + f.length, g = new RegExp(`(?<!\`)${h}(?!\`)`, "g");
@@ -109543,23 +109543,24 @@ function f3e({
         head: v.join("")
       };
     },
-    async exportHtml(d, T) {
-      const f = l(d, T, {
+    async exportHtml(d, T, f = "") {
+      const Q = l(d, T, {
         htmlAsArray: !0
       }), {
-        html: Q,
-        css: h,
-        scripts: v
-      } = await XS(f, (y) => f.mapped.has(y) || !KS(y), c), g = Q.map((y) => `<div class="marpit">${y}</div>`).join("");
+        html: h,
+        css: v,
+        scripts: g
+      } = await XS(Q, (S) => Q.mapped.has(S) || !KS(S), c), y = h.map((S) => `<div class="marpit">${S}</div>`).join("");
       return `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<style>${h}
+<title>${t.markdown.utils.escapeHtml(f)}</title>
+<style>${v}
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 div.marpit > svg { display: none; width: 100vw; height: 100vh; }
 div.marpit > svg.active { display: block; }
-${ZS(g)}</style>
-${v.join("")}
-</head><body>${g}${o3e}</body></html>`;
+${ZS(y)}</style>
+${g.join("")}
+</head><body>${y}${o3e}</body></html>`;
     }
   };
 }
