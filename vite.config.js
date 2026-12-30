@@ -40,8 +40,10 @@ export default defineConfig({
       output: {
         assetFileNames: "MystEditor.css",
         chunkFileNames: "assets/[name]-[hash].js",
-        manualChunks: {
-          MystEditor: [resolve(__dirname, "src/MystEditor.jsx")],
+        manualChunks: (id) => {
+          if (id === resolve(__dirname, "src/MystEditor.jsx")) return "MystEditor";
+          // Pele has a chunk per diagram type and shared part, over 50 files in total
+          if (id.includes("/node_modules/pele/")) return "pele";
         },
       },
     },

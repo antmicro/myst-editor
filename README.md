@@ -143,7 +143,7 @@ You can embed this editor on another website.
 After building, the `dist` folder contains `MystEditor.css`, `MystEditor.js` and an `assets` directory with additional JavaScript chunks.
 Deploy the complete folder and preserve this directory structure because `MystEditor.js` and its generated chunks load files from `assets`.
 
-The [Pele](https://github.com/obsidianmd/pele) renderer loads asynchronously when the editor renders its first Mermaid diagram. Pages without Mermaid diagrams do not download its chunks.
+The [Pele](https://github.com/obsidianmd/pele) renderer loads asynchronously when the editor renders its first Mermaid diagram. Pages without Mermaid diagrams do not download it.
 
 Add a link to the CSS file into your HTML:
 

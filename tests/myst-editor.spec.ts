@@ -2114,7 +2114,7 @@ test("Search highlights matches and scrolls to the next one", async ({ page }) =
 test("Loads Pele only when a Mermaid diagram is rendered", async ({ page }) => {
   const peleRequests: string[] = [];
   page.on("request", (request) => {
-    if (/\/assets\/lazy-[^/]+\.js$/.test(new URL(request.url()).pathname)) {
+    if (/\/assets\/pele-[^/]+\.js$/.test(new URL(request.url()).pathname)) {
       peleRequests.push(request.url());
     }
   });
