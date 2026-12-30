@@ -174,12 +174,13 @@ export function createMarpRenderer({ theme } = {}) {
     },
 
     /** One self-contained file: images, fonts and scripts are inlined. */
-    async exportHtml(text, mapUrl) {
+    async exportHtml(text, mapUrl, title = "") {
       const deck = renderDeck(text, mapUrl, { htmlAsArray: true });
       const { html, css, scripts } = await inline(deck, (url) => deck.mapped.has(url) || !sameOrigin(url), file);
       const slides = html.map((slide) => `<div class="marpit">${slide}</div>`).join("");
       return `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${marp.markdown.utils.escapeHtml(title)}</title>
 <style>${css}
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 div.marpit > svg { display: none; width: 100vw; height: 100vh; }

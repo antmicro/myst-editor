@@ -18,7 +18,11 @@ const shell = (head) => `<!doctype html>
   const root = document.getElementById("renderer-root");
   addEventListener("message", ({ source, data }) => {
     if (source !== parent) return;
-    if (data.type === "print") return print();
+    if (data.type === "print") {
+      document.title = data.title;
+      print();
+      return parent.postMessage({ type: "printed" }, "*");
+    }
     document.getElementById("renderer-css").textContent = data.css;
     data.chunks.forEach((html, i) => {
       const old = root.children[i];

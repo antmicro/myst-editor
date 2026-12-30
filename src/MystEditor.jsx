@@ -126,13 +126,27 @@ const MystEditor = () => {
       },
       "suggest-mode": () => (suggestMode.value = !suggestMode.peek()),
       // The frame prints itself: page size rules don't apply from inside the editor's shadow DOM.
-      "renderer-print": () => rendererFrame.value.contentWindow.postMessage({ type: "print" }, "*"),
+      "renderer-print": () => {
+        const frame = rendererFrame.value.contentWindow;
+        // Chrome names the PDF after the page, Firefox after the frame, or the host if that has no title
+        const pageTitle = document.title;
+        const title = options.documentTitle.value || pageTitle;
+        document.title = title;
+        const restoreTitle = ({ source, data }) => {
+          if (source !== frame || data.type !== "printed") return;
+          document.title = pageTitle;
+          removeEventListener("message", restoreTitle);
+        };
+        addEventListener("message", restoreTitle);
+        frame.postMessage({ type: "print", title }, "*");
+      },
       "renderer-download": async () => {
         const link = document.createElement("a");
+        const title = options.documentTitle.value || options.title.value || "document";
         link.href = URL.createObjectURL(
-          new Blob([await options.renderer.value.exportHtml(text.text.value, options.mapUrl.value)], { type: "text/html" }),
+          new Blob([await options.renderer.value.exportHtml(text.text.value, options.mapUrl.value, title)], { type: "text/html" }),
         );
-        link.download = `${options.title.value || "document"}.html`;
+        link.download = `${title}.html`;
         link.click();
         URL.revokeObjectURL(link.href);
       },

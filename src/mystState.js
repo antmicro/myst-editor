@@ -205,6 +205,8 @@ const defaultUserSettings = [
 const defaults = {
   id: "",
   title: "",
+  /** Names the PDF and HTML file of a custom `renderer`, as plain text. */
+  documentTitle: "",
   subtitle: "",
   /** @type {"Both" | "Preview" | "Source" | "Diff" | "Resolved" | "Outline" | "Inline"} */
   mode: "Inline",
@@ -255,7 +257,7 @@ const defaults = {
   onReady: null,
   language: "markdown",
   /** Renders the preview instead of MyST, e.g. as slides (see src/marp), in a frame which can run scripts:
-   * `{ render(text, mapUrl) => { css, chunks: [html], head?: html }, exportHtml?: async (text, mapUrl) => html }`,
+   * `{ render(text, mapUrl) => { css, chunks: [html], head?: html }, exportHtml?: async (text, mapUrl, title) => html }`,
    * where `render` may also return a promise of its result; the frame loads again when `head` changes. */
   renderer: null,
 };
